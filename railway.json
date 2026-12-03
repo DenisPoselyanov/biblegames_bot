@@ -2,7 +2,7 @@
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
     "builder": "RAILPACK",
-    "buildCommand": "npm ci --include=dev && npm ci --prefix server --include=dev",
+    "buildCommand": "npm ci --prefix server --include=dev",
     "watchPatterns": ["server/**", "contracts/**", "package.json", "package-lock.json", "railway.json"]
   },
   "deploy": {
