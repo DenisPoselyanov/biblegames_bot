@@ -221,9 +221,12 @@ players. The frontend stays on GitHub Pages; the database stays on Supabase.
 GitHub Pages (dist/)  ──HTTPS + Socket.IO──▶  Railway: API service  ──▶  Supabase Postgres
 ```
 
-Config lives in [`railway.json`](../railway.json) (Railpack build, both
-`npm ci`s incl. dev deps for `tsx`, start `npm run server`, healthcheck
-`/health/live`). Node is pinned by `engines.node` in `package.json`.
+Config lives in [`railway.json`](../railway.json) (Railpack runs the
+root `npm ci` itself — with `NODE_ENV=production` that omits dev deps, which is
+fine: the server only needs root `drizzle-orm`/`pg`/`zod` at runtime. The custom
+build step adds `server/`'s deps incl. its own `tsx`. Do **not** add a second
+root `npm ci` there — it fails with `EBUSY` on Railpack's cached
+`node_modules/.vite` mount. Start `npm run server`, healthcheck `/health/live`). Node is pinned by `engines.node` in `package.json`.
 
 ### 6.1 Free-plan limits and what they mean here
 
