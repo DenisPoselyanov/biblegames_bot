@@ -209,3 +209,69 @@ Restart=always
 
 Three units, one box, three restart boundaries, three log streams
 (`journalctl -u biblegames-worker`).
+
+---
+
+## 6. Railway (Free plan) — current pre-launch topology (2026-12-03)
+
+Owner decision: the API runs on Railway's **Free plan** until there are real
+players. The frontend stays on GitHub Pages; the database stays on Supabase.
+
+```
+GitHub Pages (dist/)  ──HTTPS + Socket.IO──▶  Railway: API service  ──▶  Supabase Postgres
+```
+
+Config lives in [`railway.json`](../railway.json) (Railpack build, both
+`npm ci`s incl. dev deps for `tsx`, start `npm run server`, healthcheck
+`/health/live`). Node is pinned by `engines.node` in `package.json`.
+
+### 6.1 Free-plan limits and what they mean here
+
+| Limit | Effect on us |
+|---|---|
+| $1 of usage / month, then services **stop** until the next cycle | fine for testing; watch usage in the Railway dashboard |
+| Service **sleeps** after ~5–10 min idle, wakes on the next request | first request after idle is slow (cold start); open Kahoot sockets keep it awake |
+| 0.5 GB RAM, 1 vCPU, 1 replica | API alone fits; **do not** add the worker or bot as extra Railway services |
+| Ephemeral filesystem | `OBJECT_STORAGE_DRIVER=filesystem` snapshots are lost on redeploy — acceptable pre-launch |
+
+Not run on Free: the background worker (`JOB_SCHEDULES_ENABLED` stays unset —
+retention tables grow slowly, harmless) and the admin bot. Upgrade to Hobby
+($5/mo) before public release (Phase 7).
+
+### 6.2 Railway service variables (owner enters these in the dashboard)
+
+| Var | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `TELEGRAM_BOT_TOKEN` | from BotFather (**secret**) |
+| `AUTH_MODE` | `telegram` |
+| `STORAGE_PROVIDER` | `sql` |
+| `QUESTIONS_PROVIDER` | `sql` |
+| `DATABASE_URL` | Supabase pooler URI (**secret**) |
+| `PG_SSL` | `true` |
+| `CLIENT_ORIGIN` | `https://denisposelyanov.github.io` (origin only, no path) |
+| `RBAC_ADMIN_IDS` | owner's Telegram user id (Studio access) |
+| `CONTENT_AI_PROVIDER` | `off` (until Gemini spend is approved) |
+
+`PORT` is injected by Railway — do not set it. After the first deploy, Railway
+→ Settings → Networking → **Generate Domain** gives the public URL.
+
+### 6.3 Wiring the frontend
+
+Repo → Settings → Secrets and variables → Actions → **Variables**:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_BASE_URL` | the Railway domain, e.g. `https://biblegames-api.up.railway.app` |
+| `VITE_BOT_USERNAME` | bot username without `@` |
+
+`deploy-pages.yml` passes them into the build (also as `VITE_SERVER_URL` for
+Socket.IO). Re-run the workflow or push to `main` to rebuild. Then BotFather →
+the bot → Mini App URL = `https://denisposelyanov.github.io/biblegames_bot/`.
+
+### 6.4 Smoke check
+
+1. `GET <railway>/health/live` → `{"ok":true}`
+2. `GET <railway>/health/ready` → DB reachable
+3. Open the Mini App from Telegram → Today/Learn load without "no server" notes
+4. `/studio` opens for the owner account (RBAC)
