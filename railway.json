@@ -1,0 +1,15 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "npm ci --include=dev && npm ci --prefix server --include=dev",
+    "watchPatterns": ["server/**", "contracts/**", "package.json", "package-lock.json", "railway.json"]
+  },
+  "deploy": {
+    "startCommand": "npm run server",
+    "healthcheckPath": "/health/live",
+    "healthcheckTimeout": 120,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 3
+  }
+}
