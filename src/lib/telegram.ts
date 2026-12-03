@@ -1,4 +1,13 @@
-import WebApp from '@twa-dev/sdk';
+import WebAppImport from '@twa-dev/sdk';
+import { resolveWebApp } from './telegramInterop';
+
+// See telegramInterop.ts: the default import is not WebApp in the production bundle.
+const WebApp: typeof WebAppImport = resolveWebApp<typeof WebAppImport>(
+  WebAppImport,
+  typeof window !== 'undefined'
+    ? (window as unknown as { Telegram?: { WebApp?: unknown } }).Telegram?.WebApp
+    : undefined,
+);
 
 export function initTelegramWebApp(): void {
   if (typeof WebApp.ready === 'function') {
