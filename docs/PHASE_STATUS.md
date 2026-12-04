@@ -15,6 +15,17 @@
 | 7 | Performance, Offline, Accessibility & Public Release | planned — offline capability matrix, media/CDN, accessibility, observability, load tests і release gates | [Phase 7](./phases/PHASE_7_PERFORMANCE_OFFLINE_ACCESSIBILITY_AND_RELEASE.md) |
 | 8 | Expansion and Bonus Capabilities | optional future — advanced adaptive learning/FSRS, Church/Classroom, bounded AI assistant та інші owner-approved options | [Phase 8](./phases/PHASE_8_EXPANSION_AND_BONUS_CAPABILITIES.md) |
 
+## Зміни після 2026-09-24
+
+Записи від 2026-12-03 (git reflog і документи репозиторію):
+
+- **Деплой (pre-launch):** API на Railway Free, фронтенд на GitHub Pages, база на Supabase — конфіг [`railway.json`](../railway.json), топологія й обмеження в [DEPLOYMENT.md §6](./DEPLOYMENT.md). Worker і admin bot на Free не запускаються; перехід на Hobby — перед публічним релізом (Phase 7).
+- **Фікс збірки Railway:** прибрано повторний кореневий `npm ci` (`EBUSY` на кешованому `node_modules/.vite`).
+- **Фікс Telegram auth:** розгортання CJS default з `@twa-dev/sdk` у prod-бандлі (`src/lib/telegramInterop.ts`; симптом — 401 `missing_credentials`).
+- **Phase 4 WS14 — довідкова бібліотека для AI Studio:** `proposed` ([ADR-020](./DECISIONS.md), [план](../.claude/plans/phase-4-ws14-reference-library.md)). Стартовий набір (Easton, TSK/OpenBible, Matthew Henry) схвалено власником; чекає дозволу на міграцію `0015`, бюджет токенів та інші рішення з §9 плану; умови CCEL ще не перевірені ([REFERENCE_SOURCES.md](./REFERENCE_SOURCES.md)).
+
+Стан продакшну (smoke check з DEPLOYMENT.md §6.4, owner-only кроки Phase 4 у таблиці вище) під час цього оновлення не перевірявся.
+
 ## Canonical MVP
 
 Перший production MVP завершується всередині Phase 3 після виконання залежностей Phase 1–2. Він має довести один повний server-authoritative цикл:
