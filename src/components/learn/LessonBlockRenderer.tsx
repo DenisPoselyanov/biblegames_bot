@@ -6,7 +6,6 @@
  * `UnknownBlock` and logs instead of throwing — a bad block must not crash
  * the whole lesson.
  */
-import { useState } from 'react';
 import type { z } from 'zod';
 import type { LessonBlock } from '../../../contracts/api/learning';
 import { Icon } from '../Icon';
@@ -24,6 +23,7 @@ import {
   ScenarioBlock,
   TrueFalseBlock,
 } from './InteractiveBlocks';
+import { useBlockState } from './lessonAnswersContext';
 import { resolveAssetSrc } from './interactiveBlockUtils';
 import { LESSON_BLOCK_PAYLOAD_SCHEMAS, type questionPayload } from './lessonBlockPayloads';
 import styles from './LessonBlockRenderer.module.css';
@@ -40,9 +40,20 @@ function UnknownBlock() {
   );
 }
 
-function QuestionBlock({ payload, rich }: { payload: z.infer<typeof questionPayload>; rich?: boolean }) {
-  const [selected, setSelected] = useState<number | null>(null);
+function QuestionBlock({
+  blockId,
+  payload,
+  rich,
+}: {
+  blockId: string;
+  payload: z.infer<typeof questionPayload>;
+  rich?: boolean;
+}) {
   const graded = payload.correctIndex !== undefined;
+  const [selected, setSelected] = useBlockState<number | null>(blockId, null, (state) => ({
+    done: state !== null,
+    correct: state === null || !graded ? null : state === payload.correctIndex,
+  }));
 
   return (
     <div className={styles.question}>
@@ -182,7 +193,7 @@ function BlockByType({
       return <p className={styles.reflection}>{prompt}</p>;
     }
     case 'question':
-      return <QuestionBlock payload={payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.question>} rich={richBlocks} />;
+      return <QuestionBlock blockId={blockId} payload={payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.question>} rich={richBlocks} />;
     case 'summary': {
       const { text } = payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.summary>;
       if (richBlocks) {

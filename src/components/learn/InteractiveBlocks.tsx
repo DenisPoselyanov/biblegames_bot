@@ -1,8 +1,10 @@
 /**
  * Interactive lesson blocks — the "do something" half of a lesson (true/false,
  * ordering, fill-the-gap, matching, reveal cards, scenarios, character cards,
- * memory verse). Everything is local state: nothing is sent to the server, the
- * lesson session still advances only through "Далі". Every control is a real
+ * memory verse). Everything is client state: nothing is sent to the server, the
+ * lesson session still advances only through "Далі". Answer state goes through
+ * `useBlockState` so a lesson can restore it on resume and gate «Далі» on it
+ * (Phase 4.5 WS5, F1/F2). Every control is a real
  * `<button>` (tap-to-place instead of drag-and-drop) so each block works with
  * a keyboard and a screen reader, and state is never shown by color alone.
  */
@@ -24,6 +26,7 @@ import {
   type scenarioPayload,
   type trueFalsePayload,
 } from './lessonBlockPayloads';
+import { useBlockState } from './lessonAnswersContext';
 import { hiddenWordIndices, MEMORY_VERSE_ROUNDS, seededPermutation, seededShuffle } from './interactiveBlockUtils';
 import styles from './InteractiveBlocks.module.css';
 
@@ -71,8 +74,11 @@ function BlockKicker({
 
 // ── Правда чи міф ─────────────────────────────────────────────────────────
 
-export function TrueFalseBlock({ payload, rich }: BlockProps<typeof trueFalsePayload>) {
-  const [answers, setAnswers] = useState<Record<number, boolean>>({});
+export function TrueFalseBlock({ blockId, payload, rich }: BlockProps<typeof trueFalsePayload>) {
+  const [answers, setAnswers] = useBlockState<Record<number, boolean>>(blockId, {}, (state) => ({
+    done: payload.statements.every((_, i) => state[i] !== undefined),
+    correct: payload.statements.every((statement, i) => state[i] === statement.isTrue),
+  }));
 
   return (
     <div className={styles.block}>
@@ -134,8 +140,12 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
    * shift slot 2's item down into slot 1; a plain "filter it out" array would
    * do exactly that, so slots are addressed by position, not compacted.
    */
-  const [placed, setPlaced] = useState<Array<number | null>>(() => Array(payload.items.length).fill(null));
-  const [checked, setChecked] = useState(false);
+  const [order, setOrder] = useBlockState<{ placed: Array<number | null>; checked: boolean }>(
+    blockId,
+    () => ({ placed: Array(payload.items.length).fill(null), checked: false }),
+    (state) => ({ done: state.checked, correct: state.placed.every((item, position) => item === position) }),
+  );
+  const { placed, checked } = order;
 
   const pool = shuffled.filter((i) => !placed.includes(i));
   const allPlaced = placed.every((item) => item !== null);
@@ -143,20 +153,20 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
   const solved = checked && placed.every((item, position) => item === position);
 
   function place(item: number) {
-    setPlaced((prev) => {
-      const next = [...prev];
+    setOrder((prev) => {
+      const next = [...prev.placed];
       const emptySlot = next.indexOf(null);
       if (emptySlot === -1) return prev;
       next[emptySlot] = item;
-      return next;
+      return { ...prev, placed: next };
     });
   }
 
   function unplace(position: number) {
-    setPlaced((prev) => {
-      const next = [...prev];
+    setOrder((prev) => {
+      const next = [...prev.placed];
       next[position] = null;
-      return next;
+      return { ...prev, placed: next };
     });
   }
 
@@ -210,7 +220,7 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
       )}
 
       {allPlaced && !checked && (
-        <Button size="sm" onClick={() => setChecked(true)}>
+        <Button size="sm" onClick={() => setOrder((prev) => ({ ...prev, checked: true }))}>
           Перевірити
         </Button>
       )}
@@ -240,10 +250,7 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => {
-                setPlaced(Array(payload.items.length).fill(null));
-                setChecked(false);
-              }}
+              onClick={() => setOrder({ placed: Array(payload.items.length).fill(null), checked: false })}
             >
               Спробувати ще
             </Button>
@@ -261,7 +268,10 @@ export function FillBlankBlock({ blockId, payload, rich }: BlockProps<typeof fil
     () => seededShuffle([payload.answer, ...payload.distractors], blockId),
     [payload.answer, payload.distractors, blockId],
   );
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useBlockState<string | null>(blockId, null, (state) => ({
+    done: state !== null,
+    correct: state === payload.answer,
+  }));
   const [before, after] = payload.text.split(FILL_BLANK_MARKER);
   const correct = selected === payload.answer;
 
@@ -319,20 +329,26 @@ export function FillBlankBlock({ blockId, payload, rich }: BlockProps<typeof fil
 export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof matchPairsPayload>) {
   const rightOrder = useMemo(() => seededPermutation(payload.pairs.length, blockId), [payload.pairs.length, blockId]);
   const [activeLeft, setActiveLeft] = useState<number | null>(null);
-  const [matched, setMatched] = useState<Set<number>>(() => new Set());
+  // Saved as a plain array (JSON-serializable for F1); a Set for lookups.
+  const [progress, setProgress] = useBlockState<{ matched: number[]; mistakes: number }>(
+    blockId,
+    { matched: [], mistakes: 0 },
+    (state) => ({ done: state.matched.length === payload.pairs.length, correct: state.mistakes === 0 }),
+  );
+  const matched = useMemo(() => new Set(progress.matched), [progress.matched]);
+  const { mistakes } = progress;
   const [wrongRight, setWrongRight] = useState<number | null>(null);
-  const [mistakes, setMistakes] = useState(0);
   const done = matched.size === payload.pairs.length;
 
   function pickRight(pairIndex: number) {
     if (activeLeft === null) return;
     if (pairIndex === activeLeft) {
-      setMatched((prev) => new Set(prev).add(pairIndex));
+      setProgress((prev) => ({ ...prev, matched: [...prev.matched, pairIndex] }));
       setActiveLeft(null);
       setWrongRight(null);
     } else {
       setWrongRight(pairIndex);
-      setMistakes((m) => m + 1);
+      setProgress((prev) => ({ ...prev, mistakes: prev.mistakes + 1 }));
     }
   }
 
@@ -418,8 +434,8 @@ export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof ma
 
 // ── Чи знав ти? ───────────────────────────────────────────────────────────
 
-export function RevealBlock({ payload }: BlockProps<typeof revealPayload>) {
-  const [open, setOpen] = useState(false);
+export function RevealBlock({ blockId, payload }: BlockProps<typeof revealPayload>) {
+  const [open, setOpen] = useBlockState(blockId, false, (state) => ({ done: state, correct: null }));
   return (
     <div className={styles.block}>
       <Kicker icon="sparkles">{payload.kicker ?? 'Чи знав ти?'}</Kicker>
@@ -448,8 +464,11 @@ export function RevealBlock({ payload }: BlockProps<typeof revealPayload>) {
 
 // ── Що б ти зробив? ───────────────────────────────────────────────────────
 
-export function ScenarioBlock({ payload, rich }: BlockProps<typeof scenarioPayload>) {
-  const [chosen, setChosen] = useState<number | null>(null);
+export function ScenarioBlock({ blockId, payload, rich }: BlockProps<typeof scenarioPayload>) {
+  const [chosen, setChosen] = useBlockState<number | null>(blockId, null, (state) => ({
+    done: state !== null,
+    correct: null,
+  }));
   const choice = chosen !== null ? payload.choices[chosen] : null;
   return (
     <div className={styles.block}>

@@ -521,6 +521,8 @@
 .correctOrder {
   margin: 0;
   padding-left: 1.75em;
+  /* The global reset strips list markers; the numbers are the point here. */
+  list-style: decimal;
   font-size: var(--fs-read-control);
   line-height: var(--lh-read-heading);
   color: var(--text-primary);
