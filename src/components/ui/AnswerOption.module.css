@@ -6,8 +6,10 @@
   min-height: 56px;
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-lg);
-  border: 2px solid var(--border-soft);
-  background: var(--card-bg);
+  /* --answer-option-*: optional hooks a host surface (the lesson) can set;
+     unset, the tile looks exactly as before. */
+  border: 2px solid var(--answer-option-border, var(--border-soft));
+  background: var(--answer-option-bg, var(--card-bg));
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: var(--fs-base);
@@ -20,8 +22,8 @@
 }
 
 .option--selected {
-  border-color: var(--brand-primary);
-  background: var(--bg-surface-subtle);
+  border-color: var(--answer-option-selected-border, var(--brand-primary));
+  background: var(--answer-option-selected-bg, var(--bg-surface-subtle));
 }
 
 .option--correct {

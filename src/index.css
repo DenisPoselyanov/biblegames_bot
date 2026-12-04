@@ -190,18 +190,19 @@
   --space-read-section: var(--space-xl); /* gap before a heading / new section */
   --measure-read: 40rem;                 /* max line length for reading text */
 
-  /* Lesson surfaces: one family of surfaces for every block (WS1 B1). */
+  /* Lesson surfaces: one family of surfaces for every block (WS1 B1).
+     Fallbacks equal what the blocks use today (flag off = no change). */
   --lesson-task-bg: var(--card-bg);
   --lesson-task-border: var(--card-border);
-  --lesson-quote-bg: transparent;
-  --lesson-quote-rule: var(--accent-border-strong);
-  --lesson-aside-bg: var(--bg-surface-subtle);
+  --lesson-quote-bg: var(--card-bg);
+  --lesson-quote-rule: var(--accent-spiritual);
+  --lesson-aside-bg: var(--card-bg);
 
   /* Answer option states (WS1 B2) — one look for every choice block. */
-  --option-bg: var(--bg-surface);
-  --option-border: var(--border-default);
+  --option-bg: var(--card-bg);
+  --option-border: var(--border-soft);
   --option-text: var(--text-primary);
-  --option-selected-bg: var(--accent-spiritual-bg);
+  --option-selected-bg: var(--bg-surface-subtle);
   --option-selected-border: var(--brand-primary);
   --option-correct-bg: var(--state-success-bg);
   --option-correct-border: var(--state-success);
@@ -210,7 +211,7 @@
   --option-wrong-border: var(--state-danger);
   --option-wrong-text: var(--state-danger-text);
   --option-dim-opacity: 0.55; /* options not chosen, after answering */
-  --option-min-height: 52px;
+  --option-min-height: 44px; /* today's chip height; design-v2 raises it */
 
   /* ─── Border Radius ─── */
   --radius-sm: 6px;
@@ -314,6 +315,8 @@
 
   --option-bg: transparent;
   --option-border: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  --option-selected-bg: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+  --option-min-height: 52px;
 }
 
 :root[data-design-v2='on'] body {

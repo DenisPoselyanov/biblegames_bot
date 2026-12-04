@@ -12,9 +12,11 @@ import type { LessonBlock } from '../../../contracts/api/learning';
 import { Icon } from '../Icon';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
 import { AnswerOption } from '../ui/AnswerOption';
+import { cx } from '../ui/cx';
 import {
   CharacterCardBlock,
   FillBlankBlock,
+  Kicker,
   MatchPairsBlock,
   MemoryVerseBlock,
   OrderEventsBlock,
@@ -38,12 +40,13 @@ function UnknownBlock() {
   );
 }
 
-function QuestionBlock({ payload }: { payload: z.infer<typeof questionPayload> }) {
+function QuestionBlock({ payload, rich }: { payload: z.infer<typeof questionPayload>; rich?: boolean }) {
   const [selected, setSelected] = useState<number | null>(null);
   const graded = payload.correctIndex !== undefined;
 
   return (
     <div className={styles.question}>
+      {rich && <Kicker icon="target">Перевір себе</Kicker>}
       <p className={styles.prompt}>{payload.prompt}</p>
       <div className={styles.options}>
         {payload.options.map((option, index) => {
@@ -60,6 +63,7 @@ function QuestionBlock({ payload }: { payload: z.infer<typeof questionPayload> }
               visualState={visualState}
               disabled={selected !== null}
               onClick={() => setSelected(index)}
+              className={rich ? styles.lessonOption : undefined}
             >
               {option}
             </AnswerOption>
@@ -67,7 +71,11 @@ function QuestionBlock({ payload }: { payload: z.infer<typeof questionPayload> }
         })}
       </div>
       {selected !== null && graded && (
-        <AnswerFeedback correct={selected === payload.correctIndex} explanation={payload.explanation} />
+        <AnswerFeedback
+          correct={selected === payload.correctIndex}
+          explanation={payload.explanation}
+          className={rich ? styles.lessonFeedback : undefined}
+        />
       )}
     </div>
   );
@@ -125,6 +133,15 @@ function BlockByType({
     }
     case 'glossary': {
       const { term, definition } = payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.glossary>;
+      if (richBlocks) {
+        return (
+          <dl className={cx(styles.glossary, styles.aside)}>
+            <Kicker icon="book-open">Слово</Kicker>
+            <dt>{term}</dt>
+            <dd>{definition}</dd>
+          </dl>
+        );
+      }
       return (
         <dl className={styles.glossary}>
           <dt>{term}</dt>
@@ -151,30 +168,52 @@ function BlockByType({
         </figure>
       );
     }
-    case 'reflection':
-      return <p className={styles.reflection}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.reflection>).prompt}</p>;
+    case 'reflection': {
+      const { prompt } = payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.reflection>;
+      if (richBlocks) {
+        // WS1 T5: a question to think over, not small grey italics.
+        return (
+          <aside className={styles.think}>
+            <Kicker icon="sparkles">Подумай</Kicker>
+            <p className={styles.thinkText}>{prompt}</p>
+          </aside>
+        );
+      }
+      return <p className={styles.reflection}>{prompt}</p>;
+    }
     case 'question':
-      return <QuestionBlock payload={payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.question>} />;
-    case 'summary':
-      return <p className={styles.summary}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.summary>).text}</p>;
+      return <QuestionBlock payload={payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.question>} rich={richBlocks} />;
+    case 'summary': {
+      const { text } = payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.summary>;
+      if (richBlocks) {
+        // WS1 T5: the lesson's takeaway gets its own surface and label.
+        return (
+          <aside className={styles.aside}>
+            <Kicker icon="star">Що запам'ятати</Kicker>
+            <p className={styles.summary}>{text}</p>
+          </aside>
+        );
+      }
+      return <p className={styles.summary}>{text}</p>;
+    }
     case 'next_step':
       return <p className={styles.nextStep}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.next_step>).text}</p>;
     case 'true_false':
-      return <TrueFalseBlock blockId={blockId} payload={payload as PayloadOf<'true_false'>} />;
+      return <TrueFalseBlock blockId={blockId} payload={payload as PayloadOf<'true_false'>} rich={richBlocks} />;
     case 'order_events':
-      return <OrderEventsBlock blockId={blockId} payload={payload as PayloadOf<'order_events'>} />;
+      return <OrderEventsBlock blockId={blockId} payload={payload as PayloadOf<'order_events'>} rich={richBlocks} />;
     case 'fill_blank':
-      return <FillBlankBlock blockId={blockId} payload={payload as PayloadOf<'fill_blank'>} />;
+      return <FillBlankBlock blockId={blockId} payload={payload as PayloadOf<'fill_blank'>} rich={richBlocks} />;
     case 'match_pairs':
-      return <MatchPairsBlock blockId={blockId} payload={payload as PayloadOf<'match_pairs'>} />;
+      return <MatchPairsBlock blockId={blockId} payload={payload as PayloadOf<'match_pairs'>} rich={richBlocks} />;
     case 'reveal':
-      return <RevealBlock blockId={blockId} payload={payload as PayloadOf<'reveal'>} />;
+      return <RevealBlock blockId={blockId} payload={payload as PayloadOf<'reveal'>} rich={richBlocks} />;
     case 'scenario':
-      return <ScenarioBlock blockId={blockId} payload={payload as PayloadOf<'scenario'>} />;
+      return <ScenarioBlock blockId={blockId} payload={payload as PayloadOf<'scenario'>} rich={richBlocks} />;
     case 'character_card':
-      return <CharacterCardBlock blockId={blockId} payload={payload as PayloadOf<'character_card'>} />;
+      return <CharacterCardBlock blockId={blockId} payload={payload as PayloadOf<'character_card'>} rich={richBlocks} />;
     case 'memory_verse':
-      return <MemoryVerseBlock blockId={blockId} payload={payload as PayloadOf<'memory_verse'>} />;
+      return <MemoryVerseBlock blockId={blockId} payload={payload as PayloadOf<'memory_verse'>} rich={richBlocks} />;
   }
 }
 

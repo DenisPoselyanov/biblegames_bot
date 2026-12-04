@@ -30,9 +30,11 @@ import styles from './InteractiveBlocks.module.css';
 interface BlockProps<S extends z.ZodTypeAny> {
   blockId: string;
   payload: z.infer<S>;
+  /** design-v2 lesson look (Phase 4.5 WS4, DESIGN_RULES §8.7–8.8). Unset = the pre-WS4 look. */
+  rich?: boolean;
 }
 
-function Kicker({ icon, children }: { icon: Parameters<typeof Icon>[0]['name']; children: string }) {
+export function Kicker({ icon, children }: { icon: Parameters<typeof Icon>[0]['name']; children: string }) {
   return (
     <p className={styles.kicker}>
       <Icon name={icon} size={14} />
@@ -41,14 +43,40 @@ function Kicker({ icon, children }: { icon: Parameters<typeof Icon>[0]['name']; 
   );
 }
 
+/**
+ * WS1 T4: the type label must not repeat the author's own prompt
+ * («ПРАВДА ЧИ МІФ» над «Правда чи міф?»). In the rich look the kicker is
+ * dropped when the prompt already starts with the same words.
+ */
+function kickerRepeats(kicker: string, prompt: string | undefined): boolean {
+  if (!prompt) return false;
+  const norm = (t: string) => t.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return norm(prompt).startsWith(norm(kicker));
+}
+
+function BlockKicker({
+  icon,
+  label,
+  prompt,
+  rich,
+}: {
+  icon: Parameters<typeof Icon>[0]['name'];
+  label: string;
+  prompt?: string;
+  rich?: boolean;
+}) {
+  if (rich && kickerRepeats(label, prompt)) return null;
+  return <Kicker icon={icon}>{label}</Kicker>;
+}
+
 // ── Правда чи міф ─────────────────────────────────────────────────────────
 
-export function TrueFalseBlock({ payload }: BlockProps<typeof trueFalsePayload>) {
+export function TrueFalseBlock({ payload, rich }: BlockProps<typeof trueFalsePayload>) {
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
 
   return (
     <div className={styles.block}>
-      <Kicker icon="zap">Правда чи міф</Kicker>
+      <BlockKicker icon="zap" label="Правда чи міф" prompt={payload.prompt} rich={rich} />
       {payload.prompt && <p className={styles.prompt}>{payload.prompt}</p>}
       <ol className={styles.statements}>
         {payload.statements.map((statement, index) => {
@@ -58,7 +86,7 @@ export function TrueFalseBlock({ payload }: BlockProps<typeof trueFalsePayload>)
           return (
             <li key={index} className={styles.statement}>
               <p className={styles.statementText}>{statement.text}</p>
-              <div className={styles.tfButtons} role="group" aria-label="Правда чи міф?">
+              <div className={styles.tfButtons} role="group" aria-label={`Правда чи міф: ${statement.text}`}>
                 {([true, false] as const).map((value) => {
                   const chosen = answered && answer === value;
                   return (
@@ -98,7 +126,7 @@ export function TrueFalseBlock({ payload }: BlockProps<typeof trueFalsePayload>)
 
 // ── Розстав по порядку ────────────────────────────────────────────────────
 
-export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEventsPayload>) {
+export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof orderEventsPayload>) {
   const shuffled = useMemo(() => seededPermutation(payload.items.length, blockId), [payload.items.length, blockId]);
   /**
    * Fixed-size, indexed by slot position — a slot holds the authored index
@@ -111,6 +139,7 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
 
   const pool = shuffled.filter((i) => !placed.includes(i));
   const allPlaced = placed.every((item) => item !== null);
+  const firstEmpty = placed.indexOf(null);
   const solved = checked && placed.every((item, position) => item === position);
 
   function place(item: number) {
@@ -133,12 +162,15 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
 
   return (
     <div className={styles.block}>
-      <Kicker icon="trending-up">Розстав по порядку</Kicker>
+      <BlockKicker icon="trending-up" label="Розстав по порядку" prompt={payload.prompt} rich={rich} />
       <p className={styles.prompt}>{payload.prompt}</p>
 
       <ol className={styles.orderSlots} aria-label="Твій порядок">
         {payload.items.map((_, position) => {
           const item = placed[position];
+          // WS1 B3: the rich look shows only the next empty slot, not all of
+          // them — six empty rows plus six chips took almost two screens.
+          if (item === null && rich && position !== firstEmpty) return null;
           if (item === null) {
             return (
               <li key={position} className={styles.orderSlotEmpty}>
@@ -190,9 +222,20 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
             explanation={
               solved
                 ? payload.explanation
-                : `Правильно так: ${payload.items.map((text, i) => `${i + 1}. ${text}`).join(' · ')}`
+                : rich
+                  ? 'Правильно так:'
+                  : `Правильно так: ${payload.items.map((text, i) => `${i + 1}. ${text}`).join(' · ')}`
             }
+            className={rich ? styles.feedback : undefined}
           />
+          {/* WS1 T6: the right order as a list, not one line joined by «·». */}
+          {rich && !solved && (
+            <ol className={styles.correctOrder} aria-label="Правильний порядок">
+              {payload.items.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ol>
+          )}
           {!solved && (
             <Button
               size="sm"
@@ -213,7 +256,7 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
 
 // ── Допиши вірш ───────────────────────────────────────────────────────────
 
-export function FillBlankBlock({ blockId, payload }: BlockProps<typeof fillBlankPayload>) {
+export function FillBlankBlock({ blockId, payload, rich }: BlockProps<typeof fillBlankPayload>) {
   const options = useMemo(
     () => seededShuffle([payload.answer, ...payload.distractors], blockId),
     [payload.answer, payload.distractors, blockId],
@@ -248,24 +291,32 @@ export function FillBlankBlock({ blockId, payload }: BlockProps<typeof fillBlank
           return (
             <AnswerOption
               key={option}
-              index={index}
+              // WS1 B2: no А/Б/В/Г badges in the rich look — the option is its text.
+              index={rich ? undefined : index}
               visualState={visualState}
               disabled={selected !== null}
               onClick={() => setSelected(option)}
+              className={rich ? styles.option : undefined}
             >
               {option}
             </AnswerOption>
           );
         })}
       </div>
-      {selected !== null && <AnswerFeedback correct={correct} explanation={payload.explanation} />}
+      {selected !== null && (
+        <AnswerFeedback
+          correct={correct}
+          explanation={payload.explanation}
+          className={rich ? styles.feedback : undefined}
+        />
+      )}
     </div>
   );
 }
 
 // ── Зістав ────────────────────────────────────────────────────────────────
 
-export function MatchPairsBlock({ blockId, payload }: BlockProps<typeof matchPairsPayload>) {
+export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof matchPairsPayload>) {
   const rightOrder = useMemo(() => seededPermutation(payload.pairs.length, blockId), [payload.pairs.length, blockId]);
   const [activeLeft, setActiveLeft] = useState<number | null>(null);
   const [matched, setMatched] = useState<Set<number>>(() => new Set());
@@ -287,7 +338,7 @@ export function MatchPairsBlock({ blockId, payload }: BlockProps<typeof matchPai
 
   return (
     <div className={styles.block}>
-      <Kicker icon="target">Зістав</Kicker>
+      <BlockKicker icon="target" label="Зістав" prompt={payload.prompt} rich={rich} />
       <p className={styles.prompt}>{payload.prompt}</p>
       {!done && (
         <p className={styles.hint}>{activeLeft === null ? 'Обери пункт ліворуч' : 'Тепер обери пару праворуч'}</p>
@@ -337,12 +388,28 @@ export function MatchPairsBlock({ blockId, payload }: BlockProps<typeof matchPai
           ))}
         </div>
       </div>
+      {/* WS1 B4: the matched pairs side by side, so the link is visible. */}
+      {rich && matched.size > 0 && (
+        <ul className={styles.matchedPairs} aria-label="Зіставлені пари">
+          {payload.pairs.map((pair, index) =>
+            matched.has(index) ? (
+              <li key={index}>
+                <Icon name="check" size={16} />
+                <span>
+                  {pair.left} — {pair.right}
+                </span>
+              </li>
+            ) : null,
+          )}
+        </ul>
+      )}
       {done && (
         // Every pair is matched by the end — the block is solved either way,
         // so it always closes on success and just reports the slips.
         <AnswerFeedback
           correct
           explanation={mistakes === 0 ? 'Усі пари зіставлено без жодної помилки.' : `Усі пари зіставлено. Помилок по дорозі: ${mistakes}.`}
+          className={rich ? styles.feedback : undefined}
         />
       )}
     </div>
@@ -381,7 +448,7 @@ export function RevealBlock({ payload }: BlockProps<typeof revealPayload>) {
 
 // ── Що б ти зробив? ───────────────────────────────────────────────────────
 
-export function ScenarioBlock({ payload }: BlockProps<typeof scenarioPayload>) {
+export function ScenarioBlock({ payload, rich }: BlockProps<typeof scenarioPayload>) {
   const [chosen, setChosen] = useState<number | null>(null);
   const choice = chosen !== null ? payload.choices[chosen] : null;
   return (
@@ -392,9 +459,10 @@ export function ScenarioBlock({ payload }: BlockProps<typeof scenarioPayload>) {
         {payload.choices.map((c, index) => (
           <AnswerOption
             key={index}
-            index={index}
+            index={rich ? undefined : index}
             visualState={chosen === index ? 'selected' : 'idle'}
             onClick={() => setChosen(index)}
+            className={rich ? styles.option : undefined}
           >
             {c.text}
           </AnswerOption>

@@ -194,11 +194,12 @@ export function LessonSession() {
       {designSystemV2 ? (
         <div className={styles.blocksStack}>
           {blocks.slice(0, index + 1).map((block) =>
-            // Interactive blocks read as a distinct "task" card in the scrolling lesson.
+            // Interactive blocks read as a distinct "task" surface in the scrolling
+            // lesson (DESIGN_RULES §8.8 — `--lesson-task-*`).
             (INTERACTIVE_LESSON_BLOCK_TYPES as readonly string[]).includes(block.blockType) ? (
-              <ContentCard key={block.id}>
+              <section key={block.id} className={styles.taskCard}>
                 <LessonBlockRenderer block={block} richBlocks />
-              </ContentCard>
+              </section>
             ) : (
               <LessonBlockRenderer key={block.id} block={block} richBlocks />
             ),

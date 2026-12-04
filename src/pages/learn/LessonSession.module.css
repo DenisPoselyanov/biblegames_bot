@@ -34,7 +34,24 @@
 .blocksStack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-read-block);
+  width: 100%;
+  max-width: var(--measure-read);
+  margin-inline: auto;
+}
+
+/* A heading opens a new part of the lesson: extra air above it (§8.7). */
+.blocksStack > h2:not(:first-child) {
+  margin-top: calc(var(--space-read-section) - var(--space-read-block));
+}
+
+/* Interactive block surface (§8.8). Flat — no shadow — so it reads as part of
+   the lesson, not as a dialog floating over it. */
+.taskCard {
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+  border: 1px solid var(--lesson-task-border);
 }
 
 /* ── §4 Phase 3.5 audit — lesson completion overlay ── */
@@ -104,8 +121,8 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
@@ -114,7 +131,7 @@
 
 .readerCount {
   flex-shrink: 0;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-read-meta);
   font-weight: 700;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -127,15 +144,15 @@
 .lessonTitle {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-read-title);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--lh-read-title);
   color: var(--text-primary);
 }
 
 .lessonReference {
   margin: var(--space-sm) 0 0;
-  font-size: var(--fs-base);
+  font-size: var(--fs-read-control);
   font-weight: 600;
   color: var(--accent-spiritual-text);
 }
