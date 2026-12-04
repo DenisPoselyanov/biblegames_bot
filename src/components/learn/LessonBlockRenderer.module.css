@@ -268,3 +268,8 @@
   color: var(--text-secondary);
   font-size: var(--fs-sm);
 }
+
+/* WS7 gate: same as InteractiveBlocks `.kicker` — accent label text on the AA-pinned token. */
+:root[data-design-v2='on'] .insightKicker {
+  color: var(--text-link);
+}

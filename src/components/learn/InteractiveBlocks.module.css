@@ -667,3 +667,10 @@
 :root[data-design-v2='on'] .matchedPairs li {
   animation: lessonFadeUp var(--duration-fast) var(--ease-smooth) both;
 }
+
+/* WS7 gate: small accent labels need 4.5:1. `--gold` (theme primary) measures
+   4.41:1 on aurora's dark canvas; `--text-link` is the AA-pinned accent text. */
+:root[data-design-v2='on'] .kicker,
+:root[data-design-v2='on'] .revealHint {
+  color: var(--text-link);
+}

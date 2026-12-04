@@ -276,6 +276,11 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
                 );
               })}
             </ol>
+            {section && (
+              <p className={styles.stepCaption} aria-hidden="true">
+                {section.title} · {viewing + 1} з {sections.length}
+              </p>
+            )}
           </nav>
         </div>
 
