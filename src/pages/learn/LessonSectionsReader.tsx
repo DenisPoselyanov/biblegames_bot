@@ -1,0 +1,330 @@
+/**
+ * Phase 4.5 WS5 — the design-v2 lesson flow, variant C «Розділи» (owner
+ * decision 2026-12-04). The lesson is read section by section
+ * (`lessonSections.ts`); a sticky stepper shows where the reader is and lets
+ * them revisit finished sections. «Далі» stays locked until every task in the
+ * section is answered (F2), answers survive leaving the lesson (F1,
+ * `lessonAnswersStore.ts`), and the lesson ends on a summary screen with the
+ * result and the next lesson (F3) instead of a dialog.
+ *
+ * The server contract is unchanged: each section advance sends the section's
+ * last block as the checkpoint, the last section calls `complete`.
+ */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import type { LessonDetail, LessonSessionView, LessonSummary } from '../../../contracts/api/learning';
+import { Icon } from '../../components/Icon';
+import { useMotionCapabilities } from '../../components/motion/MotionProvider';
+import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
+import { LessonAnswersProvider } from '../../components/learn/LessonAnswersProvider';
+import {
+  clearLessonAnswers,
+  loadLessonAnswers,
+  saveLessonAnswers,
+  type LessonAnswers,
+} from '../../components/learn/lessonAnswersStore';
+import { AppPage, Button, CelebrationLayer, ProgressRing } from '../../components/ui';
+import { cx } from '../../components/ui/cx';
+import { useEventOnce } from '../../hooks/useEventOnce';
+import { trackEvent } from '../../lib/telemetry';
+import {
+  useCompleteLessonSession,
+  useModuleDetail,
+  usePlanDetail,
+  useProgressLessonSession,
+} from '../../queries/useLearning';
+import {
+  isInteractiveBlock,
+  lessonResult,
+  resumeSectionIndex,
+  splitLessonSections,
+  unansweredBlocks,
+} from './lessonSections';
+import styles from './LessonSession.module.css';
+
+function byPosition<T extends { position: number }>(a: T, b: T): number {
+  return a.position - b.position;
+}
+
+/** Next lesson in the module, else the first lesson of the plan's next module. Fetched only once `enabled`. */
+function useNextLesson(lesson: LessonDetail, enabled: boolean): LessonSummary | null {
+  const moduleQuery = useModuleDetail(enabled ? lesson.moduleId : undefined);
+  const moduleLessons = useMemo(() => [...(moduleQuery.data?.lessons ?? [])].sort(byPosition), [moduleQuery.data]);
+  const at = moduleLessons.findIndex((l) => l.id === lesson.id);
+  const inModule = at >= 0 ? (moduleLessons[at + 1] ?? null) : null;
+
+  const needPlan = enabled && moduleQuery.isSuccess && !inModule;
+  const planQuery = usePlanDetail(needPlan ? lesson.planId : undefined);
+  const modules = useMemo(() => [...(planQuery.data?.modules ?? [])].sort(byPosition), [planQuery.data]);
+  const moduleAt = modules.findIndex((m) => m.id === lesson.moduleId);
+  const nextModule = moduleAt >= 0 ? modules[moduleAt + 1] : undefined;
+  const nextModuleQuery = useModuleDetail(needPlan ? nextModule?.id : undefined);
+
+  if (inModule) return inModule;
+  return [...(nextModuleQuery.data?.lessons ?? [])].sort(byPosition)[0] ?? null;
+}
+
+function textOf(lesson: LessonDetail, blockType: string, field: 'text' | 'prompt'): string | null {
+  const block = lesson.blocks.find((b) => b.blockType === blockType);
+  const value = block?.payload[field];
+  return typeof value === 'string' && value.trim() ? value : null;
+}
+
+interface Props {
+  lesson: LessonDetail;
+  session: LessonSessionView;
+  userId: string;
+  /** Index of the last block the reader has reached — for the abandon analytics event. */
+  onPositionChange: (blockIndex: number) => void;
+  onCompleted: () => void;
+}
+
+export function LessonSectionsReader({ lesson, session, userId, onPositionChange, onCompleted }: Props) {
+  const navigate = useNavigate();
+  // §10.5: reduced/minimal motion — no smooth scrolling, no CSS entrances.
+  const calm = useMotionCapabilities().effectiveIntensity === 'minimal';
+  const sections = useMemo(() => splitLessonSections(lesson.blocks), [lesson.blocks]);
+  const [reached, setReached] = useState(() => resumeSectionIndex(sections, session.checkpointBlockId));
+  const [viewing, setViewing] = useState(reached);
+  const [finished, setFinished] = useState(false);
+  const [answers, setAnswers] = useState<LessonAnswers>(() => loadLessonAnswers(session.id));
+  const [showHint, setShowHint] = useState(false);
+
+  const progress = useProgressLessonSession(session.id);
+  const complete = useCompleteLessonSession(session.id, userId);
+  const celebrate = useEventOnce(complete.isSuccess ? `lesson-complete:${session.id}` : null);
+  const nextLesson = useNextLesson(lesson, finished);
+
+  const moduleHref = `/learn/plans/${lesson.planId}/modules/${lesson.moduleId}`;
+  const section = sections[viewing];
+  const isLastSection = viewing === sections.length - 1;
+  const waiting = section ? unansweredBlocks(section, answers) : [];
+  const locked = viewing === reached && waiting.length > 0;
+
+  // F1: persist on every answer; stops once the lesson is completed and cleared.
+  useEffect(() => {
+    if (!finished) saveLessonAnswers(session.id, answers);
+  }, [answers, finished, session.id]);
+
+  useEffect(() => {
+    const reachedSection = sections[reached];
+    if (!reachedSection) return;
+    const last = reachedSection.blocks[reachedSection.blocks.length - 1];
+    onPositionChange(lesson.blocks.findIndex((b) => b.id === last.id));
+  }, [reached, sections, lesson.blocks, onPositionChange]);
+
+  // A new section starts at its top: an instant jump, then the section fades
+  // in (`.sectionEnter`) — scrolling a long page back up would read as motion
+  // for its own sake.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0 });
+  }, [viewing, finished]);
+
+  function showFirstWaiting() {
+    setShowHint(true);
+    const first = waiting[0];
+    if (!first) return;
+    const el = document.querySelector<HTMLElement>(`[data-block-id="${CSS.escape(first.id)}"]`);
+    el?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    el?.querySelector<HTMLElement>('button:not([disabled])')?.focus({ preventScroll: true });
+  }
+
+  function advance() {
+    if (!section) return;
+    if (locked) {
+      showFirstWaiting();
+      return;
+    }
+    setShowHint(false);
+    if (viewing < reached) {
+      setViewing(viewing + 1);
+      return;
+    }
+    if (isLastSection) {
+      complete.mutate(undefined, {
+        onSuccess: () => {
+          clearLessonAnswers(session.id);
+          trackEvent('lesson_completed', { lessonId: lesson.id, blockCount: lesson.blocks.length });
+          onCompleted();
+          setFinished(true);
+        },
+      });
+      return;
+    }
+    progress.mutate(section.blocks[section.blocks.length - 1].id);
+    setReached(viewing + 1);
+    setViewing(viewing + 1);
+  }
+
+  if (finished) {
+    const result = lessonResult(lesson.blocks, answers);
+    const summary = textOf(lesson, 'summary', 'text');
+    const reflection = textOf(lesson, 'reflection', 'prompt');
+    return (
+      <AppPage noBottomNav className={cx(styles.page, calm && styles.calm)}>
+        <CelebrationLayer active={celebrate} />
+        <section className={styles.done} aria-labelledby="lesson-done-title">
+          <header className={styles.doneHead}>
+            <ProgressRing
+              value={100}
+              size={72}
+              strokeWidth={6}
+              centerLabel={<Icon name="check" size={28} />}
+              label="Урок завершено"
+            />
+            <h1 id="lesson-done-title" className={styles.doneTitle} tabIndex={-1}>
+              Урок завершено
+            </h1>
+            <p className={styles.doneLesson}>{lesson.title}</p>
+          </header>
+
+          {result && (
+            <p className={styles.doneResult}>
+              <strong>
+                {result.correct} з {result.total}
+              </strong>
+              <span>завдань правильно</span>
+            </p>
+          )}
+
+          {summary && (
+            <aside className={styles.doneAside}>
+              <p className={styles.doneKicker}>
+                <Icon name="star" size={14} /> Що запам'ятати
+              </p>
+              <p className={styles.doneText}>{summary}</p>
+            </aside>
+          )}
+          {reflection && (
+            <aside className={cx(styles.doneAside, styles.doneThink)}>
+              <p className={styles.doneKicker}>
+                <Icon name="sparkles" size={14} /> Подумай
+              </p>
+              <p className={styles.doneText}>{reflection}</p>
+            </aside>
+          )}
+
+          <div className={styles.doneActions}>
+            {nextLesson && (
+              <Button
+                fullWidth
+                size="lg"
+                className={styles.doneNext}
+                onClick={() => navigate(`/learn/lessons/${nextLesson.id}`)}
+              >
+                <span className={styles.doneNextLabel}>Наступний урок</span>
+                <span>{nextLesson.title}</span>
+              </Button>
+            )}
+            <Button
+              fullWidth
+              size="lg"
+              variant={nextLesson ? 'secondary' : 'primary'}
+              onClick={() => {
+                trackEvent('today_action_selected', { action: 'post_lesson_practice' });
+                navigate('/practice');
+              }}
+            >
+              Закріпити практикою
+            </Button>
+            <button type="button" className={styles.doneLink} onClick={() => navigate(moduleHref)}>
+              До модуля
+            </button>
+          </div>
+        </section>
+      </AppPage>
+    );
+  }
+
+  return (
+    <LessonAnswersProvider answers={answers} setAnswers={setAnswers}>
+      <AppPage noBottomNav className={cx(styles.page, calm && styles.calm)}>
+        {/* F5: the stepper stays on screen while the section scrolls. */}
+        <div className={styles.readerBar}>
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={() => navigate(moduleHref)}
+            aria-label="Закрити урок"
+          >
+            <Icon name="close" size={16} />
+          </button>
+          <nav className={styles.stepper} aria-label="Розділи уроку">
+            <ol>
+              {sections.map((s, i) => {
+                const done = i < reached;
+                const current = i === viewing;
+                return (
+                  <li key={s.kind}>
+                    <button
+                      type="button"
+                      className={cx(styles.step, done && styles.stepDone, current && styles.stepCurrent)}
+                      disabled={i > reached}
+                      aria-current={current ? 'step' : undefined}
+                      onClick={() => setViewing(i)}
+                    >
+                      <span className={styles.stepBar} aria-hidden="true" />
+                      <span className={styles.stepLabel}>{s.title}</span>
+                      {done && <span className="sr-only"> — пройдено</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            {section && (
+              <p className={styles.stepCaption} aria-hidden="true">
+                {section.title} · {viewing + 1} з {sections.length}
+              </p>
+            )}
+          </nav>
+        </div>
+
+        <header className={styles.lessonHead}>
+          <h1 className={styles.lessonTitle}>{lesson.title}</h1>
+          {lesson.description && <p className={styles.lessonReference}>{lesson.description}</p>}
+        </header>
+
+        {/* Keyed by section: each section enters once (§10.5, WS6). */}
+        <div key={viewing} className={cx(styles.blocksStack, styles.sectionEnter)}>
+          {section ? (
+            section.blocks.map((block) =>
+              // Interactive blocks read as a distinct "task" surface (DESIGN_RULES §8.8).
+              isInteractiveBlock(block) ? (
+                <section key={block.id} className={styles.taskCard} data-block-id={block.id}>
+                  <LessonBlockRenderer block={block} richBlocks />
+                </section>
+              ) : (
+                <LessonBlockRenderer key={block.id} block={block} richBlocks />
+              ),
+            )
+          ) : (
+            <p>У цьому уроці ще немає вмісту.</p>
+          )}
+        </div>
+
+        <div className={styles.readerAction}>
+          {locked && showHint && (
+            <p className={styles.lockHint} role="status">
+              Спершу дай відповідь на завдання вище
+            </p>
+          )}
+          <Button
+            fullWidth
+            size="lg"
+            onClick={advance}
+            aria-disabled={locked || undefined}
+            className={cx(locked && styles.actionLocked)}
+            disabled={progress.isPending || complete.isPending || !section}
+          >
+            {isLastSection ? 'Завершити урок' : `Далі: ${sections[viewing + 1]?.title ?? ''}`}
+          </Button>
+        </div>
+      </AppPage>
+    </LessonAnswersProvider>
+  );
+}

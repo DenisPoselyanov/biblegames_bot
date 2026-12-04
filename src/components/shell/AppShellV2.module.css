@@ -7,6 +7,14 @@
   overflow-x: hidden;
 }
 
+/* Phase 4.5 WS7: `hidden` turns the shell into a scroll container that never
+   scrolls (the window does), so `position: sticky` inside it — the lesson
+   stepper (F5) — never sticks. `clip` cuts the same overflow without that.
+   Scoped to design-v2 so the flag-off rollback stays byte-identical. */
+:root[data-design-v2='on'] .shell {
+  overflow-x: clip;
+}
+
 .skipLink {
   position: absolute;
   top: -100%;

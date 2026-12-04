@@ -11,131 +11,193 @@
   align-items: center;
 }
 
-.segments {
-  display: flex;
-  gap: var(--space-xs);
-}
-
-.segment,
-.segmentFilled {
-  flex: 1;
-  height: 4px;
-  border-radius: var(--radius-full);
-  background: var(--progress-track);
-  transition: background var(--duration-normal) var(--ease-out);
-}
-
-.segmentFilled {
-  background: linear-gradient(90deg, var(--progress-fill), var(--progress-ramp-end));
-}
-
 /* ── §4 Phase 3.5 audit — cumulative block stack (v2) ── */
 
 .blocksStack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-read-block);
+  width: 100%;
+  max-width: var(--measure-read);
+  margin-inline: auto;
 }
 
-/* ── §4 Phase 3.5 audit — lesson completion overlay ── */
-
-.completionModal {
-  position: relative;
-  overflow: hidden;
-  padding: 0;
-  max-width: 320px;
+/* A heading opens a new part of the lesson: extra air above it (§8.7). */
+.blocksStack > h2:not(:first-child) {
+  margin-top: calc(var(--space-read-section) - var(--space-read-block));
 }
 
-.completionCover {
-  position: absolute;
-  inset: 0;
+/* Interactive block surface (§8.8). Flat — no shadow — so it reads as part of
+   the lesson, not as a dialog floating over it. */
+.taskCard {
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+  border: 1px solid var(--lesson-task-border);
 }
 
-.completionContent {
-  position: relative;
-  z-index: 1;
+/* ── design-v2 reader chrome — Phase 4.5 WS5 «Розділи» ── */
+
+/* F5: close + section stepper stay on screen while the section scrolls. */
+.readerBar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-dropdown);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
   gap: var(--space-sm);
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  margin-top: calc(-1 * var(--space-xs));
+  padding: var(--space-xs) 0 var(--space-sm);
+  background: var(--bg-app);
 }
 
-.completionTitle {
-  margin: var(--space-sm) 0 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.completionDesc {
-  margin: 0 0 var(--space-sm);
-  font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.completionLater {
-  background: none;
-  border: none;
-  padding: var(--space-sm);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-}
-
-/* ── design-v2 reader chrome (proto `LessonReader`) ── */
-
-.readerHeader {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  padding-top: var(--space-xs);
-}
-
-.readerHeader > :nth-child(2) {
+.stepper {
   flex: 1;
   min-width: 0;
 }
+
+.stepper ol {
+  display: flex;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper li {
+  /* Width follows the label, so «Перевір себе» fits next to «Історія» at 390px. */
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.step:disabled {
+  cursor: default;
+}
+
+.stepBar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--progress-track);
+  /* §10.5: the stepper fills at motion.progress. */
+  transition: background var(--duration-progress) var(--ease-smooth);
+}
+
+.stepLabel {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 320px phones: four labels fit only at the smallest meta size. */
+@media (max-width: 359px) {
+  .stepLabel {
+    font-size: var(--fs-xs);
+  }
+}
+
+/* Shown only when the labels can't fit (see below). */
+.stepCaption {
+  display: none;
+}
+
+/* WS7 gate, text scale 200% (a 390px phone reads as ~195px): four labels no
+   longer fit and would end in «…» (§8.6 forbids ellipsis on critical
+   content). The bars stay tappable, their labels stay for screen readers, and
+   the current section is named in full under the bars. */
+@media (max-width: 299px) {
+  .stepLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .stepper li {
+    flex: 1 1 0;
+  }
+
+  .stepCaption {
+    display: block;
+    margin: 2px 0 0;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+}
+
+.stepDone .stepBar {
+  background: var(--progress-fill);
+}
+
+.stepDone {
+  color: var(--text-secondary);
+}
+
+.stepCurrent .stepBar {
+  background: linear-gradient(90deg, var(--progress-fill), var(--progress-ramp-end));
+}
+
+.stepCurrent {
+  color: var(--text-primary);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 
 .closeBtn {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--text-primary);
 }
 
-.readerCount {
-  flex-shrink: 0;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .lessonHead {
-  padding-top: var(--space-sm);
+  padding-top: var(--space-xs);
 }
 
 .lessonTitle {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-read-title);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--lh-read-title);
   color: var(--text-primary);
 }
 
 .lessonReference {
   margin: var(--space-sm) 0 0;
-  font-size: var(--fs-base);
+  font-size: var(--fs-read-control);
   font-weight: 600;
   color: var(--accent-spiritual-text);
 }
@@ -145,5 +207,192 @@
   position: sticky;
   bottom: 0;
   padding: var(--space-md) 0 calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(180deg, transparent, var(--bg-app) 38%);
+  /* Fade only over the top padding: the hint (F2) may wrap to two lines and
+     must sit on a solid canvas, not over the section's text (WS7). */
+  background: linear-gradient(180deg, transparent, var(--bg-app) var(--space-md));
+}
+
+/* F2: «Далі» looks muted until the section's tasks are answered, but stays
+   focusable — a tap shows the hint and jumps to the first open task. */
+.actionLocked {
+  opacity: 0.5;
+}
+
+.lockHint {
+  margin: 0 0 var(--space-sm);
+  text-align: center;
+  font-size: var(--fs-read-meta);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ── F3: lesson summary screen (mockup C-Done) ── */
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-read-block);
+  width: 100%;
+  max-width: var(--measure-read);
+  margin-inline: auto;
+  padding-top: var(--space-lg);
+}
+
+.doneHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  color: var(--state-success);
+}
+
+.doneTitle {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-title);
+  font-weight: 600;
+  line-height: var(--lh-read-title);
+  color: var(--text-primary);
+}
+
+.doneTitle:focus {
+  outline: none;
+}
+
+.doneLesson {
+  margin: 0;
+  font-size: var(--fs-read-control);
+  font-weight: 600;
+  color: var(--accent-spiritual-text);
+}
+
+.doneResult {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+  border: 1px solid var(--lesson-task-border);
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+  font-weight: 600;
+}
+
+.doneResult strong {
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-title);
+  line-height: var(--lh-read-title);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.doneAside {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--lesson-aside-bg);
+}
+
+.doneThink .doneText {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.doneKicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-xs);
+  font-size: var(--fs-read-kicker);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-spiritual-text);
+}
+
+.doneText {
+  margin: 0;
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-body);
+  color: var(--text-primary);
+}
+
+.doneActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+}
+
+.doneNext.doneNext {
+  flex-direction: column;
+  gap: 2px;
+  height: auto;
+  min-height: 60px;
+  padding-block: var(--space-sm);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.doneNextLabel {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.doneLink {
+  min-height: 44px;
+  border: none;
+  background: none;
+  font-size: var(--fs-read-control);
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ── WS6 motion (MOTION_SYSTEM §10.5–10.6) ── */
+
+@keyframes lessonEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A new section: opacity 0 → 1, y 10px → 0, motion.standard. */
+.sectionEnter {
+  animation: lessonEnter var(--duration-normal) var(--ease-smooth) both;
+}
+
+/* Summary screen: check → title → result → takeaway → actions, ~300ms in
+   total; the actions are usable while the rest is still settling. */
+.done > * {
+  animation: lessonEnter var(--duration-normal) var(--ease-smooth) both;
+}
+
+.done > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.done > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.done > :nth-child(n + 4) {
+  animation-delay: 200ms;
+}
+
+/* User chose minimal motion (system reduce is handled globally in index.css). */
+.calm,
+.calm * {
+  animation: none !important;
+  scroll-behavior: auto !important;
 }
