@@ -8,7 +8,7 @@
  * `<button>` (tap-to-place instead of drag-and-drop) so each block works with
  * a keyboard and a screen reader, and state is never shown by color alone.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { z } from 'zod';
 import { Icon } from '../Icon';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
@@ -26,6 +26,7 @@ import {
   type scenarioPayload,
   type trueFalsePayload,
 } from './lessonBlockPayloads';
+import { DURATION } from '../../lib/motion';
 import { useBlockState } from './lessonAnswersContext';
 import { hiddenWordIndices, MEMORY_VERSE_ROUNDS, seededPermutation, seededShuffle } from './interactiveBlockUtils';
 import styles from './InteractiveBlocks.module.css';
@@ -339,6 +340,15 @@ export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof ma
   const { mistakes } = progress;
   const [wrongRight, setWrongRight] = useState<number | null>(null);
   const done = matched.size === payload.pairs.length;
+
+  // WS1 M2 / MOTION_SYSTEM §10.5: in the lesson look a wrong pick shows its
+  // danger state for motion.emphasis, then returns to normal — it must not sit
+  // red on screen until the next tap. The legacy look keeps its old behaviour.
+  useEffect(() => {
+    if (!rich || wrongRight === null) return;
+    const timer = window.setTimeout(() => setWrongRight(null), DURATION.emphasis * 1000);
+    return () => window.clearTimeout(timer);
+  }, [rich, wrongRight]);
 
   function pickRight(pairIndex: number) {
     if (activeLeft === null) return;

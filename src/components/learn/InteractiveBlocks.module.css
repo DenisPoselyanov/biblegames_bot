@@ -610,3 +610,60 @@
   border-left-color: var(--lesson-quote-rule);
   background: var(--lesson-quote-bg);
 }
+
+/* ── WS6 motion, design-v2 lesson only (MOTION_SYSTEM §10.5, §11.2–11.3) ──
+   Answer options already move through AnswerOptionButton; these cover the
+   chip-based blocks and the panels that appear after an answer. */
+
+@keyframes lessonPop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+@keyframes lessonShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes lessonFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-design-v2='on'] .chipCorrect {
+  animation: lessonPop var(--duration-normal) var(--ease-smooth);
+}
+
+:root[data-design-v2='on'] .chipWrong {
+  animation: lessonShake var(--duration-fast) var(--ease-in-out);
+}
+
+:root[data-design-v2='on'] .verdict,
+:root[data-design-v2='on'] .revealBack,
+:root[data-design-v2='on'] .response,
+:root[data-design-v2='on'] .correctOrder,
+:root[data-design-v2='on'] .matchedPairs li {
+  animation: lessonFadeUp var(--duration-fast) var(--ease-smooth) both;
+}

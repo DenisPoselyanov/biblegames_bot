@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { LessonDetail, LessonSessionView, LessonSummary } from '../../../contracts/api/learning';
 import { Icon } from '../../components/Icon';
+import { useMotionCapabilities } from '../../components/motion/MotionProvider';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import { LessonAnswersProvider } from '../../components/learn/LessonAnswersProvider';
 import {
@@ -80,6 +81,8 @@ interface Props {
 
 export function LessonSectionsReader({ lesson, session, userId, onPositionChange, onCompleted }: Props) {
   const navigate = useNavigate();
+  // §10.5: reduced/minimal motion — no smooth scrolling, no CSS entrances.
+  const calm = useMotionCapabilities().effectiveIntensity === 'minimal';
   const sections = useMemo(() => splitLessonSections(lesson.blocks), [lesson.blocks]);
   const [reached, setReached] = useState(() => resumeSectionIndex(sections, session.checkpointBlockId));
   const [viewing, setViewing] = useState(reached);
@@ -110,7 +113,9 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
     onPositionChange(lesson.blocks.findIndex((b) => b.id === last.id));
   }, [reached, sections, lesson.blocks, onPositionChange]);
 
-  // A new section starts at its top. Instant jump — motion for this lands in WS6.
+  // A new section starts at its top: an instant jump, then the section fades
+  // in (`.sectionEnter`) — scrolling a long page back up would read as motion
+  // for its own sake.
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) {
@@ -125,7 +130,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
     const first = waiting[0];
     if (!first) return;
     const el = document.querySelector<HTMLElement>(`[data-block-id="${CSS.escape(first.id)}"]`);
-    el?.scrollIntoView({ block: 'center' });
+    el?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
     el?.querySelector<HTMLElement>('button:not([disabled])')?.focus({ preventScroll: true });
   }
 
@@ -161,7 +166,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
     const summary = textOf(lesson, 'summary', 'text');
     const reflection = textOf(lesson, 'reflection', 'prompt');
     return (
-      <AppPage noBottomNav className={styles.page}>
+      <AppPage noBottomNav className={cx(styles.page, calm && styles.calm)}>
         <CelebrationLayer active={celebrate} />
         <section className={styles.done} aria-labelledby="lesson-done-title">
           <header className={styles.doneHead}>
@@ -238,7 +243,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
 
   return (
     <LessonAnswersProvider answers={answers} setAnswers={setAnswers}>
-      <AppPage noBottomNav className={styles.page}>
+      <AppPage noBottomNav className={cx(styles.page, calm && styles.calm)}>
         {/* F5: the stepper stays on screen while the section scrolls. */}
         <div className={styles.readerBar}>
           <button
@@ -279,7 +284,8 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
           {lesson.description && <p className={styles.lessonReference}>{lesson.description}</p>}
         </header>
 
-        <div className={styles.blocksStack}>
+        {/* Keyed by section: each section enters once (§10.5, WS6). */}
+        <div key={viewing} className={cx(styles.blocksStack, styles.sectionEnter)}>
           {section ? (
             section.blocks.map((block) =>
               // Interactive blocks read as a distinct "task" surface (DESIGN_RULES §8.8).
