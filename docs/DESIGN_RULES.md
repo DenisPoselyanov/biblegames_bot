@@ -495,6 +495,73 @@ statistics, settings, explanations.
 - no ellipsis для critical content;
 - біблійна цитата має readable line-height.
 
+## 8.7. Reading scale — урок (Phase 4.5 WS3)
+
+Шкала `--fs-*` (§8.4) розрахована на щільні екрани-списки: у design-v2
+`--fs-base` = 13px. Для довгого читання цього замало (аудит WS1, T1), тому
+урок має **власні рольові токени**. Екрани-списки їх не використовують, а
+урок не використовує `--fs-*` напряму.
+
+| Роль | Токен | design-v2 | Шрифт |
+|---|---|---:|---|
+| Назва уроку | `--fs-read-title` / `--lh-read-title` | 28px / 1.2 | Literata 600 |
+| Заголовок розділу | `--fs-read-h2` / `--lh-read-heading` | 22px / 1.25 | Literata 600 |
+| Заголовок картки чи завдання | `--fs-read-h3` / `--lh-read-heading` | 18px / 1.25 | Manrope 700 |
+| Основний текст, інсайт, підсумок | `--fs-read-body` / `--lh-read-body` | 17px / 1.65 | Manrope 400 |
+| Цитата Писання | `--fs-read-scripture` / `--lh-read-scripture` | 19px / 1.6 | Literata italic |
+| Варіанти відповіді, відгук, пояснення | `--fs-read-control` | 16px | Manrope 600 |
+| Посилання, лічильники, підписи | `--fs-read-meta` | 13px | Manrope 600 |
+| Кікер над блоком | `--fs-read-kicker` | 12px, uppercase, `0.08em` | Manrope 700 |
+
+Правила:
+
+- 13px (`--fs-read-meta`) — найменший розмір в уроці; текст, який треба
+  прочитати, а не лише помітити, — не менше 16px.
+- Кікер не повторює заголовок блоку (WS1 T4): або кікер-тип («Перевір
+  себе»), або заголовок, але не той самий текст двічі.
+- Ширина рядка — не більше `--measure-read` (40rem); на телефоні це
+  обмеження не спрацьовує, воно для планшета й десктопу.
+- Відступи: `--space-read-gutter` (20px) з боків, `--space-read-block`
+  (20px) між блоками, `--space-read-section` (32px) перед заголовком
+  розділу.
+
+**Rollback.** Значення за замовчуванням у `:root` — це аліаси саме тих
+токенів, якими кожна роль користується зараз (наприклад, `--fs-read-body` →
+`--fs-base`). Без design-v2 урок виглядає так само, як до WS3; нові
+значення живуть лише в блоці `:root[data-design-v2='on']`.
+
+## 8.8. Поверхні уроку й стани варіантів відповіді
+
+Одна родина поверхонь для всіх блоків (WS1 B1):
+
+| Поверхня | Токен | Де |
+|---|---|---|
+| Текст | без поверхні | `text`, `heading`, `summary`, `next_step` |
+| Цитата | `--lesson-quote-bg` + `--lesson-quote-rule` | `scripture` — легкий золотий тон, без важкої картки (WS1 T2) |
+| Довідка | `--lesson-aside-bg` | `glossary`, `character_card`, `insight` |
+| Завдання | `--lesson-task-bg` + `--lesson-task-border` | усі інтерактивні блоки |
+
+Поверхні design-v2 виводяться через `color-mix()` з `--text-primary` і
+`--accent-spiritual`, тому однаково працюють у `aurora` й `aurora-light`
+без окремих значень на тему.
+
+Стани варіантів відповіді — однакові для `question`, `fill_blank`,
+`scenario`, `true_false`, `match_pairs` (WS1 B2):
+
+| Стан | Токени |
+|---|---|
+| звичайний | `--option-bg`, `--option-border`, `--option-text` |
+| вибраний (до перевірки) | `--option-selected-bg`, `--option-selected-border` |
+| правильний | `--option-correct-bg`, `--option-correct-border`, `--option-correct-text` + іконка ✓ |
+| хибний | `--option-wrong-bg`, `--option-wrong-border`, `--option-wrong-text` + іконка ✕ |
+| неактивний після відповіді | `opacity: var(--option-dim-opacity)` |
+
+- Мінімальна висота варіанта — `--option-min-height` (52px), touch target ≥ 44px.
+- Стан ніколи не передається лише кольором: правильний і хибний мають іконку.
+- Без бейджів А/Б/В/Г: варіант — це сам текст.
+- Кнопка «Далі» неактивна, доки на інтерактивний блок немає відповіді
+  (рішення власника F2, 2026-12-04).
+
 ---
 
 # 9. Spacing and layout
