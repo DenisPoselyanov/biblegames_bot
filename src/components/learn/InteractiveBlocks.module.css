@@ -9,7 +9,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-read-kicker);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -31,7 +31,7 @@
 
 .hint {
   margin: 0;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-read-meta);
   color: var(--text-secondary);
 }
 
@@ -47,14 +47,14 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  min-height: 44px;
+  min-height: var(--option-min-height);
   padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--option-border);
   border-radius: var(--radius-lg);
-  background: var(--card-bg);
-  color: var(--text-primary);
+  background: var(--option-bg);
+  color: var(--option-text);
   font-family: var(--font-sans);
-  font-size: var(--fs-base);
+  font-size: var(--fs-read-control);
   text-align: left;
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
@@ -77,21 +77,21 @@
 }
 
 .chipActive {
-  border-color: var(--brand-primary);
-  background: var(--bg-surface-subtle);
-  box-shadow: inset 0 0 0 1px var(--brand-primary);
+  border-color: var(--option-selected-border);
+  background: var(--option-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--option-selected-border);
 }
 
 .chipCorrect {
-  border-color: var(--state-success);
-  background: var(--state-success-bg);
-  color: var(--state-success-text);
+  border-color: var(--option-correct-border);
+  background: var(--option-correct-bg);
+  color: var(--option-correct-text);
 }
 
 .chipWrong {
-  border-color: var(--state-danger);
-  background: var(--state-danger-bg);
-  color: var(--state-danger-text);
+  border-color: var(--option-wrong-border);
+  background: var(--option-wrong-bg);
+  color: var(--option-wrong-text);
 }
 
 /* ── Правда чи міф ── */
@@ -213,7 +213,7 @@
 .verseText {
   margin: 0 0 var(--space-sm);
   font-family: var(--font-serif);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-read-scripture);
   font-style: italic;
   line-height: 1.7;
   color: var(--text-primary);
@@ -223,7 +223,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-read-meta);
   color: var(--text-secondary);
 }
 
@@ -404,14 +404,14 @@
 .characterName {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-read-h3);
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .characterRole {
   margin: 2px 0 0;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-read-meta);
   color: var(--text-secondary);
 }
 
@@ -457,4 +457,220 @@
   font-size: var(--fs-sm);
   font-style: normal;
   color: var(--text-secondary);
+}
+
+/* ══ design-v2 lesson look (Phase 4.5 WS4 · DESIGN_RULES §8.7–8.8) ══
+   Everything below applies only with design-v2 on; flag off keeps the
+   pre-WS4 look (the tokens above alias today's values there). */
+
+:root[data-design-v2='on'] .prompt,
+:root[data-design-v2='on'] .situation,
+:root[data-design-v2='on'] .statementText,
+:root[data-design-v2='on'] .responseText,
+:root[data-design-v2='on'] .revealBack,
+:root[data-design-v2='on'] .facts li {
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-body);
+}
+
+:root[data-design-v2='on'] .prompt {
+  line-height: var(--lh-read-heading);
+}
+
+:root[data-design-v2='on'] .verdict,
+:root[data-design-v2='on'] .matchChip {
+  font-size: var(--fs-read-control);
+}
+
+:root[data-design-v2='on'] .revealFront {
+  font-size: var(--fs-read-h3);
+  line-height: var(--lh-read-heading);
+}
+
+/* Verse blocks read like the scripture quote: a light tint and a rule. */
+:root[data-design-v2='on'] .verse {
+  padding: var(--space-lg) var(--space-lg) var(--space-lg) calc(var(--space-lg) - 3px);
+  background: var(--lesson-quote-bg);
+  border: 0;
+  border-left: 3px solid var(--lesson-quote-rule);
+  border-radius: var(--radius-sm) var(--radius-xl) var(--radius-xl) var(--radius-sm);
+}
+
+:root[data-design-v2='on'] .verseText {
+  font-weight: 400;
+  line-height: var(--lh-read-scripture);
+}
+
+/* Answer tiles inside the lesson: same hooks as the question block. */
+:root[data-design-v2='on'] .option.option {
+  --answer-option-bg: var(--option-bg);
+  --answer-option-border: var(--option-border);
+  --answer-option-selected-bg: var(--option-selected-bg);
+  --answer-option-selected-border: var(--option-selected-border);
+  min-height: var(--option-min-height);
+  font-size: var(--fs-read-control);
+  line-height: var(--lh-read-heading);
+}
+
+.feedback > p {
+  font-size: var(--fs-read-control);
+  line-height: var(--lh-read-body);
+}
+
+/* WS1 T6: the right order as a numbered list. */
+.correctOrder {
+  margin: 0;
+  padding-left: 1.75em;
+  /* The global reset strips list markers; the numbers are the point here. */
+  list-style: decimal;
+  font-size: var(--fs-read-control);
+  line-height: var(--lh-read-heading);
+  color: var(--text-primary);
+}
+
+.correctOrder li + li {
+  margin-top: var(--space-xs);
+}
+
+.correctOrder li::marker {
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* WS1 B4: matched pairs, each on one line. */
+.matchedPairs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.matchedPairs li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  font-size: var(--fs-read-control);
+  line-height: var(--lh-read-heading);
+  color: var(--option-correct-text);
+}
+
+.matchedPairs :global(svg) {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* WS1 B4: the check icon must not reflow the chip's text. */
+:root[data-design-v2='on'] .matchChip {
+  position: relative;
+  padding-right: calc(var(--space-md) + 18px);
+}
+
+:root[data-design-v2='on'] .matchChip :global(svg) {
+  position: absolute;
+  right: var(--space-sm);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* WS1 B6: the character card is a reference aside, not a floating card;
+   facts read as a plain list with quiet dots, not service stars. */
+:root[data-design-v2='on'] .character {
+  border-color: var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-aside-bg);
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .facts :global(svg) {
+  display: none;
+}
+
+:root[data-design-v2='on'] .facts li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.65em;
+  border-radius: 50%;
+  background: var(--accent-spiritual);
+}
+
+:root[data-design-v2='on'] .characterQuote p {
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-scripture);
+}
+
+:root[data-design-v2='on'] .revealCard {
+  border-radius: var(--radius-xl);
+}
+
+:root[data-design-v2='on'] .revealBack {
+  border-left-color: var(--lesson-quote-rule);
+  background: var(--lesson-quote-bg);
+}
+
+/* ── WS6 motion, design-v2 lesson only (MOTION_SYSTEM §10.5, §11.2–11.3) ──
+   Answer options already move through AnswerOptionButton; these cover the
+   chip-based blocks and the panels that appear after an answer. */
+
+@keyframes lessonPop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+@keyframes lessonShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes lessonFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-design-v2='on'] .chipCorrect {
+  animation: lessonPop var(--duration-normal) var(--ease-smooth);
+}
+
+:root[data-design-v2='on'] .chipWrong {
+  animation: lessonShake var(--duration-fast) var(--ease-in-out);
+}
+
+:root[data-design-v2='on'] .verdict,
+:root[data-design-v2='on'] .revealBack,
+:root[data-design-v2='on'] .response,
+:root[data-design-v2='on'] .correctOrder,
+:root[data-design-v2='on'] .matchedPairs li {
+  animation: lessonFadeUp var(--duration-fast) var(--ease-smooth) both;
+}
+
+/* WS7 gate: small accent labels need 4.5:1. `--gold` (theme primary) measures
+   4.41:1 on aurora's dark canvas; `--text-link` is the AA-pinned accent text. */
+:root[data-design-v2='on'] .kicker,
+:root[data-design-v2='on'] .revealHint {
+  color: var(--text-link);
 }

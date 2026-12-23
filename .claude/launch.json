@@ -54,6 +54,15 @@
         "--strictPort"
       ],
       "port": 5173
+    },
+    {
+      "name": "lesson-sandbox-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "lesson:sandbox"
+      ],
+      "port": 3001
     }
   ]
 }

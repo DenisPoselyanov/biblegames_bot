@@ -1,10 +1,10 @@
 .heading {
   font-family: var(--font-serif);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-read-h2);
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
-  line-height: var(--lh-tight);
+  line-height: var(--lh-read-heading);
 }
 
 .text,
@@ -13,9 +13,9 @@
 .nextStep,
 .reflection {
   font-family: var(--font-sans);
-  font-size: var(--fs-base);
+  font-size: var(--fs-read-body);
   color: var(--text-primary);
-  line-height: var(--lh-normal);
+  line-height: var(--lh-read-body);
   margin: 0;
 }
 
@@ -38,8 +38,8 @@
 
 .scriptureText {
   font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-relaxed, 1.6);
+  font-size: var(--fs-read-scripture);
+  line-height: var(--lh-read-scripture);
   color: var(--text-primary);
   margin: 0 0 var(--space-sm);
 }
@@ -49,7 +49,7 @@
   align-items: center;
   gap: var(--space-sm);
   font-family: var(--font-sans);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-read-meta);
   color: var(--text-secondary);
 }
 
@@ -67,26 +67,42 @@
 
 /* ── §4 Phase 3.5 audit — richBlocks: parchment scripture + insight callout ── */
 
+/* WS1 T2 → WS4: a light gold tint and a rule instead of a heavy dark card. */
 .scriptureParchment {
   margin: 0;
-  padding: var(--space-lg);
-  background: color-mix(in srgb, var(--gold-light) 14%, var(--card-bg));
-  border: 1px solid color-mix(in srgb, var(--gold-light) 30%, var(--card-border));
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  padding: var(--space-lg) var(--space-lg) var(--space-lg) calc(var(--space-lg) - 3px);
+  background: var(--lesson-quote-bg);
+  border-left: 3px solid var(--lesson-quote-rule);
+  border-radius: var(--radius-sm) var(--radius-xl) var(--radius-xl) var(--radius-sm);
 }
 
 .scriptureParchment .scriptureText {
   font-style: italic;
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+}
+
+.scriptureParchment cite {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-spiritual-text);
+}
+
+.scriptureParchment .translation {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
 }
 
 .insight {
   display: flex;
-  gap: var(--space-sm);
-  padding: var(--space-md);
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--lesson-aside-bg);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
 }
 
 .insightIcon {
@@ -94,9 +110,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
   background: var(--accent-bg-strong);
   color: var(--gold);
 }
@@ -107,7 +123,7 @@
 
 .insightKicker {
   margin: 0;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-read-kicker);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -116,9 +132,9 @@
 
 .insightText {
   margin: 4px 0 0;
-  font-size: var(--fs-base);
+  font-size: var(--fs-read-body);
   color: var(--text-primary);
-  line-height: var(--lh-normal);
+  line-height: var(--lh-read-body);
 }
 
 .glossary {
@@ -177,10 +193,83 @@
   gap: var(--space-sm);
 }
 
+/* ── design-v2 (richBlocks): reference surfaces + lesson answer options ── */
+
+/* Glossary, summary — one "aside" surface (§8.8). */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-aside-bg);
+}
+
+.aside.glossary dt {
+  font-size: var(--fs-read-h3);
+  line-height: var(--lh-read-heading);
+  font-weight: 700;
+}
+
+.aside.glossary dd {
+  margin: 0;
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-body);
+}
+
+/* reflection → "Подумай" */
+.think {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+}
+
+.thinkText {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-scripture);
+  color: var(--text-primary);
+}
+
+:root[data-design-v2='on'] .question .prompt {
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-heading);
+}
+
+/* Lesson answer option (§8.8): feeds the lesson's --option-* tokens into
+   AnswerOption's hooks, so its own selected / correct / wrong rules still
+   apply. Doubled class + :root outranks AnswerOption's design-v2 rule. */
+:root[data-design-v2='on'] .lessonOption.lessonOption {
+  --answer-option-bg: var(--option-bg);
+  --answer-option-border: var(--option-border);
+  --answer-option-selected-bg: var(--option-selected-bg);
+  --answer-option-selected-border: var(--option-selected-border);
+  min-height: var(--option-min-height);
+  font-size: var(--fs-read-control);
+  line-height: var(--lh-read-heading);
+}
+
+.lessonFeedback > p {
+  font-size: var(--fs-read-control);
+  line-height: var(--lh-read-body);
+}
+
 .unknown {
   padding: var(--space-md);
   border: 1px dashed var(--card-border);
   border-radius: var(--radius-lg);
   color: var(--text-secondary);
   font-size: var(--fs-sm);
+}
+
+/* WS7 gate: same as InteractiveBlocks `.kicker` — accent label text on the AA-pinned token. */
+:root[data-design-v2='on'] .insightKicker {
+  color: var(--text-link);
 }

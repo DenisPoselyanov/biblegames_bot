@@ -1,12 +1,14 @@
 /**
  * Interactive lesson blocks — the "do something" half of a lesson (true/false,
  * ordering, fill-the-gap, matching, reveal cards, scenarios, character cards,
- * memory verse). Everything is local state: nothing is sent to the server, the
- * lesson session still advances only through "Далі". Every control is a real
+ * memory verse). Everything is client state: nothing is sent to the server, the
+ * lesson session still advances only through "Далі". Answer state goes through
+ * `useBlockState` so a lesson can restore it on resume and gate «Далі» on it
+ * (Phase 4.5 WS5, F1/F2). Every control is a real
  * `<button>` (tap-to-place instead of drag-and-drop) so each block works with
  * a keyboard and a screen reader, and state is never shown by color alone.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { z } from 'zod';
 import { Icon } from '../Icon';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
@@ -24,15 +26,19 @@ import {
   type scenarioPayload,
   type trueFalsePayload,
 } from './lessonBlockPayloads';
+import { DURATION } from '../../lib/motion';
+import { useBlockState } from './lessonAnswersContext';
 import { hiddenWordIndices, MEMORY_VERSE_ROUNDS, seededPermutation, seededShuffle } from './interactiveBlockUtils';
 import styles from './InteractiveBlocks.module.css';
 
 interface BlockProps<S extends z.ZodTypeAny> {
   blockId: string;
   payload: z.infer<S>;
+  /** design-v2 lesson look (Phase 4.5 WS4, DESIGN_RULES §8.7–8.8). Unset = the pre-WS4 look. */
+  rich?: boolean;
 }
 
-function Kicker({ icon, children }: { icon: Parameters<typeof Icon>[0]['name']; children: string }) {
+export function Kicker({ icon, children }: { icon: Parameters<typeof Icon>[0]['name']; children: string }) {
   return (
     <p className={styles.kicker}>
       <Icon name={icon} size={14} />
@@ -41,14 +47,43 @@ function Kicker({ icon, children }: { icon: Parameters<typeof Icon>[0]['name']; 
   );
 }
 
+/**
+ * WS1 T4: the type label must not repeat the author's own prompt
+ * («ПРАВДА ЧИ МІФ» над «Правда чи міф?»). In the rich look the kicker is
+ * dropped when the prompt already starts with the same words.
+ */
+function kickerRepeats(kicker: string, prompt: string | undefined): boolean {
+  if (!prompt) return false;
+  const norm = (t: string) => t.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return norm(prompt).startsWith(norm(kicker));
+}
+
+function BlockKicker({
+  icon,
+  label,
+  prompt,
+  rich,
+}: {
+  icon: Parameters<typeof Icon>[0]['name'];
+  label: string;
+  prompt?: string;
+  rich?: boolean;
+}) {
+  if (rich && kickerRepeats(label, prompt)) return null;
+  return <Kicker icon={icon}>{label}</Kicker>;
+}
+
 // ── Правда чи міф ─────────────────────────────────────────────────────────
 
-export function TrueFalseBlock({ payload }: BlockProps<typeof trueFalsePayload>) {
-  const [answers, setAnswers] = useState<Record<number, boolean>>({});
+export function TrueFalseBlock({ blockId, payload, rich }: BlockProps<typeof trueFalsePayload>) {
+  const [answers, setAnswers] = useBlockState<Record<number, boolean>>(blockId, {}, (state) => ({
+    done: payload.statements.every((_, i) => state[i] !== undefined),
+    correct: payload.statements.every((statement, i) => state[i] === statement.isTrue),
+  }));
 
   return (
     <div className={styles.block}>
-      <Kicker icon="zap">Правда чи міф</Kicker>
+      <BlockKicker icon="zap" label="Правда чи міф" prompt={payload.prompt} rich={rich} />
       {payload.prompt && <p className={styles.prompt}>{payload.prompt}</p>}
       <ol className={styles.statements}>
         {payload.statements.map((statement, index) => {
@@ -58,7 +93,7 @@ export function TrueFalseBlock({ payload }: BlockProps<typeof trueFalsePayload>)
           return (
             <li key={index} className={styles.statement}>
               <p className={styles.statementText}>{statement.text}</p>
-              <div className={styles.tfButtons} role="group" aria-label="Правда чи міф?">
+              <div className={styles.tfButtons} role="group" aria-label={`Правда чи міф: ${statement.text}`}>
                 {([true, false] as const).map((value) => {
                   const chosen = answered && answer === value;
                   return (
@@ -98,7 +133,7 @@ export function TrueFalseBlock({ payload }: BlockProps<typeof trueFalsePayload>)
 
 // ── Розстав по порядку ────────────────────────────────────────────────────
 
-export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEventsPayload>) {
+export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof orderEventsPayload>) {
   const shuffled = useMemo(() => seededPermutation(payload.items.length, blockId), [payload.items.length, blockId]);
   /**
    * Fixed-size, indexed by slot position — a slot holds the authored index
@@ -106,39 +141,47 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
    * shift slot 2's item down into slot 1; a plain "filter it out" array would
    * do exactly that, so slots are addressed by position, not compacted.
    */
-  const [placed, setPlaced] = useState<Array<number | null>>(() => Array(payload.items.length).fill(null));
-  const [checked, setChecked] = useState(false);
+  const [order, setOrder] = useBlockState<{ placed: Array<number | null>; checked: boolean }>(
+    blockId,
+    () => ({ placed: Array(payload.items.length).fill(null), checked: false }),
+    (state) => ({ done: state.checked, correct: state.placed.every((item, position) => item === position) }),
+  );
+  const { placed, checked } = order;
 
   const pool = shuffled.filter((i) => !placed.includes(i));
   const allPlaced = placed.every((item) => item !== null);
+  const firstEmpty = placed.indexOf(null);
   const solved = checked && placed.every((item, position) => item === position);
 
   function place(item: number) {
-    setPlaced((prev) => {
-      const next = [...prev];
+    setOrder((prev) => {
+      const next = [...prev.placed];
       const emptySlot = next.indexOf(null);
       if (emptySlot === -1) return prev;
       next[emptySlot] = item;
-      return next;
+      return { ...prev, placed: next };
     });
   }
 
   function unplace(position: number) {
-    setPlaced((prev) => {
-      const next = [...prev];
+    setOrder((prev) => {
+      const next = [...prev.placed];
       next[position] = null;
-      return next;
+      return { ...prev, placed: next };
     });
   }
 
   return (
     <div className={styles.block}>
-      <Kicker icon="trending-up">Розстав по порядку</Kicker>
+      <BlockKicker icon="trending-up" label="Розстав по порядку" prompt={payload.prompt} rich={rich} />
       <p className={styles.prompt}>{payload.prompt}</p>
 
       <ol className={styles.orderSlots} aria-label="Твій порядок">
         {payload.items.map((_, position) => {
           const item = placed[position];
+          // WS1 B3: the rich look shows only the next empty slot, not all of
+          // them — six empty rows plus six chips took almost two screens.
+          if (item === null && rich && position !== firstEmpty) return null;
           if (item === null) {
             return (
               <li key={position} className={styles.orderSlotEmpty}>
@@ -178,7 +221,7 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
       )}
 
       {allPlaced && !checked && (
-        <Button size="sm" onClick={() => setChecked(true)}>
+        <Button size="sm" onClick={() => setOrder((prev) => ({ ...prev, checked: true }))}>
           Перевірити
         </Button>
       )}
@@ -190,17 +233,25 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
             explanation={
               solved
                 ? payload.explanation
-                : `Правильно так: ${payload.items.map((text, i) => `${i + 1}. ${text}`).join(' · ')}`
+                : rich
+                  ? 'Правильно так:'
+                  : `Правильно так: ${payload.items.map((text, i) => `${i + 1}. ${text}`).join(' · ')}`
             }
+            className={rich ? styles.feedback : undefined}
           />
+          {/* WS1 T6: the right order as a list, not one line joined by «·». */}
+          {rich && !solved && (
+            <ol className={styles.correctOrder} aria-label="Правильний порядок">
+              {payload.items.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ol>
+          )}
           {!solved && (
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => {
-                setPlaced(Array(payload.items.length).fill(null));
-                setChecked(false);
-              }}
+              onClick={() => setOrder({ placed: Array(payload.items.length).fill(null), checked: false })}
             >
               Спробувати ще
             </Button>
@@ -213,12 +264,15 @@ export function OrderEventsBlock({ blockId, payload }: BlockProps<typeof orderEv
 
 // ── Допиши вірш ───────────────────────────────────────────────────────────
 
-export function FillBlankBlock({ blockId, payload }: BlockProps<typeof fillBlankPayload>) {
+export function FillBlankBlock({ blockId, payload, rich }: BlockProps<typeof fillBlankPayload>) {
   const options = useMemo(
     () => seededShuffle([payload.answer, ...payload.distractors], blockId),
     [payload.answer, payload.distractors, blockId],
   );
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useBlockState<string | null>(blockId, null, (state) => ({
+    done: state !== null,
+    correct: state === payload.answer,
+  }));
   const [before, after] = payload.text.split(FILL_BLANK_MARKER);
   const correct = selected === payload.answer;
 
@@ -248,46 +302,69 @@ export function FillBlankBlock({ blockId, payload }: BlockProps<typeof fillBlank
           return (
             <AnswerOption
               key={option}
-              index={index}
+              // WS1 B2: no А/Б/В/Г badges in the rich look — the option is its text.
+              index={rich ? undefined : index}
               visualState={visualState}
               disabled={selected !== null}
               onClick={() => setSelected(option)}
+              className={rich ? styles.option : undefined}
             >
               {option}
             </AnswerOption>
           );
         })}
       </div>
-      {selected !== null && <AnswerFeedback correct={correct} explanation={payload.explanation} />}
+      {selected !== null && (
+        <AnswerFeedback
+          correct={correct}
+          explanation={payload.explanation}
+          className={rich ? styles.feedback : undefined}
+        />
+      )}
     </div>
   );
 }
 
 // ── Зістав ────────────────────────────────────────────────────────────────
 
-export function MatchPairsBlock({ blockId, payload }: BlockProps<typeof matchPairsPayload>) {
+export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof matchPairsPayload>) {
   const rightOrder = useMemo(() => seededPermutation(payload.pairs.length, blockId), [payload.pairs.length, blockId]);
   const [activeLeft, setActiveLeft] = useState<number | null>(null);
-  const [matched, setMatched] = useState<Set<number>>(() => new Set());
+  // Saved as a plain array (JSON-serializable for F1); a Set for lookups.
+  const [progress, setProgress] = useBlockState<{ matched: number[]; mistakes: number }>(
+    blockId,
+    { matched: [], mistakes: 0 },
+    (state) => ({ done: state.matched.length === payload.pairs.length, correct: state.mistakes === 0 }),
+  );
+  const matched = useMemo(() => new Set(progress.matched), [progress.matched]);
+  const { mistakes } = progress;
   const [wrongRight, setWrongRight] = useState<number | null>(null);
-  const [mistakes, setMistakes] = useState(0);
   const done = matched.size === payload.pairs.length;
+
+  // WS1 M2 / MOTION_SYSTEM §10.5: in the lesson look a wrong pick shows its
+  // danger state for motion.emphasis, then returns to normal — it must not sit
+  // red on screen until the next tap. The legacy look keeps its old behaviour.
+  useEffect(() => {
+    if (!rich || wrongRight === null) return;
+    const timer = window.setTimeout(() => setWrongRight(null), DURATION.emphasis * 1000);
+    return () => window.clearTimeout(timer);
+  }, [rich, wrongRight]);
 
   function pickRight(pairIndex: number) {
     if (activeLeft === null) return;
     if (pairIndex === activeLeft) {
-      setMatched((prev) => new Set(prev).add(pairIndex));
+      setProgress((prev) => ({ ...prev, matched: [...prev.matched, pairIndex] }));
       setActiveLeft(null);
       setWrongRight(null);
     } else {
       setWrongRight(pairIndex);
-      setMistakes((m) => m + 1);
+      setProgress((prev) => ({ ...prev, mistakes: prev.mistakes + 1 }));
     }
   }
 
   return (
     <div className={styles.block}>
-      <Kicker icon="target">Зістав</Kicker>
+      <BlockKicker icon="target" label="Зістав" prompt={payload.prompt} rich={rich} />
       <p className={styles.prompt}>{payload.prompt}</p>
       {!done && (
         <p className={styles.hint}>{activeLeft === null ? 'Обери пункт ліворуч' : 'Тепер обери пару праворуч'}</p>
@@ -337,12 +414,28 @@ export function MatchPairsBlock({ blockId, payload }: BlockProps<typeof matchPai
           ))}
         </div>
       </div>
+      {/* WS1 B4: the matched pairs side by side, so the link is visible. */}
+      {rich && matched.size > 0 && (
+        <ul className={styles.matchedPairs} aria-label="Зіставлені пари">
+          {payload.pairs.map((pair, index) =>
+            matched.has(index) ? (
+              <li key={index}>
+                <Icon name="check" size={16} />
+                <span>
+                  {pair.left} — {pair.right}
+                </span>
+              </li>
+            ) : null,
+          )}
+        </ul>
+      )}
       {done && (
         // Every pair is matched by the end — the block is solved either way,
         // so it always closes on success and just reports the slips.
         <AnswerFeedback
           correct
           explanation={mistakes === 0 ? 'Усі пари зіставлено без жодної помилки.' : `Усі пари зіставлено. Помилок по дорозі: ${mistakes}.`}
+          className={rich ? styles.feedback : undefined}
         />
       )}
     </div>
@@ -351,8 +444,8 @@ export function MatchPairsBlock({ blockId, payload }: BlockProps<typeof matchPai
 
 // ── Чи знав ти? ───────────────────────────────────────────────────────────
 
-export function RevealBlock({ payload }: BlockProps<typeof revealPayload>) {
-  const [open, setOpen] = useState(false);
+export function RevealBlock({ blockId, payload }: BlockProps<typeof revealPayload>) {
+  const [open, setOpen] = useBlockState(blockId, false, (state) => ({ done: state, correct: null }));
   return (
     <div className={styles.block}>
       <Kicker icon="sparkles">{payload.kicker ?? 'Чи знав ти?'}</Kicker>
@@ -381,8 +474,11 @@ export function RevealBlock({ payload }: BlockProps<typeof revealPayload>) {
 
 // ── Що б ти зробив? ───────────────────────────────────────────────────────
 
-export function ScenarioBlock({ payload }: BlockProps<typeof scenarioPayload>) {
-  const [chosen, setChosen] = useState<number | null>(null);
+export function ScenarioBlock({ blockId, payload, rich }: BlockProps<typeof scenarioPayload>) {
+  const [chosen, setChosen] = useBlockState<number | null>(blockId, null, (state) => ({
+    done: state !== null,
+    correct: null,
+  }));
   const choice = chosen !== null ? payload.choices[chosen] : null;
   return (
     <div className={styles.block}>
@@ -392,9 +488,10 @@ export function ScenarioBlock({ payload }: BlockProps<typeof scenarioPayload>) {
         {payload.choices.map((c, index) => (
           <AnswerOption
             key={index}
-            index={index}
+            index={rich ? undefined : index}
             visualState={chosen === index ? 'selected' : 'idle'}
             onClick={() => setChosen(index)}
+            className={rich ? styles.option : undefined}
           >
             {c.text}
           </AnswerOption>
