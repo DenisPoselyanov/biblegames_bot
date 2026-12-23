@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { CoverSceneName } from '../../lib/coverScene';
 import { CoverArt } from './CoverArt';
 import { cx } from './cx';
 import styles from './HeroCard.module.css';
@@ -22,8 +23,8 @@ interface HeroCardProps {
   tone?: 'surface' | 'cover';
   coverSeed?: string;
   coverGlyph?: 'rays' | 'path' | 'wave';
-  /** Explicit design-v2 cover hue — see `CoverArt`. */
-  coverHue?: number;
+  /** design-v2 illustration — see `CoverArt`; read from `title` when omitted. */
+  coverScene?: CoverSceneName;
   /** Top-pinned badge row — only meaningful with `tone="cover"`. */
   badges?: ReactNode;
 }
@@ -44,13 +45,13 @@ export function HeroCard({
   tone = 'surface',
   coverSeed,
   coverGlyph,
-  coverHue,
+  coverScene,
   badges,
 }: HeroCardProps) {
   if (tone === 'cover' && coverSeed) {
     return (
       <div className={cx(styles.hero, styles['hero--cover'], className)}>
-        <CoverArt seed={coverSeed} glyph={coverGlyph} hue={coverHue} scrim className={styles.coverLayer} />
+        <CoverArt seed={coverSeed} glyph={coverGlyph} scene={coverScene} title={title} scrim className={styles.coverLayer} />
         <div className={styles.coverContent}>
           {badges && <div className={styles.badgeRow}>{badges}</div>}
           {kicker && <p className={styles.coverKicker}>{kicker}</p>}

@@ -43,11 +43,6 @@
   stroke: #ffffff;
 }
 
-.wrapper--onColor /* design-v2: the prototype's gradient ring. */
-:root[data-design-v2='on'] .fill {
-  stroke: url(#uiProgressRingRamp);
-}
-
-.center {
+.wrapper--onColor .center {
   color: #ffffff;
 }

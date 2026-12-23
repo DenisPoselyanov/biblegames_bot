@@ -189,3 +189,34 @@
   margin: 0;
   line-height: var(--lh-tight);
 }
+
+.staleNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+:root[data-design-v2='on'] .sectionLabel {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design-v2='on'] .masteryTitle {
+  white-space: normal;
+}
+
+:root[data-design-v2='on'] .ringCaption {
+  font-size: var(--fs-xs);
+}
+
+:root[data-design-v2='on'] .lessonCard {
+  align-items: center;
+}
+
+:root[data-design-v2='on'] .lessonCover {
+  width: 88px;
+  height: 88px;
+}

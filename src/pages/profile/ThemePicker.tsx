@@ -10,11 +10,13 @@ import { COSMETIC_THEMES } from '../../data/cosmetics';
 import { useResolvedProfile } from '../../hooks/domain/useProfileWriter';
 import { usePreferences } from '../../hooks/usePreferences';
 import { useToast } from '../../components/Toast';
+import { isFeatureEnabled } from '../../lib/flags';
 import { haptic } from '../../lib/telegram';
 import styles from './ThemePicker.module.css';
 
 export function ThemePicker() {
   const navigate = useNavigate();
+  const designSystemV2 = isFeatureEnabled('designSystemV2');
   const profile = useResolvedProfile();
   const { activeTheme, setActiveTheme } = usePreferences();
   const { showToast } = useToast();
@@ -32,7 +34,7 @@ export function ThemePicker() {
 
   return (
     <AppPage className={styles.page}>
-      <PageHeader title="Оформлення" onBack={() => navigate('/profile/settings')} />
+      <PageHeader title="Оформлення" onBack={() => navigate(designSystemV2 ? '/profile' : '/profile/settings')} />
       <div className={styles.grid}>
         {COSMETIC_THEMES.map((theme) => {
           const owned = theme.price === 0 || profile.unlockedThemes.includes(theme.id);

@@ -7,7 +7,7 @@ import {
   useReportGroupsQuery,
   useResolveReportsMutation,
 } from '../lib/queries';
-import { plural } from '../lib/plural';
+import { plural } from '../../../lib/plural';
 import { useCan } from '../lib/useStudio';
 import type { ReportCategory, ReportGroup } from '../../../repos/studioRepo';
 import {

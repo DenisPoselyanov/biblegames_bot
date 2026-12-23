@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useLibraryQuery, useQualityQuery, useRepairOutlierMutation } from '../lib/queries';
-import { plural } from '../lib/plural';
+import { plural } from '../../../lib/plural';
 import { useCan } from '../lib/useStudio';
 import type { AccuracyBand, FindingSummary, LibraryTheme, StatusCounts } from '../../../repos/studioRepo';
 import {

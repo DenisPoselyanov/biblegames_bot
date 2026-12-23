@@ -442,3 +442,11 @@
 .resultCard p {
   color: var(--text-muted);
 }
+
+:root[data-design-v2='on'] .backBtn {
+  width: 44px;
+  height: 44px;
+  background: var(--quiet-bg);
+  border-color: transparent;
+  color: var(--text-primary);
+}

@@ -54,3 +54,12 @@
   color: var(--text-muted);
   cursor: pointer;
 }
+
+:root[data-design-v2='on'] .field {
+  border-color: transparent;
+  background: var(--quiet-bg);
+}
+
+:root[data-design-v2='on'] .field:focus-within {
+  border-color: var(--border-focus);
+}

@@ -79,3 +79,20 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+:root[data-design-v2='on'] .chip {
+  min-height: 48px;
+  border-color: transparent;
+  background: var(--quiet-bg);
+}
+
+:root[data-design-v2='on'] .chip.active {
+  border-color: var(--accent-spiritual);
+  background: var(--accent-spiritual-bg);
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .linkBtn {
+  min-height: 44px;
+  color: var(--text-link);
+}

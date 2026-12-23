@@ -48,3 +48,12 @@
   cursor: pointer;
   flex-shrink: 0;
 }
+
+/* 44px touch area without pushing the header taller. */
+:root[data-design-v2='on'] .action {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -14px 0;
+  font-size: var(--fs-base);
+  text-align: right;
+}

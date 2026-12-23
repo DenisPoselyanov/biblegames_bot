@@ -307,6 +307,23 @@
   --space-read-block: 1.25rem;    /* 20px */
   --space-read-section: 2rem;     /* 32px */
 
+  /* Quiet surface for controls and pills that need no frame. */
+  --quiet-bg: color-mix(in srgb, var(--text-primary) 7%, transparent);
+
+  /* Cover illustrations (Phase 3.5 premium polish): one dusk palette for every
+     scene, the same in both themes — a picture, not a surface. */
+  --art-sky-top: #17133f;
+  --art-sky-mid: #3f3590;
+  --art-sky-low: #a586c9;
+  --art-light: #f6d79a;
+  --art-sail: #f4ecdf;
+  --art-lit: #8f7cc6;
+  --art-land-1: #6a57ad;
+  --art-land-2: #4a3c8f;
+  --art-land-3: #2f2668;
+  --art-ink: #17123d;
+  --art-clay: #c08a68;
+
   --lesson-task-bg: color-mix(in srgb, var(--text-primary) 5.5%, transparent);
   --lesson-task-border: color-mix(in srgb, var(--text-primary) 9%, transparent);
   --lesson-quote-bg: color-mix(in srgb, var(--accent-spiritual) 8%, transparent);

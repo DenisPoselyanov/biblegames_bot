@@ -1,5 +1,5 @@
 import { Lock } from 'lucide-react';
-import { plural } from '../lib/plural';
+import { plural } from '../../../lib/plural';
 import { useSettingsQuery } from '../lib/queries';
 import { PERMISSION_LABEL, ROLE_LABEL } from '../lib/rbac';
 import { useStudio } from '../lib/useStudio';

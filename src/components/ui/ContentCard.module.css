@@ -27,3 +27,10 @@
   padding: 0;
   overflow: hidden;
 }
+
+/* design-v2: surfaces separate by tone, not by frames and shadows. */
+:root[data-design-v2='on'] .card {
+  border-color: transparent;
+  border-radius: var(--radius-tile);
+  box-shadow: none;
+}

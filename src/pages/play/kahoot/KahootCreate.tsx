@@ -250,14 +250,14 @@ export function KahootCreate() {
 
         <label className={styles.field}>
           <span className={styles.sliderTitle}>
-            Кількість питань <strong>{questionCount} / {sliderMax}</strong>
+            Кількість питань <strong>{Math.min(questionCount, sliderMax)} із {sliderMax}</strong>
           </span>
           <div className={styles.sliderWrap}>
             <span
               className={styles.sliderValue}
-              style={{ left: `${sliderMax > sliderMin ? ((questionCount - sliderMin) / (sliderMax - sliderMin)) * 100 : 50}%` }}
+              style={{ left: `${sliderMax > sliderMin ? ((Math.min(questionCount, sliderMax) - sliderMin) / (sliderMax - sliderMin)) * 100 : 50}%` }}
             >
-              {questionCount}
+              {Math.min(questionCount, sliderMax)}
             </span>
             <input
               type="range"
@@ -287,7 +287,7 @@ export function KahootCreate() {
         </div>
 
         <div className={styles.field}>
-          <span>Час на обдумування (think)</span>
+          <span>Час на обдумування</span>
           <div className={styles.chipGroup}>
             {THINK_OPTIONS.map((t) => (
               <button
@@ -354,7 +354,7 @@ export function KahootCreate() {
         </label>
 
         <label className={styles.field}>
-          <span>Додаткове поле при join (напр. повне ім&apos;я)</span>
+          <span>Додаткове поле при вході (напр. повне ім&apos;я)</span>
           <input
             type="text"
             maxLength={32}

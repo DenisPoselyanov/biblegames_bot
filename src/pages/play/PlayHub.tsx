@@ -7,6 +7,7 @@ import { MotionStagger, MotionStaggerItem } from '../../components/motion';
 import { useMotionEntrance } from '../../hooks/useMotionEntrance';
 import { isFeatureEnabled } from '../../lib/flags';
 import { AppPage, Button, CoverArt, HeroCard, PageHeader, Pill, SectionHeader, cx } from '../../components/ui';
+import type { CoverSceneName } from '../../lib/coverScene';
 import styles from './PlayHub.module.css';
 
 type CoverGlyph = 'rays' | 'path' | 'wave';
@@ -15,8 +16,8 @@ interface ModeArt {
   icon: IconName;
   artBgClass: string;
   glyph: CoverGlyph;
-  /** design-v2 cover hue — pinned from `proto/design-v2`'s `GAMES` fixture. */
-  hue: number;
+  /** design-v2 cover illustration. */
+  scene: CoverSceneName;
 }
 
 const MODE_ART: Record<string, ModeArt> = {
@@ -24,25 +25,25 @@ const MODE_ART: Record<string, ModeArt> = {
     icon: 'study',
     artBgClass: styles.cardArtBgStudy,
     glyph: 'rays',
-    hue: 258,
+    scene: 'lamp',
   },
   millionaire: {
     icon: 'diamond',
     artBgClass: styles.cardArtBgMillionaire,
     glyph: 'path',
-    hue: 268,
+    scene: 'mountain',
   },
   survival: {
     icon: 'survival',
     artBgClass: styles.cardArtBgSurvival,
     glyph: 'path',
-    hue: 348,
+    scene: 'path',
   },
   kahoot: {
     icon: 'kahoot',
     artBgClass: styles.cardArtBgKahoot,
     glyph: 'wave',
-    hue: 168,
+    scene: 'lamp',
   },
 };
 
@@ -108,7 +109,7 @@ function ModeCardV2({ mode, featured }: { mode: GameMode; featured?: boolean }) 
         tone="cover"
         coverSeed={mode.id}
         coverGlyph={art.glyph}
-        coverHue={art.hue}
+        coverScene={art.scene}
         badges={
           <Pill tone="onColor" icon={<Icon name="crown" size={12} />}>
             Гра тижня
@@ -155,7 +156,7 @@ function ModeCardV2({ mode, featured }: { mode: GameMode; featured?: boolean }) 
   const body = (
     <>
       <span className={styles.modeCardArt}>
-        <CoverArt seed={mode.id} glyph={art.glyph} hue={art.hue} className={styles.modeCardArtCover} />
+        <CoverArt seed={mode.id} glyph={art.glyph} scene={art.scene} className={styles.modeCardArtCover} />
       </span>
       <span className={styles.modeCardBody}>
         <span className={styles.modeHeader}>

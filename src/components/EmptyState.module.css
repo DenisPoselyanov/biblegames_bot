@@ -30,3 +30,13 @@
 .action {
   margin-top: var(--space-sm);
 }
+
+/* design-v2: an empty state is a pause, not one more framed card. */
+:root[data-design-v2='on'] .card {
+  padding: var(--space-xl) var(--space-lg);
+  border-color: transparent;
+}
+
+:root[data-design-v2='on'] .description {
+  color: var(--text-secondary);
+}

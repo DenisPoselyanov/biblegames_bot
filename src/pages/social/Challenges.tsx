@@ -14,7 +14,6 @@ import {
   AppPage,
   Button,
   ContentCard,
-  HeroCard,
   ListRow,
   PageHeader,
   Pill,
@@ -28,6 +27,17 @@ const CHALLENGE_DIFFICULTIES = [
   { label: 'Юнак', value: 'youth' as Difficulty },
   { label: 'Старець', value: 'preacher' as Difficulty },
 ];
+
+const STATUS_LABEL = {
+  pending: 'Очікує',
+  accepted: 'Прийнято',
+  completed: 'Завершено',
+  declined: 'Відхилено',
+} as const;
+
+function getDifficultyLabel(value: Difficulty | undefined) {
+  return CHALLENGE_DIFFICULTIES.find((d) => d.value === value)?.label ?? '—';
+}
 
 function getThemeTitle(id: string) {
   return THEMES.find((t) => t.id === id)?.title ?? id;
@@ -133,7 +143,7 @@ export function Challenges() {
             className={`${styles.themeChip} ${themeId === t.id ? styles.themeChipActive : ''}`}
             onClick={() => setThemeId(t.id)}
           >
-            {t.icon} {t.title}
+            {designSystemV2 ? t.title : `${t.icon} ${t.title}`}
           </button>
         ))}
       </div>
@@ -162,37 +172,18 @@ export function Challenges() {
 
       {designSystemV2 && <SocialTabs active="challenges" />}
 
-      {/* §8 Phase 3.5 audit: illustrated hero banner leads the section — the
-          screen had zero HeroCard/CoverArt use before this. Purely visual;
-          the form below (unchanged) is still the actual action. */}
-      {designSystemV2 && (
-        <HeroCard
-          tone="cover"
-          coverSeed="challenges-hero"
-          coverGlyph="path"
-          coverHue={38}
-          title="Кинь виклик"
-          description="10 запитань на вибрану тему, 48 годин на відповідь"
-          footer={
-            <Pill tone="onColor" icon={<Icon name="challenge" size={12} />}>
-              {data.pending.length} очікують відповіді
-            </Pill>
-          }
-        />
-      )}
-
       {/* Phase 3.5 WS6: `ContentCard` replaces the bespoke `.card` surface;
           the 3-option difficulty picker becomes a `SegmentedControl`
           (§9.5/§13.3 — 2-4 mutually exclusive options). Friend id/name and
           theme fields are token-driven already and shared between both
           branches above. */}
       {designSystemV2 ? (
-        <ContentCard variant="compact">
+        <ContentCard className={styles.stack}>
           <div className={styles.row}>
-            <h2 className={styles.title} style={{ fontSize: '1.1rem' }}>
+            <h2 className={styles.title}>
               Новий виклик
             </h2>
-            <span className={styles.neonBadge}>24h</span>
+            <Pill>24 год на відповідь</Pill>
           </div>
 
           {friendFields}
@@ -255,9 +246,9 @@ export function Challenges() {
       )}
 
       {designSystemV2 ? (
-        <ContentCard variant="compact">
+        <ContentCard className={styles.stack}>
           <div className={styles.row}>
-            <h2 className={styles.title} style={{ fontSize: '1.1rem' }}>
+            <h2 className={styles.title}>
               Отримані (очікують)
             </h2>
             <Pill>{data.pending.length}</Pill>
@@ -272,8 +263,8 @@ export function Challenges() {
                   <ListRow
                     leading={<span className={styles.pendingAvatar}>{c.challengerName.charAt(0).toUpperCase()}</span>}
                     title={c.challengerName}
-                    subtitle={`${c.themeId ? getThemeTitle(c.themeId) : 'Будь-яка тема'} · ${c.difficulty ?? '—'}`}
-                    trailing={
+                    subtitle={`${c.themeId ? getThemeTitle(c.themeId) : 'Будь-яка тема'} · ${getDifficultyLabel(c.difficulty)}`}
+                    control={
                       <div className={styles.pendingActions}>
                         <Button size="sm" onClick={() => handleAccept(c.id)}>
                           Прийняти
@@ -342,8 +333,8 @@ export function Challenges() {
       )}
 
       {designSystemV2 ? (
-        <ContentCard variant="compact">
-          <h2 className={styles.title} style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>
+        <ContentCard className={styles.stack}>
+          <h2 className={styles.title}>
             Історія
           </h2>
           {data.history.length === 0 ? (
@@ -370,13 +361,13 @@ export function Challenges() {
                             c.status === 'completed' ? (userWon ? styles.historyWin : styles.historyLoss) : ''
                           }`}
                         >
-                          {c.status === 'completed' ? (userWon ? '🏆' : '💔') : '⏳'}
+                          <Icon name={c.status !== 'completed' ? 'clock' : userWon ? 'trophy' : 'x'} size={18} />
                         </span>
                       }
                       title={
                         c.status === 'completed'
                           ? `${userWon ? 'Перемога' : 'Поразка'} проти ${opponentName}`
-                          : `${c.challengerName} vs ${c.challengedName}`
+                          : `${c.challengerName} проти ${c.challengedName}`
                       }
                       subtitle={`${c.themeId ? getThemeTitle(c.themeId) : 'Будь-яка тема'}${
                         c.status === 'completed' && pointDiff > 0 ? ` · +${pointDiff} монет` : ''
@@ -385,9 +376,7 @@ export function Challenges() {
                         <Pill>
                           {c.status === 'completed'
                             ? `${c.challengerScore}:${c.challengedScore}`
-                            : c.status === 'declined'
-                              ? 'ВІДХИЛЕНО'
-                              : c.status.toUpperCase()}
+                            : STATUS_LABEL[c.status]}
                         </Pill>
                       }
                     />

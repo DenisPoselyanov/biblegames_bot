@@ -52,7 +52,7 @@ export function KahootHub() {
       {designSystemV2 ? (
         <>
           <div className={styles.hubHero}>
-            <CoverArt seed="kahoot" glyph="wave" hue={168} scrim className={styles.hubHeroCover} />
+            <CoverArt seed="kahoot" glyph="wave" scene="lamp" scrim className={styles.hubHeroCover} />
             <div className={styles.hubHeroBody}>
               <h2 className={styles.hubHeroTitle}>Новий добір</h2>
               <p className={styles.hubHeroText}>Зберіть питання з банку або з власного списку</p>
@@ -111,12 +111,16 @@ export function KahootHub() {
         </MotionStagger>
       </article>
 
-        <p className={styles.serverNote}>
-          Потрібен сервер: <code>npm run server</code>
-        </p>
-        <p className={styles.mutedSmall}>
-          Авто/ручний темп · екран залу · поділитися через Telegram · CSV після гри
-        </p>
+      {!designSystemV2 && (
+        <>
+          <p className={styles.serverNote}>
+            Потрібен сервер: <code>npm run server</code>
+          </p>
+          <p className={styles.mutedSmall}>
+            Авто/ручний темп · екран залу · поділитися через Telegram · CSV після гри
+          </p>
+        </>
+      )}
     </section>
     </FullscreenMotion>
   );

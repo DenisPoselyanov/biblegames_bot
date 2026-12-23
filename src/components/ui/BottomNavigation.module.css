@@ -94,3 +94,21 @@
 .nav--aurora .item--active .iconBox {
   color: var(--accent-spiritual-text);
 }
+
+/* Near-opaque base under the glass tint: page content must not show through
+   the labels. */
+:root[data-design-v2='on'] .nav--aurora .inner {
+  background:
+    linear-gradient(var(--nav-bg), var(--nav-bg)),
+    color-mix(in srgb, var(--bg-app) 90%, transparent);
+}
+
+:root[data-design-v2='on'] .nav--aurora .item {
+  font-size: var(--fs-xs);
+  letter-spacing: 0;
+}
+
+:root[data-design-v2='on'] .nav--aurora .item--active {
+  background: var(--quiet-bg);
+  border-color: transparent;
+}

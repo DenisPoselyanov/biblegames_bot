@@ -10,7 +10,7 @@ import { haptic } from '../lib/telegram';
 import { MotionStagger, MotionStaggerItem } from '../components/motion';
 import { useMotionEntrance } from '../hooks/useMotionEntrance';
 import { isFeatureEnabled } from '../lib/flags';
-import { AppPage, Button, ContentCard, CoverArt, PageHeader, Pill, SectionHeader } from '../components/ui';
+import { AppPage, Button, ContentCard, PageHeader, Pill, SectionHeader } from '../components/ui';
 import styles from './Shop.module.css';
 
 export function Shop() {
@@ -33,6 +33,8 @@ export function Shop() {
     if (!result.purchased) {
       if (result.reason === 'coins') {
         showToast('Недостатньо монет для придбання!', 'error');
+      } else if (result.reason === 'missing') {
+        showToast('Не вдалося купити. Перевір з’єднання і спробуй ще раз.', 'error');
       }
       return;
     }
@@ -74,7 +76,7 @@ export function Shop() {
 
       <section className={styles.section}>
         {designSystemV2 ? (
-          <SectionHeader title="Біблійні теми" note="Змінюй оформлення гри. Оплата монетами." />
+          <SectionHeader title="Теми" />
         ) : (
           <>
             <h2>Біблійні теми</h2>
@@ -86,7 +88,7 @@ export function Shop() {
 
       <section className={styles.section}>
         {designSystemV2 ? (
-          <SectionHeader title="Аватари" note="Оплата монетами." />
+          <SectionHeader title="Аватари" />
         ) : (
           <>
             <h2>Аватари</h2>
@@ -102,14 +104,13 @@ export function Shop() {
                 {designSystemV2 ? (
                   <ContentCard flush className={styles.avatarCardV2}>
                     <div className={styles.avatarCoverV2}>
-                      <CoverArt seed={avatar.id} glyph="rays" className={styles.avatarCoverArt} />
                       <span className={styles.avatarEmojiV2}>{avatar.emoji}</span>
                     </div>
                     <div className={styles.avatarInfoV2}>
                       <h3>{avatar.title}</h3>
                       <div className={styles.action}>
                         {isActive ? (
-                          <Pill tone="accent">Екіпіровано</Pill>
+                          <Pill tone="accent">Обрано</Pill>
                         ) : isUnlocked ? (
                           <Button size="sm" variant="secondary" onClick={() => handleSelectAvatar(avatar.id)}>
                             Вибрати
@@ -117,7 +118,7 @@ export function Shop() {
                         ) : (
                           <Button
                             size="sm"
-                            fullWidth
+                            variant="secondary"
                             onClick={() => void handleBuyAvatar(avatar.id, avatar.price)}
                           >
                             <Icon name="coins" size={14} />

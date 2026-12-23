@@ -1,0 +1,85 @@
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.identityText {
+  min-width: 0;
+}
+
+.avatar {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.rank {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--fs-base);
+  color: var(--accent-spiritual-text);
+}
+
+.records {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin: var(--space-sm) 0;
+}
+
+.record {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.recordValue {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.recordLabel {
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg) var(--space-sm);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+}
+
+.groupLabel {
+  margin: var(--space-lg) 0 var(--space-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.rowValue {
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+}

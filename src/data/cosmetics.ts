@@ -160,7 +160,7 @@ export const COSMETIC_THEMES: CosmeticTheme[] = [
     // docs/PHASE_3_REBRANDING_AND_THEME_SYSTEM.md §4.
     id: 'light',
     title: 'Світло',
-    description: 'Теплий ivory canvas, глибокий navy і стримане золото.',
+    description: 'Тепле світле тло, глибокий синій і стримане золото.',
     price: 0,
     isLight: true,
     onPrimary: '#ffffff',
@@ -282,7 +282,7 @@ export const COSMETIC_THEMES: CosmeticTheme[] = [
     // from `proto.css`'s `.proto-root[data-proto-theme='light']` block.
     id: 'aurora-light',
     title: 'Небесна аврора · Світла',
-    description: 'Та сама духовна преміум-палітра, освітлена вдень.',
+    description: 'Ті самі барви неба, тільки вдень.',
     price: 0,
     isLight: true,
     onPrimary: '#ffffff',

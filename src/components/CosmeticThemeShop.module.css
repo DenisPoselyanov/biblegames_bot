@@ -197,3 +197,18 @@
 .grid > * {
   min-width: 0;
 }
+
+/* design-v2: descriptions are shown whole; the action lines up at the bottom. */
+.cardV2 p {
+  display: block;
+  font-size: var(--fs-sm);
+}
+
+.cardV2 > :last-child {
+  margin-top: auto;
+}
+
+.cardV2 .preview {
+  width: 100%;
+  border-color: transparent;
+}

@@ -79,3 +79,13 @@
 .badge--cardLocked .frame {
   background: var(--border-soft);
 }
+
+:root[data-design-v2='on'] .badge--card {
+  border-color: transparent;
+  border-radius: var(--radius-tile);
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .badge--cardLocked {
+  opacity: 0.6;
+}

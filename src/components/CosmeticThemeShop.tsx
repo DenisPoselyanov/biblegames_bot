@@ -33,6 +33,8 @@ export function CosmeticThemeShop({ enter = true }: CosmeticThemeShopProps) {
     if (!result.purchased) {
       if (result.reason === 'coins') {
         showToast('Недостатньо монет для придбання цієї теми!', 'error');
+      } else if (result.reason === 'missing') {
+        showToast('Не вдалося купити. Перевір з’єднання і спробуй ще раз.', 'error');
       }
       return;
     }
@@ -72,7 +74,7 @@ export function CosmeticThemeShop({ enter = true }: CosmeticThemeShopProps) {
                     Застосувати
                   </Button>
                 ) : (
-                  <Button size="sm" fullWidth onClick={() => void handleBuyTheme(theme.id)}>
+                  <Button size="sm" fullWidth variant="secondary" onClick={() => void handleBuyTheme(theme.id)}>
                     <Icon name="coins" size={14} />
                     {theme.price}
                   </Button>

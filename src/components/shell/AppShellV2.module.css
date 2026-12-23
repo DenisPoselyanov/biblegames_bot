@@ -44,3 +44,9 @@
     animation: none;
   }
 }
+
+/* The shell moves focus to the new screen's heading for screen readers; the
+   ring there reads as a stray frame. Interactive elements keep theirs. */
+:root[data-design-v2='on'] .main h1[tabindex='-1']:focus {
+  outline: none;
+}

@@ -17,6 +17,7 @@ import { useTopicHierarchies } from '../../context/TopicHierarchyContext';
 import { useResolvedProfile } from '../../hooks/domain/useProfileWriter';
 import { useReviewDue, useTodayView } from '../../queries/useLearning';
 import { computeWisdomProgress, formatRankLabel } from '../../lib/practiceProgression';
+import { plural } from '../../lib/plural';
 import { ACHIEVEMENTS } from '../../data/achievements';
 import { isFeatureEnabled } from '../../lib/flags';
 import {
@@ -92,6 +93,15 @@ export function ProgressV2() {
     <AppPage className={styles.page}>
       <PageHeader title="Прогрес" description="Що вже міцно, а що почало забуватися" />
 
+      {/* The profile falls back to the copy on this device, so say so instead
+          of letting stale numbers pass for fresh ones. */}
+      {designSystemV2 && reviewDue.isError && today.isError && (
+        <p className={styles.staleNote} role="status">
+          <Icon name="wifi-off" size={16} />
+          Сервер не відповідає. Показуємо дані, збережені на цьому пристрої.
+        </p>
+      )}
+
       {/* §13.5: level/rank summary — server-authoritative playerRank.
           Phase 3.5 §6 WS5: `tone="cover"` reuses WS3's hero-card pattern
           (§4 "screen's main object" rule) instead of the flat surface card;
@@ -116,7 +126,7 @@ export function ProgressV2() {
           <div className={styles.summaryRows}>
             <SummaryRow icon="award" label="Ранг" value={rankLabel} />
             <SummaryRow icon="zap" label="Мудрість" value={String(profile.playerRank.wisdomPoints)} />
-            <SummaryRow icon="fire" label="Серія" value={`${profile.streakDays} дн.`} />
+            <SummaryRow icon="fire" label="Серія" value={`${profile.streakDays} ${plural(profile.streakDays, 'день', 'дні', 'днів')}`} />
             <SummaryRow icon="coins" label="Монети" value={String(profile.coins)} />
           </div>
         </ContentCard>
@@ -147,7 +157,7 @@ export function ProgressV2() {
             aria-label={activeLesson.lesson.title}
           >
             <div className={styles.lessonCard}>
-              <CoverArt seed={activeLesson.lesson.id} glyph="path" className={styles.lessonCover} />
+              <CoverArt seed={activeLesson.lesson.id} title={activeLesson.lesson.title} glyph="path" className={styles.lessonCover} />
               <div className={styles.lessonMain}>
                 <p className={styles.sectionLabel}>Продовжити навчання</p>
                 <p className={styles.lessonTitle}>{activeLesson.lesson.title}</p>
@@ -169,7 +179,7 @@ export function ProgressV2() {
         />
         <MetricTile
           icon={<Icon name="clock" size={20} />}
-          value={<AnimatedNumber value={reviewDue.data?.dueCount ?? 0} />}
+          value={designSystemV2 && !reviewDue.data ? '—' : <AnimatedNumber value={reviewDue.data?.dueCount ?? 0} />}
           label="готово до повторення"
         />
       </MetricTileGrid>

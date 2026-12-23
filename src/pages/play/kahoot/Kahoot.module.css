@@ -1329,3 +1329,35 @@
   background: var(--bg-elevated);
   color: var(--accent-spiritual-text);
 }
+
+:root[data-design-v2='on'] .backBtn {
+  width: 44px;
+  height: 44px;
+  background: var(--quiet-bg);
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+/* design-v2: picture above, words below (same as HeroCard). */
+:root[data-design-v2='on'] .hubHero {
+  background: var(--art-ink);
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .hubHeroCover {
+  bottom: auto;
+  height: 190px;
+}
+
+:root[data-design-v2='on'] .hubHeroBody {
+  min-height: 0;
+  padding: 188px var(--space-xl) var(--space-xl);
+}
+
+:root[data-design-v2='on'] .hubHeroTitle {
+  font-size: var(--fs-2xl);
+}
+
+:root[data-design-v2='on'] .hubRow {
+  border-color: transparent;
+}

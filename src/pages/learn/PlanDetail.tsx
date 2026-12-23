@@ -7,13 +7,14 @@
  * per-user plan-progress endpoint is a natural WS7-adjacent follow-up.
  *
  * Phase 3.5 §6 WS3 re-skin (behind `designSystemV2`): a full-bleed `CoverArt`
- * banner with the title/pills pulled up over it, and a numbered module list —
+ * banner with the title below it, and a numbered module list —
  * same "no invented progress/lock state" rule as the legacy render, just a
  * different shell. Flag off renders byte-for-byte the pre-3.5 layout.
  */
 import { useNavigate, useParams } from 'react-router-dom';
 import type { Testament } from '../../../contracts/index';
 import { isFeatureEnabled } from '../../lib/flags';
+import { plural } from '../../lib/plural';
 import { usePlanDetail } from '../../queries/useLearning';
 import {
   AppPage,
@@ -23,9 +24,9 @@ import {
   IconButton,
   ListRow,
   PageHeader,
-  Pill,
   SectionHeader,
 } from '../../components/ui';
+import { Icon } from '../../components/Icon';
 import { EmptyState } from '../../components/EmptyState';
 import { ListPageSkeleton } from '../../components/skeletons';
 import styles from './PlanDetail.module.css';
@@ -96,7 +97,7 @@ export function PlanDetail() {
     <AppPage>
       <div className={styles.bannerSection}>
         <div className={styles.bannerWrap}>
-          <CoverArt seed={plan.id} glyph="rays" className={styles.banner} />
+          <CoverArt seed={plan.id} title={plan.title} glyph="rays" className={styles.banner} />
           <IconButton
             icon="back"
             label="Назад"
@@ -105,13 +106,17 @@ export function PlanDetail() {
             onClick={() => navigate('/learn')}
           />
         </div>
-        <div className={styles.overlapContent}>
+        <div className={styles.intro}>
           <h1 className={styles.title}>{plan.title}</h1>
           {plan.description && <p className={styles.description}>{plan.description}</p>}
-          <div className={styles.pillRow}>
-            {plan.testament && <Pill>{TESTAMENT_LABEL[plan.testament]}</Pill>}
-            <Pill tone="accent">{plan.modules.length} модулів</Pill>
-          </div>
+          <p className={styles.meta}>
+            {[
+              plan.testament && TESTAMENT_LABEL[plan.testament],
+              `${plan.modules.length} ${plural(plan.modules.length, 'модуль', 'модулі', 'модулів')}`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
         </div>
       </div>
 
@@ -133,7 +138,8 @@ export function PlanDetail() {
                 <span className={styles.moduleTitle}>{module_.title}</span>
                 {module_.description && <span className={styles.moduleDescription}>{module_.description}</span>}
               </span>
-              </button>
+              <Icon name="chevron-right" size={18} className={styles.chevron} />
+            </button>
             ))}
           </div>
         </section>

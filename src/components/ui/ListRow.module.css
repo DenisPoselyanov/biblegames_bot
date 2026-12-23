@@ -75,3 +75,39 @@
 .chevron {
   color: var(--text-muted);
 }
+
+/* design-v2: labels wrap instead of being cut, icons sit without a plate. */
+:root[data-design-v2='on'] .title,
+:root[data-design-v2='on'] .subtitle {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+:root[data-design-v2='on'] .title {
+  font-size: var(--fs-md);
+}
+
+:root[data-design-v2='on'] .leading {
+  width: 24px;
+  background: none;
+  color: var(--text-secondary);
+}
+
+/* A wide control (segments) goes under its label, full width. */
+.row--stacked {
+  flex-wrap: wrap;
+}
+
+.control {
+  flex-basis: 100%;
+}
+
+:root[data-design-v2='on'] .trailing svg {
+  display: block;
+}
+
+:root[data-design-v2='on'] .chevron {
+  display: flex;
+  align-items: center;
+}
