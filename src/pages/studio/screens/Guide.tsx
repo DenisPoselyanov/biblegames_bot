@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, MousePointerClick, PanelRight, ScrollText } from 'lucide-react';
 import { GLOSSARY } from '../lib/glossary';
-import { plural } from '../lib/plural';
+import { plural } from '../../../lib/plural';
 import { useSettingsQuery } from '../lib/queries';
 import { PERMISSION_LABEL, ROLE_LABEL, type Role } from '../lib/rbac';
 import { Badge, Disclosure, Page, Panel } from '../ui/kit';

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Rocket, Undo2 } from 'lucide-react';
 import { actionLabel, actionTone } from '../lib/auditLabels';
 import { useActivityQuery, useReleasesQuery, useRollbackMutation, useSetVersionQuery } from '../lib/queries';
-import { plural } from '../lib/plural';
+import { plural } from '../../../lib/plural';
 import { useCan } from '../lib/useStudio';
 import type { SetVersionSummary, StudioActivityEntry } from '../../../repos/studioRepo';
 import {

@@ -9,7 +9,7 @@ import {
   useScriptureDecisionMutation,
 } from '../lib/queries';
 import { actionLabel } from '../lib/auditLabels';
-import { plural } from '../lib/plural';
+import { plural } from '../../../lib/plural';
 import { useCan } from '../lib/useStudio';
 import type {
   LessonRevision,
