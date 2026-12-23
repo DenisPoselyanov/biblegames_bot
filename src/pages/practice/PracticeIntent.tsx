@@ -160,7 +160,7 @@ export function PracticeIntent() {
             {plans.data.map((p) => (
               <ContentCard key={p.id} flush onClick={() => setPlanId(p.id)} aria-label={p.title}>
                 <div className={styles.planCard}>
-                  <CoverArt seed={p.id} className={styles.planCover} />
+                  <CoverArt seed={p.id} title={p.title} className={styles.planCover} />
                   <div className={styles.planMain}>
                     <h2 className={styles.planTitle}>{p.title}</h2>
                     {p.description && <p className={styles.planDescription}>{p.description}</p>}

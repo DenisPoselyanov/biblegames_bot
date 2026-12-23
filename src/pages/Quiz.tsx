@@ -538,7 +538,7 @@ export function Quiz({ mode = 'practice' }: { mode?: StudyMode }) {
     } catch (error) {
       setEditError(
         error instanceof Error
-          ? `${error.message}. Запусти сервер: npm run server:dev`
+          ? `${error.message}. Перевір з’єднання і спробуй ще раз.`
           : 'Не вдалось зберегти',
       );
     } finally {
@@ -571,7 +571,7 @@ export function Quiz({ mode = 'practice' }: { mode?: StudyMode }) {
     } catch (error) {
       setEditError(
         error instanceof Error
-          ? `${error.message}. Запусти сервер: npm run server:dev`
+          ? `${error.message}. Перевір з’єднання і спробуй ще раз.`
           : 'Не вдалось видалити',
       );
     } finally {

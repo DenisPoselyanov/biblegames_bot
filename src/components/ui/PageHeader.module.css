@@ -79,3 +79,20 @@
   font-size: var(--fs-base);
   color: var(--text-secondary);
 }
+
+/* The title takes the remaining width, so a lone back button never pushes it
+   to the right edge. */
+:root[data-design-v2='on'] .headerMain {
+  flex: 1;
+}
+
+:root[data-design-v2='on'] .backButton {
+  border-color: transparent;
+  background: var(--quiet-bg);
+}
+
+:root[data-design-v2='on'] .action {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}

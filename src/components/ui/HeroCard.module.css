@@ -135,3 +135,44 @@
 .coverFooter {
   margin-top: var(--space-md);
 }
+
+:root[data-design-v2='on'] .hero--cover,
+:root[data-design-v2='on'] .hero--cover .coverContent {
+  min-height: 340px;
+}
+
+:root[data-design-v2='on'] .hero--cover {
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .coverContent {
+  padding: var(--space-xl);
+  gap: var(--space-sm);
+}
+
+:root[data-design-v2='on'] .badgeRow {
+  top: var(--space-xl);
+  left: var(--space-xl);
+  right: var(--space-xl);
+}
+
+:root[data-design-v2='on'] .coverTitle {
+  font-size: var(--fs-3xl);
+  line-height: 1.15;
+}
+
+/* The scene keeps the upper part of the card and dissolves into its own dark
+   ground, so text never lands on the sun, the boat or the flame. */
+:root[data-design-v2='on'] .hero--cover {
+  background: var(--art-ink);
+}
+
+:root[data-design-v2='on'] .hero--cover .coverLayer {
+  bottom: auto;
+  height: 236px;
+}
+
+/* Long text makes the card taller instead of climbing over the picture. */
+:root[data-design-v2='on'] .hero--cover .coverContent {
+  padding-top: 196px;
+}

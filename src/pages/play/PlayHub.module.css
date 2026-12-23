@@ -390,3 +390,35 @@
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
+
+:root[data-design-v2='on'] .modeCard {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .communityRow {
+  border-color: transparent;
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+}
+
+:root[data-design-v2='on'] .communityIcon {
+  width: 24px;
+  background: none;
+  color: var(--text-secondary);
+}
+
+:root[data-design-v2='on'] .modeDesc {
+  -webkit-line-clamp: 4;
+  font-size: var(--fs-sm);
+}
+
+:root[data-design-v2='on'] .modeFoot {
+  font-size: var(--fs-xs);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-design-v2='on'] .modeDesc {
+  -webkit-line-clamp: none;
+}

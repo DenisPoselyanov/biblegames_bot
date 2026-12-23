@@ -70,3 +70,16 @@
   border-radius: var(--radius-full);
   border: 1px solid rgba(0, 0, 0, 0.15);
 }
+
+:root[data-design-v2='on'] .preview {
+  border-color: transparent;
+  border-radius: var(--radius-tile);
+}
+
+:root[data-design-v2='on'] .preview--active {
+  border-color: var(--brand-primary);
+}
+
+:root[data-design-v2='on'] .swatch {
+  height: 72px;
+}

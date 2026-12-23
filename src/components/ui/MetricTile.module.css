@@ -46,3 +46,13 @@
   font-size: var(--fs-2xl);
   font-weight: 800;
 }
+
+:root[data-design-v2='on'] .tile {
+  border-color: transparent;
+}
+
+:root[data-design-v2='on'] .label {
+  font-size: var(--fs-sm);
+  overflow: visible;
+  white-space: normal;
+}

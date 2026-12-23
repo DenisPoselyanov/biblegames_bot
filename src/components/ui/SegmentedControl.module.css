@@ -58,3 +58,21 @@
   color: var(--text-primary);
   box-shadow: var(--card-shadow);
 }
+
+/* Tinted rail, raised segment: the selected option reads in both themes. */
+:root[data-design-v2='on'] .control {
+  border-color: transparent;
+  background: var(--quiet-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-design-v2='on'] .option {
+  color: var(--text-secondary);
+}
+
+:root[data-design-v2='on'] .option--active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(10, 6, 30, 0.18);
+}

@@ -5,7 +5,7 @@ import { communityManager } from '../../lib/communities';
 import { Icon } from '../../components/Icon';
 import { EmptyState } from '../../components/EmptyState';
 import { isFeatureEnabled } from '../../lib/flags';
-import { AppPage, Button, ContentCard, HeroCard, ListRow, PageHeader, Pill, SearchField } from '../../components/ui';
+import { AppPage, Button, ContentCard, ListRow, PageHeader, Pill, SearchField } from '../../components/ui';
 import { SocialTabs } from './SocialTabs';
 import styles from './Social.module.css';
 
@@ -82,7 +82,7 @@ export function Communities() {
             className={`${styles.accessCard} ${isPublic ? styles.accessCardActive : ''}`}
             onClick={() => setIsPublic(true)}
           >
-            <span className={styles.accessCardIcon}>🔓</span>
+            <span className={styles.accessCardIcon}>{designSystemV2 ? <Icon name="users" size={20} /> : '🔓'}</span>
             <div>
               <p className={styles.accessCardTitle}>Публічна</p>
               <p className={styles.accessCardDesc}>Доєднатися може кожен</p>
@@ -93,7 +93,7 @@ export function Communities() {
             className={`${styles.accessCard} ${!isPublic ? styles.accessCardActive : ''}`}
             onClick={() => setIsPublic(false)}
           >
-            <span className={styles.accessCardIcon}>🔒</span>
+            <span className={styles.accessCardIcon}>{designSystemV2 ? <Icon name="lock" size={20} /> : '🔒'}</span>
             <div>
               <p className={styles.accessCardTitle}>Приватна</p>
               <p className={styles.accessCardDesc}>Вхід лише за запрошенням</p>
@@ -118,31 +118,12 @@ export function Communities() {
 
       {designSystemV2 && <SocialTabs active="communities" />}
 
-      {/* §8 Phase 3.5 audit: illustrated hero banner leads the section — the
-          screen had zero HeroCard/CoverArt use before this. Purely visual;
-          the form below (unchanged) is still the actual action. */}
-      {designSystemV2 && (
-        <HeroCard
-          tone="cover"
-          coverSeed="communities-hero"
-          coverGlyph="rays"
-          coverHue={258}
-          title="Своя група"
-          description="Створи власну спільноту або приєднайся до публічної"
-          footer={
-            <Pill tone="onColor" icon={<Icon name="community" size={12} />}>
-              {data.mine.length} приєднано
-            </Pill>
-          }
-        />
-      )}
-
       {/* Phase 3.5 WS6: `ContentCard` replaces the bespoke `.card` surface;
           the form fields themselves are token-driven already and shared
           between both branches (`createFormFields` above). */}
       {designSystemV2 ? (
-        <ContentCard variant="compact">
-          <h2 className={styles.title} style={{ fontSize: '1.1rem' }}>
+        <ContentCard className={styles.stack}>
+          <h2 className={styles.title}>
             Створити спільноту
           </h2>
           {createFormFields}
@@ -165,9 +146,9 @@ export function Communities() {
       )}
 
       {designSystemV2 ? (
-        <ContentCard variant="compact">
+        <ContentCard className={styles.stack}>
           <div className={styles.row}>
-            <h2 className={styles.title} style={{ fontSize: '1.1rem' }}>
+            <h2 className={styles.title}>
               Мої спільноти
             </h2>
             <Pill tone="accent">{data.mine.length}</Pill>
@@ -228,8 +209,8 @@ export function Communities() {
       )}
 
       {designSystemV2 ? (
-        <ContentCard variant="compact">
-          <h2 className={styles.title} style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>
+        <ContentCard className={styles.stack}>
+          <h2 className={styles.title}>
             Пошук публічних спільнот
           </h2>
 

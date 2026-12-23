@@ -8,6 +8,8 @@ interface ListRowProps {
   title: string;
   subtitle?: string;
   trailing?: ReactNode;
+  /** Wide control rendered under the label, full width (design-v2 settings). */
+  control?: ReactNode;
   /** Only rows that navigate get a chevron (§11.3 — not a decoration on static info). */
   navigates?: boolean;
   onClick?: () => void;
@@ -15,7 +17,7 @@ interface ListRowProps {
 }
 
 /** Stable min-height row for lists; the whole row is clickable, not just the leading icon (§11.3). */
-export function ListRow({ leading, title, subtitle, trailing, navigates, onClick, className }: ListRowProps) {
+export function ListRow({ leading, title, subtitle, trailing, control, navigates, onClick, className }: ListRowProps) {
   const content = (
     <>
       {leading && <span className={styles.leading}>{leading}</span>}
@@ -24,6 +26,7 @@ export function ListRow({ leading, title, subtitle, trailing, navigates, onClick
         {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
       </span>
       {trailing && <span className={styles.trailing}>{trailing}</span>}
+      {control && <span className={styles.control}>{control}</span>}
       {navigates && (
         <span className={styles.chevron} aria-hidden="true">
           <Icon name="chevron-right" size={18} />
@@ -40,5 +43,5 @@ export function ListRow({ leading, title, subtitle, trailing, navigates, onClick
     );
   }
 
-  return <div className={cx(styles.row, className)}>{content}</div>;
+  return <div className={cx(styles.row, control != null && styles['row--stacked'], className)}>{content}</div>;
 }

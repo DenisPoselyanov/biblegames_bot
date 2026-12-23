@@ -530,3 +530,69 @@
   border-color: color-mix(in srgb, var(--accent-spiritual) 36%, transparent);
   color: var(--accent-spiritual-text);
 }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+:root[data-design-v2='on'] .row {
+  align-items: center;
+}
+
+:root[data-design-v2='on'] .field {
+  gap: var(--space-sm);
+}
+
+:root[data-design-v2='on'] .fieldInput {
+  min-height: 48px;
+  border-color: transparent;
+  background: var(--quiet-bg);
+}
+
+:root[data-design-v2='on'] .fieldInput::placeholder {
+  color: var(--text-muted);
+}
+
+:root[data-design-v2='on'] .fieldInput:focus {
+  border-color: var(--brand-primary);
+  box-shadow: none;
+}
+
+:root[data-design-v2='on'] .themeChip {
+  min-height: 44px;
+  border-color: transparent;
+  background: var(--quiet-bg);
+  color: var(--text-secondary);
+}
+
+:root[data-design-v2='on'] .themeChipActive {
+  border-color: var(--accent-spiritual);
+  background: var(--accent-spiritual-bg);
+  color: var(--accent-spiritual-text);
+}
+
+:root[data-design-v2='on'] .accessCard {
+  align-items: flex-start;
+  border-color: transparent;
+  background: var(--quiet-bg);
+}
+
+:root[data-design-v2='on'] .accessCardActive {
+  border-color: var(--accent-spiritual);
+  background: var(--accent-spiritual-bg);
+}
+
+:root[data-design-v2='on'] .accessCardIcon {
+  color: var(--text-secondary);
+}
+
+:root[data-design-v2='on'] .accessCardDesc {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+:root[data-design-v2='on'] .historyIcon {
+  color: var(--text-secondary);
+}

@@ -36,3 +36,12 @@
   color: #ffffff;
   backdrop-filter: blur(8px);
 }
+
+:root[data-design-v2='on'] .pill--neutral {
+  background: var(--quiet-bg);
+  border-color: transparent;
+}
+
+:root[data-design-v2='on'] .pill--accent {
+  border-color: transparent;
+}
