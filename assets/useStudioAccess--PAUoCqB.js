@@ -1,0 +1,1 @@
+import{Jn as e,Rn as t,Xn as n,xn as r,yn as i}from"./index-BmUknCvs.js";var a=new Set([`content_reviewer`,`content_publisher`,`admin`]);function o(){let{userId:o}=t();return(n({queryKey:e.studio.identity(o),queryFn:()=>i(`/me`),enabled:!!o&&r(),staleTime:6e4,retry:!1}).data?.roles??[]).some(e=>a.has(e))}export{o as t};

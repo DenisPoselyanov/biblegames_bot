@@ -1,0 +1,1 @@
+import{Qn as e,U as t,or as n}from"./index-BmUknCvs.js";var r=e(),i={challenges:`/social/challenges`,communities:`/social/communities`};function a({active:e}){let a=n();return(0,r.jsx)(t,{label:`Розділ спільноти`,value:e,onChange:t=>{t!==e&&a(i[t])},options:[{value:`challenges`,label:`Виклики`},{value:`communities`,label:`Групи`}]})}export{a as t};
