@@ -1,47 +1,40 @@
 .planList {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-}
-
-.planCard {
-  display: flex;
-  gap: var(--space-md);
-  padding: var(--space-md);
-  align-items: flex-start;
+  gap: var(--space-lg);
 }
 
 .planCover {
-  width: 72px;
-  height: 72px;
-  flex-shrink: 0;
-  border-radius: var(--radius-lg);
+  width: 100%;
+  height: 168px;
 }
 
 .planMain {
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
+  padding: var(--space-lg);
 }
 
 .planTitle {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: var(--text-primary);
   margin: 0;
-  line-height: var(--lh-tight);
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
 }
 
 .planDescription {
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  color: var(--text-secondary);
   margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
   line-height: var(--lh-normal);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.planMeta {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--accent-spiritual-text);
 }

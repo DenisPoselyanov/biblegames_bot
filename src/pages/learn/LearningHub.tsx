@@ -17,7 +17,6 @@ import {
   ErrorState,
   ListRow,
   PageHeader,
-  Pill,
   SearchField,
   SegmentedControl,
 } from '../../components/ui';
@@ -81,7 +80,7 @@ export function LearningHub() {
     <AppPage>
       <PageHeader
         title="Навчання"
-        description="Плани, модулі та цілі — від першого читання до майстерності"
+        description={designSystemV2 ? undefined : 'Плани, модулі та цілі — від першого читання до майстерності'}
       />
 
       <SearchField value={qInput} onChange={setQInput} placeholder="Пошук плану або книги" />
@@ -154,11 +153,11 @@ function PlanBrowseList({
       {plans.map((plan) => (
         <ContentCard key={plan.id} flush onClick={() => onOpenPlan(plan.id)} aria-label={plan.title}>
           <div className={styles.planCard}>
-            <CoverArt seed={plan.id} className={styles.planCover} />
+            <CoverArt seed={plan.id} title={plan.title} className={styles.planCover} />
             <div className={styles.planMain}>
-              {plan.testament && <Pill>{TESTAMENT_LABEL[plan.testament]}</Pill>}
               <h2 className={styles.planTitle}>{plan.title}</h2>
               {plan.description && <p className={styles.planDescription}>{plan.description}</p>}
+              {plan.testament && <p className={styles.planMeta}>{TESTAMENT_LABEL[plan.testament]}</p>}
             </div>
           </div>
         </ContentCard>

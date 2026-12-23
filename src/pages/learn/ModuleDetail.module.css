@@ -1,5 +1,6 @@
 .bannerSection {
-  margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) 0;
+  /* Cancels AppPage's own top and side padding. */
+  margin: calc(max(var(--space-md), env(safe-area-inset-top, 0px)) * -1) calc(var(--space-lg) * -1) 0;
 }
 
 .bannerWrap {
@@ -7,8 +8,9 @@
 }
 
 .banner {
-  height: 160px;
+  height: 200px;
   width: 100%;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 }
 
 .backButton {
@@ -17,10 +19,8 @@
   left: var(--space-lg);
 }
 
-.overlapContent {
-  position: relative;
-  margin-top: -40px;
-  padding: 0 var(--space-lg);
+.intro {
+  padding: var(--space-xl) var(--space-lg) 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -28,7 +28,7 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-2xl);
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
@@ -43,11 +43,10 @@
   line-height: var(--lh-relaxed);
 }
 
-.pillRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-xs);
+.meta {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--accent-spiritual-text);
 }
 
 .lessonList {
@@ -61,10 +60,11 @@
   align-items: center;
   gap: var(--space-md);
   width: 100%;
-  padding: var(--space-md);
+  padding: var(--space-lg);
+  min-height: 64px;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
+  border: none;
+  border-radius: var(--radius-tile);
   text-align: left;
   cursor: pointer;
   transition: transform var(--duration-fast) var(--ease-out);
@@ -76,20 +76,18 @@
 
 .lessonBadge {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .lessonMain {
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -106,8 +104,11 @@
 .lessonDescription {
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-secondary);
+}
+
+.chevron {
+  flex-shrink: 0;
   color: var(--text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }

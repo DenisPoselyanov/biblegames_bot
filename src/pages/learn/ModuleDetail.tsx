@@ -5,12 +5,13 @@
  * lock heuristic would violate that rule rather than honor it.
  *
  * Phase 3.5 §6 WS3 re-skin (behind `designSystemV2`): a smaller `CoverArt`
- * banner pulled-up over by title/pills, numbered lesson rows — same
+ * banner with the title below it, numbered lesson rows — same
  * "no invented lock/progress state" rule, different shell. Flag off renders
  * byte-for-byte the pre-3.5 layout.
  */
 import { useNavigate, useParams } from 'react-router-dom';
 import { isFeatureEnabled } from '../../lib/flags';
+import { plural } from '../../lib/plural';
 import { useModuleDetail } from '../../queries/useLearning';
 import {
   AppPage,
@@ -20,9 +21,9 @@ import {
   IconButton,
   ListRow,
   PageHeader,
-  Pill,
   SectionHeader,
 } from '../../components/ui';
+import { Icon } from '../../components/Icon';
 import { EmptyState } from '../../components/EmptyState';
 import { ListPageSkeleton } from '../../components/skeletons';
 import styles from './ModuleDetail.module.css';
@@ -90,15 +91,15 @@ export function ModuleDetail() {
     <AppPage>
       <div className={styles.bannerSection}>
         <div className={styles.bannerWrap}>
-          <CoverArt seed={module_.id} glyph="path" className={styles.banner} />
+          <CoverArt seed={module_.id} title={module_.title} glyph="path" className={styles.banner} />
           <IconButton icon="back" label="Назад" variant="surface" className={styles.backButton} onClick={backTo} />
         </div>
-        <div className={styles.overlapContent}>
+        <div className={styles.intro}>
           <h1 className={styles.title}>{module_.title}</h1>
           {module_.description && <p className={styles.description}>{module_.description}</p>}
-          <div className={styles.pillRow}>
-            <Pill tone="accent">{module_.lessons.length} уроків</Pill>
-          </div>
+          <p className={styles.meta}>
+            {module_.lessons.length} {plural(module_.lessons.length, 'урок', 'уроки', 'уроків')}
+          </p>
         </div>
       </div>
 
@@ -120,7 +121,8 @@ export function ModuleDetail() {
                 <span className={styles.lessonTitle}>{lesson.title}</span>
                 {lesson.description && <span className={styles.lessonDescription}>{lesson.description}</span>}
               </span>
-              </button>
+              <Icon name="chevron-right" size={18} className={styles.chevron} />
+            </button>
             ))}
           </div>
         </section>
