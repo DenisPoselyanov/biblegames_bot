@@ -65,11 +65,6 @@
   justify-content: center;
 }
 
-.avatarCoverArt {
-  position: absolute;
-  inset: 0;
-}
-
 .avatarEmojiV2 {
   position: relative;
   z-index: var(--z-base);
@@ -233,4 +228,18 @@
   flex-shrink: 0;
   margin-top: 2px;
   color: var(--accent-spiritual-text);
+}
+
+:root[data-design-v2='on'] .promise {
+  padding: 0;
+}
+
+:root[data-design-v2='on'] .avatarCoverV2 {
+  height: 104px;
+  background: var(--quiet-bg);
+}
+
+:root[data-design-v2='on'] .avatarEmojiV2 {
+  font-size: 3rem;
+  filter: none;
 }

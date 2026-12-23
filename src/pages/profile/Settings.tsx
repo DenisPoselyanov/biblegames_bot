@@ -2,9 +2,8 @@
  * Settings screen (Phase 3 WS8, spec §14.2/§14.3). Groups with real plumbing
  * (translation, theme, motion intensity, privacy) are functional; groups with
  * no backend at all (locale, notifications, text size/a11y, data export/
- * delete, logout — Telegram auth has no classic session to end) render as
- * visible, clearly-labeled "Скоро" rows rather than being fabricated or
- * hidden, per the spec's "where supported"/"where implemented" allowance.
+ * delete, logout — Telegram auth has no classic session to end) are hidden in
+ * design-v2 (owner decision); the legacy render keeps its "Скоро" rows.
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -112,6 +111,9 @@ export function Settings() {
   const activeThemeData = getCosmeticThemeById(activeTheme);
   const activeThemeTitle = activeThemeData?.title ?? activeTheme;
 
+  // design-v2 puts segments under the label; the legacy row keeps them inline.
+  const wideControl = (node: ReactNode) => (designSystemV2 ? { control: node } : { trailing: node });
+
   return (
     <AppPage className={styles.page}>
       <PageHeader title="Налаштування" onBack={() => navigate('/profile')} />
@@ -129,13 +131,13 @@ export function Settings() {
       </section>
 
       <section>
-        <SectionHeader title="Переклад і мова" />
+        <SectionHeader title={designSystemV2 ? 'Переклад і час' : 'Переклад і мова'} />
         <div className={styles.card}>
           <ListRow
             leading={<Icon name="book" size={20} />}
             title="Переклад Писання"
-            subtitle="bolls.life — тексти уривків"
-            trailing={
+            subtitle={designSystemV2 ? 'Для уривків в уроках та іграх' : 'bolls.life — тексти уривків'}
+            {...wideControl(
               <SegmentedControl
                 label="Переклад Писання"
                 value={bibleTranslation}
@@ -144,10 +146,10 @@ export function Settings() {
                   setBibleTranslation(v);
                 }}
                 options={TRANSLATION_OPTIONS}
-              />
-            }
+              />,
+            )}
           />
-          <UnavailableRow title="Мова інтерфейсу" subtitle="Українська" />
+          {!designSystemV2 && <UnavailableRow title="Мова інтерфейсу" subtitle="Українська" />}
           <ListRow leading={<Icon name="clock" size={20} />} title="Часовий пояс" subtitle={timezoneLabel} />
         </div>
       </section>
@@ -171,8 +173,8 @@ export function Settings() {
           <ListRow
             leading={<Icon name="refresh" size={20} />}
             title="Інтенсивність анімацій"
-            subtitle="Хаптика й ефекти слідують цій настройці"
-            trailing={
+            subtitle={designSystemV2 ? 'Впливає і на вібрацію' : 'Хаптика й ефекти слідують цій настройці'}
+            {...wideControl(
               <SegmentedControl
                 label="Інтенсивність анімацій"
                 value={intensity}
@@ -183,16 +185,18 @@ export function Settings() {
                 options={[
                   { value: 'full', label: 'Повна' },
                   { value: 'reduced', label: 'Менше' },
-                  { value: 'minimal', label: 'Мін.' },
+                  { value: 'minimal', label: designSystemV2 ? 'Мінімум' : 'Мін.' },
                 ]}
-              />
-            }
+              />,
+            )}
           />
-          <UnavailableRow title="Розмір тексту" subtitle="Спеціальні налаштування доступності" />
+          {!designSystemV2 && (
+            <UnavailableRow title="Розмір тексту" subtitle="Спеціальні налаштування доступності" />
+          )}
         </div>
       </section>
 
-      <UnavailableRow title="Сповіщення" subtitle="Ще не підтримується" />
+      {!designSystemV2 && <UnavailableRow title="Сповіщення" subtitle="Ще не підтримується" />}
 
       <section>
         <SectionHeader title="Приватність" />
@@ -233,13 +237,15 @@ export function Settings() {
         )}
       </section>
 
-      <section>
-        <SectionHeader title="Дані та сеанс" />
-        <div className={styles.card}>
-          <UnavailableRow title="Експорт / видалення даних" subtitle="Ще не підтримується" />
-          <UnavailableRow title="Вихід із сеансу" subtitle="Telegram керує входом у застосунок" />
-        </div>
-      </section>
+      {!designSystemV2 && (
+        <section>
+          <SectionHeader title="Дані та сеанс" />
+          <div className={styles.card}>
+            <UnavailableRow title="Експорт / видалення даних" subtitle="Ще не підтримується" />
+            <UnavailableRow title="Вихід із сеансу" subtitle="Telegram керує входом у застосунок" />
+          </div>
+        </section>
+      )}
     </AppPage>
   );
 }
@@ -257,13 +263,15 @@ function PrivacyToggle({
     <ListRow
       title={label}
       trailing={
-        <input
-          type="checkbox"
-          className={styles.checkbox}
-          checked={checked}
-          aria-label={label}
-          onChange={(e) => onChange(e.target.checked)}
-        />
+        <label className={styles.toggleHit}>
+          <input
+            type="checkbox"
+            className={styles.checkbox}
+            checked={checked}
+            aria-label={label}
+            onChange={(e) => onChange(e.target.checked)}
+          />
+        </label>
       }
     />
   );
