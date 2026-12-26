@@ -1,0 +1,1 @@
+var e=[`HOM`,`UBIO`,`UTT`],t={HOM:`Іван Хоменко (1963)`,UBIO:`Іван Огієнко (1962)`,UTT:`Рафаїл Турконяк LXX (2011)`};function n(t){return e.includes(t)}function r(e){return e&&n(e)?e:`UTT`}export{t as n,r,e as t};
