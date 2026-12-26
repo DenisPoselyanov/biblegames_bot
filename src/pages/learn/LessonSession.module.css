@@ -52,6 +52,7 @@
 }
 
 .stepper {
+  container-type: inline-size;
   flex: 1;
   min-width: 0;
 }
@@ -67,7 +68,7 @@
 .stepper li {
   /* Width follows the label, so «Перевір себе» fits next to «Історія» at 390px. */
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: min(44px, calc(25% - var(--space-xs)));
 }
 
 .step {
@@ -106,23 +107,13 @@
   text-overflow: ellipsis;
 }
 
-/* 320px phones: four labels fit only at the smallest meta size. */
-@media (max-width: 359px) {
-  .stepLabel {
-    font-size: var(--fs-xs);
-  }
-}
-
 /* Shown only when the labels can't fit (see below). */
 .stepCaption {
   display: none;
 }
 
-/* WS7 gate, text scale 200% (a 390px phone reads as ~195px): four labels no
-   longer fit and would end in «…» (§8.6 forbids ellipsis on critical
-   content). The bars stay tappable, their labels stay for screen readers, and
-   the current section is named in full under the bars. */
-@media (max-width: 299px) {
+/* Measure the space next to the close button, including enlarged type. */
+@container (max-width: 17rem) {
   .stepLabel {
     position: absolute;
     width: 1px;

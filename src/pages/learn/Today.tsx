@@ -8,6 +8,10 @@
  * invented client-side, same rule as `optionalChallenge`.
  */
 import { useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { queryKeys } from '../../queries/keys';
+import { fetchDailyScripture } from '../../repos/scriptureRepo';
+import { normalizeBollsTranslation } from '../../lib/bollsConstants';
 import { useNavigate } from 'react-router-dom';
 import { useResolvedProfile } from '../../hooks/domain/useProfileWriter';
 import { formatRankLabel } from '../../lib/practiceProgression';
@@ -76,9 +80,15 @@ export function Today() {
   const online = useOnlineStatus();
   const navigate = useNavigate();
   const { data, isLoading, isError, refetch } = useTodayView(userId);
+  const translation = data?.pendingVerseTranslation;
+  const daily = useQuery({
+    queryKey: queryKeys.learning.dailyVerse(data?.date, translation),
+    enabled: Boolean(translation && !data?.verseOfDay),
+    queryFn: () => fetchDailyScripture(normalizeBollsTranslation(translation)),
+  });
   const profile = useResolvedProfile();
   const designSystemV2 = isFeatureEnabled('designSystemV2');
-  const greeting = `${greetingForHour(new Date().getHours())}, ${displayName}`;
+  const greeting = greetingForHour(new Date().getHours());
 
   const allDoneToday = Boolean(data && data.dailyGoal.completed >= data.dailyGoal.target);
   const celebrate = useEventOnce(allDoneToday && data ? `daily-goal:${data.date}` : null);
@@ -122,7 +132,8 @@ export function Today() {
     );
   }
 
-  const { activeLesson, dueReview, dailyGoal, streak, verseOfDay, recentOutcome } = data;
+  const { activeLesson, dueReview, dailyGoal, streak, recentOutcome } = data;
+  const verseOfDay = data.verseOfDay ?? daily.data;
   const week = weekState(streak.days, new Date());
 
   return (
@@ -130,7 +141,9 @@ export function Today() {
       {designSystemV2 ? (
         <header className={styles.heading}>
           <p className={styles.date}>{DATE_FORMAT.format(new Date())}</p>
-          <h1 className={styles.greeting}>{greeting}</h1>
+          <h1 className={styles.greeting}>
+            {displayName && displayName !== 'Гість' ? `${greeting}, ${displayName}` : greeting}
+          </h1>
         </header>
       ) : (
         <PageHeader kicker="Сьогодні" title="Твій день" />
@@ -146,7 +159,9 @@ export function Today() {
               <span className={styles.streakFlame}>
                 <Icon name="fire" size={17} />
               </span>
-              <p className={styles.streakTitle}>{streak.days} днів поспіль</p>
+              <p className={styles.streakTitle}>
+                {streak.days ? `Серія · ${streak.days} дн.` : 'Денна ціль'}
+              </p>
             </div>
             <div className={styles.week}>
               {WEEKDAYS.map((day, index) => (
@@ -236,14 +251,15 @@ export function Today() {
         <HeroCard
           tone={designSystemV2 ? 'cover' : 'surface'}
           coverSeed="start-learning"
+          coverHue={244}
           badges={
             <Pill tone="onColor" icon={<Icon name="book" size={12} />}>
               Початок
             </Pill>
           }
-          kicker="Початок"
+          kicker={designSystemV2 ? undefined : 'Початок'}
           title="Розпочни навчання"
-          description="Обери план у розділі «Навчання», щоб побачити тут свій прогрес."
+          description="Обери план, щоб почати перший урок і відстежувати свій прогрес."
           footer={
             <Button
               variant={designSystemV2 ? 'onColor' : 'primary'}
@@ -253,7 +269,7 @@ export function Today() {
                 navigate('/learn');
               }}
             >
-              До розділу навчання
+              Обрати план
             </Button>
           }
         />

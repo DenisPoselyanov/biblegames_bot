@@ -38,6 +38,7 @@
    active option raised rather than tinted. ── */
 
 :root[data-design-v2='on'] .control {
+  flex-wrap: wrap;
   gap: var(--space-xs);
   padding: 4px;
   border: 1px solid var(--card-border);
@@ -48,13 +49,19 @@
 }
 
 :root[data-design-v2='on'] .option {
+  white-space: normal;
+  overflow-wrap: normal;
+  min-width: min-content;
+  overflow: visible;
+  line-height: 1.25;
+  padding: var(--space-xs);
   border-radius: var(--radius-full);
   font-size: var(--fs-base);
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 :root[data-design-v2='on'] .option--active {
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--brand-primary) 13%, var(--bg-elevated));
+  box-shadow: inset 0 0 0 1px var(--card-border);
   color: var(--text-primary);
-  box-shadow: var(--card-shadow);
 }

@@ -18,6 +18,16 @@
   padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
 }
 
+:root[data-design-v2='on'] .page {
+  background: transparent;
+  overflow-wrap: anywhere;
+  padding-top: max(var(--space-lg), env(safe-area-inset-top, 0px));
+}
+
+:root[data-design-v2='on'] .page:not(.page--noPadX) {
+  padding-inline: var(--page-gutter);
+}
+
 .page--noPadX {
   padding-left: 0;
   padding-right: 0;

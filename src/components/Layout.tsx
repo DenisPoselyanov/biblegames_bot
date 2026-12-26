@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Tabbar } from 'react-vant';
+import { Tabbar } from 'react-vant/es/tabbar/index.js';
 import { Icon } from './Icon';
 import { isFeatureEnabled } from '../lib/flags';
 import styles from './Layout.module.css';

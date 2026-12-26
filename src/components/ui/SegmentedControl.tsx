@@ -24,12 +24,14 @@ export function SegmentedControl<T extends string>({
   className,
 }: SegmentedControlProps<T>) {
   function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const forward = e.key === 'ArrowRight' || e.key === 'ArrowDown';
+    if (!forward && e.key !== 'ArrowLeft' && e.key !== 'ArrowUp') return;
     const currentIndex = options.findIndex((o) => o.value === value);
     if (currentIndex === -1) return;
-    const delta = e.key === 'ArrowRight' ? 1 : -1;
+    const delta = forward ? 1 : -1;
     const nextIndex = (currentIndex + delta + options.length) % options.length;
     e.preventDefault();
+    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[nextIndex]?.focus();
     onChange(options[nextIndex].value);
   }
 

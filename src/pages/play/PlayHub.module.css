@@ -318,7 +318,7 @@
 
 .modeFoot {
   margin: var(--space-sm) 0 0;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -327,13 +327,9 @@
 
 .modeDesc {
   margin: 0;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   line-height: var(--lh-normal);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* ── Hero meta chips + community row (proto/design-v2 `Play`) ── */

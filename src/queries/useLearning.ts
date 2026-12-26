@@ -10,14 +10,7 @@ import { learningRepo } from '../repos/learningRepo';
 import type { Difficulty, PracticeSessionMode, Testament } from '../../contracts/index';
 import { queryKeys } from './keys';
 
-export function useTodayView(userId: string) {
-  return useQuery({
-    queryKey: queryKeys.learning.today(userId),
-    queryFn: () => learningRepo.getToday(),
-    enabled: Boolean(userId),
-    staleTime: 30_000,
-  });
-}
+export { useTodayView } from './today';
 
 export function usePublishedPlans(testament?: Testament) {
   return useQuery({

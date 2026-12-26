@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Dialog } from 'react-vant';
+import { Dialog } from 'react-vant/es/dialog/index.js';
 import { haptic } from '../lib/telegram';
 
 interface ConfirmModalProps {

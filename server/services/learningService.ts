@@ -47,15 +47,15 @@ import type {
   LessonSessionRecord,
   PracticeSessionRecord,
 } from '../domains/learning/types';
-import { computeReviewDue } from '../domains/learning/reviewScheduler';
+import { computeReviewDue, type ReviewDueEntry } from '../domains/learning/reviewScheduler';
 import type { ContentRepositories } from '../domains/content/repository';
 import type { QuestionRevisionRecord } from '../domains/content/types';
 import type { ServerStore } from '../db/store';
-import type { WalletLedger } from '../wallet';
-import { readProfile, type PreferencesCutover, type ProgressionCutover } from './profileService';
+import type { PreferencesCutover, ProgressionCutover } from './profileService';
 import type { ProgressionService } from './progressionService';
 import { applyAnswerBlob } from '../progression/applyAnswerBlob';
-import { getDailyScripture } from '../scriptureService';
+import { cachedDailyScripture, getDailyScripture } from '../scriptureService';
+import { normalizeBollsTranslation } from '../../src/lib/bollsConstants';
 import { AppError } from '../lib/errors';
 import type { QuestionSignalRepository } from '../domains/quality/repository';
 
@@ -68,7 +68,6 @@ export interface LearningServiceDeps {
   learningRepos: LearningRepositories;
   contentRepositories?: ContentRepositories;
   dbStore: ServerStore;
-  walletLedger: WalletLedger;
   preferences?: PreferencesCutover;
   progression?: ProgressionCutover;
   progressionService?: ProgressionService;
@@ -81,7 +80,7 @@ export interface LearningServiceDeps {
 }
 
 export interface LearningService {
-  getToday(userId: string): Promise<TodayView>;
+  getToday(userId: string, options?: { deferVerse?: boolean }): Promise<TodayView>;
   /** `testament` narrows the published list (§10.3) — omit for the unfiltered browse list. */
   listPlans(testament?: Testament): Promise<PlanSummary[]>;
   getPlan(planId: string): Promise<PlanDetail | null>;
@@ -220,7 +219,7 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 export function createLearningService(deps: LearningServiceDeps): LearningService {
-  const { learningRepos, contentRepositories, dbStore, walletLedger, preferences, progression, progressionService } = deps;
+  const { learningRepos, contentRepositories, dbStore, preferences, progression, progressionService } = deps;
   const now = deps.now ?? (() => new Date());
 
   function requireContentRepositories(): ContentRepositories {
@@ -231,79 +230,82 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
   }
 
   async function readMastery(userId: string): Promise<{ mastery: Record<string, MasteryState>; translation: string; streakDays: number; lastActiveAt: string | null }> {
-    const profile = await readProfile(dbStore, userId, walletLedger, preferences, progression);
+    // Match readProfile's typed-over-legacy precedence without loading the
+    // wallet, grants or entitlements for a learning-only read.
+    const [state, prefs] = await Promise.all([
+      progression?.repos.state.get(userId),
+      preferences?.repo.get(userId),
+    ]);
+    const legacy = state && prefs?.bibleTranslation ? null : await dbStore.getProfile(userId);
+    const profile = state ?? legacy ?? {};
+    const translation = prefs?.bibleTranslation ?? legacy?.bibleTranslation;
     const mastery =
       profile.studyMastery && typeof profile.studyMastery === 'object'
         ? (profile.studyMastery as Record<string, MasteryState>)
         : {};
     return {
       mastery,
-      translation: typeof profile.bibleTranslation === 'string' ? profile.bibleTranslation : 'UTT',
+      translation: normalizeBollsTranslation(typeof translation === 'string' ? translation : undefined),
       streakDays: typeof profile.streakDays === 'number' ? profile.streakDays : 0,
       lastActiveAt: typeof profile.lastActiveAt === 'string' ? profile.lastActiveAt : null,
     };
   }
 
-  async function reviewDueCards(userId: string, limit: number): Promise<{ dueCount: number; items: ReviewCard[] }> {
-    const { mastery } = await readMastery(userId);
-    const entries = computeReviewDue(mastery, now());
+  async function publishedReviews(entries: ReviewDueEntry[], limit: number): Promise<ReviewCard[]> {
     const items: ReviewCard[] = [];
-    for (const entry of entries) {
-      if (items.length >= limit) break;
-      const lesson = await learningRepos.lessons.getByObjectiveId(entry.objectiveId);
-      if (!lesson || lesson.status !== PUBLISHED) continue;
-      items.push(toReviewCard(entry.objectiveId, lesson, entry.dueAt, entry.reason));
+    // Preserve scheduler order while skipping objectives without a published lesson.
+    const batchSize = 100;
+    for (let offset = 0; offset < entries.length && items.length < limit; offset += batchSize) {
+      const batch = entries.slice(offset, offset + batchSize);
+      const lessons = await learningRepos.lessons.listPublishedByObjectives(batch.map((entry) => entry.objectiveId));
+      const byObjective = new Map(lessons.map((lesson) => [lesson.objectiveId, lesson]));
+      for (const entry of batch) {
+        const lesson = byObjective.get(entry.objectiveId);
+        if (lesson) items.push(toReviewCard(entry.objectiveId, lesson, entry.dueAt, entry.reason));
+        if (items.length >= limit) break;
+      }
     }
-    return { dueCount: entries.length, items };
+    return items;
   }
 
   return {
-    async getToday(userId) {
+    async getToday(userId, options) {
       const nowDate = now();
-      const [{ mastery, translation, streakDays, lastActiveAt }, activeSession, mostRecentCompleted] =
+      const todayStart = new Date(Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate()));
+      const [{ mastery, translation, streakDays, lastActiveAt }, activeSession, mostRecentCompleted, completedToday] =
         await Promise.all([
           readMastery(userId),
           learningRepos.lessonSessions.getMostRecentActive(userId),
           learningRepos.lessonSessions.getMostRecentCompleted(userId),
+          learningRepos.lessonSessions.countCompletedSince(userId, todayStart.toISOString()),
         ]);
 
+      const [active, completed, [dueReview], daily] = await Promise.all([
+        activeSession && learningRepos.lessons.getById(activeSession.lessonId),
+        mostRecentCompleted && learningRepos.lessons.getById(mostRecentCompleted.lessonId),
+        publishedReviews(computeReviewDue(mastery, nowDate), 1),
+        options?.deferVerse ? cachedDailyScripture(translation) : getDailyScripture(translation),
+      ]);
       let activeLesson: LessonResumeCard | undefined;
-      if (activeSession) {
-        const lesson = await learningRepos.lessons.getById(activeSession.lessonId);
-        if (lesson) {
-          activeLesson = {
-            sessionId: activeSession.id,
-            lesson: toLessonSummary(lesson),
-            checkpointBlockId: activeSession.checkpointBlockId,
-            startedAt: activeSession.startedAt,
-            lastActivityAt: activeSession.lastActivityAt,
-          };
-        }
+      if (activeSession && active) {
+        activeLesson = {
+          sessionId: activeSession.id,
+          lesson: toLessonSummary(active),
+          checkpointBlockId: activeSession.checkpointBlockId,
+          startedAt: activeSession.startedAt,
+          lastActivityAt: activeSession.lastActivityAt,
+        };
       }
-
-      const dueEntries = computeReviewDue(mastery, nowDate);
-      let dueReview: ReviewCard | undefined;
-      for (const entry of dueEntries) {
-        const lesson = await learningRepos.lessons.getByObjectiveId(entry.objectiveId);
-        if (lesson && lesson.status === PUBLISHED) {
-          dueReview = toReviewCard(entry.objectiveId, lesson, entry.dueAt, entry.reason);
-          break;
-        }
-      }
-
-      const todayStart = new Date(Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate()));
-      const completedToday = await learningRepos.lessonSessions.countCompletedSince(userId, todayStart.toISOString());
       const dailyGoal: DailyGoalView = { target: DAILY_LESSON_GOAL, completed: completedToday, unit: 'lesson' };
 
       let recentOutcome: TodayView['recentOutcome'];
-      if (mostRecentCompleted) {
-        const lesson = await learningRepos.lessons.getById(mostRecentCompleted.lessonId);
-        if (lesson) {
-          recentOutcome = { kind: 'lesson', title: lesson.title, occurredAt: mostRecentCompleted.completedAt ?? mostRecentCompleted.lastActivityAt };
-        }
+      if (mostRecentCompleted && completed) {
+        recentOutcome = {
+          kind: 'lesson',
+          title: completed.title,
+          occurredAt: mostRecentCompleted.completedAt ?? mostRecentCompleted.lastActivityAt,
+        };
       }
-
-      const daily = await getDailyScripture(translation);
 
       return {
         date: nowDate.toISOString().slice(0, 10),
@@ -313,7 +315,8 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
         dueReview,
         dailyGoal,
         streak: { days: streakDays, lastActiveAt },
-        verseOfDay: { reference: daily.reference, text: daily.text, translation: daily.translation },
+        verseOfDay: daily ? { reference: daily.reference, text: daily.text, translation: daily.translation } : undefined,
+        pendingVerseTranslation: daily ? undefined : translation,
         recentOutcome,
         generatedAt: nowDate.toISOString(),
       };
@@ -348,7 +351,9 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
     },
 
     async getReviewDue(userId, limit = 10) {
-      return reviewDueCards(userId, limit);
+      const { mastery } = await readMastery(userId);
+      const entries = computeReviewDue(mastery, now());
+      return { dueCount: entries.length, items: await publishedReviews(entries, limit) };
     },
 
     async startLessonSession(userId, lessonId) {

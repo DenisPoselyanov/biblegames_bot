@@ -14,6 +14,7 @@ const appVersion = process.env.VITE_BUILD_ID || `${pkgVersion}-dev`
 
 export default defineConfig({
   base: pagesBase,
+  build: { manifest: true },
   define: { __APP_VERSION__: JSON.stringify(appVersion) },
   // Tailwind only generates utilities for files its CSS entry `@import`s with
   // `source(...)` (see src/pages/studio/styles/tokens.css) — scoped to the

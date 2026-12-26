@@ -119,12 +119,14 @@
 
 .streakCard {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--space-lg);
 }
 
 .streakMain {
-  flex: 1;
+  flex: 1 1 9.5rem;
   min-width: 0;
 }
 
@@ -152,18 +154,18 @@
 }
 
 .week {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: min(4px, 1.5%);
   margin-top: var(--space-md);
 }
 
 .weekDay {
-  flex: 1;
   display: grid;
   place-items: center;
-  height: 28px;
+  min-height: max(28px, 1.1rem);
   border-radius: 9px;
-  font-size: 10px;
+  font-size: clamp(11px, var(--fs-xs), 5vw);
   font-weight: 700;
   border: 1px solid transparent;
 }
@@ -200,7 +202,7 @@
 .goalCaption {
   margin-top: 2px;
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-muted);
 }

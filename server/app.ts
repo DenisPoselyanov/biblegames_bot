@@ -214,7 +214,6 @@ export function createApp(deps: AppDeps): Express {
         learningRepos,
         contentRepositories,
         dbStore,
-        walletLedger,
         preferences: preferencesCutover,
         progression: progressionCutover,
         progressionService,

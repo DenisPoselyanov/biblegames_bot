@@ -73,5 +73,31 @@
 }
 
 .chevron {
+  flex-shrink: 0;
   color: var(--text-muted);
+}
+
+:root[data-design-v2='on'] .title,
+:root[data-design-v2='on'] .subtitle {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:root[data-design-v2='on'] .row:has(.trailing > [role='radiogroup']) {
+  flex-wrap: wrap;
+}
+
+:root[data-design-v2='on'] .trailing:has(> [role='radiogroup']) {
+  flex: 1 0 100%;
+}
+
+:root[data-design-v2='on'] .trailing > [role='radiogroup'] {
+  width: 100%;
+}
+
+:root[data-design-v2='on'] .leading {
+  background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  color: var(--text-link);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }

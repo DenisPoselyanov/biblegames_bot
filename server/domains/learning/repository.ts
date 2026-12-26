@@ -70,6 +70,7 @@ export interface LessonRepository {
   listByModule(moduleId: string, tx?: Transaction): Promise<LessonRecord[]>;
   /** The 1:1 lesson for an objective (schema comment on `lessons` documents this assumption for WS1/WS2). */
   getByObjectiveId(objectiveId: string, tx?: Transaction): Promise<LessonRecord | null>;
+  listPublishedByObjectives(ids: string[], tx?: Transaction): Promise<LessonRecord[]>;
 }
 
 export interface LessonBlockRepository {

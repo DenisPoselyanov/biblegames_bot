@@ -419,6 +419,14 @@ export function createSqlLearningRepositories(db: Database): LearningRepositorie
         .limit(1);
       return row ? toLesson(row) : null;
     },
+    async listPublishedByObjectives(ids, tx) {
+      if (!ids.length) return [];
+      const rows = await asExecutor(db, tx)
+        .select()
+        .from(lessons)
+        .where(and(eq(lessons.status, 'published'), inArray(lessons.objectiveId, ids)));
+      return rows.map(toLesson);
+    },
   };
 
   const blocks: LessonBlockRepository = {

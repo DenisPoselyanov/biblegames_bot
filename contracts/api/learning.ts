@@ -156,6 +156,8 @@ export const todayView = z.object({
   optionalChallenge: z.undefined().optional(),
   streak: streakView,
   verseOfDay: publishedVerseCard.optional(),
+  /** When the daily verse isn't cached the client can fetch it independently. */
+  pendingVerseTranslation: z.string().optional(),
   recentOutcome: progressionSummary.optional(),
   generatedAt: isoTimestamp,
 });

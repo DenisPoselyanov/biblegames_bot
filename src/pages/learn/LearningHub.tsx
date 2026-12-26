@@ -81,7 +81,7 @@ export function LearningHub() {
     <AppPage>
       <PageHeader
         title="Навчання"
-        description="Плани, модулі та цілі — від першого читання до майстерності"
+        description="Обери план або знайди потрібний урок"
       />
 
       <SearchField value={qInput} onChange={setQInput} placeholder="Пошук плану або книги" />
@@ -186,7 +186,7 @@ function SearchResults({
   if (isLoading) return <ListPageSkeleton cards={3} />;
   if (isError) return <ErrorState title="Пошук не вдався" onRetry={onRetry} />;
   if (items.length === 0) {
-    return <EmptyState icon="search" title="Нічого не знайдено" description="Спробуйте інший запит." />;
+    return <EmptyState icon="search" title="Нічого не знайдено" description="Спробуй іншу назву або коротший запит." />;
   }
   return (
     <ContentCard flush>

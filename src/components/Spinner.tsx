@@ -1,4 +1,4 @@
-import { Loading } from 'react-vant';
+import { Loading } from 'react-vant/es/loading/index.js';
 
 interface SpinnerProps {
   size?: number;

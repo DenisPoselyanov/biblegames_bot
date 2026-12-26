@@ -72,7 +72,7 @@ export function createLearningRouter({ service, idempotency }: LearningRouterDep
     '/today',
     asyncHandler(async (req, res) => {
       const { userId } = principal(req);
-      res.json(await service.getToday(userId));
+      res.json(await service.getToday(userId, { deferVerse: req.query.verse === 'defer' }));
     }),
   );
 

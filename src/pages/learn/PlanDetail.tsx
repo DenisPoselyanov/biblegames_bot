@@ -5,11 +5,6 @@
  * this view shows structure only rather than fabricating a progress bar (same
  * rule already applied to `optionalChallenge` and estimated effort). A
  * per-user plan-progress endpoint is a natural WS7-adjacent follow-up.
- *
- * Phase 3.5 §6 WS3 re-skin (behind `designSystemV2`): a full-bleed `CoverArt`
- * banner with the title/pills pulled up over it, and a numbered module list —
- * same "no invented progress/lock state" rule as the legacy render, just a
- * different shell. Flag off renders byte-for-byte the pre-3.5 layout.
  */
 import { useNavigate, useParams } from 'react-router-dom';
 import type { Testament } from '../../../contracts/index';
@@ -18,9 +13,7 @@ import { usePlanDetail } from '../../queries/useLearning';
 import {
   AppPage,
   ContentCard,
-  CoverArt,
   ErrorState,
-  IconButton,
   ListRow,
   PageHeader,
   Pill,
@@ -28,7 +21,7 @@ import {
 } from '../../components/ui';
 import { EmptyState } from '../../components/EmptyState';
 import { ListPageSkeleton } from '../../components/skeletons';
-import styles from './PlanDetail.module.css';
+import { LearningHeader, LearningList } from '../../components/learn/LearningDetail';
 
 const TESTAMENT_LABEL: Record<Testament, string> = {
   old_testament: 'Старий Завіт',
@@ -94,48 +87,20 @@ export function PlanDetail() {
 
   return (
     <AppPage>
-      <div className={styles.bannerSection}>
-        <div className={styles.bannerWrap}>
-          <CoverArt seed={plan.id} glyph="rays" className={styles.banner} />
-          <IconButton
-            icon="back"
-            label="Назад"
-            variant="surface"
-            className={styles.backButton}
-            onClick={() => navigate('/learn')}
-          />
-        </div>
-        <div className={styles.overlapContent}>
-          <h1 className={styles.title}>{plan.title}</h1>
-          {plan.description && <p className={styles.description}>{plan.description}</p>}
-          <div className={styles.pillRow}>
-            {plan.testament && <Pill>{TESTAMENT_LABEL[plan.testament]}</Pill>}
-            <Pill tone="accent">{plan.modules.length} модулів</Pill>
-          </div>
-        </div>
-      </div>
+      <LearningHeader item={plan} planId={plan.id} onBack={() => navigate('/learn')}>
+        {plan.testament && <Pill>{TESTAMENT_LABEL[plan.testament]}</Pill>}
+        <Pill tone="accent">Модулі · {plan.modules.length}</Pill>
+      </LearningHeader>
 
       {plan.modules.length === 0 ? (
         <EmptyState icon="book" title="У цьому плані ще немає модулів" />
       ) : (
         <section>
           <SectionHeader title="Модулі" />
-          <div className={styles.moduleList}>
-          {plan.modules.map((module_, index) => (
-            <button
-              key={module_.id}
-              type="button"
-              className={styles.moduleRow}
-              onClick={() => navigate(`/learn/plans/${plan.id}/modules/${module_.id}`)}
-            >
-              <span className={styles.moduleBadge}>{index + 1}</span>
-              <span className={styles.moduleMain}>
-                <span className={styles.moduleTitle}>{module_.title}</span>
-                {module_.description && <span className={styles.moduleDescription}>{module_.description}</span>}
-              </span>
-              </button>
-            ))}
-          </div>
+          <LearningList
+            items={plan.modules}
+            onSelect={(item) => navigate(`/learn/plans/${plan.id}/modules/${item.id}`)}
+          />
         </section>
       )}
     </AppPage>
