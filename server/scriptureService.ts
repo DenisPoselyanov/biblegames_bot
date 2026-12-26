@@ -106,13 +106,27 @@ export async function getScripturePassage(
   return passage;
 }
 
+const dailyRequests = new Map<string, Promise<DailyScripture>>();
+
+export function cachedDailyScripture(translationInput?: string): DailyScripture | null {
+  const date = new Date().toISOString().slice(0, 10);
+  return cacheGet<DailyScripture>(dailyCacheKey(normalizeBollsTranslation(translationInput), date));
+}
+
 export async function getDailyScripture(translationInput?: string): Promise<DailyScripture> {
   const translation = normalizeBollsTranslation(translationInput);
   const date = new Date().toISOString().slice(0, 10);
   const cacheKey = dailyCacheKey(translation, date);
   const cached = cacheGet<DailyScripture>(cacheKey);
   if (cached) return cached;
+  const pending = dailyRequests.get(cacheKey);
+  if (pending) return pending;
+  const request = loadDailyScripture(translation, date, cacheKey).finally(() => dailyRequests.delete(cacheKey));
+  dailyRequests.set(cacheKey, request);
+  return request;
+}
 
+async function loadDailyScripture(translation: BollsTranslation, date: string, cacheKey: string): Promise<DailyScripture> {
   try {
     const row = await fetchCanonicalRandomVerse(translation);
     const bookName = await resolveBookName(translation, row.book);

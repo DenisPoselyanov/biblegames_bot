@@ -65,7 +65,7 @@ function query(params: Record<string, string | number | undefined>): string {
 
 export const learningRepo = {
   getToday(): Promise<TodayView> {
-    return call<TodayView>('/learning/today', {
+    return call<TodayView>('/learning/today?verse=defer', {
       schema: learningContract.todayView as unknown as ZodType<TodayView>,
       onInvalidResponse: 'warn',
     });

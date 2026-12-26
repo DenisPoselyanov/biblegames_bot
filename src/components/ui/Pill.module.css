@@ -13,6 +13,9 @@
 
 /* design-v2: 12px semibold, roomier padding (proto `Pill`). */
 :root[data-design-v2='on'] .pill {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-size: var(--fs-sm);
   font-weight: 600;
   padding: var(--space-xs) var(--space-md);

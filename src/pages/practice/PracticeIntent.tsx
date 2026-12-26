@@ -22,7 +22,8 @@ import { isFeatureEnabled } from '../../lib/flags';
 import { AppPage, ContentCard, CoverArt, ErrorState, ListRow, PageHeader } from '../../components/ui';
 import { EmptyState } from '../../components/EmptyState';
 import { ListPageSkeleton } from '../../components/skeletons';
-import styles from './PracticeIntent.module.css';
+import { LearningList } from '../../components/learn/LearningDetail';
+import styles from '../learn/LearningHub.module.css';
 
 export function PracticeIntent() {
   const navigate = useNavigate();
@@ -54,7 +55,7 @@ export function PracticeIntent() {
   if (moduleId) {
     return (
       <AppPage>
-        <PageHeader onBack={() => setModuleId(null)} title="Оберіть урок" />
+        <PageHeader onBack={() => setModuleId(null)} title="Обери урок" />
         {module_.isLoading && <ListPageSkeleton cards={3} />}
         {module_.isError && (
           <ErrorState title="Не вдалося завантажити модуль" onRetry={() => void module_.refetch()} />
@@ -64,24 +65,7 @@ export function PracticeIntent() {
         )}
         {module_.data && module_.data.lessons.length > 0 && (
           designSystemV2 ? (
-            <div className={styles.numberedList}>
-              {module_.data.lessons.map((lesson, index) => (
-                <button
-                  key={lesson.id}
-                  type="button"
-                  className={styles.numberedRow}
-                  onClick={() => startPractice(lesson.objectiveId)}
-                >
-                  <span className={styles.numberedBadge}>{index + 1}</span>
-                  <span className={styles.numberedMain}>
-                    <span className={styles.numberedTitle}>{lesson.title}</span>
-                    {lesson.description && (
-                      <span className={styles.numberedDescription}>{lesson.description}</span>
-                    )}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <LearningList items={module_.data.lessons} onSelect={(lesson) => startPractice(lesson.objectiveId)} />
           ) : (
             <ContentCard flush>
               {module_.data.lessons.map((lesson) => (
@@ -109,7 +93,7 @@ export function PracticeIntent() {
   if (planId) {
     return (
       <AppPage>
-        <PageHeader onBack={() => setPlanId(null)} title="Оберіть модуль" />
+        <PageHeader onBack={() => setPlanId(null)} title="Обери модуль" />
         {plan.isLoading && <ListPageSkeleton cards={3} />}
         {plan.isError && <ErrorState title="Не вдалося завантажити план" onRetry={() => void plan.refetch()} />}
         {plan.data && plan.data.modules.length === 0 && (
@@ -117,17 +101,7 @@ export function PracticeIntent() {
         )}
         {plan.data && plan.data.modules.length > 0 && (
           designSystemV2 ? (
-            <div className={styles.numberedList}>
-              {plan.data.modules.map((m, index) => (
-                <button key={m.id} type="button" className={styles.numberedRow} onClick={() => setModuleId(m.id)}>
-                  <span className={styles.numberedBadge}>{index + 1}</span>
-                  <span className={styles.numberedMain}>
-                    <span className={styles.numberedTitle}>{m.title}</span>
-                    {m.description && <span className={styles.numberedDescription}>{m.description}</span>}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <LearningList items={plan.data.modules} onSelect={(item) => setModuleId(item.id)} />
           ) : (
             <ContentCard flush>
               {plan.data.modules.map((m) => (
@@ -148,11 +122,11 @@ export function PracticeIntent() {
 
   return (
     <AppPage>
-      <PageHeader title="Практика" description="Коротка серія запитань за тим, що ви вже читали" />
+      <PageHeader title="Практика" description="Коротка серія запитань за матеріалами уроків" />
       {plans.isLoading && <ListPageSkeleton cards={3} />}
       {plans.isError && <ErrorState title="Не вдалося завантажити плани" onRetry={() => void plans.refetch()} />}
       {plans.data && plans.data.length === 0 && (
-        <EmptyState icon="brain" title="Ще немає опублікованих планів" description="Спробуйте пізніше." />
+        <EmptyState icon="brain" title="Ще немає опублікованих планів" description="Спробуй пізніше." />
       )}
       {plans.data && plans.data.length > 0 && (
         designSystemV2 ? (

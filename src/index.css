@@ -275,19 +275,20 @@
   --radius-xl: 28px;
   --radius-tile: 20px;
 
-  /* proto: every screen is one `space-y-5` column. */
-  --space-section: 1.25rem;
+  --space-section: 1.5rem;
+  --page-gutter: clamp(1rem, 5vw, 1.25rem);
+  --overlay-panel: color-mix(in srgb, var(--bg-app) 90%, var(--bg-elevated));
 
   /* proto base is 15px with explicit per-element sizes; these map the app's
      scale onto the prototype's actual rendered values. */
   --fs-xs: 0.6875rem;  /* 11px — meta/labels */
   --fs-sm: 0.75rem;    /* 12px — pills, captions */
-  --fs-base: 0.8125rem;/* 13px — body copy */
+  --fs-base: 0.875rem; /* 14px — body copy */
   --fs-md: 0.9375rem;  /* 15px — row titles, buttons */
   --fs-lg: 1.0625rem;  /* 17px */
-  --fs-xl: 1.1875rem;  /* 19px — section titles */
+  --fs-xl: 1.3125rem;  /* 21px — section titles */
   --fs-2xl: 1.5rem;    /* 24px — hero titles */
-  --fs-3xl: 1.6875rem; /* 27px — page titles */
+  --fs-3xl: 1.75rem;   /* 28px — page titles */
 
   /* Reading scale (Phase 4.5 WS3, variant C · Розділи). Body 17px: the WS1
      audit (T1) found 13–15px lesson copy too small to read on a phone. */

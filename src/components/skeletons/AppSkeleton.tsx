@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
-import { Skeleton, type SkeletonProps } from 'react-vant';
+import { Skeleton, type SkeletonProps } from 'react-vant/es/skeleton/index.js';
 
 interface AppSkeletonProps extends SkeletonProps {
   label?: string;

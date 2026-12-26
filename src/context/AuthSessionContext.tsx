@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import {
   WebApp,
-  initTelegramWebApp,
   isInsideTelegram,
 } from '../lib/telegram';
 
@@ -20,14 +19,9 @@ const AuthSessionContext = createContext<AuthSessionValue | null>(null);
 
 /**
  * App-scoped session identity. The Telegram principal is the only source today;
- * this is the seam where a real auth provider would slot in. Sits outermost so
- * `initTelegramWebApp()` runs exactly once and every hook reads one principal.
+ * startup.ts initializes the SDK before the React tree loads.
  */
 export function AuthSessionProvider({ children }: { children: ReactNode }) {
-  useEffect(() => {
-    initTelegramWebApp();
-  }, []);
-
   const user = useMemo(() => WebApp.initDataUnsafe?.user, []);
 
   const value = useMemo<AuthSessionValue>(() => {

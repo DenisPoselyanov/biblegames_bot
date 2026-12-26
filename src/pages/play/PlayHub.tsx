@@ -195,7 +195,7 @@ export function PlayHub() {
     <AppPage className={styles.page}>
       <PageHeader
         title="Грати"
-        description="Ті самі запитання, що й у практиці, — лише з більшою ставкою"
+        description="Перевір свої знання самостійно або з друзями"
       />
 
       {designSystemV2 ? (

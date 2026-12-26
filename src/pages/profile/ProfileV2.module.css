@@ -218,11 +218,14 @@
 
 .themeGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
 }
 
 .themeTile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--card-border);
   border-radius: 14px;
@@ -256,19 +259,18 @@
 }
 
 .themeTileLabel {
-  display: block;
-  padding: 6px 4px;
-  font-size: 10px;
+  margin-block: auto;
+  padding: var(--space-sm);
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .achievementsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(max(30%, min(5rem, 100%)), 1fr));
   gap: var(--space-sm);
 }
 

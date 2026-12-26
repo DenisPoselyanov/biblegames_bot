@@ -222,6 +222,13 @@ export function createInMemoryLearningRepositories(
       const r = [...lessons.values()].find((l) => l.objectiveId === objectiveId);
       return r ? { ...r } : null;
     },
+    async listPublishedByObjectives(ids, tx) {
+      rejectTx(tx);
+      const wanted = new Set(ids);
+      return [...lessons.values()]
+        .filter((lesson) => lesson.status === 'published' && wanted.has(lesson.objectiveId))
+        .map((lesson) => ({ ...lesson }));
+    },
   };
 
   const blockRepo: LessonBlockRepository = {

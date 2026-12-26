@@ -18,6 +18,7 @@ import { AppSkeleton } from './components/skeletons';
 import { useTelegramBackButton } from './hooks/useTelegram';
 import { isFeatureEnabled } from './lib/flags';
 import { LEGACY_REDIRECTS } from './lib/routes/legacyRedirects';
+import { Today } from './pages/learn/Today';
 
 // Static per session (env-driven, see `lib/flags.ts`) — computed once, mirrors
 // `Layout.tsx`'s existing `learningFirstNav` pattern.
@@ -59,7 +60,6 @@ const ProgressDashboard = lazy(() =>
 );
 const Quiz = lazy(() => import('./pages/Quiz').then((m) => ({ default: m.Quiz })));
 const StudyHub = lazy(() => import('./pages/StudyHub').then((m) => ({ default: m.StudyHub })));
-const Today = lazy(() => import('./pages/learn/Today').then((m) => ({ default: m.Today })));
 const LearningHub = lazy(() =>
   import('./pages/learn/LearningHub').then((m) => ({ default: m.LearningHub })),
 );

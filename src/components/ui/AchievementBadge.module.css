@@ -65,6 +65,8 @@
 }
 
 .badge--card .label {
+  display: block;
+  overflow-wrap: anywhere;
   font-size: var(--fs-xs);
   line-height: var(--lh-tight);
   color: var(--text-primary);

@@ -59,13 +59,13 @@ export function ReviewHub() {
       <PageHeader
         kicker={designSystemV2 ? undefined : 'Повторення'}
         title={data && !designSystemV2 ? `Готово до повторення: ${data.dueCount}` : 'Повторення'}
-        description={designSystemV2 ? 'Те, що почало забуватися — поки воно ще близько' : undefined}
+        description={designSystemV2 ? 'Закріпи вивчене й розбери попередні помилки' : undefined}
       />
 
       {isLoading && <ListPageSkeleton cards={3} />}
       {isError && <ErrorState title="Не вдалося завантажити список повторення" onRetry={() => void refetch()} />}
       {data && data.items.length === 0 && (
-        <EmptyState icon="clock" title="Немає елементів для повторення" description="Поверніться пізніше." />
+        <EmptyState icon="clock" title="На сьогодні все" description="Тут з’являться завдання, коли настане час повторити матеріал." />
       )}
 
       {data && data.items.length > 0 && designSystemV2 && (

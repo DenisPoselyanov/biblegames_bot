@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useMotionCapabilities } from '../motion';
+import { haptic, isInsideTelegram } from '../../lib/telegram';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BottomNavigation, type BottomNavigationItem } from '../ui';
 import type { IconName } from '../Icon';
@@ -86,7 +88,8 @@ const TAB_ITEMS_V2: BottomNavigationItem<TabKey>[] = TAB_ORDER.map((key) => ({
 export function AppShellV2() {
   const location = useLocation();
   const navigate = useNavigate();
-  const reduced = useReducedMotion();
+  const { effectiveIntensity, hapticAllowed } = useMotionCapabilities();
+  const reduced = effectiveIntensity === 'minimal';
   const mainRef = useRef<HTMLElement>(null);
   const isFirstRender = useRef(true);
   const designSystemV2 = isFeatureEnabled('designSystemV2');
@@ -148,7 +151,7 @@ export function AppShellV2() {
   }, [location.pathname]);
 
   return (
-    <div className={styles.shell}>
+    <div className={styles.shell} data-motion={effectiveIntensity} data-fullscreen={fullscreen}>
       {designSystemV2 && <ShellAurora />}
       <a className={styles.skipLink} href="#app-shell-main">
         До вмісту
@@ -162,7 +165,7 @@ export function AppShellV2() {
             animate="animate"
             exit="exit"
             variants={layoutTabVariants}
-            transition={reducedTransition(transitionLayoutTab, !!reduced)}
+            transition={reducedTransition(transitionLayoutTab, reduced)}
           >
             <Outlet />
           </motion.div>
@@ -172,7 +175,12 @@ export function AppShellV2() {
         <BottomNavigation
           items={designSystemV2 ? TAB_ITEMS_V2 : TAB_ITEMS}
           active={activeTab}
-          onSelect={(key) => navigate(TAB_ROOT_PATH[key])}
+          onSelect={(key) => {
+            if (designSystemV2 && key !== activeTab && hapticAllowed && isInsideTelegram()) {
+              haptic.selection();
+            }
+            navigate(TAB_ROOT_PATH[key]);
+          }}
           variant={designSystemV2 ? 'aurora' : 'default'}
         />
       )}

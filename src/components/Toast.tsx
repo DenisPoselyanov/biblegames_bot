@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Popup } from 'react-vant';
+import { Popup } from 'react-vant/es/popup/index.js';
 
 type ToastVariant = 'success' | 'error' | 'info' | 'warning';
 

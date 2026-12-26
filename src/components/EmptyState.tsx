@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Empty } from 'react-vant';
+import { Empty } from 'react-vant/es/empty/index.js';
 import { type IconName, Icon } from './Icon';
 import { isFeatureEnabled } from '../lib/flags';
 import styles from './EmptyState.module.css';

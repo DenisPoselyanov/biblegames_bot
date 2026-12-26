@@ -1,5 +1,5 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
-import { ConfigProvider } from 'react-vant';
+import { ConfigProvider } from 'react-vant/es/config-provider/index.js';
 import { getCosmeticThemeById, resolveDefaultCosmeticThemeId } from '../data/cosmetics';
 import { applyVantThemeToDocument, cosmeticThemeToVantVars } from '../lib/vantTheme';
 import { usePlayerProfileStore } from '../stores/playerProfileStore';

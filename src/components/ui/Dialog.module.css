@@ -10,6 +10,10 @@
 }
 
 .modal {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   width: 100%;
   max-width: 360px;
   background: var(--bg-elevated);
@@ -30,10 +34,16 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
   margin-top: var(--space-lg);
 }
 
 .actions > * {
-  flex: 1;
+  flex: 1 1 7rem;
+}
+
+:root[data-design-v2='on'] .modal {
+  background: var(--overlay-panel);
+  border: 1px solid var(--card-border);
 }

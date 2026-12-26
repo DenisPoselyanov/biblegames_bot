@@ -3,10 +3,8 @@
  * (run: npm run check:bundle-size, after `npm run build`).
  *
  * Phase 3 §18 requires keeping initial Today usable on realistic mobile
- * networks. This only measures what `dist/index.html` references eagerly
- * (entry script + entry stylesheet + any modulepreload) — lazy route chunks
- * (React.lazy) and per-theme question-bank chunks are excluded by design,
- * since they don't block first paint.
+ * networks. Include the Telegram entry and both parallel startup imports
+ * plus their static dependencies. Other routes and question banks load later.
  */
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
@@ -29,31 +27,31 @@ function gzipSize(filePath) {
   return gzipSync(fs.readFileSync(filePath)).length;
 }
 
-function extractEagerAssetHrefs(html) {
-  const hrefs = [];
-  const scriptRe = /<script[^>]+type="module"[^>]+src="([^"]+)"/g;
-  const linkRe = /<link[^>]+rel="(?:stylesheet|modulepreload)"[^>]+href="([^"]+)"/g;
-  for (const re of [scriptRe, linkRe]) {
-    for (const match of html.matchAll(re)) hrefs.push(match[1]);
+function startupAssets(manifest) {
+  const assets = new Set();
+  function visit(key) {
+    const chunk = manifest[key];
+    assert.ok(chunk, `Missing startup module: ${key}`);
+    if (assets.has(chunk.file)) return;
+    assets.add(chunk.file);
+    for (const css of chunk.css ?? []) assets.add(css);
+    for (const dependency of chunk.imports ?? []) visit(dependency);
   }
-  return hrefs;
+  visit('index.html');
+  for (const dependency of manifest['index.html'].dynamicImports ?? []) visit(dependency);
+  return assets;
 }
 
 async function main() {
   assert.ok(fs.existsSync(indexHtmlPath), `${indexHtmlPath} not found — run "npm run build" first`);
-  const html = fs.readFileSync(indexHtmlPath, 'utf8');
-  const hrefs = extractEagerAssetHrefs(html);
-  assert.ok(hrefs.length > 0, 'no eager <script type="module"> / stylesheet found in dist/index.html');
+  const manifest = JSON.parse(fs.readFileSync(path.join(distDir, '.vite/manifest.json'), 'utf8'));
+  const hrefs = startupAssets(manifest);
 
   let jsGzip = 0;
   let cssGzip = 0;
   const rows = [];
   for (const href of hrefs) {
     const filePath = path.join(distDir, href.replace(/^\//, ''));
-    if (!fs.existsSync(filePath)) {
-      console.warn(`skip (not on disk): ${href}`);
-      continue;
-    }
     const size = gzipSize(filePath);
     rows.push({ href, gzip: size });
     if (href.endsWith('.css')) cssGzip += size;

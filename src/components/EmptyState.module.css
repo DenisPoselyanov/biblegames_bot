@@ -30,3 +30,20 @@
 .action {
   margin-top: var(--space-sm);
 }
+
+:root[data-design-v2='on'] .card {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+:root[data-design-v2='on'] .icon {
+  box-sizing: content-box;
+  padding: var(--space-md);
+  border-radius: var(--radius-full);
+  color: var(--text-link);
+  background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+}
+
+:root[data-design-v2='on'] .description {
+  color: var(--text-secondary);
+}

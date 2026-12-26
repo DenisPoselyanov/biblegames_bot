@@ -9,6 +9,8 @@
 }
 
 .sheet {
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   width: 100%;
   max-width: 480px;
   max-height: 88dvh;
@@ -27,6 +29,11 @@
   border-radius: var(--radius-full);
   background: var(--border-strong);
   margin: 0 auto var(--space-md);
+}
+
+:root[data-design-v2='on'] .sheet {
+  background: var(--overlay-panel);
+  border-top: 1px solid var(--card-border);
 }
 
 .title {

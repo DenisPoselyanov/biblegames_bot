@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../../../components/Icon';
 import { FullscreenMotion } from '../../../components/motion';
@@ -11,18 +11,19 @@ export function KahootJoin() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { joinRoom, error, connected, setError } = useKahootRoom();
-  const [code, setCode] = useState('');
+  const preset = searchParams.get('code')?.toUpperCase() || parseKahootCodeFromStartParam(getTelegramStartParam());
+  const [previousParams, setPreviousParams] = useState(searchParams);
+  const [code, setCode] = useState(preset ?? '');
   const [playerName, setPlayerName] = useState('');
   const [customField, setCustomField] = useState('');
   const [loading, setLoading] = useState(false);
   const hiddenRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const fromQuery = searchParams.get('code');
-    const fromStart = parseKahootCodeFromStartParam(getTelegramStartParam());
-    const preset = fromQuery?.toUpperCase() || fromStart;
+  // A second invitation can open while the player is editing their nickname.
+  if (searchParams !== previousParams) {
+    setPreviousParams(searchParams);
     if (preset) setCode(preset);
-  }, [searchParams]);
+  }
 
   const handleJoin = async () => {
     if (!code.trim()) {
@@ -84,7 +85,7 @@ export function KahootJoin() {
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
             />
-            <button type="button" className={styles.btnSecondary} onClick={handleRandomNick}>
+            <button type="button" aria-label="Випадковий нікнейм" className={styles.btnSecondary} onClick={handleRandomNick}>
               🎲
             </button>
           </div>

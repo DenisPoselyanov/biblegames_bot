@@ -498,7 +498,7 @@ statistics, settings, explanations.
 ## 8.7. Reading scale — урок (Phase 4.5 WS3)
 
 Шкала `--fs-*` (§8.4) розрахована на щільні екрани-списки: у design-v2
-`--fs-base` = 13px. Для довгого читання цього замало (аудит WS1, T1), тому
+`--fs-base` = 14px з Phase 4.6. Для довгого читання цього замало (аудит WS1, T1), тому
 урок має **власні рольові токени**. Екрани-списки їх не використовують, а
 урок не використовує `--fs-*` напряму.
 
@@ -640,16 +640,11 @@ Design-v2 (WS9): `CosmeticThemeSync` ставить `data-design-v2="on"` на `
 }
 ```
 
-Той самий блок несе `--space-section` (20px — відстань між верхньорівневими
-блоками екрана, `/proto`'s `space-y-5`; поза design-v2 = `--space-lg`) і
-design-v2 type scale (`--fs-*`: 11/12/13/15/17/19/24/27 px
-при базових 15 px) — це єдине місце, де живуть «некольорові» рішення
-прототипу. Flag off → селектор не збігається → Phase 3 шкала недоторкана.
-
-Aurora-специфічні винятки: floating nav pill `26px` (`.nav--aurora .inner`),
-nav item `20px` (`.nav--aurora .item`) — обидва трохи більші за базовий
-`--radius-xl`, навмисно для "floating glass pill" ефекту (§4.4 hero card /
-§11.5 glass).
+У Phase 4.6 шкала design-v2 від `--fs-xs` до `--fs-3xl` становить
+11/12/14/15/17/21/24/28 px при кореневих 16 px. Відступ між секціями
+`--space-section` дорівнює 24 px, бокове поле `--page-gutter` — 16–20 px.
+Панелі поверх контенту використовують `--overlay-panel`. Для навчання й
+практики застосовуємо `LearningList` з нумерованими `ListRow`.
 
 Pill використовується лише коли форма має зміст: filter chip, compact
 status, segmented item.
@@ -828,9 +823,9 @@ luminance порогом 0.55).
 
 Floating glass pill (`BottomNavigation` `variant="aurora"`, WS2):
 
-- transparent outer `.nav`, inner pill has `border-radius: 26px`,
+- Нижній градієнт під навігацією, внутрішня панель з радіусом `--radius-xl`,
   `backdrop-filter: blur(24px)`, `--card-shadow`;
-- item min-height 52px (pill) / 56px (edge-to-edge legacy), label 10px,
+- item min-height 52px (pill) / 56px (edge-to-edge legacy), label 11px,
   icon 19px (stroke 2.2 активний / 1.8 неактивний) — значення з `/proto`'s
   `TabBar`;
 - active item gets `--bg-elevated` fill + `1px` `--border-soft` hairline,

@@ -279,11 +279,15 @@
   margin: 0;
   height: 6px;
   border-radius: 3px;
-  outline: none;
   cursor: pointer;
   padding: 0 !important;
   border: none !important;
   background: transparent;
+}
+
+.rangeSlider:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 9px;
 }
 
 .rangeSlider::-webkit-slider-runnable-track {
@@ -424,7 +428,7 @@
   width: 100%;
   background: transparent;
   border: 1.5px solid var(--gold);
-  color: var(--gold);
+  color: var(--text-link);
 }
 
 .playlistLink {
@@ -491,12 +495,12 @@
 .serverNote {
   margin: 0.5rem 0 0;
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
   text-align: center;
 }
 
 .serverNote code {
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--text-primary);
 }
 
 /* Lobby */
@@ -1016,6 +1020,62 @@
 
 .nickRow input {
   flex: 1;
+  min-width: 0;
+}
+
+.nickRow .btnSecondary {
+  flex: 0 0 52px;
+  padding: 0;
+  min-height: 44px;
+}
+
+:root[data-design-v2='on'] .page {
+  padding-inline: var(--page-gutter);
+  overflow-wrap: anywhere;
+}
+
+:root[data-design-v2='on'] [data-fullscreen='false'] .page {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+:root[data-design-v2='on'] .page .backBtn {
+  width: 44px;
+  height: 44px;
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--text-primary);
+}
+
+:root[data-design-v2='on'] .page .pageTitle,
+:root[data-design-v2='on'] .heroKahoot h1 {
+  font: 600 var(--fs-3xl) / var(--lh-tight) var(--font-serif);
+  color: var(--text-primary);
+}
+
+:root[data-design-v2='on'] .field input,
+:root[data-design-v2='on'] .field select,
+:root[data-design-v2='on'] .codeCell:not(.codeCellFilled) {
+  border-color: var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+:root[data-design-v2='on'] .error,
+:root[data-design-v2='on'] .serverError {
+  color: var(--state-danger-text);
+}
+
+.codeGrid:focus-within {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+:root[data-design-v2='on'] .btnPrimary {
+  border-radius: var(--radius-lg);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border-color: transparent;
 }
 
 .hostPanel {

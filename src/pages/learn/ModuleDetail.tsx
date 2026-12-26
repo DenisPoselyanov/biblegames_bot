@@ -3,11 +3,6 @@
  * state is deliberately not shown — the server doesn't expose one yet
  * ("unlocking rules are server-driven", §11.2), and inventing a client-side
  * lock heuristic would violate that rule rather than honor it.
- *
- * Phase 3.5 §6 WS3 re-skin (behind `designSystemV2`): a smaller `CoverArt`
- * banner pulled-up over by title/pills, numbered lesson rows — same
- * "no invented lock/progress state" rule, different shell. Flag off renders
- * byte-for-byte the pre-3.5 layout.
  */
 import { useNavigate, useParams } from 'react-router-dom';
 import { isFeatureEnabled } from '../../lib/flags';
@@ -15,9 +10,7 @@ import { useModuleDetail } from '../../queries/useLearning';
 import {
   AppPage,
   ContentCard,
-  CoverArt,
   ErrorState,
-  IconButton,
   ListRow,
   PageHeader,
   Pill,
@@ -25,7 +18,7 @@ import {
 } from '../../components/ui';
 import { EmptyState } from '../../components/EmptyState';
 import { ListPageSkeleton } from '../../components/skeletons';
-import styles from './ModuleDetail.module.css';
+import { LearningHeader, LearningList } from '../../components/learn/LearningDetail';
 
 export function ModuleDetail() {
   const { planId, moduleId } = useParams<{ planId: string; moduleId: string }>();
@@ -88,41 +81,19 @@ export function ModuleDetail() {
 
   return (
     <AppPage>
-      <div className={styles.bannerSection}>
-        <div className={styles.bannerWrap}>
-          <CoverArt seed={module_.id} glyph="path" className={styles.banner} />
-          <IconButton icon="back" label="Назад" variant="surface" className={styles.backButton} onClick={backTo} />
-        </div>
-        <div className={styles.overlapContent}>
-          <h1 className={styles.title}>{module_.title}</h1>
-          {module_.description && <p className={styles.description}>{module_.description}</p>}
-          <div className={styles.pillRow}>
-            <Pill tone="accent">{module_.lessons.length} уроків</Pill>
-          </div>
-        </div>
-      </div>
+      <LearningHeader item={module_} planId={planId ?? module_.id} onBack={backTo}>
+        <Pill tone="accent">Уроки · {module_.lessons.length}</Pill>
+      </LearningHeader>
 
       {module_.lessons.length === 0 ? (
         <EmptyState icon="book" title="У цьому модулі ще немає уроків" />
       ) : (
         <section>
           <SectionHeader title="Уроки модуля" />
-          <div className={styles.lessonList}>
-          {module_.lessons.map((lesson, index) => (
-            <button
-              key={lesson.id}
-              type="button"
-              className={styles.lessonRow}
-              onClick={() => navigate(`/learn/lessons/${lesson.id}`)}
-            >
-              <span className={styles.lessonBadge}>{index + 1}</span>
-              <span className={styles.lessonMain}>
-                <span className={styles.lessonTitle}>{lesson.title}</span>
-                {lesson.description && <span className={styles.lessonDescription}>{lesson.description}</span>}
-              </span>
-              </button>
-            ))}
-          </div>
+          <LearningList
+            items={module_.lessons}
+            onSelect={(lesson) => navigate(`/learn/lessons/${lesson.id}`)}
+          />
         </section>
       )}
     </AppPage>

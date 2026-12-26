@@ -81,7 +81,7 @@
   border: none;
 }
 
-.coverLayer {
+.hero--cover .coverLayer {
   position: absolute;
   inset: 0;
 }
@@ -93,15 +93,14 @@
   flex-direction: column;
   justify-content: flex-end;
   min-height: 280px;
-  padding: var(--space-lg);
+  padding: var(--page-gutter, var(--space-lg));
   gap: var(--space-xs);
 }
 
 .badgeRow {
-  position: absolute;
-  top: var(--space-lg);
-  left: var(--space-lg);
-  right: var(--space-lg);
+  margin-bottom: auto;
+  padding-bottom: var(--space-xl);
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -117,7 +116,8 @@
 
 .coverTitle {
   font-family: var(--font-serif);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-2xl);
+  text-wrap: balance;
   font-weight: 600;
   color: #ffffff;
   margin: 0;
@@ -127,7 +127,7 @@
 .coverDescription {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
   line-height: var(--lh-relaxed);
 }

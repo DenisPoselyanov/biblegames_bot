@@ -27,6 +27,14 @@
   );
 }
 
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 72% 23%, #fff5d8 0 4%, rgba(255, 212, 154, 0.5) 4.4%, transparent 23%);
+}
+
 .glyph {
   position: absolute;
   inset: 0;

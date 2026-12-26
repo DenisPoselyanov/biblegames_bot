@@ -1,0 +1,50 @@
+:root[data-design-v2='on'] .list {
+  padding: var(--space-xs) var(--space-lg);
+}
+
+.header {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.banner {
+  aspect-ratio: 2.25;
+  min-height: 112px;
+}
+
+.header .back {
+  position: absolute;
+  inset: var(--space-md) auto auto var(--space-md);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  border: 1px solid var(--card-border);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--page-gutter);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.details h1 {
+  margin: 0;
+  font: 600 var(--fs-2xl) / var(--lh-tight) var(--font-serif);
+  text-wrap: balance;
+}
+
+.details p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+}

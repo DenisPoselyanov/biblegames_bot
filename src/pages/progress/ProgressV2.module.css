@@ -45,7 +45,7 @@
 
 .achievementsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(max(30%, min(5rem, 100%)), 1fr));
   gap: var(--space-sm);
 }
 
@@ -53,12 +53,14 @@
 
 .summaryCard {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--space-lg);
 }
 
 .summaryRows {
-  flex: 1;
+  flex: 1 1 11rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -67,6 +69,7 @@
 
 .summaryRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
   font-size: var(--fs-base);
@@ -78,6 +81,7 @@
 }
 
 .summaryLabel {
+  flex-shrink: 0;
   color: var(--text-secondary);
 }
 
@@ -86,7 +90,7 @@
   font-weight: 700;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  text-align: right;
 }
 
 .ringCenter {
