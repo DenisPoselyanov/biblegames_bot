@@ -8,6 +8,7 @@
  */
 import type { z } from 'zod';
 import type { LessonBlock } from '../../../contracts/api/learning';
+import { JourneyReading } from './JourneyReading';
 import { Icon } from '../Icon';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
 import { AnswerOption } from '../ui/AnswerOption';
@@ -111,9 +112,12 @@ function BlockByType({
     case 'text':
       return <p className={styles.text}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.text>).text}</p>;
     case 'scripture': {
-      const { reference, translation, text, isParaphrase } = payload as z.infer<
+      const { reference, translation, text, isParaphrase, reading } = payload as z.infer<
         typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.scripture
       >;
+      if (richBlocks && reading && isParaphrase) {
+        return <JourneyReading key={reference} reference={reference} reading={reading} retelling={text} />;
+      }
       return (
         <blockquote className={richBlocks ? styles.scriptureParchment : styles.scripture}>
           <p className={styles.scriptureText}>{text}</p>

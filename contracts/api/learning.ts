@@ -95,6 +95,7 @@ export type PlanDetail = z.infer<typeof planDetail>;
 
 export const moduleDetail = moduleSummary.extend({
   lessons: z.array(lessonSummary),
+  completedLessonIds: z.array(entityId).optional(),
 });
 export type ModuleDetail = z.infer<typeof moduleDetail>;
 

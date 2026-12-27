@@ -333,6 +333,13 @@ export function createInMemoryLearningRepositories(
       lessonSessions.set(id, row);
       return { ...row };
     },
+    async completedIds(userId, lessonIds, tx) {
+      rejectTx(tx);
+      const wanted = new Set(lessonIds);
+      return [...new Set([...lessonSessions.values()]
+        .filter(s => s.userId === userId && s.status === 'completed' && wanted.has(s.lessonId))
+        .map(s => s.lessonId))];
+    },
     async countCompletedSince(userId, sinceIso, tx) {
       rejectTx(tx);
       const sinceMs = Date.parse(sinceIso);

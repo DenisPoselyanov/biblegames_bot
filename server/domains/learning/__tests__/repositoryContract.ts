@@ -168,7 +168,11 @@ export function runLearningRepositoryContract(makeHarness: () => Promise<Contrac
 
     expect(await lessonSessions.countCompletedSince('user-1', new Date(0).toISOString())).toBe(0);
     expect(await lessonSessions.getMostRecentCompleted('user-1')).toBeNull();
+    expect(await lessonSessions.completedIds('user-1', [lesson.id])).toEqual([]);
     const completed = await lessonSessions.complete(started.id);
+    expect(await lessonSessions.completedIds('user-1', [lesson.id, lesson.id])).toEqual([lesson.id]);
+    expect(await lessonSessions.completedIds('user-2', [lesson.id])).toEqual([]);
+    expect(await lessonSessions.completedIds('user-1', [])).toEqual([]);
     expect(completed.status).toBe('completed');
     expect(completed.completedAt).not.toBeNull();
     expect(await lessonSessions.countCompletedSince('user-1', new Date(0).toISOString())).toBe(1);

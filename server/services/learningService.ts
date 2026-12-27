@@ -84,7 +84,7 @@ export interface LearningService {
   /** `testament` narrows the published list (§10.3) — omit for the unfiltered browse list. */
   listPlans(testament?: Testament): Promise<PlanSummary[]>;
   getPlan(planId: string): Promise<PlanDetail | null>;
-  getModule(moduleId: string): Promise<ModuleDetail | null>;
+  getModule(moduleId: string, userId: string): Promise<ModuleDetail | null>;
   getLesson(lessonId: string): Promise<LessonDetail | null>;
   getReviewDue(userId: string, limit?: number): Promise<ReviewDueResponse>;
   startLessonSession(userId: string, lessonId: string): Promise<LessonSessionStartResponse>;
@@ -336,11 +336,13 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       return { ...toPlanSummary(plan), modules: modules.filter((m) => m.status === PUBLISHED).map(toModuleSummary) };
     },
 
-    async getModule(moduleId) {
+    async getModule(moduleId, userId) {
       const module_ = await learningRepos.modules.getById(moduleId);
       if (!module_ || module_.status !== PUBLISHED) return null;
       const lessons = await learningRepos.lessons.listByModule(moduleId);
-      return { ...toModuleSummary(module_), lessons: lessons.filter((l) => l.status === PUBLISHED).map(toLessonSummary) };
+      const visible = lessons.filter(l => l.status === PUBLISHED).map(toLessonSummary);
+      const completedLessonIds = await learningRepos.lessonSessions.completedIds(userId, visible.map(l => l.id));
+      return { ...toModuleSummary(module_), lessons: visible, completedLessonIds };
     },
 
     async getLesson(lessonId) {

@@ -1,3 +1,4 @@
+import { useAuthSession } from '../context/AuthSessionContext';
 /**
  * React Query hooks over `learningRepo` (Phase 3 WS6, spec §9-§11). Reads use
  * `queryKeys.learning.*`. Session mutations are server-authoritative (§11.4) —
@@ -34,8 +35,9 @@ export function usePlanDetail(planId: string | undefined) {
 }
 
 export function useModuleDetail(moduleId: string | undefined) {
+  const { userId } = useAuthSession();
   return useQuery({
-    queryKey: queryKeys.learning.module(moduleId ?? ''),
+    queryKey: [...queryKeys.learning.module(moduleId ?? ''), userId],
     queryFn: () => learningRepo.getModule(moduleId as string),
     enabled: Boolean(moduleId),
     staleTime: 60_000,
@@ -84,6 +86,7 @@ export function useCompleteLessonSession(sessionId: string, userId: string) {
   return useMutation({
     mutationFn: () => learningRepo.completeLessonSession(sessionId, newRequestId()),
     onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.learning.modules() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.learning.today(userId) });
     },
   });

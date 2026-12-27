@@ -546,6 +546,15 @@ export function createSqlLearningRepositories(db: Database): LearningRepositorie
       if (!row) throw new Error(`lesson session ${id} not found`);
       return toLessonSession(row);
     },
+    async completedIds(userId, lessonIds, tx) {
+      if (!lessonIds.length) return [];
+      const rows = await asExecutor(db, tx)
+        .selectDistinct({ id: lessonSessions.lessonId })
+        .from(lessonSessions)
+        .where(and(eq(lessonSessions.userId, userId), eq(lessonSessions.status, 'completed'),
+          inArray(lessonSessions.lessonId, lessonIds)));
+      return rows.map(row => row.id);
+    },
     async countCompletedSince(userId, sinceIso, tx) {
       const rows = await asExecutor(db, tx)
         .select({ count: sql<number>`count(*)::int` })

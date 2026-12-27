@@ -70,8 +70,13 @@ export async function getScripturePassage(
 
   let rows;
   try {
-    rows = await fetchBollsVerses(translation, parsed.bookId, parsed.chapter, parsed.verses);
-    if (rows.length === 0) {
+    // The reference parser defaults a bare chapter to verse 1. A chapter
+    // request must follow the selected edition's actual versification.
+    const wholeChapter = /^[^:]+\s+\d{1,3}$/.test(reference.trim());
+    rows = wholeChapter
+      ? await fetchBollsChapter(translation, parsed.bookId, parsed.chapter)
+      : await fetchBollsVerses(translation, parsed.bookId, parsed.chapter, parsed.verses);
+    if (!wholeChapter && rows.length === 0) {
       const chapterRows = await fetchBollsChapter(translation, parsed.bookId, parsed.chapter);
       const wanted = new Set(parsed.verses);
       rows = chapterRows.filter((r) => wanted.has(r.verse));

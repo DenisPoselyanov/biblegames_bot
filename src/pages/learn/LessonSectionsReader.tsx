@@ -51,7 +51,8 @@ function useNextLesson(lesson: LessonDetail, enabled: boolean): LessonSummary | 
   const moduleQuery = useModuleDetail(enabled ? lesson.moduleId : undefined);
   const moduleLessons = useMemo(() => [...(moduleQuery.data?.lessons ?? [])].sort(byPosition), [moduleQuery.data]);
   const at = moduleLessons.findIndex((l) => l.id === lesson.id);
-  const inModule = at >= 0 ? (moduleLessons[at + 1] ?? null) : null;
+  const inModule = at >= 0 ? moduleLessons.slice(at + 1)
+    .find(item => !moduleQuery.data?.completedLessonIds?.includes(item.id)) : null;
 
   const needPlan = enabled && moduleQuery.isSuccess && !inModule;
   const planQuery = usePlanDetail(needPlan ? lesson.planId : undefined);
@@ -61,7 +62,8 @@ function useNextLesson(lesson: LessonDetail, enabled: boolean): LessonSummary | 
   const nextModuleQuery = useModuleDetail(needPlan ? nextModule?.id : undefined);
 
   if (inModule) return inModule;
-  return [...(nextModuleQuery.data?.lessons ?? [])].sort(byPosition)[0] ?? null;
+  return [...(nextModuleQuery.data?.lessons ?? [])].sort(byPosition)
+    .find(item => !nextModuleQuery.data?.completedLessonIds?.includes(item.id)) ?? null;
 }
 
 function textOf(lesson: LessonDetail, blockType: string, field: 'text' | 'prompt'): string | null {

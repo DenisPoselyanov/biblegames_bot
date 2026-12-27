@@ -108,7 +108,8 @@ export function createLearningRouter({ service, idempotency }: LearningRouterDep
   router.get(
     '/modules/:id',
     asyncHandler(async (req, res) => {
-      const module_ = await service.getModule(req.params.id);
+      res.set('Cache-Control', 'private, no-store');
+      const module_ = await service.getModule(req.params.id, principal(req).userId);
       if (!module_) throw new AppError('module_not_found', 'Module not found', 404);
       res.json(module_);
     }),

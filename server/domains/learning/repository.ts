@@ -96,6 +96,7 @@ export interface LessonBlockRepository {
  * same rule as every other repository here.
  */
 export interface LessonSessionRepository {
+  completedIds(userId: string, lessonIds: string[], tx?: Transaction): Promise<string[]>;
   latestWithLessons(userId: string, tx?: Transaction): Promise<Array<{
     session: LessonSessionRecord;
     lesson: LessonRecord;
