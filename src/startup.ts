@@ -12,12 +12,14 @@ try {
 }
 
 const home = location.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
+let dashboard: Promise<void> | undefined;
 if (home && isFeatureEnabled('learningShellV2') && isFeatureEnabled('today_dashboard')) {
   const userId = WebApp.initDataUnsafe?.user?.id?.toString() ?? 'guest';
-  void import('./queries/today').then(({ prefetchToday }) => prefetchToday(userId));
+  const request = import('./queries/today').then(({ prefetchToday }) => prefetchToday(userId));
+  if (isFeatureEnabled('designSystemV2')) dashboard = request;
 }
 
-void import('./main').catch((error) => {
+void Promise.all([import('./main'), dashboard]).then(([app]) => app.mountApp()).catch((error) => {
   const root = document.getElementById('root');
   if (root) {
     const retry = document.createElement('button');

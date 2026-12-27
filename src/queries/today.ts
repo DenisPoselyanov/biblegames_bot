@@ -8,9 +8,15 @@ function todayOptions(userId: string) {
   return {
     queryKey: queryKeys.learning.today(userId),
     queryFn: async () => {
-      const view = await learningRepo.getToday();
-      rememberToday(userId, view);
-      return view;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12_000);
+      try {
+        const view = await learningRepo.getToday(controller.signal);
+        rememberToday(userId, view);
+        return view;
+      } finally {
+        clearTimeout(timer);
+      }
     },
     staleTime: 30_000,
     // The HTTP client already retries transient GET failures.
@@ -20,7 +26,10 @@ function todayOptions(userId: string) {
 }
 
 export function prefetchToday(userId: string) {
-  return queryClient.prefetchQuery(todayOptions(userId));
+  const request = queryClient.prefetchQuery(todayOptions(userId));
+  // A paused offline query may never settle. Let the offline screen mount.
+  if (previewToday(userId) || !navigator.onLine) return;
+  return request;
 }
 
 export function useTodayView(userId: string) {

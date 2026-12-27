@@ -10,8 +10,10 @@ import './index.css';
 // <CosmeticThemeSync/> applies the player's actual theme.
 applyCosmeticThemeById(resolveDefaultCosmeticThemeId());
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+export function mountApp() {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}

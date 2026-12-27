@@ -20,6 +20,16 @@ it('only previews a recent dashboard for the same Telegram user', () => {
     streak: { days: 2, lastActiveAt: null },
   });
   expect(previewToday('123')?.streak.days).toBe(2);
+  const old = JSON.parse(value);
+  old.view.activeLesson = {
+    sessionId: 'session', checkpointBlockId: null,
+    startedAt: '2026-12-27 09:00:00.123456+00', lastActivityAt: '2026-12-27 11:00:00+02',
+    lesson: { id: 'lesson', planId: 'plan', moduleId: 'module', objectiveId: 'objective',
+      title: 'Lesson', description: null, status: 'published', position: 0 },
+  };
+  value = JSON.stringify(old);
+  expect(previewToday('123')?.activeLesson?.startedAt).toBe('2026-12-27T09:00:00.123Z');
+  expect(previewToday('123')?.activeLesson?.lastActivityAt).toBe('2026-12-27T09:00:00.000Z');
   expect(previewToday('456')).toBeUndefined();
   expect(previewToday('guest')).toBeUndefined();
   vi.advanceTimersByTime(900_000);

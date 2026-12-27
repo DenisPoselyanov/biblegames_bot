@@ -11,6 +11,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { todayView } from '../../../contracts/api/learning';
 import { loadConfig } from '../../config/env';
 import { createApp } from '../../app';
 import { createMemoryIdempotencyStore } from '../../lib/idempotency';
@@ -135,8 +136,8 @@ describe('lesson sessions (§11.4)', () => {
     const second = await post(app, '/api/v1/learning/lessons/lesson1/sessions', 'u1', { idempotencyKey: 'start2' });
     expect(second.body.session.id).toBe(sessionId);
 
-    const todayActive = await get(app, '/api/v1/learning/today', 'u1');
-    expect(todayActive.body.activeLesson.sessionId).toBe(sessionId);
+    const todayActive = await get(app, '/api/v1/learning/today?verse=defer', 'u1');
+    expect(todayView.parse(todayActive.body).activeLesson?.sessionId).toBe(sessionId);
 
     const progressed = await post(app, `/api/v1/learning/lesson-sessions/${sessionId}/progress`, 'u1', {
       checkpointBlockId: 'b1',
@@ -149,9 +150,9 @@ describe('lesson sessions (§11.4)', () => {
     });
     expect(completed.body.session.status).toBe('completed');
 
-    const todayAfter = await get(app, '/api/v1/learning/today', 'u1');
+    const todayAfter = await get(app, '/api/v1/learning/today?verse=defer', 'u1');
     expect(todayAfter.body.activeLesson).toBeUndefined();
-    expect(todayAfter.body.dailyGoal.completed).toBe(1);
+    expect(todayView.parse(todayAfter.body).dailyGoal.completed).toBe(1);
   });
 
   it('replays the cached result for a repeated idempotency key instead of erroring on an already-completed session', async () => {

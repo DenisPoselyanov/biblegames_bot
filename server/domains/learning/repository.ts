@@ -96,6 +96,10 @@ export interface LessonBlockRepository {
  * same rule as every other repository here.
  */
 export interface LessonSessionRepository {
+  latestWithLessons(userId: string, tx?: Transaction): Promise<Array<{
+    session: LessonSessionRecord;
+    lesson: LessonRecord;
+  }>>;
   start(input: LessonSessionStart, tx?: Transaction): Promise<LessonSessionRecord>;
   getById(id: string, tx?: Transaction): Promise<LessonSessionRecord | null>;
   /** The caller's own in-progress session for this lesson, if any — resume instead of duplicating. */
