@@ -8,6 +8,7 @@ export type FlagName =
   | 'progress_dashboard_v2'
   | 'learningShellV2'
   | 'practiceSessionV2'
+  | 'journeyProfile'
   | 'profileSettingsV2'
   | 'lightThemeDefault'
   | 'designSystemV2';
@@ -30,6 +31,7 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   progress_dashboard_v2: true,
   learningShellV2: true,
   practiceSessionV2: true,
+  journeyProfile: import.meta.env.DEV,
   profileSettingsV2: true,
   lightThemeDefault: true,
   // Phase 3.5 full rollout (2026-09-22, WS7 close-out): design-v2
