@@ -1,5 +1,6 @@
+import { horizon } from './horizon.mjs';
 // Shared by the Node exporter and the portable browser catalog. No network or DOM.
-export function createComposer({ choices, colors, lanterns, trees }, files) {
+export function createComposer({ choices, colors, legacy, gear, decor, recipes }, files) {
   const svg = (size, title, body) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size}" role="img"><title>${title}</title>${body}</svg>`;
   const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -38,29 +39,37 @@ export function createComposer({ choices, colors, lanterns, trees }, files) {
       <g transform="translate(100 100) scale(1.52)">${files.objects[id]}</g>`);
   }
 
-  function compose(recipe) {
+  function normalize(recipe){
+    if(Object.hasOwn(legacy,recipe.background)&&Object.keys(recipe).length===6&&
+       ['background','traveler','gear','decor','frame','badge'].every(k=>Object.hasOwn(recipe,k))&&
+       (recipe.gear==='none'||Object.hasOwn(gear,recipe.gear))&&(recipe.decor==='none'||Object.hasOwn(decor,recipe.decor))){
+      const id=recipe.background;
+      const background=['harbor','deck','storm'].includes(id)?'coast':['garden','cedars'].includes(id)?'forest':
+        ['sinai','canyon'].includes(id)?'peaks':['harvest','desert','road'].includes(id)?'hills':id==='river'?'river':'lake';
+      const sky=id==='aurora'?'polar':['desert','star'].includes(id)?'night':background==='coast'?'lagoon':'sunrise';
+      const air=id==='aurora'?'aurora':sky==='night'?'stars':'clouds';
+      return {background,sky,air,event:'quiet',traveler:recipe.traveler,frame:recipe.frame,badge:recipe.badge};
+    }
+    return recipe;
+  }
+  function compose(input) {
+    const recipe=normalize(input);
     for(const [key,allowed] of Object.entries(choices)){
       if(typeof recipe[key]!=='string'||!Object.hasOwn(allowed,recipe[key])) throw Error('Unknown '+key);
     }
     if(Object.keys(recipe).some(k=>!Object.hasOwn(choices,k))) throw Error('Unexpected layer');
-    const {background,traveler,gear,decor} = recipe;
-    const hand=lanterns.includes(gear);
-    const equipment= gear==='none' ? '' : hand ?
-      `<g transform="translate(341 298)"><circle r="42" fill="url(#glow)"/><g transform="scale(.5)">${files.objects[gear]}</g></g>` :
-      `<g transform="${gear==='backpack'?'translate(273 250) scale(.86)':gear==='satchel'?'translate(299 261) scale(.74)':'translate(376 346) scale(.74)'}">${files.objects[gear]}</g>`;
-    const scenery=decor==='none'?'':`<g transform="${trees.includes(decor)?'translate(694 313) scale(2.3)':'translate(574 398) scale(.87)'}">${files.objects[decor]}</g>`;
-    const cover=svg('800 450',choices.background[background],
-      files.background[background]+scenery+files.traveler[traveler]+equipment);
+    const {traveler}=recipe;
+    const cover=svg('800 450',['background','sky','air','event'].map(k=>choices[k][recipe[k]]).join(' · '),horizon(recipe));
     const rim=frame(recipe.frame);
     const avatar=svg('200 200',choices.traveler[traveler],`<g transform="scale(1.5625)">${files.portrait[traveler]}</g>
       ${rim.slice(rim.indexOf('<defs>'),-6)}`);
     return { cover, avatar, frame:rim, badge:badge(recipe.badge) };
   }
-  function thumbnail(group,id){
+  function thumbnail(group,id,base=Object.values(recipes)[0]){
     if(group==='frame'||group==='badge')return group==='frame'?frame(id):badge(id);
-    if(group==='background')return svg('800 450',choices[group][id],files.background[id]);
+    if(['background','sky','air','event'].includes(group))return compose({...base,[group]:id}).cover;
     if(group==='traveler')return svg('128 128',choices[group][id],files.portrait[id]);
-    return svg('100 100',choices[group][id],'<g transform="translate(50 50)">'+files.objects[id]+'</g>');
+    return svg('100 100',choices.badge[id],'<g transform="translate(50 50)">'+files.objects[id]+'</g>');
   }
-  return { frame, badge, compose, thumbnail };
+  return { normalize, frame, badge, compose, thumbnail };
 }

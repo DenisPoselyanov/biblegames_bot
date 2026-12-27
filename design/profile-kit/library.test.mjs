@@ -13,15 +13,19 @@ import { layers } from './layers.mjs';
 const data=layers();
 const { compose }=createComposer(catalog,data);
 
-test('every character fits each of five lanterns, other gear, and the empty slot',()=>{
-  for(const traveler of Object.keys(catalog.traveler)){
-    for(const gear of Object.keys(catalog.choices.gear)){
-      const {cover}=compose({...base,traveler,gear,decor:'none'});
-      assert.doesNotMatch(cover,/undefined|NaN|Infinity/);
-      assert(cover.includes(data.traveler[traveler]));
-      if(gear!=='none')assert(cover.includes(data.objects[gear]));
-    }
+test('only the landscape, sky, atmosphere and event affect a cover',()=>{
+  const covers=new Set();
+  for(const background in catalog.background)for(const sky in catalog.sky)
+  for(const air in catalog.air)for(const event in catalog.event){
+    const {cover}=compose({...base,background,sky,air,event});
+    assert.doesNotMatch(cover,/undefined|NaN|Infinity|<image|<script/);
+    covers.add(cover.slice(cover.indexOf('</title>')));
   }
+  assert.equal(covers.size,576);
+  for(const traveler in catalog.traveler)assert.equal(compose({...base,traveler}).cover,compose(base).cover);
+  const old={background:'aurora',gear:'amber',decor:'sheaf',traveler:base.traveler,frame:base.frame,badge:base.badge};
+  assert.deepEqual(compose(old),compose(base));
+  assert.throws(()=>compose({...old,gear:'bad'}));
 });
 
 test('every choice can be applied independently and invalid ids are rejected',()=>{

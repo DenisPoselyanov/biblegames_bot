@@ -6,7 +6,7 @@ const entries = (ids, labels) => {
   return Object.fromEntries(keys.map((key, i) => [key, names[i]]));
 };
 
-export const background = entries(
+export const legacy = entries(
   'sunrise harbor aurora storm harvest garden canyon desert sinai river temple gates well columns star road cedars tomb deck pearl',
   'Світанок|Гавань|Небесна аврора|Буря|Жнива|Сад|Ущелина|Зоряна пустеля|Гора|Річка|Храм|Брама|Криниця|Колони|Вифлеємська зоря|Дорога|Кедри|Порожня гробниця|Палуба|Перлинне місто'
 );
@@ -23,8 +23,6 @@ export const decor = entries(
   'Хліб|Виноград|Риба|Інжир|Оливки|Олива|Кипарис|Пальма|Виноградна лоза|Мигдаль|Маки|Лілії|Сніп пшениці|Лаванда|Папороть|Вказівник|Вогнище|Глечик|Скриня|Камені|Кіт|Голуб|Ягня|Лисиця|Заєць|Лава|Дорожній камінь|Бочка|Мотузка|Сіті'
 );
 
-export const lanterns = ['amber','copper','ice','emerald','amethyst'];
-export const trees = ['olive','cypress','palm','vine','almond'];
 export const colors = {
   gold:['Золото','#fff4b8','#f4ba55','#9a5327'],
   jade:['Нефрит','#dbffed','#53d9c1','#187076'],
@@ -36,21 +34,28 @@ export const styles = { orbit:'Орбіта', rays:'Промені', laurel:'Л�
 export const frame = Object.fromEntries(Object.entries(colors).flatMap(([color,[name]]) =>
   Object.entries(styles).map(([id,style]) => [color+'-'+id, name+' · '+style])));
 export const badge = { ...gear, ...decor };
-export const choices = {
-  background, traveler, gear: { ...gear, none: 'Без спорядження' },
-  decor: { ...decor, none: 'Без декору' }, frame, badge,
+
+export const background={lake:'Гірське озеро',peaks:'Гірський хребет',coast:'Морська затока',river:'Долина ріки',forest:'Лісові схили',hills:'Пагорби'};
+export const sky={sunrise:'Світанок',lagoon:'Блакитна далечінь',dusk:'Вечір',night:'Місячна ніч',violet:'Бузкові сутінки',polar:'Полярна ніч'};
+export const air={clear:'Чисте небо',clouds:'Хмари',stars:'Зорі',aurora:'Сяйво'};
+export const event={quiet:'Тиша',solo:'Один ангел',choir:'Три ангели',open:'Відкрите небо'};
+export const choices={background,sky,air,event,traveler,frame,badge};
+const looks={
+  lake:['Тиша над озером','lake','polar','aurora','quiet','pilgrim','jade-orbit','lamp'],
+  sunrise:['Перший світанок','hills','sunrise','clouds','quiet','weaver','rose-orbit','sheaf'],
+  harbor:['Бухта Йони','coast','lagoon','clouds','quiet','sailor','jade-rays','fish'],
+  aurora:['Під сяйвом','peaks','polar','aurora','solo','cartographer','gold-crown','compass'],
+  river:['Вечір у долині','river','dusk','clear','quiet','guide','gold-laurel','dove'],
+  desert:['Зоряна ніч','forest','night','stars','quiet','elder','rose-rays','fire'],
+  peaks:['Над вершинами','peaks','violet','stars','choir','keeper','iris-crown','lilies'],
+  deck:['Тиха гавань','coast','dusk','stars','solo','messenger','sky-rays','rope'],
+  valley:['Світло над рікою','river','night','stars','open','seeker','iris-orbit','map'],
+  open:['Відкрите небо','lake','polar','aurora','open','scholar','gold-crown','codex'],
 };
-export const looks = {
-  'Перший світанок': ['sunrise','pilgrim','backpack','poppies','rose-orbit','backpack'],
-  'Бухта Йони': ['harbor','sailor','amber','nets','jade-rays','fish'],
-  'Під сяйвом': ['aurora','cartographer','ice','cat','gold-crown','compass'],
-  'Після жнив': ['harvest','weaver','satchel','sheaf','gold-laurel','sheaf'],
-  'Сад на світанку': ['garden','keeper','book','lamb','jade-laurel','lilies'],
-  'Зоряна ніч': ['desert','elder','copper','fire','rose-rays','fire'],
-  'Берег річки': ['river','guide','flask','palm','jade-orbit','dove'],
-  'Тиха гавань': ['deck','messenger','spyglass','barrel','sky-rays','rope'],
-  'Давня дорога': ['road','seeker','emerald','sign','iris-orbit','map'],
-  'Біля храму': ['temple','scholar','amethyst','lilies','iris-crown','codex'],
-};
-export const recipes = Object.fromEntries(Object.entries(looks).map(([key, ids]) =>
-  [key, Object.fromEntries(Object.keys(choices).map((slot,i)=>[slot,ids[i]]))]));
+export const examples={};
+export const recipes={};
+for(const [id,[name,...values]] of Object.entries(looks)){
+  const recipe=Object.fromEntries(Object.keys(choices).map((slot,i)=>[slot,values[i]]));
+  examples[id]=recipe;
+  recipes[name]=recipe;
+}
