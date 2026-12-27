@@ -1,3 +1,4 @@
+import { journeyMilestones } from '../../../services/learningService';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadJourneyPilot, seedJourneyPilot } from '../../../../scripts/dev/journeyPilot';
@@ -16,15 +17,32 @@ describe('overview journey', () => {
     expect(new Set(books.map(m => m[1])).size).toBe(66);
     const indexed = books.flatMap(m => m[2].split(',').map(Number));
     expect([...new Set(indexed)].sort((a, b) => a - b)).toEqual(steps.map(m => Number(m[1])));
+    expect(loadJourneyPilot()[0].lesson.blocks.map(b => b.blockType)).toEqual([
+      'image', 'text', 'scripture', 'order_events', 'match_pairs', 'question', 'summary', 'reflection', 'next_step',
+    ]);
     for (const [i, {lesson}] of loadJourneyPilot().entries()) {
       expect(lesson.title).toBe(steps[i][2]);
-      const passage = scripturePayload.parse(lesson.blocks[1].payload);
+      const passage = scripturePayload.parse(lesson.blocks.find(b => b.blockType === 'scripture')?.payload);
       expect(passage.reference).toBe(steps[i][3]);
       expect(passage.isParaphrase).toBe(true);
       expect(passage.reading?.academy).toBeDefined();
       expect(parseBibleReference(passage.reference)?.bookId).toBe(i < 5 ? 32 : 42);
       if (i === 1) expect(passage.reading?.references).toEqual({ UTT: 'Йона 1:7–16', HOM: 'Йона 1:7–16' });
     }
+  });
+
+  it('previews milestones only for complete books and the intended cycle', () => {
+    const plan = 'journey-second-chance';
+    const modules = new Map<string, number>();
+    expect(journeyMilestones(plan, 0, modules)).toEqual([]);
+    expect(journeyMilestones(plan, 1, modules)).toEqual(['first-step']);
+    modules.set('journey-luke-15', 3);
+    expect(journeyMilestones(plan, 5, modules)).toEqual(['first-step']);
+    modules.set('journey-jonah', 5);
+    expect(journeyMilestones(plan, 8, modules)).toEqual(['first-step', 'jonah', 'second-chance']);
+    expect(journeyMilestones('other', 8, modules)).toEqual([]);
+    modules.delete('journey-luke-15');
+    expect(journeyMilestones(plan, 5, modules)).toEqual(['first-step', 'jonah']);
   });
 
   it('builds two ordered modules with one stable goal per lesson in the sandbox', async () => {

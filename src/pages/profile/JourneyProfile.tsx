@@ -8,7 +8,9 @@ import { ACHIEVEMENTS } from '../../data/achievements';
 import { getAvatarById } from '../../data/cosmetics';
 import { computeWisdomProgress, formatRankLabel } from '../../lib/practiceProgression';
 import { DIFFICULTIES, DIFFICULTY_ORDER, type PlayerProfile } from '../../types';
-import { initial, loadAppearance, motifs, saveAppearance, showcase, type Appearance } from './appearance';
+import { hasApi } from '../../lib/apiClient';
+import { usePlanProgress } from '../../queries/useLearning';
+import { awards, initial, loadAppearance, motifs, saveAppearance, showcase, type Appearance } from './appearance';
 import styles from './JourneyProfile.module.css';
 
 const src = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -92,7 +94,13 @@ export default function JourneyProfile({ profile, displayName, userId }: {
   const progress = computeWisdomProgress(rank);
   const tier = DIFFICULTY_ORDER[rank.tier] + 1;
   const max = tier === DIFFICULTIES.length && rank.plaque === 1;
-  const earned = showcase(profile.achievements, appearance.pin);
+  const journey = usePlanProgress(hasApi() ? 'journey-second-chance' : undefined);
+  const plan = journey.data;
+  const unlockedIds: string[] = [
+    ...(plan?.milestones ?? []),
+    ...ACHIEVEMENTS.filter(a => profile.achievements.includes(a.id)).map(a => a.id),
+  ];
+  const earned = showcase(unlockedIds, appearance.pin);
   const emoji = getAvatarById(profile.avatar)?.emoji;
   const close = () => setSheet(null);
   function apply(next: Appearance) {
@@ -128,6 +136,14 @@ export default function JourneyProfile({ profile, displayName, userId }: {
         <Link to="/shop"><b>{profile.coins}</b>монет</Link>
         <span><b>{profile.streakDays}</b>днів поспіль</span>
       </div>
+      {plan && plan.total > 0 && (
+        <Link className={styles.progress} to={plan.next ? '/learn/lessons/' + plan.next.id : '/learn/plans/journey-second-chance'}>
+          <span className={styles.row}><strong>Біблійна подорож</strong>{plan.completed} з {plan.total}</span>
+          <ProgressBar value={100 * plan.completed / plan.total}
+            label={plan.next ? (plan.completed ? 'Далі · ' : 'Почати · ') + plan.next.title : 'Цикл завершено · До карти уроків'} />
+        </Link>
+      )}
+      {journey.isError && <Button variant="tertiary" onClick={() => void journey.refetch()}>Оновити прогрес подорожі</Button>}
       <SectionHeader title="Мої нагороди" actionLabel="Усі" onAction={() => setSheet('awards')} />
       {earned.length ? (
         <div className={styles.medals}>
@@ -135,13 +151,13 @@ export default function JourneyProfile({ profile, displayName, userId }: {
             <img src={src(art.badge(motifs[a.id]))} alt="" />{shortTitle[a.id] ?? a.title}
           </button>)}
         </div>
-      ) : <p className={styles.note}>Пройдіть рівень без помилок і здобудьте першу відзнаку.</p>}
+      ) : <p className={styles.note}>{plan ? 'Завершіть один урок, щоб здобути першу відзнаку.' : 'Пройдіть рівень без помилок і здобудьте першу відзнаку.'}</p>}
       <Button variant="secondary" fullWidth onClick={() => setSheet('edit')}>Оформити профіль</Button>
       <BottomSheet open={sheet !== null} onClose={close} title={sheet === 'edit' ? 'Оформлення' : 'Мої нагороди'}>
         {sheet === 'edit' && <Editor current={appearance} emoji={emoji} apply={apply} close={close} />}
         {sheet === 'awards' && <>
-          {ACHIEVEMENTS.map(a => {
-            const unlocked = profile.achievements.includes(a.id);
+          {(plan ? awards : ACHIEVEMENTS).map(a => {
+            const unlocked = unlockedIds.includes(a.id);
             return <div className={styles.award} key={a.id}>
               <img className={styles.small} alt="" src={src(art.badge(motifs[a.id]))} />
               <div><b>{a.title}</b><p className={styles.note}>{a.description}</p>

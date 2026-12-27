@@ -17,6 +17,7 @@ import type {
   ModuleDetail,
   PlanDetail,
   PlanSummary,
+  PlanProgress,
   PracticeSessionAnswerResponse,
   PracticeSessionCreateResponse,
   ReviewDueResponse,
@@ -74,6 +75,12 @@ export const learningRepo = {
 
   listPlans(testament?: Testament): Promise<PlanSummary[]> {
     return call<{ plans: PlanSummary[] }>(`/learning/plans${query({ testament })}`).then((r) => r.plans);
+  },
+
+  getPlanProgress(planId: string): Promise<PlanProgress | null> {
+    return call<PlanProgress | null>(`/learning/plans/${encodeURIComponent(planId)}/progress`, {
+      nullStatuses: [404], schema: learningContract.planProgress,
+    });
   },
 
   getPlan(planId: string): Promise<PlanDetail | null> {

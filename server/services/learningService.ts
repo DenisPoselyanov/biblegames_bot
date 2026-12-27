@@ -28,6 +28,7 @@ import type {
   ModuleSummary,
   PlanDetail,
   PlanSummary,
+  PlanProgress,
   PracticeSessionAnswerResponse,
   PracticeSessionCreateResponse,
   PracticeSessionView,
@@ -83,6 +84,7 @@ export interface LearningService {
   getToday(userId: string, options?: { deferVerse?: boolean }): Promise<TodayView>;
   /** `testament` narrows the published list (§10.3) — omit for the unfiltered browse list. */
   listPlans(testament?: Testament): Promise<PlanSummary[]>;
+  getPlanProgress(userId: string, planId: string): Promise<PlanProgress | null>;
   getPlan(planId: string): Promise<PlanDetail | null>;
   getModule(moduleId: string, userId: string): Promise<ModuleDetail | null>;
   getLesson(lessonId: string): Promise<LessonDetail | null>;
@@ -218,6 +220,16 @@ function shuffled<T>(items: T[]): T[] {
   return out;
 }
 
+export function journeyMilestones(planId: string, completed: number, moduleSizes: Map<string, number>): PlanProgress['milestones'] {
+  if (planId !== 'journey-second-chance' || !completed) return [];
+  const milestones: PlanProgress['milestones'] = ['first-step'];
+  if (moduleSizes.get('journey-jonah') === 5) {
+    milestones.push('jonah');
+    if (completed === 8 && moduleSizes.get('journey-luke-15') === 3) milestones.push('second-chance');
+  }
+  return milestones;
+}
+
 export function createLearningService(deps: LearningServiceDeps): LearningService {
   const { learningRepos, contentRepositories, dbStore, preferences, progression, progressionService } = deps;
   const now = deps.now ?? (() => new Date());
@@ -334,6 +346,31 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       if (!plan || plan.status !== PUBLISHED) return null;
       const modules = await learningRepos.modules.listByPlan(planId);
       return { ...toPlanSummary(plan), modules: modules.filter((m) => m.status === PUBLISHED).map(toModuleSummary) };
+    },
+
+    async getPlanProgress(userId, planId) {
+      const plan = await learningRepos.plans.getById(planId);
+      if (plan?.status !== PUBLISHED) return null;
+      const modules = (await learningRepos.modules.listByPlan(planId)).filter(m => m.status === PUBLISHED);
+      const groups = await Promise.all(modules.map(async m =>
+        (await learningRepos.lessons.listByModule(m.id)).filter(l => l.status === PUBLISHED)));
+      const lessons = groups.flat();
+      const ids = [...new Set(lessons.map(l => l.id))];
+      const done = new Set(await learningRepos.lessonSessions.completedIds(userId, ids));
+      const next = lessons.find(l => !done.has(l.id));
+      const completedModules = new Map<string, number>();
+      modules.forEach((module, i) => {
+        if (groups[i].length && groups[i].every(l => done.has(l.id))) {
+          completedModules.set(module.id, groups[i].length);
+        }
+      });
+      return {
+        completed: done.size,
+        total: ids.length,
+        next: next ? toLessonSummary(next) : null,
+        completedModules: [...completedModules.keys()],
+        milestones: journeyMilestones(planId, done.size, completedModules),
+      };
     },
 
     async getModule(moduleId, userId) {

@@ -26,15 +26,18 @@ import {
 import { AppPage, Button, CelebrationLayer, ProgressRing } from '../../components/ui';
 import { cx } from '../../components/ui/cx';
 import { useEventOnce } from '../../hooks/useEventOnce';
+import { isFeatureEnabled } from '../../lib/flags';
 import { trackEvent } from '../../lib/telemetry';
 import {
   useCompleteLessonSession,
   useModuleDetail,
   usePlanDetail,
+  usePlanProgress,
   useProgressLessonSession,
 } from '../../queries/useLearning';
 import {
   isInteractiveBlock,
+  isRequiredBlock,
   lessonResult,
   resumeSectionIndex,
   splitLessonSections,
@@ -95,11 +98,14 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   const progress = useProgressLessonSession(session.id);
   const complete = useCompleteLessonSession(session.id, userId);
   const celebrate = useEventOnce(complete.isSuccess ? `lesson-complete:${session.id}` : null);
+  const journey = lesson.planId === 'journey-second-chance' && isFeatureEnabled('journeyProfile') && isFeatureEnabled('profileSettingsV2');
   const nextLesson = useNextLesson(lesson, finished);
+  const plan = usePlanProgress(finished && journey ? lesson.planId : undefined);
 
   const moduleHref = `/learn/plans/${lesson.planId}/modules/${lesson.moduleId}`;
   const section = sections[viewing];
   const isLastSection = viewing === sections.length - 1;
+  const taskCount = section?.blocks.filter(isRequiredBlock).length ?? 0;
   const waiting = section ? unansweredBlocks(section, answers) : [];
   const locked = viewing === reached && waiting.length > 0;
 
@@ -223,17 +229,23 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
                 <span>{nextLesson.title}</span>
               </Button>
             )}
-            <Button
-              fullWidth
-              size="lg"
-              variant={nextLesson ? 'secondary' : 'primary'}
-              onClick={() => {
-                trackEvent('today_action_selected', { action: 'post_lesson_practice' });
-                navigate('/practice');
-              }}
-            >
-              Закріпити практикою
-            </Button>
+            {journey ? (
+              <Button fullWidth variant={nextLesson ? 'secondary' : 'primary'} onClick={() => navigate('/profile')}>
+                Мій профіль{plan.data && ' · ' + plan.data.completed + ' з ' + plan.data.total}
+              </Button>
+            ) : (
+              <Button
+                fullWidth
+                size="lg"
+                variant={nextLesson ? 'secondary' : 'primary'}
+                onClick={() => {
+                  trackEvent('today_action_selected', { action: 'post_lesson_practice' });
+                  navigate('/practice');
+                }}
+              >
+                Закріпити практикою
+              </Button>
+            )}
             <button type="button" className={styles.doneLink} onClick={() => navigate(moduleHref)}>
               До модуля
             </button>
@@ -310,6 +322,16 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
         </div>
 
         <div className={styles.readerAction}>
+          {isLastSection && complete.isError && (
+            <p className={styles.lockHint} role="alert">
+              Не вдалося підтвердити завершення. Зачекайте трохи й натисніть «Завершити урок» ще раз.
+            </p>
+          )}
+          {taskCount > 1 && (
+            <p className={styles.lockHint} role="status">
+              Завдань виконано · {taskCount - waiting.length} з {taskCount}
+            </p>
+          )}
           {locked && showHint && (
             <p className={styles.lockHint} role="status">
               Спершу дай відповідь на завдання вище

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { questionPayload, scripturePayload } from '../../contracts/schemas/lessonBlocks';
+import { imagePayload, matchPairsPayload, orderEventsPayload, questionPayload, scripturePayload } from '../../contracts/schemas/lessonBlocks';
 import type { LearningRepositories } from '../../server/domains/learning/repository';
 import { runLessonQualityChecks } from '../../server/domains/learning/qualityChecks';
 import type { LessonRevisionBlock } from '../../server/domains/learning/types';
@@ -9,6 +9,9 @@ const text = z.string().trim().min(1);
 const entry = z.object({
   id: text.regex(/^lesson_journey-(jonah|luke)-[a-z]+$/),
   title: text, reference: text, references: scripturePayload.shape.reading.unwrap().shape.references, opening: text, prompt: text, retelling: text,
+  image: imagePayload.optional(),
+  order: orderEventsPayload.optional(),
+  pairs: matchPairsPayload.optional(),
   academy: z.object({ term: text, detail: text }),
   question: questionPayload.extend({ correctIndex: z.number().int().nonnegative(), explanation: text })
     .refine(q => q.correctIndex < q.options.length && new Set(q.options).size === q.options.length),
@@ -32,11 +35,14 @@ export function loadJourneyPilot() {
     const block = (blockType: LessonRevisionBlock['blockType'], payload: Record<string, unknown>): LessonRevisionBlock =>
       ({ id: row.id + '-' + blockType, blockType, schemaVersion: 1, payload });
     const blocks = [
+      ...(row.image ? [block('image', row.image)] : []),
       block('text', { text: row.opening }),
       block('scripture', scripturePayload.parse({
         reference: row.reference, translation: 'Редакційний переказ', text: row.retelling,
         isParaphrase: true, reading: { prompt: row.prompt, academy: row.academy, references: row.references },
       })),
+      ...(row.order ? [block('order_events', row.order)] : []),
+      ...(row.pairs ? [block('match_pairs', row.pairs)] : []),
       block('question', row.question),
       block('summary', { text: row.summary }),
       block('reflection', { prompt: row.reflection }),

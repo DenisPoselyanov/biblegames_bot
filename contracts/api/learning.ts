@@ -93,6 +93,16 @@ export const planDetail = planSummary.extend({
 });
 export type PlanDetail = z.infer<typeof planDetail>;
 
+/** Self-scoped completion summary. Counts distinct lesson identities, never attempts. */
+export const planProgress = z.object({
+  completed: nonNegativeInt,
+  total: nonNegativeInt,
+  next: lessonSummary.nullable(),
+  completedModules: z.array(entityId),
+  milestones: z.array(z.enum(['first-step', 'jonah', 'second-chance'])),
+});
+export type PlanProgress = z.infer<typeof planProgress>;
+
 export const moduleDetail = moduleSummary.extend({
   lessons: z.array(lessonSummary),
   completedLessonIds: z.array(entityId).optional(),

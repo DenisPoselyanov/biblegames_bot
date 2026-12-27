@@ -149,10 +149,21 @@ describe('lesson sessions (§11.4)', () => {
       idempotencyKey: 'c1',
     });
     expect(completed.body.session.status).toBe('completed');
-
+    const path = '/api/v1/learning/plans/plan1/progress';
+    expect((await get(app, path, 'u1')).body).toMatchObject({
+      completed: 1, total: 1, next: null, completedModules: ['mod1'], milestones: [],
+    });
+    expect((await get(app, path, 'u2')).body).toMatchObject({
+      completed: 0, total: 1, next: { id: 'lesson1' }, completedModules: [],
+    });
     const todayAfter = await get(app, '/api/v1/learning/today?verse=defer', 'u1');
     expect(todayAfter.body.activeLesson).toBeUndefined();
     expect(todayView.parse(todayAfter.body).dailyGoal.completed).toBe(1);
+    const repeat = await post(app, '/api/v1/learning/lessons/lesson1/sessions', 'u1', { idempotencyKey: 'again' });
+    await post(app, '/api/v1/learning/lesson-sessions/' + repeat.body.session.id + '/complete', 'u1', {
+      idempotencyKey: 'repeat-done',
+    });
+    expect((await get(app, path, 'u1')).body.completed).toBe(1);
   });
 
   it('replays the cached result for a repeated idempotency key instead of erroring on an already-completed session', async () => {

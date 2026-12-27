@@ -10,6 +10,7 @@ import type { z } from 'zod';
 import type { LessonBlock } from '../../../contracts/api/learning';
 import { JourneyReading } from './JourneyReading';
 import { Icon } from '../Icon';
+import { Button } from '../ui';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
 import { AnswerOption } from '../ui/AnswerOption';
 import { cx } from '../ui/cx';
@@ -88,6 +89,9 @@ function QuestionBlock({
           explanation={payload.explanation}
           className={rich ? styles.lessonFeedback : undefined}
         />
+      )}
+      {rich && selected !== null && graded && selected !== payload.correctIndex && (
+        <Button variant="tertiary" onClick={() => setSelected(null)}>Спробувати ще раз</Button>
       )}
     </div>
   );

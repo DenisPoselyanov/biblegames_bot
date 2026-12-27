@@ -1,7 +1,14 @@
 import { choices, type Recipe } from '../../../design/profile-kit/runtime.mjs';
 import { ACHIEVEMENTS, type AchievementId } from '../../data/achievements';
 
-export const motifs: Record<AchievementId, string> = {
+const journeyAwards = [
+  { id: 'first-step', title: 'Перший крок', description: 'Завершіть будь-який урок циклу «Другий шанс».' },
+  { id: 'jonah', title: 'Йона', description: 'Пройдіть усі п’ять уроків книги Йони.' },
+  { id: 'second-chance', title: 'Другий шанс', description: 'Завершіть усі вісім уроків про Йону й притчі Ісуса.' },
+] as const;
+export const awards = [...journeyAwards, ...ACHIEVEMENTS];
+export const motifs: Record<AchievementId | typeof journeyAwards[number]['id'], string> = {
+  'first-step': 'milestone', jonah: 'fish', 'second-chance': 'dove',
   'biblical-millionaire': 'codex', 'iron-shield': 'cairn', 'flawless-level': 'lamp',
   aesthete: 'lilies', cartographer: 'map', 'streak-7': 'fire', 'review-master': 'scroll',
   'mastery-expert': 'compass',
@@ -25,7 +32,7 @@ export function parseAppearance(raw: string | null): Appearance {
       if (typeof id !== 'string' || !Object.hasOwn(choices[slot], id)) return initial;
       recipe[slot] = id;
     }
-    const pin = ACHIEVEMENTS.find(a => a.id === value.pin)?.id ?? '';
+    const pin = awards.find(a => a.id === value.pin)?.id ?? '';
     return { recipe, shopAvatar: value.shopAvatar !== false, pin };
   } catch {
     return initial;
@@ -33,7 +40,7 @@ export function parseAppearance(raw: string | null): Appearance {
 }
 
 export function showcase(unlocked: string[], pin: string) {
-  const earned = ACHIEVEMENTS.filter(a => unlocked.includes(a.id));
+  const earned = awards.filter(a => unlocked.includes(a.id));
   return earned.sort((a, b) => Number(b.id === pin) - Number(a.id === pin)).slice(0, 4);
 }
 

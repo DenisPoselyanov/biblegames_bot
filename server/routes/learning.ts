@@ -97,6 +97,15 @@ export function createLearningRouter({ service, idempotency }: LearningRouterDep
   );
 
   router.get(
+    '/plans/:id/progress',
+    asyncHandler(async (req, res) => {
+      const progress = await service.getPlanProgress(principal(req).userId, req.params.id);
+      if (!progress) throw new AppError('plan_not_found', 'Plan not found', 404);
+      res.set('Cache-Control', 'private, no-store').json(progress);
+    }),
+  );
+
+  router.get(
     '/plans/:id',
     asyncHandler(async (req, res) => {
       const plan = await service.getPlan(req.params.id);
