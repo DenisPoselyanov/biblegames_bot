@@ -28,6 +28,19 @@ test('only the landscape, sky, atmosphere and event affect a cover',()=>{
   assert.throws(()=>compose({...old,gear:'bad'}));
 });
 
+test('open sky keeps a static fallback and exports motion only for this event',()=>{
+  for(const background in catalog.background){
+    const {cover,animated}=compose({...base,background,event:'open'});
+    assert.doesNotMatch(cover,/@keyframes/);
+    assert.match(animated,/prefers-reduced-motion: no-preference/);
+    assert.match(animated,/class="wing"/);
+    assert.doesNotMatch(animated,/<script|<image|href=/);
+    if(['lake','coast'].includes(background))assert.match(animated,/class="water"/);
+    else assert.doesNotMatch(animated,/class="water"/);
+  }
+  for(const event of ['quiet','solo','choir'])assert(!compose({...base,event}).animated);
+});
+
 test('every choice can be applied independently and invalid ids are rejected',()=>{
   for(const [slot,list] of Object.entries(catalog.choices)){
     for(const id of Object.keys(list)){
@@ -48,9 +61,9 @@ test('offline export includes each asset and replays the same recipe byte for by
   assert.equal((await readdir(join(dir,'frames'))).length,20);
   assert.equal((await readdir(join(dir,'badges'))).length,50);
   assert.equal((await readdir(join(dir,'examples'))).length,10);
-  const sample=join(dir,'examples','aurora');
+  const sample=join(dir,'examples','open');
   build(join(dir,'copy'),join(sample,'recipe.json'));
-  for(const type of ['cover','frame','avatar','badge']){
+  for(const type of ['cover','frame','avatar','badge','animated']){
     const actual=await readFile(join(dir,'copy',type+'.svg'),'utf8');
     assert.equal(actual,await readFile(join(sample,type+'.svg'),'utf8'));
     assert.doesNotMatch(actual,/undefined|NaN|Infinity|<script|<image|href=|data:image/);

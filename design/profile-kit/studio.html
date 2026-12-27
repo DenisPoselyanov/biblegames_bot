@@ -7,12 +7,12 @@
 main{width:min(1240px,94%);margin:24px auto 60px}header,.actions,aside{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header{justify-content:space-between;margin-bottom:22px}h1,h2{font-family:Georgia,serif;margin:0;line-height:1.2}h1{font-size:clamp(25px,3vw,38px)}h2{font-size:23px;margin:28px 0 14px}
 small,label{color:#c4c1d8;font-size:14px}small{color:#f7d896}section{display:grid;grid-template-columns:2.4fr 1fr;gap:28px}
-#cover{display:block;width:100%;border-radius:18px;aspect-ratio:800/450}aside{justify-content:space-around;margin-top:14px}
+#cover svg{display:block;width:100%}#cover{overflow:hidden;display:block;width:100%;border-radius:18px;aspect-ratio:800/450}aside{justify-content:space-around;margin-top:14px}
 figure{margin:0;text-align:center;color:#ccc9e3;font-size:13px}figure img{display:block;width:clamp(74px,8vw,104px);margin:0 auto 4px}
 button,select{font:inherit;color:#f6f4ff;background:#1c1b31;border:1px solid #393851;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
 select{width:100%;margin-top:3px}label{display:block;margin-bottom:9px}#look{width:auto;max-width:100%}
 button:hover,button:focus-visible,button.chosen{border-color:#ffcf77;background:#323050}
-.actions{gap:8px;margin-top:18px}.actions button{flex:auto;font-size:14px}.primary{background:#5453c3}
+[hidden]{display:none!important}.actions{gap:8px;margin-top:18px}.actions button{flex:auto;font-size:14px}.primary{background:#5453c3}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin-top:15px}
 #grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr))}
 #grid button{padding:8px;font-size:13px}#grid img{display:block;object-fit:contain;width:100%;height:98px;margin-bottom:7px}
@@ -22,7 +22,7 @@ pre{font-size:12px;color:#c4c1d8;white-space:pre-wrap;overflow-wrap:anywhere}det
 </style>
 <main><header><div><small>Стежками Біблії</small><h1>Майстерня образів</h1></div>
 <select id="look" aria-label="Комплект"></select></header>
-<section><div><img id="cover" alt="Обкладинка"><aside>
+<section><div><div id="cover"></div><div class="actions" id="motion"><button id="pause"></button><button id="animate">Зберегти рухомий SVG</button></div><aside>
 <figure><img id="avatar" alt="">Аватар</figure><figure><img id="frame" alt="">Рамка</figure>
 <figure><img id="badge" alt="">Медаль</figure></aside></div>
 <div><div id="controls"></div>
@@ -61,10 +61,31 @@ function gallery(key){
     btn.onclick=()=>change(key,id);$('grid').append(btn);
   }
 }
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=false, lastCover='';
+function updateMotion(){
+  $('pause').disabled=reduced.matches;
+  $('pause').textContent=reduced.matches?'Рух вимкнено в системі':paused?'Продовжити рух':'Призупинити рух';
+  for(const animation of $('cover').getAnimations({subtree:true})){
+    if(paused||document.hidden)animation.pause();
+    else animation.play();
+  }
+}
+$('pause').onclick=()=>{paused=!paused;updateMotion()};
+$('animate').onclick=()=>save('animated.svg',rendered.animated,'image/svg+xml');
+reduced.addEventListener('change',updateMotion);
+document.addEventListener('visibilitychange',updateMotion);
 function show(){
   $('notice').textContent='';
   rendered=engine.compose(recipe);
-  for(const [key,svg] of Object.entries(rendered))$(key).src=uri(svg);
+  const cover=rendered.animated||rendered.cover;
+  if(lastCover!==cover){
+    lastCover=cover;
+    $('cover').replaceChildren(new DOMParser().parseFromString(cover,'image/svg+xml').documentElement);
+    $('motion').hidden=!rendered.animated;
+    updateMotion();
+  }
+  for(const key of ['avatar','frame','badge'])$(key).src=uri(rendered[key]);
   for(const [key,id] of Object.entries(recipe))$('select-'+key).value=id;
   $('code').textContent=JSON.stringify(recipe,null,2);
   gallery(selected);
@@ -103,5 +124,5 @@ $('mix').onclick=()=>{for(const [key,list] of Object.entries(catalog.choices)){
 }$('look').value='';show()};
 $('look').append(...Object.keys(catalog.recipes).map(name=>new Option(name,name)),new Option('Власний образ',''));
 $('look').lastChild.disabled=true;
-$('look').onchange=()=>{recipe={...catalog.recipes[$('look').value]};show()};$('look').onchange();
+$('look').onchange=()=>{recipe={...catalog.recipes[$('look').value]};show()};$('look').value='Відкрите небо';$('look').onchange();
 </script></html>

@@ -63,7 +63,9 @@ export function createComposer({ choices, colors, legacy, gear, decor, recipes }
     const rim=frame(recipe.frame);
     const avatar=svg('200 200',choices.traveler[traveler],`<g transform="scale(1.5625)">${files.portrait[traveler]}</g>
       ${rim.slice(rim.indexOf('<defs>'),-6)}`);
-    return { cover, avatar, frame:rim, badge:badge(recipe.badge) };
+    const result={ cover, avatar, frame:rim, badge:badge(recipe.badge) };
+    if(recipe.event==='open')result.animated=svg('800 450',choices.event.open,horizon(recipe,true));
+    return result;
   }
   function thumbnail(group,id,base=Object.values(recipes)[0]){
     if(group==='frame'||group==='badge')return group==='frame'?frame(id):badge(id);
