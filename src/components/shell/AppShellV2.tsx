@@ -137,7 +137,7 @@ export function AppShellV2() {
   }, [location.pathname]);
 
   return (
-    <div className={styles.shell} data-motion={effectiveIntensity} data-fullscreen={fullscreen}>
+    <div className={styles.shell} data-telegram={designSystemV2 && isInsideTelegram() || undefined} data-motion={effectiveIntensity} data-fullscreen={fullscreen}>
       {designSystemV2 && <ShellAurora />}
       <a className={styles.skipLink} href="#app-shell-main">
         До вмісту

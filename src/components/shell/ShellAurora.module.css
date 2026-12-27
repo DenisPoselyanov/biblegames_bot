@@ -78,3 +78,15 @@
     animation: none;
   }
 }
+
+/* One static paint instead of continuously filtering full-screen layers in WebView. */
+[data-telegram] .aurora {
+  background:
+    radial-gradient(ellipse at 10% 0%, var(--aurora-1), transparent 60%),
+    radial-gradient(ellipse at 90% 44%, var(--aurora-3), transparent 52%),
+    radial-gradient(ellipse at 88% 100%, var(--aurora-2), transparent 60%);
+}
+
+[data-telegram] .aurora > span {
+  display: none;
+}
