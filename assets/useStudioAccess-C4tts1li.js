@@ -1,0 +1,1 @@
+import{g as e,h as t,i as n,o as r}from"./today-VZ_QIwiL.js";import{n as i}from"./AuthSessionContext-20KAyQEP.js";var a=new Set([`content_reviewer`,`content_publisher`,`admin`]);function o(){let{userId:o}=i();return(e({queryKey:t.studio.identity(o),queryFn:()=>n(`/me`),enabled:!!o&&r(),staleTime:6e4,retry:!1}).data?.roles??[]).some(e=>a.has(e))}export{o as t};
