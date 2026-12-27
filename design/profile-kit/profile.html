@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Стежками Біблії · Профіль гравця</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#101820;--surface:#192633;--text:#fffaf0;--muted:#b3c4d4;--accent:#f1d28a;--line:#304051;--bar:#efbb60;color-scheme:dark}
+:root[data-theme="aurora-light"]{--bg:#fffaf1;--surface:#f7efdc;--text:#172838;--muted:#526073;--accent:#825412;--line:#ded5c7;--bar:#b97716;color-scheme:light}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:var(--text);background:#070e16}
+main,dialog{width:min(100%,440px);background:var(--bg);color:var(--text);margin:auto}
+main{min-height:100dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button,select,a{font:inherit;color:inherit;min-height:44px;min-width:44px;cursor:pointer}
+button{border:0;background:none;padding:0}
+button:hover,a:hover{color:var(--accent)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent)}
+button svg{width:21px;height:21px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{padding:calc(3px + env(safe-area-inset-top)) 8px 3px;font-weight:600}
+#art{aspect-ratio:16/9;overflow:hidden}
+#art svg{display:block;width:100%}
+.scene{position:relative}
+.arrows{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.arrows button{pointer-events:auto;color:white;filter:drop-shadow(0 2px 4px #101820)}
+#pause{position:absolute;bottom:0;left:6px;color:white}
+#portrait{width:110px;height:110px;margin:-57px auto 0;position:relative;display:block}
+#portrait img{width:100%;background:var(--bg);border-radius:50%;display:block}
+h1,h2{font-family:Georgia,serif;margin:0}
+h1{font-size:28px;line-height:1.25;margin:4px 0}
+h2{font-size:21px;line-height:1.25}
+.center{text-align:center}
+.rank{color:var(--accent);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}
+.rank:before,.rank:after{content:'';width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.rank:after{transform:rotate(180deg)}
+section{margin:20px 20px 0}
+.level{font-size:14px;font-variant-numeric:tabular-nums}
+.level b{color:var(--accent);font-size:16px}
+small,.level span,footer{color:var(--muted);font-size:13px}
+.track{height:7px;background:var(--line);border-radius:6px;margin-top:9px}
+.track div{height:100%;width:27.54%;background:linear-gradient(90deg,var(--bar),var(--accent));border-radius:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 0;padding:16px 0;border-block:1px solid var(--line)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:700 23px Georgia,serif;line-height:1.2}
+.link{font-size:14px;color:var(--accent);font-weight:600}
+#awards,.collection{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:6px}
+#awards button,.collection button{font-size:12px;align-self:start;color:var(--muted);overflow-wrap:anywhere}
+#awards img,.collection img{display:block;margin:0 auto 5px;width:100%;max-width:76px}
+#edit,select,.action{background:var(--surface);border:1px solid var(--line);border-radius:12px;width:100%;font-weight:600}
+#edit svg{margin-right:9px;color:var(--accent)}
+footer{margin:14px 20px 0}
+footer a{line-height:44px;color:var(--accent)}
+dialog{border:1px solid var(--line);border-radius:20px;padding:16px;max-height:88dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#050b14ba}
+#preview{width:100%;border-radius:12px;display:block;margin:8px auto}
+#preview.face{width:90px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{padding:0 7px;font-size:14px;color:var(--muted)}
+.tabs [aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#items{height:30dvh;overflow:auto;display:grid;gap:8px;grid-template-columns:1fr 1fr;align-content:start;margin:12px 0}
+#items button{font-size:13px;padding:4px;border:2px solid transparent;border-radius:10px}
+#items img{display:block;width:100%;border-radius:6px}
+#items .face{width:64px;margin:auto}
+#items [aria-pressed=true]{border-color:var(--accent)}
+.action{color:var(--accent)}
+#detail img{width:126px;margin:12px auto}
+#detail p{color:var(--muted)}
+@media(max-width:350px){section{margin:14px 13px 0}#portrait{width:90px;height:90px;margin-top:-46px}.stats{margin-top:16px}#awards,.collection{gap:5px}.tabs button{font-size:13px;padding:0 4px}}
+</style>
+<main>
+<header><button id="theme" aria-label="Змінити тему"></button>Мій профіль<button id="pencil" aria-label="Змінити оформлення"></button></header>
+<div class="scene"><div id="art"></div><div class="arrows"><button id="prev" aria-label="Попередній краєвид"></button><button id="next" aria-label="Наступний краєвид"></button></div><button id="pause"></button></div>
+<div class="center"><button id="portrait" aria-label="Змінити аватар"><img id="avatar" alt=""></button>
+<h1>Денис</h1><div class="rank">Хранитель стежок</div></div>
+<section>
+<div class="row level"><b id="level"></b><span id="xp"></span></div>
+<div class="track"><div id="fill"></div></div>
+<div class="stats center"><div><b>180</b><small>уроків</small></div><div><b>66</b><small>книг огляду</small></div><div><b id="days">365</b><small>днів у грі</small></div></div>
+</section>
+<section><div class="row"><h2>Мої нагороди</h2><button id="all" class="link">Усі 12 ›</button></div><div id="awards"></div></section>
+<section><button id="edit">Змінити оформлення</button></section>
+<footer><select id="year" aria-label="Демо профілю" style="width:auto;padding:0 8px;font-size:13px"><option value="1">Демо · 1 рік</option><option value="2">Демо · 2 роки</option><option value="3">Демо · 3 роки</option></select><button id="save" class="link">Зберегти JSON</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Закрити">✕</button></div><div id="body"></div></dialog>
+<script>
+/*LIBRARY*/
+const $=id=>document.getElementById(id);
+const engine=createComposer(catalog,files);
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const uri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const image=(svg,cls='')=>'<img alt="" class="'+cls+'" src="'+uri(svg)+'">';
+const pencil=icon('M4 16 16 4Q18 2 20 4T20 8L8 20 3 21ZM14 6l4 4');
+$('edit').insertAdjacentHTML('afterbegin',pencil);
+$('pencil').innerHTML=pencil;
+$('theme').innerHTML=icon('M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2');
+$('theme').onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='aurora-light'?'dark':'aurora-light'};
+$('prev').innerHTML=icon('M15 5l-7 7 7 7');$('next').innerHTML=icon('M9 5l7 7-7 7');
+const scenes=Object.keys(catalog.background);
+let recipe={...catalog.examples.open,traveler:'cartographer',badge:'compass'},paused=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function motion(){
+  $('pause').hidden=recipe.event!=='open'||reduce.matches;
+  $('pause').innerHTML=icon(paused?'M7 4L20 12 7 20Z':'M8 5v14M16 5v14');
+  $('pause').ariaLabel=paused?'Продовжити рух':'Зупинити рух';
+  for(const a of $('art').getAnimations({subtree:true})){
+    if(paused||document.hidden)a.pause();else a.play();
+  }
+}
+$('pause').onclick=()=>{paused=!paused;motion()};
+reduce.addEventListener('change',motion);
+document.addEventListener('visibilitychange',motion);
+const awards=[
+ ['compass','Провідник','Завершити огляд усіх 66 книг.'],
+ ['lamp','Світло','Завершити перший урок подорожі.'],
+ ['harp','Псалми','Пройти всі оглядові уроки Псалмів.'],
+ ['dove','Мир','Завершити огляд чотирьох Євангелій.'],
+ ['fish','Йона','Завершити п’ять уроків Йони.'],
+ ['sheaf','Жнива','Завершити цикл Рут.'],
+ ['map','Картограф','Пройти 50 уроків.'],
+ ['scroll','Літопис','Пройти 100 уроків.'],
+ ['book','Читач','Завершити першу книгу огляду.'],
+ ['olive','Олива','Завершити огляд Буття.'],
+ ['lilies','Лілеї','Завершити цикл Нагірної проповіді.'],
+ ['backpack','Мандрівник','Завершити першу частину подорожі.']
+];
+let pins=awards.slice(0,4);
+function buttons(el,list){
+  el.replaceChildren();
+  for(const item of list){
+    const b=document.createElement('button');b.innerHTML=image(engine.badge(item[0]))+item[1];
+    b.onclick=()=>detail(item);el.append(b);
+  }
+}
+function render(){
+  const {cover,animated,avatar}=engine.compose(recipe);
+  $('art').replaceChildren(new DOMParser().parseFromString(animated||cover,'image/svg+xml').documentElement);
+  $('avatar').src=uri(avatar);motion();buttons($('awards'),pins);
+}
+function cycle(step){recipe.background=scenes[(scenes.indexOf(recipe.background)+step+scenes.length)%scenes.length];render()}
+$('prev').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1);
+function panel(title,html){
+  $('title').textContent=title;$('body').innerHTML=html;
+  if(!$('panel').open)$('panel').showModal();
+  $('panel').scrollTop=0;
+}
+$('close').onclick=()=>$('panel').close();
+$('all').onclick=()=>{panel('Усі нагороди','<div class="collection" id="list"></div>');buttons($('list'),awards)};
+function detail(item){
+  panel(item[1],'<div id="detail" class="center">'+image(engine.badge(item[0]))+'<p>'+item[2]+'</p><button class="action" id="pin">На перше місце</button><button id="back">Усі нагороди</button></div>');
+  $('back').onclick=$('all').onclick;
+  $('pin').onclick=()=>{pins=[item,...pins.filter(x=>x!==item)].slice(0,4);recipe.badge=item[0];buttons($('awards'),pins);$('panel').close()};
+}
+function edit(key){
+  const draft={...recipe};
+  panel('Оформлення','<img alt="Попередній перегляд" id="preview"><div class="tabs" id="tabs"></div><div id="items"></div><button id="apply" class="action">Застосувати</button>');
+  const labels={background:'Краєвид',sky:'Палітра',air:'Атмосфера',event:'Небо',traveler:'Аватар',frame:'Рамка'};
+  function update(){
+    const face=key==='traveler'||key==='frame';
+    $('preview').className=face?'face':'';
+    $('preview').src=uri(engine.compose(draft)[face?'avatar':'cover']);
+    for(const b of $('items').children)b.ariaPressed=String(b.dataset.id===draft[key]);
+  }
+  function show(){
+    for(const b of $('tabs').children)b.ariaPressed=String(b.dataset.id===key);
+    $('items').replaceChildren();
+    for(const [id,name] of Object.entries(catalog.choices[key])){
+      const b=document.createElement('button');b.dataset.id=id;
+      b.innerHTML=image(engine.thumbnail(key,id,draft),['traveler','frame'].includes(key)?'face':'')+name;
+      b.onclick=()=>{draft[key]=id;update()};$('items').append(b);
+    }
+    $('items').scrollTop=0;update();
+  }
+  for(const [id,name] of Object.entries(labels)){
+    const b=document.createElement('button');b.textContent=name;b.dataset.id=id;
+    b.onclick=()=>{key=id;show()};$('tabs').append(b);
+  }
+  $('apply').onclick=()=>{recipe=draft;render();$('panel').close()};show();
+}
+$('edit').onclick=$('pencil').onclick=()=>edit('background');
+$('portrait').onclick=()=>edit('traveler');
+$('save').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
+  a.download='profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+function progress(){
+  const year=Number($('year').value);
+  const [level,xp]=[[60,23200],[67,28400],[74,33600]][year-1];
+  const threshold=l=>5*(l-1)*(l+18);
+  const earned=xp-threshold(level),total=threshold(level+1)-threshold(level);
+  $('days').textContent=365*year;
+  $('level').textContent='Рівень '+level;
+  $('xp').textContent=earned+' / '+total+' XP';
+  $('fill').style.width=100*earned/total+'%';
+}
+$('year').onchange=progress;
+progress();render();
+</script></html>

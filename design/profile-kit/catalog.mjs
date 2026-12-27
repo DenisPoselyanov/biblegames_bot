@@ -35,8 +35,10 @@ export const frame = Object.fromEntries(Object.entries(colors).flatMap(([color,[
   Object.entries(styles).map(([id,style]) => [color+'-'+id, name+' · '+style])));
 export const badge = { ...gear, ...decor };
 
-export const background={lake:'Гірське озеро',peaks:'Гірський хребет',coast:'Морська затока',river:'Долина ріки',forest:'Лісові схили',hills:'Пагорби'};
-export const sky={sunrise:'Світанок',lagoon:'Блакитна далечінь',dusk:'Вечір',night:'Місячна ніч',violet:'Бузкові сутінки',polar:'Полярна ніч'};
+export const background={lake:'Гірське озеро',peaks:'Гірський хребет',coast:'Морська затока',river:'Долина ріки',forest:'Лісові схили',hills:'Пагорби',
+  dunes:'Піски Синаю',oasis:'Оаза',city:'Місто на горі',gorge:'Ущелина',vineyard:'Виноградник',cedars:'Ліванські кедри',
+  portico:'Колонада',terraces:'Тераси',islands:'Острови',gate:'Міська брама',falls:'Водоспад',road:'Дорога в Емаус'};
+export const sky={sunrise:'Світанок',lagoon:'Блакитна далечінь',dusk:'Вечір',night:'Місячна ніч',violet:'Бузкові сутінки',polar:'Полярна ніч',apricot:'Абрикосовий ранок',indigo:'Індиго',sage:'Оливковий гай',coral:'Кораловий захід'};
 export const air={clear:'Чисте небо',clouds:'Хмари',stars:'Зорі',aurora:'Сяйво'};
 export const event={quiet:'Тиша',solo:'Один ангел',choir:'Три ангели',open:'Відкрите небо'};
 export const choices={background,sky,air,event,traveler,frame,badge};

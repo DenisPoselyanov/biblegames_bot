@@ -21,7 +21,7 @@ test('only the landscape, sky, atmosphere and event affect a cover',()=>{
     assert.doesNotMatch(cover,/undefined|NaN|Infinity|<image|<script/);
     covers.add(cover.slice(cover.indexOf('</title>')));
   }
-  assert.equal(covers.size,576);
+  assert.equal(covers.size,2880);
   for(const traveler in catalog.traveler)assert.equal(compose({...base,traveler}).cover,compose(base).cover);
   const old={background:'aurora',gear:'amber',decor:'sheaf',traveler:base.traveler,frame:base.frame,badge:base.badge};
   assert.deepEqual(compose(old),compose(base));
@@ -35,7 +35,7 @@ test('open sky keeps a static fallback and exports motion only for this event',(
     assert.match(animated,/prefers-reduced-motion: no-preference/);
     assert.match(animated,/class="wing"/);
     assert.doesNotMatch(animated,/<script|<image|href=/);
-    if(['lake','coast'].includes(background))assert.match(animated,/class="water"/);
+    if(['lake','coast','oasis','islands','portico','falls'].includes(background))assert.match(animated,/class="water"/);
     else assert.doesNotMatch(animated,/class="water"/);
   }
   for(const event of ['quiet','solo','choir'])assert(!compose({...base,event}).animated);
@@ -57,6 +57,7 @@ test('offline export includes each asset and replays the same recipe byte for by
   const build=(...args)=>execFileSync(process.execPath,[fileURLToPath(new URL('./library.mjs',import.meta.url)),...args]);
   build(dir);
   const html=await readFile(join(dir,'index.html'),'utf8');
+  assert.match(await readFile(join(dir,'profile.html'),'utf8'),/function horizon/);
   assert(!html.includes('/*LIBRARY*/'));
   assert.equal((await readdir(join(dir,'frames'))).length,20);
   assert.equal((await readdir(join(dir,'badges'))).length,50);

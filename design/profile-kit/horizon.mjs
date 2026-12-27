@@ -1,3 +1,4 @@
+import { place } from './places.mjs';
 // Serialized into the standalone studio. All coordinates use the same 800 × 450 canvas.
 export function horizon({background,sky,air,event}, motion=false){
   const open=event==='open';
@@ -28,6 +29,10 @@ export function horizon({background,sky,air,event}, motion=false){
     dusk:'28215e 995097 ffad77 a85379 593667 20183e',
     night:'090f36 253a84 93b9ec 4664a2 223872 0c1232',
     violet:'191344 6142ab f6acdc 8654af 49337d 160f38',
+    apricot:'805577 f29c73 fff1b3 d98964 984f50 40243e',
+    indigo:'090d30 37469c f49dc6 514898 2c2961 110f35',
+    sage:'134454 72a991 ffe1a3 81935a 38604e 102f30',
+    coral:'62345d e05c68 ffcd7a b14261 6e2950 301537',
     polar:'0c143e 165281 84e8dd 337093 1e3969 0b1536',
   };
   const [top,mid,light,far,near,dark]=palettes[sky].split(' ').map(c=>'#'+c);
@@ -75,7 +80,10 @@ export function horizon({background,sky,air,event}, motion=false){
   if(event!=='quiet')art+=angel(400,open?139:111,open?.85:.94,0);
   if(event==='choir'||open)art+=angel(253,open?114:144,.56,-13)+angel(547,open?114:144,.56,13);
   art+=mist(-64,204,1.1,.24)+mist(850,214,-1.07,.3);
-  const mountain=background==='lake'||background==='peaks';
+  const finish=()=>animation?animation+'<g class="journey-sky">'+art+'</g>':art;
+  const scene=place(background,{path,repeat,light,far,near,dark,mid,glow:move('water',move('light',shine(400,292,84,49)))});
+  if(scene){art+=scene;return finish()}
+  const mountain=background==='lake';
   art+=mountain?path('M0 178L60 202L150 144L206 198L237 185L337 248L389 248L443 254L562 172L593 184L658 130L743 192L800 153V303H0Z',far)
     +path('M150 144L105 208L143 180L156 189L166 177L206 198ZM658 130L593 184L645 164L657 174L667 160L709 167Z',light,.76):
     path('M0 188Q120 162 240 223T512 232Q683 149 800 192V307H0Z',far);
@@ -100,6 +108,6 @@ export function horizon({background,sky,air,event}, motion=false){
   }
   const pine=(x,y,h)=>`<g transform="translate(${x} ${y}) scale(${h})">${path('M-3 10V-17L-29-12L-13-37L-24-32L-10-59L-17-54L0-108L17-54L10-59L24-32L13-37L29-12L3-17V10Z',dark)}</g>`;
   art+=path('M0 300Q91 342 193 348C298 354 358 410 429 403Q555 386 620 377T800 299V450H0Z',dark);
-  if(['forest','lake','peaks'].includes(background))art+=repeat(20,i=>pine(i<10?i*23:800-(i-10)*20,343+i%10*6,(1.54-i%10*.12)*(i%3?.75:1)));
-  return animation?animation+'<g class="journey-sky">'+art+'</g>':art;
+  if(background==='lake')art+=repeat(20,i=>pine(i<10?i*23:800-(i-10)*20,343+i%10*6,(1.54-i%10*.12)*(i%3?.75:1)));
+  return finish();
 }

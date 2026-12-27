@@ -1,3 +1,4 @@
+import { place } from './places.mjs';
 import { horizon } from './horizon.mjs';
 // Usage: node library.mjs OUTPUT_DIR [recipe.json]. Local Node, no dependencies.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -33,8 +34,10 @@ if(process.argv[3]){
   }
   for(const [id,recipe] of Object.entries(catalog.examples)) await exportLook('examples/'+id,recipe);
   const template=await readFile(new URL('./studio.html',import.meta.url),'utf8');
-  const script='const catalog='+JSON.stringify(catalog)+';const files='+JSON.stringify(files)+';'+horizon.toString()+';'+createComposer.toString();
+  const script='const catalog='+JSON.stringify(catalog)+';const files='+JSON.stringify(files)+';'+place.toString()+';'+horizon.toString()+';'+createComposer.toString();
   await save('','index.html',template.replace('/*LIBRARY*/',()=>script));
+  const profile=await readFile(new URL('./profile.html',import.meta.url),'utf8');
+  await save('','profile.html',profile.replace('/*LIBRARY*/',()=>script));
   await save('','catalog.json',JSON.stringify(catalog.choices,null,2)+'\n');
 }
 console.log('Exported to '+out);
