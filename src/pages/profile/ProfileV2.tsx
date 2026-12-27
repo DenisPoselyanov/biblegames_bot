@@ -53,7 +53,7 @@ export function ProfileV2() {
   const designSystemV2 = isFeatureEnabled('designSystemV2');
   const appearanceMode = activeTheme === AURORA_LIGHT_THEME_ID ? 'light' : 'dark';
 
-  const socialProfile = useMemo(() => communityManager.getSocialProfile(userId), [userId]);
+  const friendCount = communityManager.getFriendCount(userId);
   const challengeStats = useMemo(() => friendChallengeManager.getUserStats(userId), [userId]);
   const communitiesCount = useMemo(
     () => communityManager.getUserCommunities(userId).length,
@@ -61,7 +61,9 @@ export function ProfileV2() {
   );
 
   const unlockedAchievements = ACHIEVEMENTS.filter((a) => profile.achievements.includes(a.id));
-  const lockedAchievements = ACHIEVEMENTS.filter((a) => !profile.achievements.includes(a.id));
+  const lockedAchievements = showAllAchievements
+    ? ACHIEVEMENTS.filter((a) => !profile.achievements.includes(a.id))
+    : [];
   const avatarEmoji = profile.avatar ? (getAvatarById(profile.avatar)?.emoji ?? '📖') : '📖';
   const activeThemeData = getCosmeticThemeById(activeTheme);
   const activeThemeTitle = activeThemeData?.title ?? activeTheme;
@@ -292,7 +294,7 @@ export function ProfileV2() {
         <div className={styles.socialQuickStats}>
           <div>
             <span>Друзі</span>
-            <strong>{socialProfile.friends.length}</strong>
+            <strong>{friendCount}</strong>
           </div>
           <div>
             <span>Перемоги</span>
@@ -326,24 +328,26 @@ export function ProfileV2() {
         onClose={() => setShowAllAchievements(false)}
         title="Мої нагороди"
       >
-        <div className={styles.achModalList}>
-          <p className={styles.sectionLabel}>Відкрито ({unlockedAchievements.length})</p>
-          <div className={styles.achievements}>
-            {unlockedAchievements.map((a) => (
-              <AchievementBadge key={a.id} icon={a.icon} label={a.title} />
-            ))}
+        {showAllAchievements && (
+          <div className={styles.achModalList}>
+            <p className={styles.sectionLabel}>Відкрито ({unlockedAchievements.length})</p>
+            <div className={styles.achievements}>
+              {unlockedAchievements.map((a) => (
+                <AchievementBadge key={a.id} icon={a.icon} label={a.title} />
+              ))}
+            </div>
+            {lockedAchievements.length > 0 && (
+              <>
+                <p className={styles.sectionLabel}>Закрито ({lockedAchievements.length})</p>
+                <div className={styles.achievements}>
+                  {lockedAchievements.map((a) => (
+                    <AchievementBadge key={a.id} icon={a.icon} label={a.title} locked />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
-          {lockedAchievements.length > 0 && (
-            <>
-              <p className={styles.sectionLabel}>Закрито ({lockedAchievements.length})</p>
-              <div className={styles.achievements}>
-                {lockedAchievements.map((a) => (
-                  <AchievementBadge key={a.id} icon={a.icon} label={a.title} locked />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+        )}
       </Dialog>
     </AppPage>
   );

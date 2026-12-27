@@ -175,6 +175,11 @@ export class CommunityManager {
     return updated;
   }
 
+  // Profile previews must not create an account or serialize the community store.
+  getFriendCount(userId: string): number {
+    return this.socialProfiles.get(userId)?.friends.length ?? 0;
+  }
+
   /**
    * Отримати соціальний профіль користувача
    */

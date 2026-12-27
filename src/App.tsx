@@ -18,6 +18,10 @@ import { AppSkeleton } from './components/skeletons';
 import { useTelegramBackButton } from './hooks/useTelegram';
 import { isFeatureEnabled } from './lib/flags';
 import { LEGACY_REDIRECTS } from './lib/routes/legacyRedirects';
+import { LearningHub } from './pages/learn/LearningHub';
+import { PlayHub } from './pages/play/PlayHub';
+import { ProfileV2 } from './pages/profile/ProfileV2';
+import { ProgressV2 } from './pages/progress/ProgressV2';
 import { Today } from './pages/learn/Today';
 
 // Static per session (env-driven, see `lib/flags.ts`) — computed once, mirrors
@@ -60,9 +64,6 @@ const ProgressDashboard = lazy(() =>
 );
 const Quiz = lazy(() => import('./pages/Quiz').then((m) => ({ default: m.Quiz })));
 const StudyHub = lazy(() => import('./pages/StudyHub').then((m) => ({ default: m.StudyHub })));
-const LearningHub = lazy(() =>
-  import('./pages/learn/LearningHub').then((m) => ({ default: m.LearningHub })),
-);
 const PlanDetail = lazy(() =>
   import('./pages/learn/PlanDetail').then((m) => ({ default: m.PlanDetail })),
 );
@@ -79,13 +80,7 @@ const PracticeSession = lazy(() =>
   import('./pages/practice/PracticeSession').then((m) => ({ default: m.PracticeSession })),
 );
 const ReviewHub = lazy(() => import('./pages/practice/ReviewHub').then((m) => ({ default: m.ReviewHub })));
-const ProgressV2 = lazy(() =>
-  import('./pages/progress/ProgressV2').then((m) => ({ default: m.ProgressV2 })),
-);
 const Profile = lazy(() => import('./pages/Profile').then((m) => ({ default: m.Profile })));
-const ProfileV2 = lazy(() =>
-  import('./pages/profile/ProfileV2').then((m) => ({ default: m.ProfileV2 })),
-);
 const Settings = lazy(() =>
   import('./pages/profile/Settings').then((m) => ({ default: m.Settings })),
 );
@@ -96,7 +91,6 @@ const GlobalStats = lazy(() =>
   import('./pages/GlobalStats').then((m) => ({ default: m.GlobalStats })),
 );
 const Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop })));
-const PlayHub = lazy(() => import('./pages/play/PlayHub').then((m) => ({ default: m.PlayHub })));
 const Millionaire = lazy(() =>
   import('./pages/play/Millionaire').then((m) => ({ default: m.Millionaire })),
 );
@@ -214,7 +208,7 @@ export default function App() {
                   path="learn"
                   element={
                     learningPlansEnabled ? (
-                      <ErrorBoundary><LazyPage><LearningHub /></LazyPage></ErrorBoundary>
+                      <ErrorBoundary><LearningHub /></ErrorBoundary>
                     ) : (
                       <ErrorBoundary><LazyPage><StudyHub /></LazyPage></ErrorBoundary>
                     )
@@ -284,7 +278,7 @@ export default function App() {
                   }
                 />
 
-                <Route path="play" element={<ErrorBoundary><LazyPage><PlayHub /></LazyPage></ErrorBoundary>} />
+                <Route path="play" element={<ErrorBoundary><PlayHub /></ErrorBoundary>} />
                 <Route path="play/millionaire" element={<ErrorBoundary><LazyPage><Millionaire /></LazyPage></ErrorBoundary>} />
                 <Route path="play/survival" element={<ErrorBoundary><LazyPage><Survival /></LazyPage></ErrorBoundary>} />
                 <Route path="play/kahoot" element={<ErrorBoundary><LazyPage><KahootHub /></LazyPage></ErrorBoundary>} />
@@ -305,7 +299,7 @@ export default function App() {
                       // for titles, so this route needs the hierarchy provider
                       // — same per-route mount the legacy `Themes` route uses.
                       <TopicHierarchyProvider>
-                        <ErrorBoundary><LazyPage><ProgressV2 /></LazyPage></ErrorBoundary>
+                        <ErrorBoundary><ProgressV2 /></ErrorBoundary>
                       </TopicHierarchyProvider>
                     ) : (
                       <ErrorBoundary><LazyPage><ProgressDashboard /></LazyPage></ErrorBoundary>
@@ -317,7 +311,7 @@ export default function App() {
                   path="profile"
                   element={
                     profileSettingsV2Enabled ? (
-                      <ErrorBoundary><LazyPage><ProfileV2 /></LazyPage></ErrorBoundary>
+                      <ErrorBoundary><ProfileV2 /></ErrorBoundary>
                     ) : (
                       <ErrorBoundary><LazyPage><Profile /></LazyPage></ErrorBoundary>
                     )
@@ -368,7 +362,7 @@ export default function App() {
               <>
                 <Route element={<Layout />}>
                   <Route index element={<ErrorBoundary><LazyPage><Home /></LazyPage></ErrorBoundary>} />
-                  <Route path="play" element={<ErrorBoundary><LazyPage><PlayHub /></LazyPage></ErrorBoundary>} />
+                  <Route path="play" element={<ErrorBoundary><PlayHub /></ErrorBoundary>} />
                   <Route path="play/study" element={<ErrorBoundary><LazyPage><StudyHub /></LazyPage></ErrorBoundary>} />
                   <Route
                     path="play/study/themes"
