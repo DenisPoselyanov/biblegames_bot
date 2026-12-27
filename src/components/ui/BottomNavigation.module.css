@@ -118,3 +118,8 @@
     padding: 4px;
   }
 }
+
+[data-telegram] .nav--aurora .inner {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

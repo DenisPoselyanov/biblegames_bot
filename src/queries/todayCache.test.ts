@@ -1,0 +1,29 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { previewToday, rememberToday } from './todayCache';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
+it('only previews a recent dashboard for the same Telegram user', () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2026-12-27T10:00:00Z'));
+  let value = '';
+  vi.stubGlobal('localStorage', {
+    getItem: () => value,
+    setItem: (_: string, data: string) => { value = data; },
+  });
+  rememberToday('123', {
+    date: '2026-12-27', timezone: 'UTC', generatedAt: new Date().toISOString(),
+    dailyGoal: { completed: 0, target: 1, unit: 'lesson' },
+    streak: { days: 2, lastActiveAt: null },
+  });
+  expect(previewToday('123')?.streak.days).toBe(2);
+  expect(previewToday('456')).toBeUndefined();
+  expect(previewToday('guest')).toBeUndefined();
+  vi.advanceTimersByTime(900_000);
+  expect(previewToday('123')).toBeUndefined();
+  value = 'invalid';
+  expect(previewToday('123')).toBeUndefined();
+});

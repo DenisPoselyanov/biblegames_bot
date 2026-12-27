@@ -79,9 +79,9 @@ export function Today() {
   const { userId, displayName } = useAuthSession();
   const online = useOnlineStatus();
   const navigate = useNavigate();
-  const { data, isLoading, isError, refetch } = useTodayView(userId);
+  const { data, isLoading, isError, isPlaceholderData, refetch } = useTodayView(userId);
   const client = useQueryClient();
-  const hasToday = Boolean(data);
+  const hasToday = Boolean(data) && !isPlaceholderData;
 
   // Warm the plan picker only after the initial dashboard request has finished.
   useEffect(() => {
@@ -92,7 +92,7 @@ export function Today() {
     }
   }, [client, hasToday, online]);
 
-  const translation = data?.pendingVerseTranslation;
+  const translation = isPlaceholderData ? undefined : data?.pendingVerseTranslation;
   const daily = useQuery({
     queryKey: queryKeys.learning.dailyVerse(data?.date, translation),
     enabled: Boolean(translation && !data?.verseOfDay),
@@ -102,11 +102,11 @@ export function Today() {
   const designSystemV2 = isFeatureEnabled('designSystemV2');
   const greeting = greetingForHour(new Date().getHours());
 
-  const allDoneToday = Boolean(data && data.dailyGoal.completed >= data.dailyGoal.target);
+  const allDoneToday = Boolean(!isPlaceholderData && data && data.dailyGoal.completed >= data.dailyGoal.target);
   const celebrate = useEventOnce(allDoneToday && data ? `daily-goal:${data.date}` : null);
 
   useEffect(() => {
-    if (!data) return;
+    if (!data || isPlaceholderData) return;
     trackEvent('today_viewed', {
       hasActiveLesson: Boolean(data.activeLesson),
       hasDueReview: Boolean(data.dueReview),
@@ -114,12 +114,40 @@ export function Today() {
     });
     // Fire once per fetched day's payload, not on every re-render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data?.date]);
+  }, [data?.date, isPlaceholderData]);
+
+  const quickActions = designSystemV2 && (
+    <section>
+      <SectionHeader title="Швидкий підхід" />
+      <div className={styles.quickGrid}>
+        <QuickTile
+          icon="target"
+          title="Практика"
+          meta="Тренуй вивчене"
+          emphasis
+          onClick={() => {
+            trackEvent('today_action_selected', { action: 'quick_practice' });
+            navigate('/practice');
+          }}
+        />
+        <QuickTile
+          icon="rotate-ccw"
+          title="Повторення"
+          meta={data?.dueReview ? 'Є що повторити' : 'Заплановане повторення'}
+          onClick={() => {
+            trackEvent('today_action_selected', { action: 'quick_review' });
+            navigate('/review');
+          }}
+        />
+      </div>
+    </section>
+  );
 
   if (isLoading) {
     return (
       <AppPage>
         <PageHeader title="Твій день" />
+        {quickActions}
         <ListPageSkeleton cards={2} />
       </AppPage>
     );
@@ -160,6 +188,7 @@ export function Today() {
       ) : (
         <PageHeader kicker="Сьогодні" title="Твій день" />
       )}
+      {isPlaceholderData && <p role="status">Оновлюємо дані…</p>}
       <CelebrationLayer active={celebrate} />
 
       {/* Streak + daily goal — the prototype's one loud gamification block
@@ -309,32 +338,7 @@ export function Today() {
         </MetricTileGrid>
       )}
 
-      {designSystemV2 && (
-        <section>
-          <SectionHeader title="Швидкий підхід" />
-          <div className={styles.quickGrid}>
-            <QuickTile
-              icon="target"
-              title="Практика"
-              meta="Тренуй вивчене"
-              emphasis
-              onClick={() => {
-                trackEvent('today_action_selected', { action: 'quick_practice' });
-                navigate('/practice');
-              }}
-            />
-            <QuickTile
-              icon="rotate-ccw"
-              title="Повторення"
-              meta={dueReview ? 'Є що повторити' : 'Заплановане повторення'}
-              onClick={() => {
-                trackEvent('today_action_selected', { action: 'quick_review' });
-                navigate('/review');
-              }}
-            />
-          </div>
-        </section>
-      )}
+      {quickActions}
 
       {verseOfDay && (
         <ContentCard className={designSystemV2 ? styles.verseCard : undefined}>

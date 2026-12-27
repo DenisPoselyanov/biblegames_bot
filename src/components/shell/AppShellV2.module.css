@@ -44,3 +44,7 @@
     animation: none;
   }
 }
+
+.shell[data-telegram] :is(button, a, [role='button']) {
+  touch-action: manipulation;
+}
