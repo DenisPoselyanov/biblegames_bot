@@ -8,13 +8,14 @@
  * the Learn hub already own that data, so this links out to them instead of
  * building a second, competing view of the same state.
  */
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AchievementBadge,
   AppPage,
   CoverArt,
   Dialog,
+  IconButton,
   ListRow,
   MetricTile,
   MetricTileGrid,
@@ -40,6 +41,8 @@ import { computeWisdomProgress, formatRankLabel } from '../../lib/practiceProgre
 import { isFeatureEnabled } from '../../lib/flags';
 import styles from './ProfileV2.module.css';
 
+const JourneyProfile = lazy(() => import('./JourneyProfile'));
+
 const AURORA_DARK_THEME_ID = 'aurora';
 const AURORA_LIGHT_THEME_ID = 'aurora-light';
 
@@ -51,6 +54,7 @@ export function ProfileV2() {
   const { showToast } = useToast();
   const [showAllAchievements, setShowAllAchievements] = useState(false);
   const designSystemV2 = isFeatureEnabled('designSystemV2');
+  const journey = designSystemV2 && isFeatureEnabled('journeyProfile');
   const appearanceMode = activeTheme === AURORA_LIGHT_THEME_ID ? 'light' : 'dark';
 
   const friendCount = communityManager.getFriendCount(userId);
@@ -102,9 +106,15 @@ export function ProfileV2() {
 
   return (
     <AppPage className={styles.page}>
-      {designSystemV2 && <PageHeader title="Профіль" />}
+      {designSystemV2 && <PageHeader title="Профіль" action={journey && (
+        <IconButton icon="settings" label="Налаштування" onClick={() => navigate('/profile/settings')} />
+      )} />}
 
-      {designSystemV2 ? (
+      {journey ? (
+        <Suspense fallback={<p role="status">Завантажуємо профіль…</p>}>
+          <JourneyProfile key={userId} profile={profile} displayName={displayName} userId={userId} />
+        </Suspense>
+      ) : designSystemV2 ? (
         <div className={styles.hero}>
           <CoverArt seed={userId} glyph="wave" className={styles.heroCover} />
           <button
@@ -306,7 +316,7 @@ export function ProfileV2() {
         </button>
       </section>
 
-      <section>
+      {!journey && <section>
         <SectionHeader
           title="Кабінет досягнень"
           actionLabel="Усі"
@@ -321,7 +331,7 @@ export function ProfileV2() {
             ))}
           </div>
         )}
-      </section>
+      </section>}
 
       <Dialog
         open={showAllAchievements}
