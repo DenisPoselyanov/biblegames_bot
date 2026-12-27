@@ -12,12 +12,16 @@ import { queryKeys } from './keys';
 
 export { useTodayView } from './today';
 
-export function usePublishedPlans(testament?: Testament) {
-  return useQuery({
+export function publishedPlansOptions(testament?: Testament) {
+  return {
     queryKey: queryKeys.learning.plans(testament),
     queryFn: () => learningRepo.listPlans(testament),
     staleTime: 60_000,
-  });
+  };
+}
+
+export function usePublishedPlans(testament?: Testament) {
+  return useQuery(publishedPlansOptions(testament));
 }
 
 export function usePlanDetail(planId: string | undefined) {

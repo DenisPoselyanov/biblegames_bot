@@ -8,7 +8,7 @@
  * invented client-side, same rule as `optionalChallenge`.
  */
 import { useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '../../queries/keys';
 import { fetchDailyScripture } from '../../repos/scriptureRepo';
 import { normalizeBollsTranslation } from '../../lib/bollsConstants';
@@ -20,7 +20,7 @@ import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { useEventOnce } from '../../hooks/useEventOnce';
 import { isFeatureEnabled } from '../../lib/flags';
 import { trackEvent } from '../../lib/telemetry';
-import { useTodayView } from '../../queries/useLearning';
+import { publishedPlansOptions, useTodayView } from '../../queries/useLearning';
 import {
   AppPage,
   AnimatedNumber,
@@ -80,6 +80,18 @@ export function Today() {
   const online = useOnlineStatus();
   const navigate = useNavigate();
   const { data, isLoading, isError, refetch } = useTodayView(userId);
+  const client = useQueryClient();
+  const hasToday = Boolean(data);
+
+  // Warm the plan picker only after the initial dashboard request has finished.
+  useEffect(() => {
+    if (!hasToday || !isFeatureEnabled('learning_plans') || !online) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!connection?.saveData) {
+      void client.prefetchQuery({ ...publishedPlansOptions(), retry: false });
+    }
+  }, [client, hasToday, online]);
+
   const translation = data?.pendingVerseTranslation;
   const daily = useQuery({
     queryKey: queryKeys.learning.dailyVerse(data?.date, translation),

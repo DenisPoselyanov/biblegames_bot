@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useMotionCapabilities } from '../motion';
 import { haptic, isInsideTelegram } from '../../lib/telegram';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -95,6 +95,7 @@ export function AppShellV2() {
   const designSystemV2 = isFeatureEnabled('designSystemV2');
 
   const activeTab = getActiveTab(location.pathname);
+  const tabRoot = activeTab && location.pathname === TAB_ROOT_PATH[activeTab];
   const fullscreen = isFullscreenRoute(location.pathname);
 
   useEffect(() => {
@@ -107,34 +108,19 @@ export function AppShellV2() {
     const container = mainRef.current;
     if (!container) return;
 
-    // §17: focus moves to the screen's heading, not just the landmark — most
-    // routes render one <h1> via PageHeader; routes without one (ComingSoon,
-    // fullscreen game modes, legacy pages) fall back to <main>. The entering
-    // route's content isn't in the DOM synchronously with this effect —
-    // AnimatePresence mode="wait" keeps the OLD page mounted through its exit
-    // animation first — so a plain querySelector('h1') right now would match
-    // the outgoing heading, which gets unmounted a moment later and drops
-    // focus to <body>. Watch for a newly *inserted* h1 instead of guessing a
-    // delay tied to the current transition duration.
-    const findInsertedHeading = (mutations: MutationRecord[]): HTMLElement | null => {
-      for (const mutation of mutations) {
-        for (const node of mutation.addedNodes) {
-          if (!(node instanceof HTMLElement)) continue;
-          if (node.tagName === 'H1') return node;
-          const nested = node.querySelector<HTMLElement>('h1');
-          if (nested) return nested;
-        }
-      }
-      return null;
-    };
-
-    const observer = new MutationObserver((mutations) => {
-      const heading = findInsertedHeading(mutations);
-      if (!heading) return;
-      observer.disconnect();
-      window.clearTimeout(fallbackTimeout);
+    // Cached routes already have a heading. Lazy routes may still show a skeleton.
+    const focusHeading = () => {
+      const heading = container.querySelector<HTMLElement>('h1');
+      if (!heading) return false;
       heading.setAttribute('tabindex', '-1');
       heading.focus({ preventScroll: true });
+      return true;
+    };
+    if (focusHeading()) return;
+    const observer = new MutationObserver(() => {
+      if (!focusHeading()) return;
+      observer.disconnect();
+      window.clearTimeout(fallbackTimeout);
     });
     observer.observe(container, { childList: true, subtree: true });
     // Routes with no heading (ComingSoon, legacy pages) never satisfy the
@@ -158,18 +144,15 @@ export function AppShellV2() {
       </a>
       <OfflineBanner />
       <main id="app-shell-main" className={styles.main} ref={mainRef} tabIndex={-1}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={location.pathname}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            variants={layoutTabVariants}
-            transition={reducedTransition(transitionLayoutTab, reduced)}
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={location.pathname}
+          initial={reduced || tabRoot ? false : 'initial'}
+          animate="animate"
+          variants={layoutTabVariants}
+          transition={reducedTransition(transitionLayoutTab, reduced)}
+        >
+          <Outlet />
+        </motion.div>
       </main>
       {!fullscreen && (
         <BottomNavigation

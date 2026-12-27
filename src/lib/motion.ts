@@ -96,13 +96,12 @@ export const pageVariants: Variants = {
 
 /** Tab-level layout: opacity only — avoids jump/glitch between main nav screens */
 export const layoutTabVariants: Variants = {
-  initial: { opacity: 0 },
+  initial: { opacity: 0.85 },
   animate: { opacity: 1 },
-  exit: { opacity: 0 },
 };
 
 export const transitionLayoutTab: Transition = {
-  duration: DURATION.fast,
+  duration: DURATION.instant,
   ease: EASE_SMOOTH,
 };
 
