@@ -3,6 +3,7 @@
 27.12.2026 · [Контекст «Стежками Біблії»](PRODUCT_VISION.md) зберігає продуктові домовленості та редакційну чернетку огляду. Статус реалізації фаз не змінився.
 
 Для обговорення підготовлено [модель розвитку профілю](PLAYER_PROGRESSION_DRAFT.md). Чинні ранги й API залишаються без змін.
+Для перевірки графіки поза застосунком додано [зразки для Claude Code](../design/profile-kit/README.md).
 
 > Канонічний порядок визначає [BIBLE_GAMES_MASTER_SPECIFICATION.md](./BIBLE_GAMES_MASTER_SPECIFICATION.md). Детальні execution-плани знаходяться в [`phases/`](./phases/README.md). Стек, MVP, domain boundaries і open-source reference rules уточнює [OPEN_SOURCE_REFERENCE_ARCHITECTURE.md](./OPEN_SOURCE_REFERENCE_ARCHITECTURE.md).
 
