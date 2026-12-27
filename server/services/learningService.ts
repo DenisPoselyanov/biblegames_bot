@@ -272,38 +272,38 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
     async getToday(userId, options) {
       const nowDate = now();
       const todayStart = new Date(Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate()));
-      const [{ mastery, translation, streakDays, lastActiveAt }, activeSession, mostRecentCompleted, completedToday] =
+      const [{ mastery, translation, streakDays, lastActiveAt }, latest, completedToday] =
         await Promise.all([
           readMastery(userId),
-          learningRepos.lessonSessions.getMostRecentActive(userId),
-          learningRepos.lessonSessions.getMostRecentCompleted(userId),
+          learningRepos.lessonSessions.latestWithLessons(userId),
           learningRepos.lessonSessions.countCompletedSince(userId, todayStart.toISOString()),
         ]);
 
-      const [active, completed, [dueReview], daily] = await Promise.all([
-        activeSession && learningRepos.lessons.getById(activeSession.lessonId),
-        mostRecentCompleted && learningRepos.lessons.getById(mostRecentCompleted.lessonId),
+      const active = latest.find(({ session }) => session.status === 'in_progress');
+      const completed = latest.find(({ session }) => session.status === 'completed');
+      const [[dueReview], daily] = await Promise.all([
         publishedReviews(computeReviewDue(mastery, nowDate), 1),
         options?.deferVerse ? cachedDailyScripture(translation) : getDailyScripture(translation),
       ]);
       let activeLesson: LessonResumeCard | undefined;
-      if (activeSession && active) {
+      if (active) {
+        const activeSession = active.session;
         activeLesson = {
           sessionId: activeSession.id,
-          lesson: toLessonSummary(active),
+          lesson: toLessonSummary(active.lesson),
           checkpointBlockId: activeSession.checkpointBlockId,
-          startedAt: activeSession.startedAt,
-          lastActivityAt: activeSession.lastActivityAt,
+          startedAt: new Date(activeSession.startedAt).toISOString(),
+          lastActivityAt: new Date(activeSession.lastActivityAt).toISOString(),
         };
       }
       const dailyGoal: DailyGoalView = { target: DAILY_LESSON_GOAL, completed: completedToday, unit: 'lesson' };
 
       let recentOutcome: TodayView['recentOutcome'];
-      if (mostRecentCompleted && completed) {
+      if (completed) {
         recentOutcome = {
           kind: 'lesson',
-          title: completed.title,
-          occurredAt: mostRecentCompleted.completedAt ?? mostRecentCompleted.lastActivityAt,
+          title: completed.lesson.title,
+          occurredAt: new Date(completed.session.completedAt ?? completed.session.lastActivityAt).toISOString(),
         };
       }
 
@@ -314,7 +314,7 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
         activeLesson,
         dueReview,
         dailyGoal,
-        streak: { days: streakDays, lastActiveAt },
+        streak: { days: streakDays, lastActiveAt: lastActiveAt && Number.isFinite(Date.parse(lastActiveAt)) ? new Date(lastActiveAt).toISOString() : null },
         verseOfDay: daily ? { reference: daily.reference, text: daily.text, translation: daily.translation } : undefined,
         pendingVerseTranslation: daily ? undefined : translation,
         recentOutcome,

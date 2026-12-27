@@ -31,6 +31,8 @@ export async function getPool(): Promise<PgPool> {
       };
       const pool = new mod.Pool({
         connectionString: process.env.DATABASE_URL,
+        // Reuse TLS connections across short pauses between Mini App visits.
+        idleTimeoutMillis: 60_000,
         ssl: process.env.PG_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
       });
       // Query timing / counters (Phase 2 §20).

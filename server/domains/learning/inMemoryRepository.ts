@@ -259,6 +259,18 @@ export function createInMemoryLearningRepositories(
   };
 
   const lessonSessionRepo: LessonSessionRepository = {
+    async latestWithLessons(userId, tx) {
+      const rows = [];
+      for (const session of [
+        await lessonSessionRepo.getMostRecentActive(userId, tx),
+        await lessonSessionRepo.getMostRecentCompleted(userId, tx),
+      ]) {
+        if (!session) continue;
+        const lesson = await lessonRepo.getById(session.lessonId, tx);
+        if (lesson) rows.push({ session, lesson });
+      }
+      return rows;
+    },
     async start(input, tx) {
       rejectTx(tx);
       const ts = iso();

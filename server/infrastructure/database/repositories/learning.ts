@@ -461,6 +461,16 @@ export function createSqlLearningRepositories(db: Database): LearningRepositorie
   };
 
   const lessonSessionRepo: LessonSessionRepository = {
+    async latestWithLessons(userId, tx) {
+      // One round trip for both dashboard cards, including their lesson metadata.
+      const rows = await asExecutor(db, tx)
+        .selectDistinctOn([lessonSessions.status], { session: lessonSessions, lesson: lessons })
+        .from(lessonSessions)
+        .innerJoin(lessons, eq(lessons.id, lessonSessions.lessonId))
+        .where(and(eq(lessonSessions.userId, userId), inArray(lessonSessions.status, ['in_progress', 'completed'])))
+        .orderBy(lessonSessions.status, desc(sql`coalesce(${lessonSessions.completedAt}, ${lessonSessions.lastActivityAt})`));
+      return rows.map(({ session, lesson }) => ({ session: toLessonSession(session), lesson: toLesson(lesson) }));
+    },
     async start(input, tx) {
       const [row] = await asExecutor(db, tx)
         .insert(lessonSessions)

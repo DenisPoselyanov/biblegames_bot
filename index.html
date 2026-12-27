@@ -12,12 +12,28 @@
       rel="stylesheet" media="print" onload="this.media='all'"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap"
     />
+    <style>
+      #launch { position:fixed; inset:0; display:grid; place-content:center;
+        justify-items:center; gap:16px; background:radial-gradient(ellipse at top,#25204b,transparent 70%),#0a0918;
+        color:#f6f4ff; font:16px system-ui; }
+      #launch strong { font:600 28px Georgia,serif }
+      #launch svg { color:#ffdc91 }
+      #launch span { color:#d6d2eb }
+      #launch progress { width:144px; height:5px; accent-color:#b4a5ff }
+      @media (prefers-reduced-motion:reduce) { #launch progress { display:none } }
+    </style>
     <title>Біблійна гра</title>
   </head>
   <body>
     <div id="root">
-      <div role="status" style="min-height:100dvh;display:grid;place-content:center;background:#0a0918;color:#f6f4ff;font:16px system-ui">
-        Завантаження…
+      <div id="launch" role="status">
+        <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 39Q15 33 4 36V10Q15 7 24 13Q33 7 44 10V36Q33 33 24 39V13"/>
+          <path d="M13 15v13m-5-9h10"/>
+        </svg>
+        <strong>Біблійна гра</strong>
+        <span>Завантажуємо…</span>
+        <progress aria-label="Завантаження"></progress>
       </div>
     </div>
     <script type="module" src="/src/startup.ts"></script>
