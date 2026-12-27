@@ -1,1 +1,0 @@
-import{a as e,p as t,s as n}from"./today-CheqXSvF.js";async function r(r,i){return fetch(e(`/api/v1${r}`),{...i,headers:{"Content-Type":`application/json`,"x-request-id":n(),...t(),...i?.headers??{}}})}export{r as t};

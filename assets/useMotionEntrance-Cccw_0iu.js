@@ -1,1 +1,0 @@
-import{b as e}from"./index-B6X64O_i.js";import{D as t}from"./today-CheqXSvF.js";var n=e(t(),1),r=`motion-seen:`;function i(e){let t=`${r}${e}`,[i]=(0,n.useState)(()=>{try{return sessionStorage.getItem(t)!==`1`}catch{return!0}});return(0,n.useEffect)(()=>{try{sessionStorage.setItem(t,`1`)}catch{}},[t]),{shouldEnter:i}}export{i as t};
