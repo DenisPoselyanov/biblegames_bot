@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Буря на шляху до Таршішу</title>
+  <defs>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#101433"/><stop offset=".48" stop-color="#544484"/><stop offset=".78" stop-color="#ec9c82"/><stop offset="1" stop-color="#ffd891"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".25" y2="1">
+      <stop stop-color="#52cbcf"/><stop offset=".48" stop-color="#285690"/><stop offset="1" stop-color="#111534"/>
+    </linearGradient>
+    <linearGradient id="cloth" x2=".8" y2=".65">
+      <stop stop-color="#bf6b53"/><stop offset=".44" stop-color="#ffe2a7"/><stop offset="1" stop-color="#fff3d7"/>
+    </linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fff6bd"/><stop offset="1" stop-color="#ffbe83" stop-opacity="0"/></radialGradient>
+    <path id="curl" d="M0 91Q67 94 135 42Q201-11 267 18Q220 16 217 39Q224 77 340 94L360 194H0Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H800V320H0Z"/>
+  <ellipse cx="567" cy="246" rx="279" ry="165" fill="url(#sun)"/>
+  <path fill="#202450" d="M0 0H800V54Q733 25 649 70T488 74Q388 157 260 103Q238 128 183 119Q154 198 0 193Z"/>
+  <path fill="#393469" d="M800 66Q741 38 651 84Q618 113 559 108Q686 130 732 113Q761 141 800 137ZM0 221Q140 218 170 149Q245 174 318 133Q260 207 177 201Q132 239 0 240Z"/>
+  <path fill="#101735" d="M0 0H670Q606 9 530 36Q434 83 352 51Q239 116 136 76Q69 120 0 113Z"/>
+  <path fill="#ffedc2" d="M655 69L602 138L640 129L566 214L614 144L579 156Z"/>
+  <path fill="#ffdd98" opacity=".36" d="M591 117L405 284H502L615 115ZM639 118L588 280H614L653 119Z"/>
+  <path fill="#313969" d="M0 264Q95 218 188 264T390 259T601 263T800 216V450H0Z"/>
+  <path fill="url(#sea)" d="M0 278Q109 201 226 289T488 271T800 254V450H0Z"/>
+  <g transform="translate(396 297) rotate(-13)" stroke-linejoin="round">
+    <path fill="#1c1832" stroke="#1c1832" stroke-width="6" d="M-177-39Q-5-2 151-43L104 16H-112Z"/>
+    <path fill="#b75439" d="M-167-33Q-18 4 144-37L132-21Q0 12-142-10Z"/>
+    <path stroke="#ffcb76" stroke-width="6" fill="none" d="M-185-41Q0-3 157-45"/>
+    <path stroke="#342039" stroke-width="9" d="M0-14V-221M-108-177L82-159"/>
+    <path fill="none" stroke="#482442" stroke-width="3" d="M-159-38L-1-210L140-42M-97-177L-42-21M74-158L100-33"/>
+    <path fill="#ef7851" d="M-4-220Q-36-214-82-239L-57-215L-85-207Q-44-194-4-205Z"/>
+    <path fill="url(#cloth)" d="M-102-173L76-156Q132-107 67-52Q8-82-131-62Q-61-113-102-173Z"/>
+    <path fill="#cb7758" d="M-102-173Q-61-113-131-62L-91-68Q-36-112-79-171Z"/>
+    <path fill="#eda470" d="M44-159Q96-96 44-61L62-55Q115-103 58-157Z"/>
+    <path fill="#fff2b4" d="M-114-40h13v12h-13Zm25 4h12v11h-12ZM76-40h14v12H76Z"/>
+  </g>
+  <path fill="#213b71" d="M0 327Q95 222 237 299T442 306T664 325T800 275V450H0Z"/>
+  <use href="#curl" fill="url(#sea)" transform="translate(-105 242) scale(1.48 1.15)"/>
+  <use href="#curl" fill="url(#sea)" transform="translate(927 244) scale(-1.32 1.5)"/>
+  <path fill="#a3f4e4" d="M60 300Q163 225 290 263Q223 253 216 286Q181 272 161 282Q176 263 60 300ZM800 306Q695 221 576 271Q642 256 656 311Q702 279 800 306Z"/>
+  <path fill="#101637" d="M0 365Q102 302 209 363T449 382T658 359T800 363V450H0Z"/>
+  <path fill="#448cad" d="M182 373Q330 423 452 370Q564 329 641 371Q579 345 492 380T319 412Z"/>
+</svg>
