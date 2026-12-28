@@ -1,0 +1,1 @@
+var e={page:`_page_8kagr_1`,group:`_group_8kagr_2`,row:`_row_8kagr_12`,icon:`_icon_8kagr_39`,main:`_main_8kagr_50`,empty:`_empty_8kagr_66`};export{e as t};
