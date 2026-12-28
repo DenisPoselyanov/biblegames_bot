@@ -26,7 +26,7 @@
         {
           "blockType": "image",
           "payload": {
-            "src": "/lessons/jonah-storm.svg",
+            "src": "/lessons/jonah-storm.anim.svg",
             "alt": "Корабель у бурю під вечірнім небом",
             "width": 800,
             "height": 450

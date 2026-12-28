@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Буря на шляху до Таршішу</title>
+  <style>
+    /* One seamless 6 s loop (lightning: 12 s). Docs: MOTION_SYSTEM, lesson illustrations. */
+    .ship, .flag, .sail, .far, .mid, .near, .curl, .clouds, .bolt { animation: 6s ease-in-out infinite; }
+    .ship { animation-name: ship; transform-origin: 396px 300px; }
+    .flag { animation-name: flag; animation-duration: 1.5s; transform-box: fill-box; transform-origin: 100% 60%; }
+    .sail { animation-name: sail; animation-duration: 3s; transform-box: fill-box; transform-origin: 50% 0; }
+    .far, .mid, .near, .clouds { transform-origin: 400px 450px; }
+    .far { animation-name: far; }
+    .mid { animation-name: mid; }
+    .near { animation-name: near; }
+    .curl { animation-name: curl; animation-duration: 3s; }
+    .clouds { animation-name: clouds; animation-duration: 12s; transform-origin: 400px 0; }
+    .bolt { animation-name: bolt; animation-duration: 12s; animation-timing-function: linear; }
+    @keyframes ship { 0%, 100% { transform: translateY(0) rotate(-2.5deg) } 50% { transform: translateY(9px) rotate(3deg) } }
+    @keyframes flag { 0%, 100% { transform: skewY(-5deg) scaleX(1) } 50% { transform: skewY(6deg) scaleX(.86) } }
+    @keyframes sail { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.035, .985) } }
+    @keyframes far { 0%, 100% { transform: translateX(-14px) scale(1.05) } 50% { transform: translateX(14px) scale(1.05) } }
+    @keyframes mid { 0%, 100% { transform: translate(16px, 0) scale(1.06) } 50% { transform: translate(-16px, 7px) scale(1.06) } }
+    @keyframes near { 0%, 100% { transform: translate(-18px, 6px) scale(1.06) } 50% { transform: translate(18px, 0) scale(1.06) } }
+    @keyframes curl { 0%, 100% { transform: translate(-7px, 5px) } 50% { transform: translate(8px, -6px) } }
+    @keyframes clouds { 0%, 100% { transform: translateX(-12px) scale(1.05) } 50% { transform: translateX(12px) scale(1.05) } }
+    /* A single soft flash per cycle, never a strobe. */
+    @keyframes bolt { 0%, 58%, 76%, 100% { opacity: .25 } 62% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#101433"/><stop offset=".48" stop-color="#544484"/><stop offset=".78" stop-color="#ec9c82"/><stop offset="1" stop-color="#ffd891"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".25" y2="1">
+      <stop stop-color="#52cbcf"/><stop offset=".48" stop-color="#285690"/><stop offset="1" stop-color="#111534"/>
+    </linearGradient>
+    <linearGradient id="cloth" x2=".8" y2=".65">
+      <stop stop-color="#bf6b53"/><stop offset=".44" stop-color="#ffe2a7"/><stop offset="1" stop-color="#fff3d7"/>
+    </linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fff6bd"/><stop offset="1" stop-color="#ffbe83" stop-opacity="0"/></radialGradient>
+    <path id="curl" d="M0 91Q67 94 135 42Q201-11 267 18Q220 16 217 39Q224 77 340 94L360 194H0Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H800V320H0Z"/>
+  <ellipse cx="567" cy="246" rx="279" ry="165" fill="url(#sun)"/>
+  <g class="clouds">
+  <path fill="#202450" d="M0 0H800V54Q733 25 649 70T488 74Q388 157 260 103Q238 128 183 119Q154 198 0 193Z"/>
+  <path fill="#393469" d="M800 66Q741 38 651 84Q618 113 559 108Q686 130 732 113Q761 141 800 137ZM0 221Q140 218 170 149Q245 174 318 133Q260 207 177 201Q132 239 0 240Z"/>
+  <path fill="#101735" d="M0 0H670Q606 9 530 36Q434 83 352 51Q239 116 136 76Q69 120 0 113Z"/>
+  </g>
+  <g class="bolt">
+  <path fill="#ffedc2" d="M655 69L602 138L640 129L566 214L614 144L579 156Z"/>
+  <path fill="#ffdd98" opacity=".36" d="M591 117L405 284H502L615 115ZM639 118L588 280H614L653 119Z"/>
+  </g>
+  <g class="far">
+  <path fill="#313969" d="M0 264Q95 218 188 264T390 259T601 263T800 216V450H0Z"/>
+  <path fill="url(#sea)" d="M0 278Q109 201 226 289T488 271T800 254V450H0Z"/>
+  </g>
+  <g class="ship">
+  <g transform="translate(396 297) rotate(-13)" stroke-linejoin="round">
+    <path fill="#1c1832" stroke="#1c1832" stroke-width="6" d="M-177-39Q-5-2 151-43L104 16H-112Z"/>
+    <path fill="#b75439" d="M-167-33Q-18 4 144-37L132-21Q0 12-142-10Z"/>
+    <path stroke="#ffcb76" stroke-width="6" fill="none" d="M-185-41Q0-3 157-45"/>
+    <path stroke="#342039" stroke-width="9" d="M0-14V-221M-108-177L82-159"/>
+    <path fill="none" stroke="#482442" stroke-width="3" d="M-159-38L-1-210L140-42M-97-177L-42-21M74-158L100-33"/>
+    <path class="flag" fill="#ef7851" d="M-4-220Q-36-214-82-239L-57-215L-85-207Q-44-194-4-205Z"/>
+    <g class="sail">
+    <path fill="url(#cloth)" d="M-102-173L76-156Q132-107 67-52Q8-82-131-62Q-61-113-102-173Z"/>
+    <path fill="#cb7758" d="M-102-173Q-61-113-131-62L-91-68Q-36-112-79-171Z"/>
+    <path fill="#eda470" d="M44-159Q96-96 44-61L62-55Q115-103 58-157Z"/>
+    </g>
+    <path fill="#fff2b4" d="M-114-40h13v12h-13Zm25 4h12v11h-12ZM76-40h14v12H76Z"/>
+  </g>
+  </g>
+  <g class="mid">
+  <path fill="#213b71" d="M0 327Q95 222 237 299T442 306T664 325T800 275V450H0Z"/>
+  <g class="curl"><use href="#curl" fill="url(#sea)" transform="translate(-105 242) scale(1.48 1.15)"/></g>
+  <g class="curl"><use href="#curl" fill="url(#sea)" transform="translate(927 244) scale(-1.32 1.5)"/></g>
+  <g class="curl"><path fill="#a3f4e4" d="M60 300Q163 225 290 263Q223 253 216 286Q181 272 161 282Q176 263 60 300ZM800 306Q695 221 576 271Q642 256 656 311Q702 279 800 306Z"/></g>
+  </g>
+  <g class="near">
+  <path fill="#101637" d="M0 365Q102 302 209 363T449 382T658 359T800 363V450H0Z"/>
+  <path fill="#448cad" d="M182 373Q330 423 452 370Q564 329 641 371Q579 345 492 380T319 412Z"/>
+  </g>
+</svg>
