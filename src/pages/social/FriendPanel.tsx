@@ -9,11 +9,11 @@ import { useToast } from '../../components/Toast';
 import { awards, loadAppearance, motifs } from '../profile/appearance';
 import { frameStage, JourneyFrame } from '../profile/JourneyFrame';
 import profile from '../profile/JourneyProfile.module.css';
+import { AwardShelf } from './AwardShelf';
 import RatingPanel from './RatingPanel';
+import { svg } from './svg';
 import { ratingsEnabled, sendFriendAction, useFriends, useRating } from './useFriends';
 import styles from './FriendPanel.module.css';
-
-const svg = (markup: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
 
 function Hero({ card }: { card: PlayerCard }) {
   const images = card.look && art.compose(card.look);
@@ -35,11 +35,7 @@ function Hero({ card }: { card: PlayerCard }) {
         <img src={svg(art.badge(motifs[id]))} alt="" />{awards.find(a => a.id === id)?.title}
       </span>)}
     </div>}
-    {card.awards.length > 0 && <ul className={styles.shelf} aria-label="Нагороди змагань">
-      {card.awards.map(a => <li key={a.id} className={styles.award}>
-        <img src={svg(art.badge(a.motif))} alt="" /><span>{a.title}</span><small>{a.detail}</small>
-      </li>)}
-    </ul>}
+    {card.awards.length > 0 && <AwardShelf label="Нагороди змагань" awards={card.awards} />}
   </div>;
 }
 

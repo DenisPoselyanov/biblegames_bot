@@ -1,0 +1,23 @@
+.shelf {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+}
+.shelf li { min-width: 0; }
+.item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 100%; height: 100%; padding: var(--space-sm) var(--space-xs);
+  border: 1px solid transparent; border-radius: var(--radius-lg);
+  background: none; color: var(--text-primary); font: inherit; text-align: center;
+}
+.item img { width: 100%; max-width: 4.5rem; margin-bottom: var(--space-xs); }
+.name { font-size: var(--fs-xs); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.rank { font-size: var(--fs-xs); color: var(--text-secondary); }
+.choice { cursor: pointer; transition: background var(--duration-fast) var(--ease-out); }
+.choice[aria-pressed='true'] {
+  border-color: var(--accent-spiritual-text);
+  background: color-mix(in srgb, var(--accent-spiritual-text) 12%, transparent);
+}
+.choice:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.choice:disabled { cursor: default; opacity: 0.55; }
+.locked img { filter: grayscale(1); opacity: 0.32; }
+.locked .name { color: var(--text-secondary); }

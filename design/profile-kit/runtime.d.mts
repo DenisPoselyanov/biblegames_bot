@@ -6,3 +6,5 @@ export const art: {
   thumbnail(slot: ArtSlot, id: string, recipe: Recipe): string;
   badge(id: string): string;
 };
+export function trophy(motif: string, options?: { place?: number; series?: number; ribbon?: boolean }): string;
+export function coin(place: number): string;
