@@ -57,6 +57,22 @@ describe('showcase lessons (data/lessons/showcase-jonah.json)', () => {
   });
 });
 
+describe('component gallery (data/lessons/components-gallery.json, dev only)', () => {
+  const gallery = JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/components-gallery.json'), 'utf8')) as typeof showcase;
+  const blocks = gallery.lessons.flatMap((l) => l.blocks);
+
+  it('shows every block type, so a new one cannot be forgotten', () => {
+    const used = new Set(blocks.map((b) => b.blockType));
+    expect([...LESSON_BLOCK_TYPES].filter((t) => !used.has(t))).toEqual([]);
+  });
+
+  it('every payload matches its block schema', () => {
+    for (const [i, block] of blocks.entries()) {
+      expect(LESSON_BLOCK_PAYLOAD_SCHEMAS[block.blockType].safeParse(block.payload).success, `block ${i} (${block.blockType})`).toBe(true);
+    }
+  });
+});
+
 describe('resolveAssetSrc', () => {
   it('prefixes root-relative assets with the app base path, leaves the rest alone', () => {
     expect(resolveAssetSrc('/lessons/a.svg', '/biblegames_bot/')).toBe('/biblegames_bot/lessons/a.svg');

@@ -46,7 +46,7 @@ async function main(): Promise<void> {
     await seedRatingDemo(tdb.db);
     console.log('Loaded eight journey previews and demo friends in memory.');
   } else {
-    for (const file of ['showcase-jonah.json', 'premium-jonah.json']) {
+    for (const file of ['showcase-jonah.json', 'premium-jonah.json', 'components-gallery.json']) {
       const seeded = await seedShowcase(repos, { publishStructure: true, file });
       for (const revisionId of seeded.lessonRevisionIds) {
         await repos.lessonRevisions.publishRevision(revisionId);
