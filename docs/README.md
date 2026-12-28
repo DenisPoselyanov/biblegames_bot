@@ -38,6 +38,7 @@
 - [DESIGN_RULES.md](./DESIGN_RULES.md)
 - [MOTION_SYSTEM.md](./MOTION_SYSTEM.md)
 - [MONETIZATION_STRATEGY.md](./MONETIZATION_STRATEGY.md)
+- [BIBLE_MAPS.md](./BIBLE_MAPS.md) — біблійні карти в уроках: рішення власника, джерела, будова, етапи.
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи
