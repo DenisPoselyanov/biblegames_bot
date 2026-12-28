@@ -5,7 +5,12 @@ import { loadConfig } from '../../config/env';
 import { createHttpServer, type HttpServerBundle } from '../../app/createHttpServer';
 import { createMemoryStore } from '../helpers/memoryStore';
 
+import { createTestDatabase, type TestDatabase } from '../../infrastructure/database/testing';
+import { createSqlLearningRepositories } from '../../infrastructure/database/repositories/learning';
+import { seedJourneyPilot, loadJourneyPilot } from '../../../scripts/dev/journeyPilot';
+
 interface Harness {
+  tdb?: TestDatabase;
   bundle: HttpServerBundle;
   url: string;
   clients: ClientSocket[];
@@ -16,15 +21,16 @@ afterEach(async () => {
   for (const h of harnesses.splice(0)) {
     for (const c of h.clients) c.close();
     await h.bundle.close();
+    await h.tdb?.close();
   }
 });
 
-async function start(env: Record<string, string>): Promise<Harness> {
+async function start(env: Record<string, string>, tdb?: TestDatabase): Promise<Harness> {
   const { config } = loadConfig({ NODE_ENV: 'test', AUTH_MODE: 'development', ...env });
-  const bundle = createHttpServer({ config, dbStore: createMemoryStore() });
+  const bundle = createHttpServer({ config, database: tdb?.db, dbStore: createMemoryStore() });
   await new Promise<void>((resolve) => bundle.httpServer.listen(0, resolve));
   const port = (bundle.httpServer.address() as { port: number }).port;
-  const h: Harness = { bundle, url: `http://localhost:${port}`, clients: [] };
+  const h: Harness = { bundle, tdb, url: `http://localhost:${port}`, clients: [] };
   harnesses.push(h);
   return h;
 }
@@ -54,6 +60,36 @@ const settings = {
 };
 
 describe('realtime gateway v2 (Phase 2 §15)', () => {
+  it('shows server titles only for participants sharing them and protects identity on rejoin', async () => {
+    const db = await createTestDatabase();
+    const h = await start({ REALTIME_GATEWAY_V2: 'true' }, db);
+    const repos = createSqlLearningRepositories(db.db);
+    await seedJourneyPilot(repos);
+    for (const { lesson } of loadJourneyPilot()) {
+      const session = await repos.lessonSessions.start({
+        id: 'session-' + lesson.lessonId, lessonId: lesson.lessonId, userId: 'reader',
+        planId: lesson.planId, moduleId: lesson.moduleId, contentRevision: new Date().toISOString(),
+      });
+      await repos.lessonSessions.complete(session.id);
+    }
+    const host = await connect(h, 'host');
+    const reader = await connect(h, 'reader');
+    const created = await host.emitWithAck('create_room', { hostName: 'Host', settings, showJourney: true });
+    const code = created.state.code;
+    const payload = { code, playerName: 'Friend', showJourney: true, journey: { title: 'Fake', level: 99 } };
+    const joined = await reader.emitWithAck('join_room', payload);
+    expect(joined.state.players[0].journey).toEqual({ level: 1, title: 'Подорожній' });
+    expect(joined.state.players[1].journey).toEqual({ level: 7, title: 'Дослідник' });
+    expect(joined.state.players[1]).not.toHaveProperty('ownerId');
+    const other = await connect(h, 'other');
+    expect((await other.emitWithAck('rejoin_room', payload)).ok).toBe(false);
+    const hidden = await other.emitWithAck('join_room', { code, playerName: 'Other' });
+    expect(hidden.state.players[2].journey).toBeUndefined();
+    const same = await connect(h, 'reader');
+    const restored = await same.emitWithAck('rejoin_room', payload);
+    expect(restored.state.players.find((p: { name: string }) => p.name === 'Friend').journey.level).toBe(7);
+  });
+
   it('broadcasts a typed RealtimeEvent envelope and answers resync_room', async () => {
     const h = await start({ REALTIME_GATEWAY_V2: 'true' });
     const host = await connect(h, '1');

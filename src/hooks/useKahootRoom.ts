@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { KahootRoomSettings, KahootRoomState } from '../types/kahoot';
+import { isFeatureEnabled } from '../lib/flags';
+import type { KahootCreatePayload, KahootJoinPayload, KahootRoomSettings, KahootRoomState } from '../types/kahoot';
 import {
   emitWithAck,
   getKahootSocket,
@@ -9,6 +10,8 @@ import {
   resyncRoom,
   type RoomEventEnvelope,
 } from '../lib/kahootSocket';
+
+const showJourney = () => isFeatureEnabled('designSystemV2') && isFeatureEnabled('journeyProfile');
 
 const STORAGE_KEY = 'kahoot_session';
 const ROOM_STATE_KEY = 'kahoot_room_state';
@@ -156,9 +159,9 @@ export function useKahootRoom(options?: { displayOnly?: boolean }) {
       setError(null);
       lastSequenceRef.current = -1; // fresh room — do not carry a stale sequence
       const res = await emitWithAck<
-        { hostName: string; settings: KahootRoomSettings; hostTelegramId?: string },
+        KahootCreatePayload,
         KahootRoomState
-      >('create_room', { hostName, settings, hostTelegramId });
+      >('create_room', { hostName, settings, hostTelegramId, showJourney: showJourney() });
       if (!res.ok) {
         setError(res.error);
         return null;
@@ -168,7 +171,7 @@ export function useKahootRoom(options?: { displayOnly?: boolean }) {
       const socket = getKahootSocket();
       const playerId = socket.id ?? res.state.hostId;
       if (playerId) {
-        saveSession({ code: res.state.code, playerId, isHost: true, playerName: hostName });
+        saveSession({ code: res.state.code, playerId, isHost: true, playerName: res.state.players.find(p => p.id === playerId)?.name ?? hostName });
       }
       return res.state;
     },
@@ -180,9 +183,9 @@ export function useKahootRoom(options?: { displayOnly?: boolean }) {
       setError(null);
       lastSequenceRef.current = -1;
       const res = await emitWithAck<
-        { code: string; playerName: string; customField?: string },
+        KahootJoinPayload,
         KahootRoomState
-      >('join_room', { code: code.toUpperCase(), playerName, customField });
+      >('join_room', { code: code.toUpperCase(), playerName, customField, showJourney: showJourney() });
       if (!res.ok) {
         setError(res.error);
         return null;

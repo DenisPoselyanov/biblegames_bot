@@ -14,7 +14,7 @@
  * Start the web app separately with VITE_API_BASE_URL=http://localhost:3001.
  */
 import { loadConfig } from '../../server/config/env';
-import { createApp } from '../../server/app';
+import { createHttpServer } from '../../server/app/createHttpServer';
 import { createMemoryAuditLog } from '../../server/audit';
 import { createMemoryIdempotencyStore } from '../../server/lib/idempotency';
 import { createMemoryMigrationStore } from '../../server/migration/migrationStore';
@@ -50,7 +50,7 @@ async function main(): Promise<void> {
     console.log('Published ' + seeded.lessonRevisionIds.length + ' showcase lessons («Йона»).');
   }
 
-  const app = createApp({
+  const { httpServer } = createHttpServer({
     config,
     database: tdb.db,
     dbStore: createMemoryStore(),
@@ -58,7 +58,7 @@ async function main(): Promise<void> {
     migrationStore: createMemoryMigrationStore(),
     auditLog: createMemoryAuditLog(),
   });
-  app.listen(PORT, () => {
+  httpServer.listen(PORT, () => {
     console.log(`Lesson sandbox API on http://localhost:${PORT} (pglite in-memory, user "guest")`);
   });
 }

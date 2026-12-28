@@ -1,3 +1,4 @@
+import { titleForLevel } from '../../../contracts/schemas/journeyTitle';
 /**
  * Phase 4.5 WS5 — the design-v2 lesson flow, variant C «Розділи» (owner
  * decision 2026-12-04). The lesson is read section by section
@@ -207,7 +208,9 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
               </p>
               <p className={styles.doneText}>
                 {reward.gained === 0 && 'Досвід за цей урок уже зараховано. '}
-                {reward.previousLevel < xp.level && 'Новий рівень! '}
+                {titleForLevel(reward.previousLevel) !== xp.title
+                  ? 'Нове звання «' + xp.title + '»! '
+                  : reward.previousLevel < xp.level && 'Новий рівень! '}
                 {xp.xp} XP загалом · Ще {xp.next - xp.xp} XP до рівня {xp.level + 1}
               </p>
               {unlocked.length > 0 && (

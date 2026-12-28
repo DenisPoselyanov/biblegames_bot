@@ -19,7 +19,13 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const REVEAL_MS_AUTO = 5000;
 const LEADERBOARD_MS_AUTO = 4000;
 
+interface RoomIdentity {
+  ownerId: string;
+  journey?: KahootPlayer['journey'];
+}
+
 interface PlayerRecord extends KahootPlayer {
+  ownerId?: string;
   socketId: string;
   answeredIndex: number | null;
   answeredAt: number | null;
@@ -71,11 +77,13 @@ export class RoomManager {
     hostName: string,
     rawSettings: KahootRoomSettings,
     hostTelegramId?: string,
+    identity?: RoomIdentity,
   ): KahootRoomState {
     const code = makeCode(new Set(this.rooms.keys()));
     const settings = normalizeKahootSettings(rawSettings);
 
     const host: PlayerRecord = {
+      ...identity,
       id: hostSocketId,
       socketId: hostSocketId,
       name: hostName.trim() || 'Ведучий',
@@ -127,6 +135,7 @@ export class RoomManager {
     socketId: string,
     playerName: string,
     customField?: string,
+    identity?: RoomIdentity,
   ): KahootRoomState {
     const room = this.getRoomByCode(code);
     if (!room) throw new Error('Кімнату не знайдено');
@@ -143,6 +152,7 @@ export class RoomManager {
     if (duplicate) throw new Error('Такий нікнейм уже зайнятий');
 
     room.players.set(socketId, {
+      ...identity,
       id: socketId,
       socketId,
       name,
@@ -158,7 +168,7 @@ export class RoomManager {
     return state;
   }
 
-  rejoinRoom(code: string, socketId: string, playerName: string): KahootRoomState {
+  rejoinRoom(code: string, socketId: string, playerName: string, ownerId?: string): KahootRoomState {
     const room = this.getRoomByCode(code);
     if (!room) throw new Error('Кімнату не знайдено');
 
@@ -166,7 +176,7 @@ export class RoomManager {
     if (!name) throw new Error('Введіть нікнейм');
 
     const existing = [...room.players.values()].find(
-      (p) => p.name.toLowerCase() === name.toLowerCase(),
+      (p) => p.ownerId === ownerId && p.name.toLowerCase() === name.toLowerCase(),
     );
     if (!existing) throw new Error('Гравця з таким нікнеймом не знайдено в кімнаті');
 
@@ -616,6 +626,7 @@ export class RoomManager {
     const players: KahootPlayer[] = sortedPlayers.map((p) => ({
       id: p.id,
       name: p.name,
+      ...(p.journey && { journey: p.journey }),
       score: p.score,
       streak: p.streak,
       lastPoints: p.lastPoints,

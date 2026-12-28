@@ -1,3 +1,4 @@
+import type { JourneyIdentity } from '../../contracts/schemas/journeyTitle';
 import type { Difficulty } from './index';
 
 export type KahootPhase = 'lobby' | 'think' | 'question' | 'reveal' | 'leaderboard' | 'finished';
@@ -6,6 +7,7 @@ export type KahootFlowMode = 'auto' | 'manual';
 export type KahootScoringMode = 'classic' | 'simple';
 
 export interface KahootPlayer {
+  journey?: JourneyIdentity;
   id: string;
   name: string;
   score: number;
@@ -60,12 +62,14 @@ export interface KahootRoomState {
 }
 
 export interface KahootCreatePayload {
+  showJourney?: boolean;
   hostName: string;
   settings: KahootRoomSettings;
   hostTelegramId?: string;
 }
 
 export interface KahootJoinPayload {
+  showJourney?: boolean;
   code: string;
   playerName: string;
   customField?: string;

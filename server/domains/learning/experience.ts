@@ -1,3 +1,4 @@
+import { titleForLevel, type JourneyIdentity } from '../../../contracts/schemas/journeyTitle';
 import type { CosmeticUnlock, LessonExperience } from '../../../contracts/api/learning';
 
 export const LESSON_XP = 100;
@@ -24,9 +25,14 @@ const unlocks = [
   ...track('event', { solo: 10, choir: 25, open: 50 }),
 ].sort((a, b) => a.level - b.level);
 
-export function experienceFor(completed: number): LessonExperience {
+export function identityFor(completed: number): JourneyIdentity {
   const xp = completed * LESSON_XP;
   let level = 1;
   while (threshold(level + 1) <= xp) level++;
-  return { completed, xp, level, floor: threshold(level), next: threshold(level + 1), unlocks };
+  return { level, title: titleForLevel(level) };
+}
+
+export function experienceFor(completed: number): LessonExperience {
+  const { level, title } = identityFor(completed);
+  return { completed, xp: completed * LESSON_XP, level, title, floor: threshold(level), next: threshold(level + 1), unlocks };
 }

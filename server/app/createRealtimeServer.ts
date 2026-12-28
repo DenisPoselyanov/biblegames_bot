@@ -14,6 +14,9 @@ import type { KahootCreatePayload, KahootJoinPayload, KahootRoomSettings } from 
 import type { ServerConfig } from '../config/env';
 import { installSocketAuth, socketIsAuthenticated } from '../auth/socket';
 import { allowSocketEvent } from '../lib/socketRateLimit';
+import { identityFor } from '../domains/learning/experience';
+import { createSqlLearningRepositories } from '../infrastructure/database/repositories/learning';
+import type { AppDeps } from '../app';
 import { RoomManager } from '../roomManager';
 import { saveKahootSession } from '../kahootSessions';
 import { systemClock } from '../realtime/clock';
@@ -35,7 +38,17 @@ function ackRateLimited(ack?: (res: unknown) => void): void {
   ack?.({ ok: false, error: 'rate_limited' });
 }
 
-export function createRealtimeServer(httpServer: HttpServer, config: ServerConfig): RealtimeServer {
+export function createRealtimeServer(httpServer: HttpServer, config: ServerConfig, database?: AppDeps['database']): RealtimeServer {
+  const sessions = database && createSqlLearningRepositories(database).lessonSessions;
+  async function roomIdentity(ownerId: string) {
+    if (!sessions) return { ownerId };
+    try {
+      return { ownerId, journey: identityFor(await sessions.countDistinctCompleted(ownerId)) };
+    } catch {
+      // A temporary learning outage must not prevent joining a game.
+      return { ownerId };
+    }
+  }
   const io = new Server(httpServer, {
     cors: { origin: config.clientOrigins, methods: ['GET', 'POST'] },
   });
@@ -79,7 +92,11 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
       try {
         const hostName = principal?.displayName ?? payload.hostName;
         const hostTelegramId = principal?.telegramUserId ?? payload.hostTelegramId;
-        const state = rooms.createRoom(socket.id, hostName, payload.settings, hostTelegramId);
+        if (!principal) return ackUnauthorized(ack);
+        const identity = payload.showJourney === true
+          ? await roomIdentity(principal.userId) : { ownerId: principal.userId };
+        if (!socket.connected) return;
+        const state = rooms.createRoom(socket.id, hostName, payload.settings, hostTelegramId, identity);
         socket.join(state.code);
         ack?.({ ok: true, state });
       } catch (e) {
@@ -92,7 +109,11 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
       if (!(await allowSocketEvent(socket, 'join_room', config.rateLimitDisabled)))
         return ackRateLimited(ack);
       try {
-        const state = rooms.joinRoom(payload.code, socket.id, payload.playerName, payload.customField);
+        if (!principal) return ackUnauthorized(ack);
+        const identity = payload.showJourney === true
+          ? await roomIdentity(principal.userId) : { ownerId: principal.userId };
+        if (!socket.connected) return;
+        const state = rooms.joinRoom(payload.code, socket.id, payload.playerName, payload.customField, identity);
         socket.join(state.code);
         ack?.({ ok: true, state });
       } catch (e) {
@@ -103,7 +124,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
     socket.on('rejoin_room', (payload: KahootJoinPayload, ack?: (res: unknown) => void) => {
       if (!socketIsAuthenticated(socket)) return ackUnauthorized(ack);
       try {
-        const state = rooms.rejoinRoom(payload.code, socket.id, payload.playerName);
+        const state = rooms.rejoinRoom(payload.code, socket.id, payload.playerName, principal?.userId);
         socket.join(state.code);
         ack?.({ ok: true, state });
       } catch (e) {

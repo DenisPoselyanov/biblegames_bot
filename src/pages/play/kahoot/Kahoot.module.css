@@ -1389,3 +1389,24 @@
   background: var(--bg-elevated);
   color: var(--accent-spiritual-text);
 }
+
+.participant {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: var(--space-xs);
+}
+.journeyTitle {
+  color: var(--accent-spiritual-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: var(--lh-normal);
+}
+.displayLeaderboard .journeyTitle { font-size: var(--fs-lg); }
+
+.leaderboard li:has(.participant) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.leaderboard li:has(.participant):has(.plus, .minus, .streakBadge) {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}

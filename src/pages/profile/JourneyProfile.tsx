@@ -12,6 +12,8 @@ import { DIFFICULTIES, DIFFICULTY_ORDER, type PlayerProfile } from '../../types'
 import { hasApi } from '../../lib/apiClient';
 import { useLessonExperience, usePlanProgress } from '../../queries/useLearning';
 import { availableAppearance, lockedItems, awards, initial, loadAppearance, motifs, saveAppearance, showcase, type Appearance } from './appearance';
+import { journeyTitles } from '../../../contracts/schemas/journeyTitle';
+import { frameNames, frameStage, JourneyFrame } from './JourneyFrame';
 import styles from './JourneyProfile.module.css';
 
 const src = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -58,7 +60,10 @@ function Editor({ current, emoji, apply, close, experience, preview }: {
   return (
     <div className={styles.editor}>
       {face ? <Portrait appearance={draft} emoji={emoji} /> :
-        <img className={styles.preview} src={src(art.compose(recipe).cover)} alt="Попередній перегляд обкладинки" />}
+        <div className={styles.previewScene}>
+          <img className={styles.preview} src={src(art.compose(recipe).cover)} alt="Попередній перегляд обкладинки" />
+          <JourneyFrame stage={frameStage(experience.level)} />
+        </div>}
       <div className={styles.tabs}>
         {(Object.keys(labels) as ArtSlot[]).map(key => (
           <button key={key} aria-pressed={slot === key} onClick={() => setSlot(key)}>{labels[key]}</button>
@@ -101,13 +106,15 @@ export default function JourneyProfile({ profile, displayName, userId }: {
   const xpQuery = useLessonExperience(hasApi());
   const xp = xpQuery.data;
   const appearance = useMemo(() => availableAppearance(saved, xp), [saved, xp]);
+  const stage = frameStage(xp?.level ?? 1);
+  const nextTitle = journeyTitles.find(entry => entry.level > (xp?.level ?? 1));
   const upcoming = xp?.unlocks.find(item => item.level > xp.level);
   const location = useLocation();
   const navigate = useNavigate();
   const previewLevel = location.state?.previewLevel;
   const preview = xp && previewLevel <= xp.level
     ? xp.unlocks.filter(item => item.level === previewLevel) : undefined;
-  const [activeSheet, setSheet] = useState<'edit' | 'awards' | null>(null);
+  const [activeSheet, setSheet] = useState<'edit' | 'awards' | 'titles' | null>(null);
   const sheet = preview?.length ? 'edit' : activeSheet;
   const [paused, setPaused] = useState(false);
   const { showToast } = useToast();
@@ -142,19 +149,25 @@ export default function JourneyProfile({ profile, displayName, userId }: {
   }
 
   return (
-    <section className={styles.panel} aria-label="Мій профіль">
+    <section className={styles.panel} data-stage={stage} aria-label="Мій профіль">
       <div className={styles.scene}>
         <img className={styles.cover} alt={choices.background[recipe.background] + ' · ' + choices.event[recipe.event]}
           src={src(canMove && !paused && !sheet ? animated : cover)} />
+        <JourneyFrame stage={stage} />
         {canMove && <button className={styles.pause} onClick={() => setPaused(!paused)}>
           {paused ? 'Увімкнути рух' : 'Без руху'}
         </button>}
       </div>
       <button className={styles.avatar} disabled={!xp} onClick={() => setSheet('edit')} aria-label="Змінити оформлення">
         <Portrait appearance={appearance} emoji={emoji} />
+        {xp && <span className={styles.seal}>{xp.level}</span>}
       </button>
       <h2 className={styles.name}>{displayName}</h2>
-      <p className={styles.rank}>{formatRankLabel(rank.tier, rank.plaque)}</p>
+      {xp && (
+        <button className={styles.titleButton} onClick={() => setSheet('titles')} aria-label={'Звання · ' + xp.title}>
+          {xp.title}
+        </button>
+      )}
       {xp ? (
         <div className={styles.experience}>
           <div className={styles.row}><strong>Рівень {xp.level}</strong><b>{xp.xp} XP</b></div>
@@ -170,7 +183,8 @@ export default function JourneyProfile({ profile, displayName, userId }: {
         <Button variant="secondary" fullWidth onClick={() => void xpQuery.refetch()}>Завантажити рівень ще раз</Button>
       ) : <p className={styles.note}>{hasApi() ? 'Завантажуємо рівень…' : 'Для розвитку профілю під’єднайтеся до сервера.'}</p>}
       <Link to="/progress" className={styles.progress}>
-        <span className={styles.row}><strong>Ранг {tier} з {DIFFICULTIES.length}</strong>
+        <span className={styles.note}>Ігровий ранг</span>
+        <span className={styles.row}><strong>{formatRankLabel(rank.tier, rank.plaque)} · {tier}/{DIFFICULTIES.length}</strong>
           {!max && <span>{progress.current} / {progress.required}</span>}</span>
         <ProgressBar label={rank.plaque > 1 ? progress.label.replace('До плашки', 'До ступеня') : progress.label} value={max ? 100 : 100 * progress.current / progress.required} />
       </Link>
@@ -196,7 +210,24 @@ export default function JourneyProfile({ profile, displayName, userId }: {
         </div>
       ) : <p className={styles.note}>{plan ? 'Завершіть один урок, щоб здобути першу відзнаку.' : 'Пройдіть рівень без помилок і здобудьте першу відзнаку.'}</p>}
       <Button variant="secondary" fullWidth disabled={!xp} onClick={() => setSheet('edit')}>Оформити профіль</Button>
-      <BottomSheet open={sheet !== null} onClose={close} title={sheet === 'edit' ? 'Оформлення' : 'Мої нагороди'}>
+      <BottomSheet open={sheet !== null} onClose={close} title={sheet === 'edit' ? 'Оформлення' : sheet === 'titles' ? 'Звання подорожі' : 'Мої нагороди'}>
+        {sheet === 'titles' && xp && <>
+          <p className={styles.note}>У спільній вікторині друзі й суперники бачать ваше звання та рівень. Вони не впливають на рахунок.</p>
+          {nextTitle && <p className={styles.nextTitle}>Далі · {nextTitle.title} з рівня {nextTitle.level}</p>}
+          <ol className={styles.titles}>
+            {journeyTitles.map(entry => (
+              <li key={entry.level} aria-current={entry.title === xp.title ? 'step' : undefined}>
+                <span>{entry.level}</span>
+                <div>{entry.title}
+                  {frameStage(entry.level) !== frameStage(entry.level - 1) &&
+                    <small>Рамка «{frameNames[frameStage(entry.level)]}»</small>}
+                </div>
+                {entry.level <= xp.level && <span aria-label="Здобуто">✓</span>}
+              </li>
+            ))}
+          </ol>
+          <Button fullWidth onClick={close}>Закрити</Button>
+        </>}
         {sheet === 'edit' && xp && <Editor preview={preview} experience={xp} current={appearance} emoji={emoji} apply={apply} close={close} />}
         {sheet === 'awards' && <>
           {(plan ? awards : ACHIEVEMENTS).map(a => {

@@ -28,7 +28,7 @@ describe('journey profile', () => {
 
   it('keeps unavailable artwork out of a saved look until the server unlocks it', () => {
     const saved = { ...initial, recipe: { ...initial.recipe, event: 'open', background: 'peaks' } };
-    const xp = { level: 1, xp: 0, next: 100, completed: 0, floor: 0,
+    const xp = { title: 'Подорожній', level: 1, xp: 0, next: 100, completed: 0, floor: 0,
       unlocks: [{ slot: 'event' as const, id: 'open', level: 50 }] };
     expect(availableAppearance(saved).recipe.event).toBe('quiet');
     expect(lockedItems(saved.recipe, xp)).toHaveLength(1);

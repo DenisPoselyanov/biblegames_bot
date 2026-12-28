@@ -23,7 +23,7 @@ export interface HttpServerBundle {
 export function createHttpServer(deps: AppDeps): HttpServerBundle {
   const app = createApp(deps);
   const httpServer = createServer(app);
-  const realtime = createRealtimeServer(httpServer, deps.config);
+  const realtime = createRealtimeServer(httpServer, deps.config, deps.database);
 
   return {
     app,

@@ -1,3 +1,4 @@
+import { PlayerName, visibleJourney } from './PlayerName';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ThemePicker } from '../../../components/ThemePicker';
@@ -114,8 +115,11 @@ export function KahootRoom() {
 
   const handleShare = () => {
     if (!room) return;
-    shareKahootRoom(room.code, room.settings.roomTitle);
-    setShareHint('Запрошення надіслано');
+    const identity = visibleJourney(me);
+    const invitation = identity ? [room.settings.roomTitle,
+      me?.name + ' · ' + identity.title + ' · Рівень ' + identity.level].filter(Boolean).join('\n') : room.settings.roomTitle;
+    shareKahootRoom(room.code, invitation);
+    setShareHint('Запрошення підготовлено');
     setTimeout(() => setShareHint(''), 2500);
   };
 
@@ -283,7 +287,7 @@ export function KahootRoom() {
         <MotionStagger as="ul" className={styles.playerList}>
           {room.players.map((p) => (
             <MotionStaggerItem as="li" key={p.id}>
-              <span>{p.name}</span>
+              <PlayerName player={p} />
               {p.id === room.hostId && <em>ведучий</em>}
             </MotionStaggerItem>
           ))}
@@ -325,7 +329,7 @@ export function KahootRoom() {
           {room.players.map((p) => (
             <li key={p.id} className={p.id === myId ? styles.me : ''}>
               <span className={styles.rank}>#{p.rank ?? '—'}</span>
-              <span className={styles.pname}>{p.name}</span>
+              <PlayerName player={p} className={styles.pname} />
               {p.streak >= 3 && <span className={styles.streakBadge}>🔥{p.streak}</span>}
               <strong>{p.score}</strong>
             </li>
@@ -369,7 +373,7 @@ export function KahootRoom() {
           {top.map((p) => (
             <li key={p.id} className={p.id === myId ? styles.me : ''}>
               <span className={styles.rank}>#{p.rank ?? '—'}</span>
-              <span className={styles.pname}>{p.name}</span>
+              <PlayerName player={p} className={styles.pname} />
               {p.lastPoints != null && (
                 <span className={p.lastCorrect ? styles.plus : styles.minus}>
                   {p.lastCorrect ? `+${p.lastPoints}` : '—'}
@@ -449,7 +453,7 @@ export function KahootRoom() {
         <ul className={styles.leaderboardCompact}>
           {room.players.slice(0, 5).map((p) => (
             <li key={p.id}>
-              <span>{p.name}</span>
+              <PlayerName player={p} />
               {p.lastPoints != null && (
                 <span className={p.lastCorrect ? styles.plus : styles.minus}>
                   {p.lastCorrect ? `+${p.lastPoints}` : '—'}

@@ -1,3 +1,4 @@
+import { journeyIdentity } from '../schemas/journeyTitle';
 import { z } from 'zod';
 import {
   contentStatusSchema,
@@ -212,10 +213,9 @@ export const cosmeticUnlock = z.object({
   level: positiveLevel,
 });
 export type CosmeticUnlock = z.infer<typeof cosmeticUnlock>;
-export const lessonExperience = z.object({
+export const lessonExperience = journeyIdentity.extend({
   completed: nonNegativeInt,
   xp: nonNegativeInt,
-  level: positiveLevel,
   floor: nonNegativeInt,
   next: positiveLevel,
   unlocks: z.array(cosmeticUnlock),
