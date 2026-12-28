@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
   <title id="title">Буря на шляху до Таршішу</title>
   <style>
-    /* One seamless 6 s loop (lightning: 12 s). Docs: MOTION_SYSTEM, lesson illustrations. */
-    .ship, .flag, .sail, .far, .mid, .near, .curl, .clouds, .bolt { animation: 6s ease-in-out infinite; }
+    /* One seamless 5 s loop (lightning: 10 s). Docs: MOTION_SYSTEM, lesson illustrations. */
+    .ship, .flag, .sail, .far, .mid, .near, .curl, .clouds, .bolt { animation: 5s ease-in-out infinite; }
     .ship { animation-name: ship; transform-origin: 396px 300px; }
-    .flag { animation-name: flag; animation-duration: 1.5s; transform-box: fill-box; transform-origin: 100% 60%; }
-    .sail { animation-name: sail; animation-duration: 3s; transform-box: fill-box; transform-origin: 50% 0; }
+    .flag { animation-name: flag; animation-duration: 1.25s; transform-box: fill-box; transform-origin: 100% 60%; }
+    .sail { animation-name: sail; animation-duration: 2.5s; transform-box: fill-box; transform-origin: 50% 0; }
     .far, .mid, .near, .clouds { transform-origin: 400px 450px; }
     .far { animation-name: far; }
     .mid { animation-name: mid; }
     .near { animation-name: near; }
-    .curl { animation-name: curl; animation-duration: 3s; }
-    .clouds { animation-name: clouds; animation-duration: 12s; transform-origin: 400px 0; }
-    .bolt { animation-name: bolt; animation-duration: 12s; animation-timing-function: linear; }
-    @keyframes ship { 0%, 100% { transform: translateY(0) rotate(-2.5deg) } 50% { transform: translateY(9px) rotate(3deg) } }
-    @keyframes flag { 0%, 100% { transform: skewY(-5deg) scaleX(1) } 50% { transform: skewY(6deg) scaleX(.86) } }
-    @keyframes sail { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.035, .985) } }
-    @keyframes far { 0%, 100% { transform: translateX(-14px) scale(1.05) } 50% { transform: translateX(14px) scale(1.05) } }
-    @keyframes mid { 0%, 100% { transform: translate(16px, 0) scale(1.06) } 50% { transform: translate(-16px, 7px) scale(1.06) } }
-    @keyframes near { 0%, 100% { transform: translate(-18px, 6px) scale(1.06) } 50% { transform: translate(18px, 0) scale(1.06) } }
-    @keyframes curl { 0%, 100% { transform: translate(-7px, 5px) } 50% { transform: translate(8px, -6px) } }
-    @keyframes clouds { 0%, 100% { transform: translateX(-12px) scale(1.05) } 50% { transform: translateX(12px) scale(1.05) } }
+    .curl { animation-name: curl; animation-duration: 2.5s; }
+    .clouds { animation-name: clouds; animation-duration: 10s; transform-origin: 400px 0; }
+    .bolt { animation-name: bolt; animation-duration: 10s; animation-timing-function: linear; }
+    @keyframes ship { 0%, 100% { transform: translateY(-6px) rotate(-6deg) } 50% { transform: translateY(16px) rotate(7deg) } }
+    @keyframes flag { 0%, 100% { transform: skewY(-10deg) scaleX(1) } 50% { transform: skewY(11deg) scaleX(.75) } }
+    @keyframes sail { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.08, .965) } }
+    @keyframes far { 0%, 100% { transform: translateX(-28px) scale(1.09) } 50% { transform: translateX(28px) scale(1.09) } }
+    @keyframes mid { 0%, 100% { transform: translate(34px, -2px) scale(1.11) } 50% { transform: translate(-34px, 18px) scale(1.11) } }
+    @keyframes near { 0%, 100% { transform: translate(-40px, 16px) scale(1.12) } 50% { transform: translate(40px, 0) scale(1.12) } }
+    @keyframes curl { 0%, 100% { transform: translate(-18px, 12px) } 50% { transform: translate(20px, -16px) } }
+    @keyframes clouds { 0%, 100% { transform: translateX(-28px) scale(1.09) } 50% { transform: translateX(28px) scale(1.09) } }
     /* A single soft flash per cycle, never a strobe. */
     @keyframes bolt { 0%, 58%, 76%, 100% { opacity: .25 } 62% { opacity: 1 } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
