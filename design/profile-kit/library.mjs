@@ -4,6 +4,7 @@ import { horizon } from './horizon.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import * as catalog from './catalog.mjs';
+import { coin, trophy } from './trophy.mjs';
 import { createComposer } from './compose.mjs';
 
 const out=process.argv[2];
@@ -38,6 +39,14 @@ if(process.argv[3]){
   await save('','index.html',template.replace('/*LIBRARY*/',()=>script));
   const profile=await readFile(new URL('./profile.html',import.meta.url),'utf8');
   await save('','profile.html',profile.replace('/*LIBRARY*/',()=>script));
+  const art={};
+  for(const motif of ['compass','scroll','lamp','fire','cairn']){
+    for(const place of [1,2,3])art[motif+'-'+place]=trophy(motif,{place});
+    for(const series of [5,15])art[motif+'-s'+series]=trophy(motif,{series});
+  }
+  for(const place of [1,2,3])art['coin-'+place]=coin(place);
+  const awards=await readFile(new URL('./trophies.html',import.meta.url),'utf8');
+  await save('','trophies.html',awards.replace('/*LIBRARY*/',()=>'const art='+JSON.stringify(art)+';'));
   await save('','catalog.json',JSON.stringify(catalog.choices,null,2)+'\n');
 }
 console.log('Exported to '+out);

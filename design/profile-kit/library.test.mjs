@@ -58,6 +58,9 @@ test('offline export includes each asset and replays the same recipe byte for by
   build(dir);
   const html=await readFile(join(dir,'index.html'),'utf8');
   assert.match(await readFile(join(dir,'profile.html'),'utf8'),/function horizon/);
+  const awards=await readFile(join(dir,'trophies.html'),'utf8');
+  assert.match(awards,/"cairn-s15":"<svg/);
+  assert.doesNotMatch(awards,/NaN|>undefined|\/\*LIBRARY\*\//);
   assert(!html.includes('/*LIBRARY*/'));
   assert.equal((await readdir(join(dir,'frames'))).length,20);
   assert.equal((await readdir(join(dir,'badges'))).length,50);
