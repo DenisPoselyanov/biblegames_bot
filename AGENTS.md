@@ -79,6 +79,7 @@ Dev-сервери запускай через `.claude/launch.json`, а не ч
 | `studio-sandbox-api` | `studio:sandbox` на :3001 |
 
 Тестові уроки: `/learn/lessons/lesson_showcase-jonah-1` і `/learn/lessons/lesson_showcase-jonah-2`.
+Усі компоненти уроку на одному екрані за іншим: `/learn/lessons/lesson_components-gallery` (лише пісочниця).
 
 ## 6. Git і PR
 
