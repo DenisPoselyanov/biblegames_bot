@@ -27,6 +27,7 @@ import {
   TrueFalseBlock,
 } from './InteractiveBlocks';
 import { useBlockState } from './lessonAnswersContext';
+import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
 import { resolveAssetSrc } from './interactiveBlockUtils';
 import { LESSON_BLOCK_PAYLOAD_SCHEMAS, type questionPayload } from './lessonBlockPayloads';
 import styles from './LessonBlockRenderer.module.css';
@@ -117,6 +118,9 @@ function BlockByType({
   payload: unknown;
   richBlocks?: boolean;
 }) {
+  // An <img> cannot see the app's motion setting, so «name.anim.svg» has a
+  // still twin «name.svg» next to it.
+  const calm = useOptionalMotionCapabilities()?.effectiveIntensity === 'minimal';
   switch (blockType) {
     case 'heading':
       return <h2 className={styles.heading}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.heading>).text}</h2>;
@@ -180,7 +184,7 @@ function BlockByType({
       return (
         <figure className={styles.image}>
           <img
-            src={resolveAssetSrc(src)}
+            src={resolveAssetSrc(calm ? src.replace(/\.anim\.svg$/, '.svg') : src)}
             alt={alt}
             width={width}
             height={height}
