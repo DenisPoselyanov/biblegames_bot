@@ -117,7 +117,9 @@
    action and a middle that scrolls. Nothing floats over the text, so the bars
    need no background of their own. */
 .page.reader {
-  height: var(--tg-viewport-stable-height, 100dvh);
+  /* Telegram's height, but never taller than what is visible: outside a Mini
+     App its script reports 100vh, which hides the button behind the browser bar. */
+  height: min(var(--tg-viewport-stable-height, 100dvh), 100dvh);
   min-height: 0;
   overflow: hidden;
 }
