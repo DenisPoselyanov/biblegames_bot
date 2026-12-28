@@ -24,6 +24,7 @@ export const queryKeys = {
     dailyVerse: (date?: string, translation?: string) => ['learning', 'dailyVerse', date, translation] as const,
     plans: (testament?: string) => ['learning', 'plans', testament ?? null] as const,
     plan: (planId: string) => ['learning', 'plan', planId] as const,
+    experience: (userId: string) => ['learning', 'experience', userId] as const,
     planProgress: (userId: string, planId?: string) =>
       planId ? ['learning', 'planProgress', userId, planId] as const : ['learning', 'planProgress', userId] as const,
     modules: () => ['learning', 'module'] as const,

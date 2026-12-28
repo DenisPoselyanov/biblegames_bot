@@ -13,6 +13,8 @@
  * (§12.1 "no answer key for future questions") on top, it does not fork a
  * parallel reward path.
  */
+import { INTERACTIVE_LESSON_BLOCK_TYPES } from '../../contracts/schemas/lessonBlocks';
+import { experienceFor, LESSON_XP } from '../domains/learning/experience';
 import { createHash, randomUUID } from 'node:crypto';
 import type {
   DailyGoalView,
@@ -84,6 +86,7 @@ export interface LearningService {
   getToday(userId: string, options?: { deferVerse?: boolean }): Promise<TodayView>;
   /** `testament` narrows the published list (§10.3) — omit for the unfiltered browse list. */
   listPlans(testament?: Testament): Promise<PlanSummary[]>;
+  getExperience(userId: string): Promise<ReturnType<typeof experienceFor>>;
   getPlanProgress(userId: string, planId: string): Promise<PlanProgress | null>;
   getPlan(planId: string): Promise<PlanDetail | null>;
   getModule(moduleId: string, userId: string): Promise<ModuleDetail | null>;
@@ -348,6 +351,10 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       return { ...toPlanSummary(plan), modules: modules.filter((m) => m.status === PUBLISHED).map(toModuleSummary) };
     },
 
+    async getExperience(userId) {
+      return experienceFor(await learningRepos.lessonSessions.countDistinctCompleted(userId));
+    },
+
     async getPlanProgress(userId, planId) {
       const plan = await learningRepos.plans.getById(planId);
       if (plan?.status !== PUBLISHED) return null;
@@ -433,8 +440,27 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       if (session.status !== 'in_progress') {
         throw new AppError('session_not_active', 'Session is not in progress', 409);
       }
-      const completed = await learningRepos.lessonSessions.complete(sessionId);
-      return { session: toLessonSessionView(completed) };
+      // The reader keeps answers private. For lessons with a wrap-up, require the
+      // server checkpoint at the end of practice before accepting completion.
+      const blocks = (await learningRepos.blocks.listByLesson(session.lessonId)).filter(b => b.status === PUBLISHED);
+      const checkpoint = blocks.findIndex(block => block.id === session.checkpointBlockId);
+      const practice = blocks.reduce((last, block, index) =>
+        block.blockType !== 'memory_verse' && INTERACTIVE_LESSON_BLOCK_TYPES.some(type => type === block.blockType)
+          ? index : last, -1);
+      const hasWrapUp = ['summary', 'reflection', 'next_step'].includes(blocks.at(-1)?.blockType ?? '');
+      if (hasWrapUp && checkpoint < practice) {
+        throw new AppError('practice_incomplete', 'Complete lesson practice before finishing', 409);
+      }
+      const result = await learningRepos.lessonSessions.completeWithHistory(userId, sessionId);
+      if (!result) throw new AppError('session_not_active', 'Session is not in progress', 409);
+      return {
+        session: toLessonSessionView(result.session),
+        reward: {
+          gained: result.first ? LESSON_XP : 0,
+          previousLevel: experienceFor(result.count - Number(result.first)).level,
+          experience: experienceFor(result.count),
+        },
+      };
     },
 
     async createPracticeSession(userId, input) {

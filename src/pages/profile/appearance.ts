@@ -1,3 +1,4 @@
+import type { LessonExperience } from '../../../contracts/api/learning';
 import { choices, type Recipe } from '../../../design/profile-kit/runtime.mjs';
 import { ACHIEVEMENTS, type AchievementId } from '../../data/achievements';
 
@@ -60,4 +61,17 @@ export function saveAppearance(userId: string, appearance: Appearance): boolean 
   } catch {
     return false;
   }
+}
+
+export function lockedItems(recipe: Recipe, experience: LessonExperience) {
+  return experience.unlocks.filter(item => item.level > experience.level && recipe[item.slot] === item.id);
+}
+
+export function availableAppearance(saved: Appearance, experience?: LessonExperience): Appearance {
+  if (!experience) return { ...initial, pin: saved.pin };
+  const locked = lockedItems(saved.recipe, experience);
+  if (!locked.length) return saved;
+  const recipe = { ...saved.recipe };
+  for (const { slot } of locked) recipe[slot] = initial.recipe[slot];
+  return { ...saved, recipe };
 }

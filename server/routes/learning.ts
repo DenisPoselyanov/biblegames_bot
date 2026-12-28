@@ -97,6 +97,13 @@ export function createLearningRouter({ service, idempotency }: LearningRouterDep
   );
 
   router.get(
+    '/experience',
+    asyncHandler(async (req, res) => {
+      res.set('Cache-Control', 'private, no-store').json(await service.getExperience(principal(req).userId));
+    }),
+  );
+
+  router.get(
     '/plans/:id/progress',
     asyncHandler(async (req, res) => {
       const progress = await service.getPlanProgress(principal(req).userId, req.params.id);

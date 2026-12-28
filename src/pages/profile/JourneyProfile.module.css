@@ -48,3 +48,14 @@
 .award { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-md); padding-block: var(--space-md); border-top: 1px solid var(--border-soft); font-size: var(--fs-base); }
 .award .note { margin-bottom: var(--space-xs); }
 @media (prefers-reduced-motion: reduce) { .pause { display: none; } }
+
+.experience {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+.experience b, .lock { color: var(--accent-spiritual-text); }
+.upcoming { font-size: var(--fs-sm); margin: var(--space-sm) 0 0; color: var(--text-secondary); }
+.lock { display: block; font-size: var(--fs-sm); margin-top: var(--space-xs); }

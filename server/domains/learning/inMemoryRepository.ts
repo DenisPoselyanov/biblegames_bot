@@ -258,7 +258,23 @@ export function createInMemoryLearningRepositories(
     },
   };
 
+  function completedFor(userId: string) {
+    return new Set([...lessonSessions.values()].filter(s =>
+      s.userId === userId && s.status === 'completed').map(s => s.lessonId));
+  }
+
   const lessonSessionRepo: LessonSessionRepository = {
+    async countDistinctCompleted(userId) {
+      return completedFor(userId).size;
+    },
+    async completeWithHistory(userId, id) {
+      const current = lessonSessions.get(id);
+      if (!current || current.userId !== userId || current.status !== 'in_progress') return null;
+      const done = completedFor(userId);
+      const first = !done.has(current.lessonId);
+      const session = await lessonSessionRepo.complete(id);
+      return { session, count: done.size + Number(first), first };
+    },
     async latestWithLessons(userId, tx) {
       const rows = [];
       for (const session of [

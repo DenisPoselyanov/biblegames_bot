@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import type { LessonExperience } from '../../../contracts/api/learning';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { art, choices, type ArtSlot } from '../../../design/profile-kit/runtime.mjs';
 import { useMotionCapabilities } from '../../components/motion';
 import { BottomSheet, Button, ProgressBar, SectionHeader } from '../../components/ui';
@@ -9,8 +10,8 @@ import { getAvatarById } from '../../data/cosmetics';
 import { computeWisdomProgress, formatRankLabel } from '../../lib/practiceProgression';
 import { DIFFICULTIES, DIFFICULTY_ORDER, type PlayerProfile } from '../../types';
 import { hasApi } from '../../lib/apiClient';
-import { usePlanProgress } from '../../queries/useLearning';
-import { awards, initial, loadAppearance, motifs, saveAppearance, showcase, type Appearance } from './appearance';
+import { useLessonExperience, usePlanProgress } from '../../queries/useLearning';
+import { availableAppearance, lockedItems, awards, initial, loadAppearance, motifs, saveAppearance, showcase, type Appearance } from './appearance';
 import styles from './JourneyProfile.module.css';
 
 const src = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -34,14 +35,23 @@ function Portrait({ appearance, emoji }: { appearance: Appearance; emoji?: strin
   );
 }
 
-function Editor({ current, emoji, apply, close }: {
+function Editor({ current, emoji, apply, close, experience, preview }: {
+  preview?: LessonExperience['unlocks'];
+  experience: LessonExperience;
   current: Appearance;
   emoji?: string;
   apply: (value: Appearance) => void;
   close: () => void;
 }) {
-  const [draft, setDraft] = useState(current);
-  const [slot, setSlot] = useState<ArtSlot>('background');
+  const [draft, setDraft] = useState(() => {
+    if (!preview) return current;
+    const recipe = { ...current.recipe };
+    for (const item of preview) recipe[item.slot] = item.id;
+    return { ...current, recipe, shopAvatar: current.shopAvatar && !preview.some(item => item.slot === 'traveler') };
+  });
+  const [slot, setSlot] = useState<ArtSlot>(preview?.[0]?.slot ?? 'background');
+  const locked = lockedItems(draft.recipe, experience);
+  const required = Math.max(0, ...locked.map(item => item.level));
   const face = slot === 'traveler' || slot === 'frame';
   const { recipe } = draft;
   const useShop = slot === 'traveler' && emoji && draft.shopAvatar;
@@ -60,19 +70,24 @@ function Editor({ current, emoji, apply, close }: {
             <span className={styles.emoji}>{emoji}</span>З крамниці
           </button>
         )}
-        {Object.entries(choices[slot]).map(([id, name]) => (
-          <button key={id} aria-pressed={!useShop && recipe[slot] === id}
-            onClick={() => setDraft({ ...draft, shopAvatar: slot === 'traveler' ? false : draft.shopAvatar,
-              recipe: { ...recipe, [slot]: id } })}>
-            <img className={face ? styles.small : styles.thumb} src={src(art.thumbnail(slot, id, recipe))} alt="" />
-            {name}
-          </button>
-        ))}
+        {Object.entries(choices[slot]).map(([id, name]) => {
+          const unlock = experience.unlocks.find(item => item.slot === slot && item.id === id);
+          const lockedUntil = unlock && unlock.level > experience.level ? unlock.level : null;
+          return (
+            <button key={id} aria-pressed={!useShop && recipe[slot] === id}
+              onClick={() => setDraft({ ...draft, shopAvatar: slot === 'traveler' ? false : draft.shopAvatar,
+                recipe: { ...recipe, [slot]: id } })}>
+              <img className={face ? styles.small : styles.thumb} src={src(art.thumbnail(slot, id, recipe))} alt="" />
+              {name}
+              {lockedUntil && <span className={styles.lock}>Рівень {lockedUntil}</span>}
+            </button>
+          );
+        })}
       </div>
-      <p className={styles.note}>Оформлення видно лише вам на цьому пристрої.</p>
+      <p className={styles.note}>{required ? 'Примірка · Застосування з рівня ' + required : 'Оформлення видно лише вам на цьому пристрої.'}</p>
       <div className={styles.actions}>
         <Button variant="tertiary" onClick={close}>Скасувати</Button>
-        <Button onClick={() => apply(draft)}>Застосувати</Button>
+        <Button disabled={required > 0} onClick={() => apply(draft)}>Застосувати</Button>
       </div>
       <Button variant="tertiary" onClick={() => setDraft({ ...initial, pin: draft.pin })}>Початковий вигляд</Button>
     </div>
@@ -82,8 +97,18 @@ function Editor({ current, emoji, apply, close }: {
 export default function JourneyProfile({ profile, displayName, userId }: {
   profile: PlayerProfile; displayName: string; userId: string;
 }) {
-  const [appearance, setAppearance] = useState(() => loadAppearance(userId));
-  const [sheet, setSheet] = useState<'edit' | 'awards' | null>(null);
+  const [saved, setAppearance] = useState(() => loadAppearance(userId));
+  const xpQuery = useLessonExperience(hasApi());
+  const xp = xpQuery.data;
+  const appearance = useMemo(() => availableAppearance(saved, xp), [saved, xp]);
+  const upcoming = xp?.unlocks.find(item => item.level > xp.level);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const previewLevel = location.state?.previewLevel;
+  const preview = xp && previewLevel <= xp.level
+    ? xp.unlocks.filter(item => item.level === previewLevel) : undefined;
+  const [activeSheet, setSheet] = useState<'edit' | 'awards' | null>(null);
+  const sheet = preview?.length ? 'edit' : activeSheet;
   const [paused, setPaused] = useState(false);
   const { showToast } = useToast();
   const { effectiveIntensity, deviceTier } = useMotionCapabilities();
@@ -102,8 +127,12 @@ export default function JourneyProfile({ profile, displayName, userId }: {
   ];
   const earned = showcase(unlockedIds, appearance.pin);
   const emoji = getAvatarById(profile.avatar)?.emoji;
-  const close = () => setSheet(null);
+  const close = () => {
+    if (previewLevel) navigate(location.pathname + location.search, { replace: true, state: null });
+    setSheet(null);
+  };
   function apply(next: Appearance) {
+    if (sheet === 'edit' && (!xp || lockedItems(next.recipe, xp).length)) return;
     if (!saveAppearance(userId, next)) {
       showToast('Не вдалося зберегти зміни на пристрої', 'error');
       return;
@@ -121,11 +150,25 @@ export default function JourneyProfile({ profile, displayName, userId }: {
           {paused ? 'Увімкнути рух' : 'Без руху'}
         </button>}
       </div>
-      <button className={styles.avatar} onClick={() => setSheet('edit')} aria-label="Змінити оформлення">
+      <button className={styles.avatar} disabled={!xp} onClick={() => setSheet('edit')} aria-label="Змінити оформлення">
         <Portrait appearance={appearance} emoji={emoji} />
       </button>
       <h2 className={styles.name}>{displayName}</h2>
       <p className={styles.rank}>{formatRankLabel(rank.tier, rank.plaque)}</p>
+      {xp ? (
+        <div className={styles.experience}>
+          <div className={styles.row}><strong>Рівень {xp.level}</strong><b>{xp.xp} XP</b></div>
+          <ProgressBar value={100 * (xp.xp - xp.floor) / (xp.next - xp.floor)}
+            label={'Ще ' + (xp.next - xp.xp) + ' XP до рівня ' + (xp.level + 1)} />
+          {upcoming && (
+            <p className={styles.upcoming}>На рівні {upcoming.level} · {xp.unlocks
+              .filter(item => item.level === upcoming.level)
+              .map(item => choices[item.slot][item.id]).join(' · ')}</p>
+          )}
+        </div>
+      ) : xpQuery.isError ? (
+        <Button variant="secondary" fullWidth onClick={() => void xpQuery.refetch()}>Завантажити рівень ще раз</Button>
+      ) : <p className={styles.note}>{hasApi() ? 'Завантажуємо рівень…' : 'Для розвитку профілю під’єднайтеся до сервера.'}</p>}
       <Link to="/progress" className={styles.progress}>
         <span className={styles.row}><strong>Ранг {tier} з {DIFFICULTIES.length}</strong>
           {!max && <span>{progress.current} / {progress.required}</span>}</span>
@@ -152,9 +195,9 @@ export default function JourneyProfile({ profile, displayName, userId }: {
           </button>)}
         </div>
       ) : <p className={styles.note}>{plan ? 'Завершіть один урок, щоб здобути першу відзнаку.' : 'Пройдіть рівень без помилок і здобудьте першу відзнаку.'}</p>}
-      <Button variant="secondary" fullWidth onClick={() => setSheet('edit')}>Оформити профіль</Button>
+      <Button variant="secondary" fullWidth disabled={!xp} onClick={() => setSheet('edit')}>Оформити профіль</Button>
       <BottomSheet open={sheet !== null} onClose={close} title={sheet === 'edit' ? 'Оформлення' : 'Мої нагороди'}>
-        {sheet === 'edit' && <Editor current={appearance} emoji={emoji} apply={apply} close={close} />}
+        {sheet === 'edit' && xp && <Editor preview={preview} experience={xp} current={appearance} emoji={emoji} apply={apply} close={close} />}
         {sheet === 'awards' && <>
           {(plan ? awards : ACHIEVEMENTS).map(a => {
             const unlocked = unlockedIds.includes(a.id);
@@ -162,7 +205,7 @@ export default function JourneyProfile({ profile, displayName, userId }: {
               <img className={styles.small} alt="" src={src(art.badge(motifs[a.id]))} />
               <div><b>{a.title}</b><p className={styles.note}>{a.description}</p>
                 {!unlocked ? 'Ще не здобуто' : earned[0]?.id === a.id ? 'На першому місці' :
-                  <Button variant="tertiary" onClick={() => apply({ ...appearance, pin: a.id })}>На перше місце</Button>}
+                  <Button variant="tertiary" onClick={() => apply({ ...saved, pin: a.id })}>На перше місце</Button>}
               </div>
             </div>;
           })}

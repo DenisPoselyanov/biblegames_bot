@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { art, choices } from '../../../design/profile-kit/runtime.mjs';
-import { initial, loadAppearance, motifs, parseAppearance, saveAppearance, showcase } from './appearance';
+import { availableAppearance, lockedItems, initial, loadAppearance, motifs, parseAppearance, saveAppearance, showcase } from './appearance';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -24,6 +24,16 @@ describe('journey profile', () => {
     const earned = showcase(Object.keys(motifs), 'mastery-expert');
     expect(earned).toHaveLength(4);
     expect(earned[0].id).toBe('mastery-expert');
+  });
+
+  it('keeps unavailable artwork out of a saved look until the server unlocks it', () => {
+    const saved = { ...initial, recipe: { ...initial.recipe, event: 'open', background: 'peaks' } };
+    const xp = { level: 1, xp: 0, next: 100, completed: 0, floor: 0,
+      unlocks: [{ slot: 'event' as const, id: 'open', level: 50 }] };
+    expect(availableAppearance(saved).recipe.event).toBe('quiet');
+    expect(lockedItems(saved.recipe, xp)).toHaveLength(1);
+    expect(availableAppearance(saved, xp).recipe).toMatchObject({ background: 'peaks', event: 'quiet' });
+    expect(availableAppearance(saved, { ...xp, level: 50 })).toEqual(saved);
   });
 
   it('isolates accounts and reports unavailable device storage', () => {

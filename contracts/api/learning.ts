@@ -205,7 +205,30 @@ export type LessonSessionProgressResponse = z.infer<typeof lessonSessionProgress
 /** `POST /api/v1/learning/lesson-sessions/:id/complete` */
 export const lessonSessionCompleteRequest = z.object({ idempotencyKey }).strict();
 export type LessonSessionCompleteRequest = z.infer<typeof lessonSessionCompleteRequest>;
-export const lessonSessionCompleteResponse = z.object({ session: lessonSessionView });
+const positiveLevel = z.number().int().positive();
+export const cosmeticUnlock = z.object({
+  slot: z.enum(['background', 'sky', 'air', 'event', 'traveler', 'frame']),
+  id: entityId,
+  level: positiveLevel,
+});
+export type CosmeticUnlock = z.infer<typeof cosmeticUnlock>;
+export const lessonExperience = z.object({
+  completed: nonNegativeInt,
+  xp: nonNegativeInt,
+  level: positiveLevel,
+  floor: nonNegativeInt,
+  next: positiveLevel,
+  unlocks: z.array(cosmeticUnlock),
+});
+export type LessonExperience = z.infer<typeof lessonExperience>;
+export const lessonSessionCompleteResponse = z.object({
+  session: lessonSessionView,
+  reward: z.object({
+    gained: nonNegativeInt,
+    previousLevel: positiveLevel,
+    experience: lessonExperience,
+  }),
+});
 export type LessonSessionCompleteResponse = z.infer<typeof lessonSessionCompleteResponse>;
 
 // --- Practice / review sessions (§12) ------------------------------------------

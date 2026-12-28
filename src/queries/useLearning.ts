@@ -34,6 +34,16 @@ export function usePlanDetail(planId: string | undefined) {
   });
 }
 
+export function useLessonExperience(enabled: boolean) {
+  const { userId } = useAuthSession();
+  return useQuery({
+    queryKey: queryKeys.learning.experience(userId),
+    queryFn: () => learningRepo.getExperience(),
+    enabled: enabled && Boolean(userId),
+    staleTime: 30_000,
+  });
+}
+
 export function usePlanProgress(planId: string | undefined) {
   const { userId } = useAuthSession();
   return useQuery({
@@ -96,6 +106,7 @@ export function useCompleteLessonSession(sessionId: string, userId: string) {
   return useMutation({
     mutationFn: () => learningRepo.completeLessonSession(sessionId, newRequestId()),
     onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.learning.experience(userId) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.learning.planProgress(userId) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.learning.modules() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.learning.today(userId) });

@@ -13,6 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { LessonDetail, LessonSessionView, LessonSummary } from '../../../contracts/api/learning';
+import { choices } from '../../../design/profile-kit/catalog.mjs';
 import { Icon } from '../../components/Icon';
 import { useMotionCapabilities } from '../../components/motion/MotionProvider';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
@@ -164,12 +165,19 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
       });
       return;
     }
-    progress.mutate(section.blocks[section.blocks.length - 1].id);
-    setReached(viewing + 1);
-    setViewing(viewing + 1);
+    progress.mutate(section.blocks[section.blocks.length - 1].id, {
+      onSuccess: () => {
+        setReached(viewing + 1);
+        setViewing(viewing + 1);
+      },
+    });
   }
 
   if (finished) {
+    const reward = isFeatureEnabled('journeyProfile') ? complete.data?.reward : undefined;
+    const xp = reward?.experience;
+    const unlocked = reward?.experience.unlocks.filter(item =>
+      item.level > reward.previousLevel && item.level <= reward.experience.level) ?? [];
     const result = lessonResult(lesson.blocks, answers);
     const summary = textOf(lesson, 'summary', 'text');
     const reflection = textOf(lesson, 'reflection', 'prompt');
@@ -190,6 +198,27 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
             </h1>
             <p className={styles.doneLesson}>{lesson.title}</p>
           </header>
+
+          {reward && xp && (
+            <aside className={styles.doneAside} role="status">
+              <p className={styles.doneKicker}>
+                <Icon name="sparkles" size={14} />
+                {reward.gained ? '+' + reward.gained + ' XP' : 'Повторення'} · Рівень {xp.level}
+              </p>
+              <p className={styles.doneText}>
+                {reward.gained === 0 && 'Досвід за цей урок уже зараховано. '}
+                {reward.previousLevel < xp.level && 'Новий рівень! '}
+                {xp.xp} XP загалом · Ще {xp.next - xp.xp} XP до рівня {xp.level + 1}
+              </p>
+              {unlocked.length > 0 && (
+                <Button variant="tertiary" fullWidth onClick={() => navigate('/profile', {
+                  state: { previewLevel: xp.level },
+                })}>
+                  Приміряти · {unlocked.map(item => choices[item.slot][item.id]).join(', ')}
+                </Button>
+              )}
+            </aside>
+          )}
 
           {result && (
             <p className={styles.doneResult}>
@@ -322,6 +351,11 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
         </div>
 
         <div className={styles.readerAction}>
+          {progress.isError && (
+            <p className={styles.lockHint} role="alert">
+              Не вдалося зберегти крок. Натисніть «Далі» ще раз.
+            </p>
+          )}
           {isLastSection && complete.isError && (
             <p className={styles.lockHint} role="alert">
               Не вдалося підтвердити завершення. Зачекайте трохи й натисніть «Завершити урок» ще раз.

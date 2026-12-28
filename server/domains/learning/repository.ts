@@ -96,6 +96,12 @@ export interface LessonBlockRepository {
  * same rule as every other repository here.
  */
 export interface LessonSessionRepository {
+  countDistinctCompleted(userId: string): Promise<number>;
+  completeWithHistory(userId: string, id: string): Promise<{
+    session: LessonSessionRecord;
+    count: number;
+    first: boolean;
+  } | null>;
   completedIds(userId: string, lessonIds: string[], tx?: Transaction): Promise<string[]>;
   latestWithLessons(userId: string, tx?: Transaction): Promise<Array<{
     session: LessonSessionRecord;
