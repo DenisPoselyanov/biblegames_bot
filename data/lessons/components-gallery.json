@@ -1,5 +1,5 @@
 {
-  "_about": "Dev-only gallery: every lesson block type in one lesson, seeded by `npm run lesson:sandbox`. Never published to production. Block payloads are copied from the other lesson files.",
+  "_about": "Every lesson block type in one lesson: seeded by `npm run lesson:sandbox` and used as the samples of the hidden catalogue (src/pages/catalogue). Never published as lesson content. Block payloads are copied from the other lesson files.",
   "plan": {
     "id": "plan_components-gallery",
     "themeId": "prophets",

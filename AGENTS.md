@@ -80,6 +80,7 @@ Dev-сервери запускай через `.claude/launch.json`, а не ч
 
 Тестові уроки: `/learn/lessons/lesson_showcase-jonah-1` і `/learn/lessons/lesson_showcase-jonah-2`.
 Усі компоненти уроку на одному екрані за іншим: `/learn/lessons/lesson_components-gallery` (лише пісочниця).
+Каталог блоків із «Моїм уроком» без сервера: `/learn/catalogue` (прапорець `lessonCatalogue`).
 
 ## 6. Git
 

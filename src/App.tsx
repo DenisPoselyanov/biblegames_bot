@@ -145,6 +145,10 @@ const StudioGate = lazy(() =>
   import('./pages/studio/StudioGate').then((m) => ({ default: m.StudioGate })),
 );
 
+const LessonCatalogue = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled('designSystemV2')
+  ? lazy(() => import('./pages/catalogue/LessonCatalogue').then((m) => ({ default: m.LessonCatalogue })))
+  : null;
+
 // Dev-only WS3 visual QA harness (DESIGN_RULES §20.3) — tree-shaken out of production builds.
 const DesignSystemFixture = import.meta.env.DEV
   ? lazy(() =>
@@ -427,6 +431,10 @@ export default function App() {
             )}
 
             <Route path="studio/*" element={<ErrorBoundary><LazyPage><StudioGate /></LazyPage></ErrorBoundary>} />
+
+            {LessonCatalogue && (
+              <Route path="learn/catalogue" element={<ErrorBoundary><LazyPage><LessonCatalogue /></LazyPage></ErrorBoundary>} />
+            )}
 
             {DesignSystemFixture && (
               <Route path="dev/design-system" element={<LazyPage><DesignSystemFixture /></LazyPage>} />

@@ -97,9 +97,11 @@ interface Props {
   /** Index of the last block the reader has reached — for the abandon analytics event. */
   onPositionChange: (blockIndex: number) => void;
   onCompleted: () => void;
+  /** Catalogue preview: nothing is saved or sent; closing and finishing call `onExit`. */
+  local?: { onExit: () => void };
 }
 
-export function LessonSectionsReader({ lesson, session, userId, onPositionChange, onCompleted }: Props) {
+export function LessonSectionsReader({ lesson, session, userId, onPositionChange, onCompleted, local }: Props) {
   const navigate = useNavigate();
   // §10.5: reduced/minimal motion — no smooth scrolling, no CSS entrances.
   const calm = useMotionCapabilities().effectiveIntensity === 'minimal';
@@ -107,7 +109,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   const [reached, setReached] = useState(() => resumeSectionIndex(sections, session.checkpointBlockId));
   const [viewing, setViewing] = useState(reached);
   const [finished, setFinished] = useState(false);
-  const [answers, setAnswers] = useState<LessonAnswers>(() => loadLessonAnswers(session.id));
+  const [answers, setAnswers] = useState<LessonAnswers>(() => (local ? {} : loadLessonAnswers(session.id)));
   const [showHint, setShowHint] = useState(false);
 
   const progress = useProgressLessonSession(session.id);
@@ -143,8 +145,8 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
 
   // F1: persist on every answer; stops once the lesson is completed and cleared.
   useEffect(() => {
-    if (!finished) saveLessonAnswers(session.id, answers);
-  }, [answers, finished, session.id]);
+    if (!finished && !local) saveLessonAnswers(session.id, answers);
+  }, [answers, finished, local, session.id]);
 
   useEffect(() => {
     const reachedSection = sections[reached];
@@ -189,6 +191,15 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
       return;
     }
     if (viewing < reached) {
+      openSection(viewing + 1);
+      return;
+    }
+    if (local) {
+      if (isLastSection) {
+        local.onExit();
+        return;
+      }
+      setReached(viewing + 1);
       openSection(viewing + 1);
       return;
     }
@@ -332,7 +343,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
           <button
             type="button"
             className={styles.closeBtn}
-            onClick={() => navigate(moduleHref)}
+            onClick={() => (local ? local.onExit() : navigate(moduleHref))}
             aria-label="Закрити урок"
           >
             <Icon name="close" size={16} />
@@ -465,7 +476,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
             {moreSteps
               ? 'Наступне завдання'
               : isLastSection
-                ? 'Завершити урок'
+                ? local ? 'Готово' : 'Завершити урок'
                 : `Далі: ${sections[viewing + 1]?.title ?? ''}`}
           </Button>
           )}

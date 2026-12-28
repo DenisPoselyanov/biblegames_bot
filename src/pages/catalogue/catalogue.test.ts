@@ -1,0 +1,39 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LESSON_BLOCK_PAYLOAD_SCHEMAS } from '../../../contracts/schemas/lessonBlocks';
+import { ENTRIES, filterEntries, loadSelection, moveKey, previewLesson } from './catalogue';
+
+afterEach(() => vi.unstubAllGlobals());
+
+const stored = (value: string) => vi.stubGlobal('localStorage', { getItem: () => value, setItem: () => undefined });
+
+describe('lesson catalogue', () => {
+  it('has a named entry for every block type', () => {
+    const types = new Set(ENTRIES.map((e) => e.blockType));
+    expect(Object.keys(LESSON_BLOCK_PAYLOAD_SCHEMAS).filter((t) => !types.has(t))).toEqual([]);
+    expect(ENTRIES.filter((e) => e.name === e.key)).toEqual([]);
+    expect(new Set(ENTRIES.map((e) => e.key)).size).toBe(ENTRIES.length);
+  });
+
+  it('filters by category and by words in the name or description', () => {
+    expect(filterEntries('', 'exercise').every((e) => e.category === 'exercise')).toBe(true);
+    expect(filterEntries('  ХРОНОЛОГ ', 'all').map((e) => e.key)).toEqual(['order_events']);
+    expect(filterEntries('хронолог', 'content')).toEqual([]);
+  });
+
+  it('drops unknown and repeated keys from a saved selection, and survives broken data', () => {
+    stored(JSON.stringify(['text', 'gone', 'text', 'summary']));
+    expect(loadSelection()).toEqual(['text', 'summary']);
+    stored('not json');
+    expect(loadSelection()).toEqual([]);
+  });
+
+  it('moves a block one place and ignores moves past the ends', () => {
+    expect(moveKey(['a', 'b', 'c'], 'b', -1)).toEqual(['b', 'a', 'c']);
+    expect(moveKey(['a', 'b'], 'a', -1)).toEqual(['a', 'b']);
+  });
+
+  it('builds a lesson in the chosen order', () => {
+    const { lesson } = previewLesson('Мій урок', ['summary', 'text']);
+    expect(lesson.blocks.map((b) => [b.blockType, b.position])).toEqual([['summary', 0], ['text', 1]]);
+  });
+});

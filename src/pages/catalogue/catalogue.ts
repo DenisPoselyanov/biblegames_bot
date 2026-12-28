@@ -1,0 +1,130 @@
+/**
+ * Data half of the component catalogue: one entry per sample block of the
+ * component gallery, plus the «Мій урок» selection kept on this device.
+ */
+import gallery from '../../../data/lessons/components-gallery.json';
+import type { LessonDetail, LessonSessionView } from '../../../contracts/api/learning';
+
+export type CategoryKey = 'content' | 'exercise' | 'interaction' | 'reflection';
+
+export const CATEGORIES: Array<{ key: CategoryKey; label: string }> = [
+  { key: 'content', label: 'Зміст' },
+  { key: 'exercise', label: 'Вправи' },
+  { key: 'interaction', label: 'Взаємодія' },
+  { key: 'reflection', label: 'Роздуми' },
+];
+
+const META: Record<string, [name: string, about: string, category: CategoryKey]> = {
+  heading: ['Заголовок', 'Відкриває нову частину уроку', 'content'],
+  text: ['Оповідь', 'Звичайний абзац історії', 'content'],
+  image: ['Ілюстрація', 'Картинка з описом, може рухатися', 'content'],
+  glossary: ['Словник', 'Пояснення одного слова', 'content'],
+  character_card: ['Портрет героя', 'Хто це і що про нього відомо', 'content'],
+  scripture: ['Уривок Писання', 'Вірш із посиланням і перекладом', 'content'],
+  'scripture-2': ['Читання з питанням', 'Переказ і запрошення прочитати уривок', 'content'],
+  explanation: ['Інсайт', 'Коротка думка після уривка', 'content'],
+  question: ['Вибір відповіді', 'Запитання з однією правильною відповіддю', 'exercise'],
+  'question-2': ['Запитання без оцінки', 'Обери те, що відгукнулося', 'reflection'],
+  true_false: ['Правда чи міф', 'Кілька тверджень поспіль', 'exercise'],
+  order_events: ['Хронологія', 'Розставити події по порядку', 'exercise'],
+  fill_blank: ['Пропущене слово', 'Дописати вірш', 'exercise'],
+  match_pairs: ['Відповідності', 'Зіставити пари', 'exercise'],
+  reveal: ['Картка з відкриттям', 'Спершу здогадка, потім відповідь', 'interaction'],
+  scenario: ['Життєва ситуація', 'Вибір без правильної відповіді', 'interaction'],
+  memory_verse: ['Вірш напам’ять', 'Слова поступово ховаються', 'interaction'],
+  summary: ['Підсумок', 'Головна думка уроку', 'reflection'],
+  reflection: ['Роздум', 'Запитання до себе', 'reflection'],
+  next_step: ['Наступний крок', 'Що читати далі', 'reflection'],
+};
+
+export interface CatalogueEntry {
+  key: string;
+  blockType: string;
+  payload: Record<string, unknown>;
+  name: string;
+  about: string;
+  category: CategoryKey;
+}
+
+const seen = new Map<string, number>();
+
+export const ENTRIES: CatalogueEntry[] = gallery.lessons[0].blocks.map((block) => {
+  const count = (seen.get(block.blockType) ?? 0) + 1;
+  seen.set(block.blockType, count);
+  const key = count === 1 ? block.blockType : `${block.blockType}-${count}`;
+  const [name, about, category] = META[key] ?? [key, '', 'content'];
+  return { key, blockType: block.blockType, payload: block.payload as Record<string, unknown>, name, about, category };
+});
+
+export function filterEntries(query: string, category: CategoryKey | 'all'): CatalogueEntry[] {
+  const needle = query.trim().toLocaleLowerCase('uk');
+  return ENTRIES.filter(
+    (entry) =>
+      (category === 'all' || entry.category === category) &&
+      (!needle || `${entry.name} ${entry.about}`.toLocaleLowerCase('uk').includes(needle)),
+  );
+}
+
+const STORAGE_KEY = 'bg.lessonCatalogue.myLesson';
+
+export function loadSelection(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    if (!Array.isArray(saved)) return [];
+    return [...new Set(saved)].filter((key): key is string => ENTRIES.some((e) => e.key === key));
+  } catch {
+    return [];
+  }
+}
+
+export function saveSelection(keys: string[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(keys));
+  } catch {
+    // Private mode or a full store: the selection lasts until the page closes.
+  }
+}
+
+export function moveKey(keys: string[], key: string, by: -1 | 1): string[] {
+  const from = keys.indexOf(key);
+  const to = from + by;
+  if (from < 0 || to < 0 || to >= keys.length) return keys;
+  const next = [...keys];
+  [next[from], next[to]] = [next[to], next[from]];
+  return next;
+}
+
+/** A lesson the player can walk locally: the chosen blocks in the chosen order. */
+export function previewLesson(title: string, keys: string[]): { lesson: LessonDetail; session: LessonSessionView } {
+  const at = new Date(0).toISOString();
+  const blocks = keys.flatMap((key) => ENTRIES.filter((e) => e.key === key));
+  return {
+    lesson: {
+      id: 'catalogue-preview',
+      planId: 'catalogue-preview',
+      moduleId: 'catalogue-preview',
+      objectiveId: 'catalogue-preview',
+      title,
+      description: null,
+      status: 'draft',
+      position: 0,
+      blocks: blocks.map((e, position) => ({
+        id: `catalogue-${e.key}`,
+        position,
+        blockType: e.blockType,
+        schemaVersion: 1,
+        payload: e.payload,
+      })),
+    },
+    session: {
+      id: 'catalogue-preview',
+      lessonId: 'catalogue-preview',
+      status: 'in_progress',
+      contentRevision: 'preview',
+      checkpointBlockId: null,
+      startedAt: at,
+      lastActivityAt: at,
+      completedAt: null,
+    },
+  };
+}

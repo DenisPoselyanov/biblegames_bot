@@ -57,7 +57,7 @@ describe('showcase lessons (data/lessons/showcase-jonah.json)', () => {
   });
 });
 
-describe('component gallery (data/lessons/components-gallery.json, dev only)', () => {
+describe('component gallery (data/lessons/components-gallery.json, sandbox and catalogue)', () => {
   const gallery = JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/components-gallery.json'), 'utf8')) as typeof showcase;
   const blocks = gallery.lessons.flatMap((l) => l.blocks);
 
