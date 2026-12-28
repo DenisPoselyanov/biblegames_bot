@@ -10,16 +10,20 @@
  *   `/api/v1/learning/*` path players hit in production.
  * - AUTH_MODE=development: the client's dev identity is `guest`.
  *
+ * Pass --journey for the isolated 5 + 3 lesson preview instead (with demo friends
+ * and a finished rating week).
  * Start the web app separately with VITE_API_BASE_URL=http://localhost:3001.
  */
 import { loadConfig } from '../../server/config/env';
-import { createApp } from '../../server/app';
+import { createHttpServer } from '../../server/app/createHttpServer';
 import { createMemoryAuditLog } from '../../server/audit';
 import { createMemoryIdempotencyStore } from '../../server/lib/idempotency';
 import { createMemoryMigrationStore } from '../../server/migration/migrationStore';
 import { createMemoryStore } from '../../server/__tests__/helpers/memoryStore';
 import { createTestDatabase } from '../../server/infrastructure/database/testing';
 import { createSqlLearningRepositories } from '../../server/infrastructure/database/repositories/learning';
+import { seedJourneyPilot } from './journeyPilot';
+import { seedRatingDemo } from './ratingDemo';
 import { seedShowcase } from '../content/seed-showcase-lessons';
 
 const PORT = Number(process.env.SANDBOX_PORT ?? 3001);
@@ -37,13 +41,21 @@ async function main(): Promise<void> {
 
   const tdb = await createTestDatabase();
   const repos = createSqlLearningRepositories(tdb.db);
-  const seeded = await seedShowcase(repos, { publishStructure: true });
-  for (const revisionId of seeded.lessonRevisionIds) {
-    await repos.lessonRevisions.publishRevision(revisionId);
+  if (process.argv.includes('--journey')) {
+    await seedJourneyPilot(repos);
+    await seedRatingDemo(tdb.db);
+    console.log('Loaded eight journey previews and demo friends in memory.');
+  } else {
+    for (const file of ['showcase-jonah.json', 'premium-jonah.json', 'components-gallery.json']) {
+      const seeded = await seedShowcase(repos, { publishStructure: true, file });
+      for (const revisionId of seeded.lessonRevisionIds) {
+        await repos.lessonRevisions.publishRevision(revisionId);
+      }
+      console.log(`Published ${seeded.lessonRevisionIds.length} lessons from ${file}.`);
+    }
   }
-  console.log(`Published ${seeded.lessonRevisionIds.length} showcase lessons («Йона»).`);
 
-  const app = createApp({
+  const { httpServer } = createHttpServer({
     config,
     database: tdb.db,
     dbStore: createMemoryStore(),
@@ -51,7 +63,7 @@ async function main(): Promise<void> {
     migrationStore: createMemoryMigrationStore(),
     auditLog: createMemoryAuditLog(),
   });
-  app.listen(PORT, () => {
+  httpServer.listen(PORT, () => {
     console.log(`Lesson sandbox API on http://localhost:${PORT} (pglite in-memory, user "guest")`);
   });
 }

@@ -123,6 +123,26 @@ describe('plan / module / lesson reads', () => {
 });
 
 describe('lesson sessions (§11.4)', () => {
+  it('requires a practice checkpoint before awarding XP for a lesson with a wrap-up', async () => {
+    const app = makeApp();
+    await seedPublishedLesson();
+    const repos = createSqlLearningRepositories(tdb.db);
+    await repos.blocks.replaceForLesson('lesson1', [
+      { id: 'q', lessonId: 'lesson1', position: 0, blockType: 'question',
+        payload: { prompt: 'Question?', options: ['a', 'b'], correctIndex: 0 }, status: 'published' },
+      { id: 'end', lessonId: 'lesson1', position: 1, blockType: 'summary', payload: { text: 'End' }, status: 'published' },
+    ]);
+    const start = await post(app, '/api/v1/learning/lessons/lesson1/sessions', 'u1', { idempotencyKey: 'start' });
+    const path = '/api/v1/learning/lesson-sessions/' + start.body.session.id;
+    expect((await post(app, path + '/complete', 'u1', { idempotencyKey: 'skip' })).status).toBe(409);
+    expect((await get(app, '/api/v1/learning/experience', 'u1')).body.xp).toBe(0);
+    await post(app, path + '/progress', 'u1', { idempotencyKey: 'save', checkpointBlockId: 'q' });
+    const finishes = await Promise.all(['finish-one', 'finish-two'].map(idempotencyKey =>
+      post(app, path + '/complete', 'u1', { idempotencyKey })));
+    expect(finishes.map(r => r.status).sort()).toEqual([200, 409]);
+    expect((await get(app, '/api/v1/learning/experience', 'u1')).body.xp).toBe(100);
+  });
+
   it('starts, resumes on a second call, checkpoints, and completes — reflected in Today', async () => {
     await seedPublishedLesson();
     const app = makeApp();
@@ -149,10 +169,27 @@ describe('lesson sessions (§11.4)', () => {
       idempotencyKey: 'c1',
     });
     expect(completed.body.session.status).toBe('completed');
-
+    const xpPath = '/api/v1/learning/experience';
+    expect(completed.body.reward).toMatchObject({ gained: 100, previousLevel: 1,
+      experience: { level: 2, completed: 1, xp: 100, next: 210 } });
+    expect((await get(app, xpPath, 'u2')).body).toMatchObject({ level: 1, xp: 0 });
+    const path = '/api/v1/learning/plans/plan1/progress';
+    expect((await get(app, path, 'u1')).body).toMatchObject({
+      completed: 1, total: 1, next: null, completedModules: ['mod1'], milestones: [],
+    });
+    expect((await get(app, path, 'u2')).body).toMatchObject({
+      completed: 0, total: 1, next: { id: 'lesson1' }, completedModules: [],
+    });
     const todayAfter = await get(app, '/api/v1/learning/today?verse=defer', 'u1');
     expect(todayAfter.body.activeLesson).toBeUndefined();
     expect(todayView.parse(todayAfter.body).dailyGoal.completed).toBe(1);
+    const repeat = await post(app, '/api/v1/learning/lessons/lesson1/sessions', 'u1', { idempotencyKey: 'again' });
+    const duplicate = await post(app, '/api/v1/learning/lesson-sessions/' + repeat.body.session.id + '/complete', 'u1', {
+      idempotencyKey: 'repeat-done',
+    });
+    expect(duplicate.body.reward.gained).toBe(0);
+    expect((await get(app, xpPath, 'u1')).body).toEqual(completed.body.reward.experience);
+    expect((await get(app, path, 'u1')).body.completed).toBe(1);
   });
 
   it('replays the cached result for a repeated idempotency key instead of erroring on an already-completed session', async () => {

@@ -91,7 +91,9 @@ export function ModuleDetail() {
         <section>
           <SectionHeader title="Уроки модуля" />
           <LearningList
-            items={module_.lessons}
+            items={module_.lessons.map(lesson => module_.completedLessonIds?.includes(lesson.id)
+              ? { ...lesson, description: ['Пройдено', lesson.description].filter(Boolean).join(' · ') }
+              : lesson)}
             onSelect={(lesson) => navigate(`/learn/lessons/${lesson.id}`)}
           />
         </section>

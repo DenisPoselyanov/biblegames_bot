@@ -14,6 +14,18 @@ export const scripturePayload = z.object({
   translation: z.string().min(1),
   text: z.string().min(1),
   isParaphrase: z.boolean().optional(),
+  reading: z.object({
+    prompt: z.string().trim().min(1).max(600),
+    references: z.object({
+      UTT: z.string().trim().min(1).optional(),
+      HOM: z.string().trim().min(1).optional(),
+      UBIO: z.string().trim().min(1).optional(),
+    }).optional(),
+    academy: z.object({
+      term: z.string().trim().min(1).max(120),
+      detail: z.string().trim().min(1).max(1000),
+    }).optional(),
+  }).optional(),
 });
 export const explanationPayload = z.object({ text: z.string().min(1) });
 export const glossaryPayload = z.object({ term: z.string().min(1), definition: z.string().min(1) });

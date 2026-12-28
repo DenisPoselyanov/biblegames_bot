@@ -1,0 +1,13 @@
+.hub {
+  margin-block: var(--space-md) var(--space-lg); padding: var(--space-xs) var(--space-lg);
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl); box-shadow: var(--card-shadow);
+}
+.hub > ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  margin-inline: calc(-1 * var(--space-sm)); padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--border-soft); overflow-wrap: anywhere;
+}
+@media (max-width: 359px) {
+  .hub > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

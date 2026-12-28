@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стежками Біблії · Майстерня образів</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0918;color:#f6f4ff;font:15px/1.5 system-ui,sans-serif;color-scheme:dark}
+main{width:min(1240px,94%);margin:24px auto 60px}header,.actions,aside{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:22px}h1,h2{font-family:Georgia,serif;margin:0;line-height:1.2}h1{font-size:clamp(25px,3vw,38px)}h2{font-size:23px;margin:28px 0 14px}
+small,label{color:#c4c1d8;font-size:14px}small{color:#f7d896}section{display:grid;grid-template-columns:2.4fr 1fr;gap:28px}
+#cover svg{display:block;width:100%}#cover{overflow:hidden;display:block;width:100%;border-radius:18px;aspect-ratio:800/450}aside{justify-content:space-around;margin-top:14px}
+figure{margin:0;text-align:center;color:#ccc9e3;font-size:13px}figure img{display:block;width:clamp(74px,8vw,104px);margin:0 auto 4px}
+button,select{font:inherit;color:#f6f4ff;background:#1c1b31;border:1px solid #393851;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+select{width:100%;margin-top:3px}label{display:block;margin-bottom:9px}#look{width:auto;max-width:100%}
+button:hover,button:focus-visible,button.chosen{border-color:#ffcf77;background:#323050}
+[hidden]{display:none!important}.actions{gap:8px;margin-top:18px}.actions button{flex:auto;font-size:14px}.primary{background:#5453c3}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin-top:15px}
+#grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr))}
+#grid button{padding:8px;font-size:13px}#grid img{display:block;object-fit:contain;width:100%;height:98px;margin-bottom:7px}
+#grid.wide img{aspect-ratio:800/450;height:auto;border-radius:7px}#tabs{display:flex;gap:6px;flex-wrap:wrap}
+pre{font-size:12px;color:#c4c1d8;white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:14px;color:#f7d896;cursor:pointer}
+@media(max-width:790px){section{grid-template-columns:1fr;gap:18px}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}main{margin-top:14px}.actions{margin-top:6px}label{margin:0}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main><header><div><a style="color:#f7d896" href="profile.html">Переглянути профіль →</a> · <a style="color:#f7d896" href="trophies.html">Нагороди змагань →</a><h1>Майстерня образів</h1></div>
+<select id="look" aria-label="Комплект"></select></header>
+<section><div><div id="cover"></div><div class="actions" id="motion"><button id="pause"></button><button id="animate">Зберегти рухомий SVG</button></div><aside>
+<figure><img id="avatar" alt="">Аватар</figure><figure><img id="frame" alt="">Рамка</figure>
+<figure><img id="badge" alt="">Медаль</figure></aside></div>
+<div><div id="controls"></div>
+<div class="actions"><button class="primary" id="save">Зберегти JSON</button><button id="mix">Перемішати</button>
+<button id="open">Відкрити JSON</button><input type="file" id="file" accept=".json" hidden></div>
+<small role="status" id="notice"></small>
+<details><summary>Файли для Claude Code</summary><pre id="code"></pre><div class="actions" id="downloads"></div></details></div></section>
+<h2>Бібліотека</h2><div id="tabs"></div><div id="grid"></div></main>
+<script>
+/*LIBRARY*/
+const $=id=>document.getElementById(id);
+const names={background:'Краєвид',sky:'Палітра',air:'Атмосфера',event:'Подія в небі',traveler:'Аватар',frame:'Рамка',badge:'Медаль'};
+const engine=createComposer(catalog,files);
+const uri=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+const options=(items)=>Object.entries(items).map(([id,label])=>new Option(label,id));
+let recipe, rendered, selected='event';
+function save(name,data,type){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([data],{type}));
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
+function gallery(key){
+  selected=key;
+  for(const btn of $('tabs').children)btn.classList.toggle('chosen',btn.dataset.id===key);
+  $('grid').classList.toggle('wide',['background','sky','air','event'].includes(key));
+  $('grid').replaceChildren();
+  for(const [id,label] of Object.entries(catalog.choices[key])){
+    const btn=document.createElement('button'),img=new Image();
+    img.alt='';img.loading='lazy';
+    if(id!=='none')img.src=uri(engine.thumbnail(key,id,recipe));
+    btn.classList.toggle('chosen',recipe[key]===id);
+    if(id!=='none')btn.append(img);
+    btn.append(label);btn.title=id;
+    btn.onclick=()=>change(key,id);$('grid').append(btn);
+  }
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=false, lastCover='';
+function updateMotion(){
+  $('pause').disabled=reduced.matches;
+  $('pause').textContent=reduced.matches?'Рух вимкнено в системі':paused?'Продовжити рух':'Призупинити рух';
+  for(const animation of $('cover').getAnimations({subtree:true})){
+    if(paused||document.hidden)animation.pause();
+    else animation.play();
+  }
+}
+$('pause').onclick=()=>{paused=!paused;updateMotion()};
+$('animate').onclick=()=>save('animated.svg',rendered.animated,'image/svg+xml');
+reduced.addEventListener('change',updateMotion);
+document.addEventListener('visibilitychange',updateMotion);
+function show(){
+  $('notice').textContent='';
+  rendered=engine.compose(recipe);
+  const cover=rendered.animated||rendered.cover;
+  if(lastCover!==cover){
+    lastCover=cover;
+    $('cover').replaceChildren(new DOMParser().parseFromString(cover,'image/svg+xml').documentElement);
+    $('motion').hidden=!rendered.animated;
+    updateMotion();
+  }
+  for(const key of ['avatar','frame','badge'])$(key).src=uri(rendered[key]);
+  for(const [key,id] of Object.entries(recipe))$('select-'+key).value=id;
+  $('code').textContent=JSON.stringify(recipe,null,2);
+  gallery(selected);
+}
+function change(key,id){recipe[key]=id;$('look').value='';selected=key;show()}
+for(const [key,label] of Object.entries(names)){
+  const el=document.createElement('label'),input=document.createElement('select'),tab=document.createElement('button');
+  input.id='select-'+key;input.append(...options(catalog.choices[key]));
+  input.onchange=()=>change(key,input.value);el.append(label,input);$('controls').append(el);
+  tab.textContent=label;tab.dataset.id=key;tab.onclick=()=>gallery(key);$('tabs').append(tab);
+}
+for(const [key,title] of Object.entries({cover:'Обкладинка',avatar:'Аватар',frame:'Рамка',badge:'Медаль'})){
+  const btn=document.createElement('button');btn.textContent=title+' SVG';
+  btn.onclick=()=>save(key+'.svg',rendered[key],'image/svg+xml');$('downloads').append(btn);
+}
+$('save').onclick=()=>save('recipe.json',$('code').textContent,'application/json');
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  try {
+    if(file.size>8192)throw Error();
+    const decoded=JSON.parse(await file.text());
+    engine.compose(decoded);
+    recipe=engine.normalize(decoded);
+    $('look').value='';
+    show();
+    $('notice').textContent=recipe===decoded?'Образ відновлено':'Старий образ адаптовано до нового краєвиду без предметів';
+  } catch {
+    $('notice').textContent='Перевір файл і назви елементів у JSON. Поточний образ збережено.';
+  }
+  $('file').value='';
+};
+$('mix').onclick=()=>{for(const [key,list] of Object.entries(catalog.choices)){
+  const ids=Object.keys(list);recipe[key]=ids[Math.floor(Math.random()*ids.length)];
+}$('look').value='';show()};
+$('look').append(...Object.keys(catalog.recipes).map(name=>new Option(name,name)),new Option('Власний образ',''));
+$('look').lastChild.disabled=true;
+$('look').onchange=()=>{recipe={...catalog.recipes[$('look').value]};show()};$('look').value='Відкрите небо';$('look').onchange();
+</script></html>

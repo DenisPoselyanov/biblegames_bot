@@ -97,6 +97,22 @@ export function createLearningRouter({ service, idempotency }: LearningRouterDep
   );
 
   router.get(
+    '/experience',
+    asyncHandler(async (req, res) => {
+      res.set('Cache-Control', 'private, no-store').json(await service.getExperience(principal(req).userId));
+    }),
+  );
+
+  router.get(
+    '/plans/:id/progress',
+    asyncHandler(async (req, res) => {
+      const progress = await service.getPlanProgress(principal(req).userId, req.params.id);
+      if (!progress) throw new AppError('plan_not_found', 'Plan not found', 404);
+      res.set('Cache-Control', 'private, no-store').json(progress);
+    }),
+  );
+
+  router.get(
     '/plans/:id',
     asyncHandler(async (req, res) => {
       const plan = await service.getPlan(req.params.id);
@@ -108,7 +124,8 @@ export function createLearningRouter({ service, idempotency }: LearningRouterDep
   router.get(
     '/modules/:id',
     asyncHandler(async (req, res) => {
-      const module_ = await service.getModule(req.params.id);
+      res.set('Cache-Control', 'private, no-store');
+      const module_ = await service.getModule(req.params.id, principal(req).userId);
       if (!module_) throw new AppError('module_not_found', 'Module not found', 404);
       res.json(module_);
     }),

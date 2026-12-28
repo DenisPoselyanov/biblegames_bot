@@ -1,3 +1,4 @@
+import { PlayerName } from './PlayerName';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useKahootRoom } from '../../../hooks/useKahootRoom';
@@ -101,7 +102,7 @@ export function KahootDisplay() {
           {room.players.slice(0, 5).map((p) => (
             <li key={p.id}>
               <span>#{p.rank}</span>
-              <span>{p.name}</span>
+              <PlayerName player={p} />
               <strong>{p.score}</strong>
             </li>
           ))}
@@ -120,7 +121,7 @@ export function KahootDisplay() {
           {room.players.slice(0, 5).map((p) => (
             <li key={p.id}>
               <span>#{p.rank}</span>
-              <span>{p.name}</span>
+              <PlayerName player={p} />
               <strong>{p.score}</strong>
             </li>
           ))}

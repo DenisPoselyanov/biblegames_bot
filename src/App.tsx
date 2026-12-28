@@ -26,6 +26,7 @@ import { Today } from './pages/learn/Today';
 
 // Static per session (env-driven, see `lib/flags.ts`) — computed once, mirrors
 // `Layout.tsx`'s existing `learningFirstNav` pattern.
+const FriendNotices = lazy(() => import('./pages/social/FriendNotices'));
 const learningShellV2Enabled = isFeatureEnabled('learningShellV2');
 
 // WS6 reuses these three pre-existing (previously dead) flags rather than the
@@ -188,6 +189,8 @@ export default function App() {
         basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}
       >
           <TelegramBackButtonSync />
+          {isFeatureEnabled('journeyProfile') && isFeatureEnabled('designSystemV2') &&
+            <Suspense fallback={null}><FriendNotices /></Suspense>}
           <Routes>
             {learningShellV2Enabled ? (
               <Route element={<AppShellV2 />}>

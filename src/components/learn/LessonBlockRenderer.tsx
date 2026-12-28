@@ -8,7 +8,9 @@
  */
 import type { z } from 'zod';
 import type { LessonBlock } from '../../../contracts/api/learning';
+import { JourneyReading } from './JourneyReading';
 import { Icon } from '../Icon';
+import { Button } from '../ui';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
 import { AnswerOption } from '../ui/AnswerOption';
 import { cx } from '../ui/cx';
@@ -16,6 +18,7 @@ import {
   CharacterCardBlock,
   FillBlankBlock,
   Kicker,
+  LessonVerdict,
   MatchPairsBlock,
   MemoryVerseBlock,
   OrderEventsBlock,
@@ -24,6 +27,7 @@ import {
   TrueFalseBlock,
 } from './InteractiveBlocks';
 import { useBlockState } from './lessonAnswersContext';
+import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
 import { resolveAssetSrc } from './interactiveBlockUtils';
 import { LESSON_BLOCK_PAYLOAD_SCHEMAS, type questionPayload } from './lessonBlockPayloads';
 import styles from './LessonBlockRenderer.module.css';
@@ -68,6 +72,8 @@ function QuestionBlock({
           } else if (index === selected) {
             visualState = 'selected';
           }
+          // After the answer only the choice and the right option stay.
+          if (rich && graded && selected !== null && visualState === 'idle') return null;
           return (
             <AnswerOption
               key={option}
@@ -81,12 +87,19 @@ function QuestionBlock({
           );
         })}
       </div>
-      {selected !== null && graded && (
-        <AnswerFeedback
-          correct={selected === payload.correctIndex}
-          explanation={payload.explanation}
-          className={rich ? styles.lessonFeedback : undefined}
-        />
+      {selected !== null && graded &&
+        (rich ? (
+          <LessonVerdict
+            tone={selected === payload.correctIndex ? 'correct' : 'wrong'}
+            title={selected === payload.correctIndex ? 'Вірно' : 'Не зовсім'}
+          >
+            {payload.explanation && <p className={styles.verdictExplanation}>{payload.explanation}</p>}
+          </LessonVerdict>
+        ) : (
+          <AnswerFeedback correct={selected === payload.correctIndex} explanation={payload.explanation} />
+        ))}
+      {rich && selected !== null && graded && selected !== payload.correctIndex && (
+        <Button variant="tertiary" onClick={() => setSelected(null)}>Спробувати ще раз</Button>
       )}
     </div>
   );
@@ -105,15 +118,21 @@ function BlockByType({
   payload: unknown;
   richBlocks?: boolean;
 }) {
+  // An <img> cannot see the app's motion setting, so «name.anim.svg» has a
+  // still twin «name.svg» next to it.
+  const calm = useOptionalMotionCapabilities()?.effectiveIntensity === 'minimal';
   switch (blockType) {
     case 'heading':
       return <h2 className={styles.heading}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.heading>).text}</h2>;
     case 'text':
       return <p className={styles.text}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.text>).text}</p>;
     case 'scripture': {
-      const { reference, translation, text, isParaphrase } = payload as z.infer<
+      const { reference, translation, text, isParaphrase, reading } = payload as z.infer<
         typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.scripture
       >;
+      if (richBlocks && reading && isParaphrase) {
+        return <JourneyReading key={reference} reference={reference} reading={reading} retelling={text} />;
+      }
       return (
         <blockquote className={richBlocks ? styles.scriptureParchment : styles.scripture}>
           <p className={styles.scriptureText}>{text}</p>
@@ -165,7 +184,7 @@ function BlockByType({
       return (
         <figure className={styles.image}>
           <img
-            src={resolveAssetSrc(src)}
+            src={resolveAssetSrc(calm ? src.replace(/\.anim\.svg$/, '.svg') : src)}
             alt={alt}
             width={width}
             height={height}

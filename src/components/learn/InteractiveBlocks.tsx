@@ -8,10 +8,12 @@
  * `<button>` (tap-to-place instead of drag-and-drop) so each block works with
  * a keyboard and a screen reader, and state is never shown by color alone.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import type { z } from 'zod';
 import { Icon } from '../Icon';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
+import { LessonActionSlot } from './lessonActionSlot';
 import { AnswerOption } from '../ui/AnswerOption';
 import { Button } from '../ui/Button';
 import { cx } from '../ui/cx';
@@ -73,6 +75,41 @@ function BlockKicker({
   return <Kicker icon={icon}>{label}</Kicker>;
 }
 
+/**
+ * The lesson's answer feedback (design-v2): no box of its own — one hairline,
+ * the verdict in a word and the explanation as ordinary reading text. Colour
+ * lives only in the icon and the word, so the explanation stays easy to read.
+ */
+export function LessonVerdict({
+  tone,
+  title,
+  children,
+}: {
+  tone: 'correct' | 'wrong';
+  title: string;
+  children?: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Keep a fresh verdict clear of the sticky «Далі» bar. A restored answer is
+  // already on screen at mount, where "nearest" is a no-op.
+  useEffect(() => {
+    ref.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={cx(styles.lessonVerdict, tone === 'correct' ? styles.verdictCorrect : styles.verdictWrong)}
+      role="status"
+    >
+      <p className={styles.lessonVerdictHead}>
+        <Icon name={tone === 'correct' ? 'success' : 'error'} size={18} />
+        <span>{title}</span>
+      </p>
+      {children}
+    </div>
+  );
+}
+
 // ── Правда чи міф ─────────────────────────────────────────────────────────
 
 export function TrueFalseBlock({ blockId, payload, rich }: BlockProps<typeof trueFalsePayload>) {
@@ -87,12 +124,15 @@ export function TrueFalseBlock({ blockId, payload, rich }: BlockProps<typeof tru
       {payload.prompt && <p className={styles.prompt}>{payload.prompt}</p>}
       <ol className={styles.statements}>
         {payload.statements.map((statement, index) => {
+          // The lesson opens the next statement once the previous one is judged.
+          if (rich && index > 0 && answers[index - 1] === undefined) return null;
           const answer = answers[index];
           const answered = answer !== undefined;
           const correct = answered && answer === statement.isTrue;
           return (
             <li key={index} className={styles.statement}>
               <p className={styles.statementText}>{statement.text}</p>
+              {!(rich && answered) && (
               <div className={styles.tfButtons} role="group" aria-label={`Правда чи міф: ${statement.text}`}>
                 {([true, false] as const).map((value) => {
                   const chosen = answered && answer === value;
@@ -114,11 +154,13 @@ export function TrueFalseBlock({ blockId, payload, rich }: BlockProps<typeof tru
                   );
                 })}
               </div>
+              )}
               {answered && (
                 <div className={cx(styles.verdict, correct ? styles.verdictCorrect : styles.verdictWrong)} role="status">
                   <Icon name={correct ? 'success' : 'error'} size={16} />
                   <span>
-                    <strong>{correct ? 'Так!' : 'Ні.'}</strong> Це {statement.isTrue ? 'правда' : 'міф'}.
+                    <strong>{rich ? (correct ? 'Вірно.' : 'Не так.') : correct ? 'Так!' : 'Ні.'}</strong> Це{' '}
+                    {statement.isTrue ? 'правда' : 'міф'}.
                     {statement.explanation && ` ${statement.explanation}`}
                   </span>
                 </div>
@@ -150,7 +192,7 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
 
   const pool = shuffled.filter((i) => !placed.includes(i));
   const allPlaced = placed.every((item) => item !== null);
-  const firstEmpty = placed.indexOf(null);
+  const actionSlot = useContext(LessonActionSlot);
   const solved = checked && placed.every((item, position) => item === position);
 
   function place(item: number) {
@@ -162,6 +204,20 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
       return { ...prev, placed: next };
     });
   }
+
+  /** Lesson rows: taking one back renumbers the ones picked after it. */
+  function unpick(item: number) {
+    setOrder((prev) => {
+      const kept = prev.placed.filter((i) => i !== null && i !== item);
+      return { ...prev, placed: prev.placed.map((_, i) => kept[i] ?? null) };
+    });
+  }
+
+  const checkButton = (
+    <Button fullWidth size="lg" disabled={!allPlaced} onClick={() => setOrder((prev) => ({ ...prev, checked: true }))}>
+      Перевірити
+    </Button>
+  );
 
   function unplace(position: number) {
     setOrder((prev) => {
@@ -176,12 +232,72 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
       <BlockKicker icon="trending-up" label="Розстав по порядку" prompt={payload.prompt} rich={rich} />
       <p className={styles.prompt}>{payload.prompt}</p>
 
+      {rich && checked ? (
+        <>
+          <ol className={styles.orderResult} aria-label="Правильний порядок">
+            {payload.items.map((text, item) => {
+              const at = placed.indexOf(item);
+              const right = at === item;
+              return (
+                <li key={item} className={cx(styles.orderResultRow, right && styles.orderResultRight)}>
+                  <span className={styles.orderNum}>{item + 1}</span>
+                  <span className={styles.chipLabel}>
+                    {text}
+                    {!right && <span className={styles.orderYours}>у тебе — {at + 1}-ша позиція</span>}
+                  </span>
+                  {right && <Icon name="check" size={16} aria-label="на своєму місці" />}
+                </li>
+              );
+            })}
+          </ol>
+          <LessonVerdict
+            tone={solved ? 'correct' : 'wrong'}
+            title={
+              solved
+                ? 'Усе на своїх місцях'
+                : `На місці ${placed.filter((item, position) => item === position).length} з ${payload.items.length}`
+            }
+          >
+            {payload.explanation && <p className={styles.lessonVerdictText}>{payload.explanation}</p>}
+          </LessonVerdict>
+          {!solved && (
+            <Button
+              variant="tertiary"
+              onClick={() => setOrder({ placed: Array(payload.items.length).fill(null), checked: false })}
+            >
+              Спробувати ще раз
+            </Button>
+          )}
+        </>
+      ) : rich ? (
+        <>
+          <p className={styles.hint}>Торкайся подій у тому порядку, в якому вони сталися</p>
+          <ol className={styles.orderPick} aria-label="Події">
+            {shuffled.map((item) => {
+              const at = placed.indexOf(item);
+              const picked = at >= 0;
+              return (
+                <li key={item}>
+                  <button
+                    type="button"
+                    className={cx(styles.chip, styles.orderChip, picked && styles.chipActive)}
+                    aria-pressed={picked}
+                    onClick={() => (picked ? unpick(item) : place(item))}
+                  >
+                    <span className={cx(styles.orderNum, picked && styles.orderNumOn)}>{picked ? at + 1 : ''}</span>
+                    <span className={styles.chipLabel}>{payload.items[item]}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {actionSlot ? createPortal(checkButton, actionSlot) : checkButton}
+        </>
+      ) : (
+        <>
       <ol className={styles.orderSlots} aria-label="Твій порядок">
         {payload.items.map((_, position) => {
           const item = placed[position];
-          // WS1 B3: the rich look shows only the next empty slot, not all of
-          // them — six empty rows plus six chips took almost two screens.
-          if (item === null && rich && position !== firstEmpty) return null;
           if (item === null) {
             return (
               <li key={position} className={styles.orderSlotEmpty}>
@@ -233,20 +349,9 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
             explanation={
               solved
                 ? payload.explanation
-                : rich
-                  ? 'Правильно так:'
-                  : `Правильно так: ${payload.items.map((text, i) => `${i + 1}. ${text}`).join(' · ')}`
+                : `Правильно так: ${payload.items.map((text, i) => `${i + 1}. ${text}`).join(' · ')}`
             }
-            className={rich ? styles.feedback : undefined}
           />
-          {/* WS1 T6: the right order as a list, not one line joined by «·». */}
-          {rich && !solved && (
-            <ol className={styles.correctOrder} aria-label="Правильний порядок">
-              {payload.items.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ol>
-          )}
           {!solved && (
             <Button
               size="sm"
@@ -256,6 +361,8 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
               Спробувати ще
             </Button>
           )}
+        </>
+      )}
         </>
       )}
     </div>
@@ -299,6 +406,8 @@ export function FillBlankBlock({ blockId, payload, rich }: BlockProps<typeof fil
             if (option === payload.answer) visualState = 'correct';
             else if (option === selected) visualState = 'wrong';
           }
+          // After the answer only the choice and the right word stay on screen.
+          if (rich && selected !== null && visualState === 'idle') return null;
           return (
             <AnswerOption
               key={option}
@@ -314,13 +423,14 @@ export function FillBlankBlock({ blockId, payload, rich }: BlockProps<typeof fil
           );
         })}
       </div>
-      {selected !== null && (
-        <AnswerFeedback
-          correct={correct}
-          explanation={payload.explanation}
-          className={rich ? styles.feedback : undefined}
-        />
-      )}
+      {selected !== null &&
+        (rich ? (
+          <LessonVerdict tone={correct ? 'correct' : 'wrong'} title={correct ? 'Вірно' : 'Не зовсім'}>
+            {payload.explanation && <p className={styles.lessonVerdictText}>{payload.explanation}</p>}
+          </LessonVerdict>
+        ) : (
+          <AnswerFeedback correct={correct} explanation={payload.explanation} />
+        ))}
     </div>
   );
 }
@@ -369,9 +479,21 @@ export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof ma
       {!done && (
         <p className={styles.hint}>{activeLeft === null ? 'Обери пункт ліворуч' : 'Тепер обери пару праворуч'}</p>
       )}
+      {/* The lesson moves a found pair out of the grid into one joined row. */}
+      {rich && matched.size > 0 && (
+        <ul className={styles.matchedPairs} aria-label="Зіставлені пари">
+          {progress.matched.map((index) => (
+            <li key={index}>
+              <span>{payload.pairs[index].left}</span>
+              <span>{payload.pairs[index].right}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!(rich && done) && (
       <div className={styles.matchGrid}>
         <div className={styles.matchColumn}>
-          {payload.pairs.map((pair, index) => (
+          {payload.pairs.map((pair, index) => rich && matched.has(index) ? null : (
             <button
               key={index}
               type="button"
@@ -394,7 +516,7 @@ export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof ma
           ))}
         </div>
         <div className={styles.matchColumn}>
-          {rightOrder.map((pairIndex) => (
+          {rightOrder.map((pairIndex) => rich && matched.has(pairIndex) ? null : (
             <button
               key={pairIndex}
               type="button"
@@ -414,30 +536,20 @@ export function MatchPairsBlock({ blockId, payload, rich }: BlockProps<typeof ma
           ))}
         </div>
       </div>
-      {/* WS1 B4: the matched pairs side by side, so the link is visible. */}
-      {rich && matched.size > 0 && (
-        <ul className={styles.matchedPairs} aria-label="Зіставлені пари">
-          {payload.pairs.map((pair, index) =>
-            matched.has(index) ? (
-              <li key={index}>
-                <Icon name="check" size={16} />
-                <span>
-                  {pair.left} — {pair.right}
-                </span>
-              </li>
-            ) : null,
-          )}
-        </ul>
       )}
-      {done && (
-        // Every pair is matched by the end — the block is solved either way,
-        // so it always closes on success and just reports the slips.
-        <AnswerFeedback
-          correct
-          explanation={mistakes === 0 ? 'Усі пари зіставлено без жодної помилки.' : `Усі пари зіставлено. Помилок по дорозі: ${mistakes}.`}
-          className={rich ? styles.feedback : undefined}
-        />
-      )}
+      {done &&
+        (rich ? (
+          <LessonVerdict tone="correct" title="Усі пари разом">
+            {mistakes > 0 && <p className={styles.lessonVerdictText}>Хибних спроб по дорозі: {mistakes}.</p>}
+          </LessonVerdict>
+        ) : (
+          // Every pair is matched by the end — the block is solved either way,
+          // so it always closes on success and just reports the slips.
+          <AnswerFeedback
+            correct
+            explanation={mistakes === 0 ? 'Усі пари зіставлено без жодної помилки.' : `Усі пари зіставлено. Помилок по дорозі: ${mistakes}.`}
+          />
+        ))}
     </div>
   );
 }

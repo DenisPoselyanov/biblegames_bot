@@ -13,6 +13,10 @@
 7. [ROADMAP_MIGRATION.md](./ROADMAP_MIGRATION.md) — відповідність старої Phase 0–13 системи новій канонічній структурі.
 8. [AI_DOCUMENTATION_RULES.md](./AI_DOCUMENTATION_RULES.md) — короткі правила вибору джерела правди та роботи з GitHub-референсами.
 
+## Продуктові домовленості
+
+[Стежками Біблії](PRODUCT_VISION.md) — вибір власника, відкриті питання та [чернетка 180 уроків](JOURNEY_180_DRAFT.md). [Рішення про уроки та запуск першого циклу](JOURNEY_LESSONS.md). [Рейтинги та нагороди між друзями](FRIEND_RATINGS.md). Перед плануванням навчання, профілю та ігор звірятися з цим контекстом.
+
 ## Детальні плани Phase
 
 - [Phase 0](./phases/PHASE_0_CANONICAL_DOCUMENTATION_AND_BASELINE.md)

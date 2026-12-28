@@ -4,6 +4,7 @@
  * file for the domain that owns it (`server/domains/README.md` §5).
  */
 export * from './identity';
+export * from './social';
 export * from './progression';
 export * from './economy';
 export * from './content';
@@ -14,6 +15,7 @@ export * from './validation';
 export * from './scriptureEvidence';
 export * from './quality';
 
+import * as social from './social';
 import * as identity from './identity';
 import * as progression from './progression';
 import * as economy from './economy';
@@ -28,6 +30,7 @@ import * as quality from './quality';
 /** Every table, for `drizzle(pool, { schema })` and query-builder relations. */
 export const schema = {
   ...identity,
+  ...social,
   ...progression,
   ...economy,
   ...content,

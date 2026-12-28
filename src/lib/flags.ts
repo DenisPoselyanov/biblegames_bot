@@ -8,6 +8,8 @@ export type FlagName =
   | 'progress_dashboard_v2'
   | 'learningShellV2'
   | 'practiceSessionV2'
+  | 'journeyProfile'
+  | 'friendRatings'
   | 'profileSettingsV2'
   | 'lightThemeDefault'
   | 'designSystemV2';
@@ -30,6 +32,9 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   progress_dashboard_v2: true,
   learningShellV2: true,
   practiceSessionV2: true,
+  journeyProfile: import.meta.env?.DEV ?? false,
+  // Weekly friend rating and cups. Needs migration 0016 before production.
+  friendRatings: import.meta.env?.DEV ?? false,
   profileSettingsV2: true,
   lightThemeDefault: true,
   // Phase 3.5 full rollout (2026-09-22, WS7 close-out): design-v2
@@ -49,7 +54,7 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
  */
 export function isFeatureEnabled(name: FlagName): boolean {
   const envKey = `VITE_FLAG_${name.toUpperCase()}`;
-  const override = import.meta.env[envKey];
+  const override = import.meta.env?.[envKey];
   if (override === 'true' || override === '1') return true;
   if (override === 'false' || override === '0') return false;
   return FLAG_DEFAULTS[name];

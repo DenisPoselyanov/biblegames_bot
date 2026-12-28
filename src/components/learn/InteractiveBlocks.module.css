@@ -178,6 +178,17 @@
 
 .orderChip {
   width: 100%;
+  text-align: left;
+}
+
+/* Lesson order task: equal full-width rows that take a number when tapped. */
+.orderPick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .orderNum {
@@ -192,6 +203,16 @@
   color: var(--text-secondary);
   font-size: var(--fs-xs);
   font-weight: 700;
+}
+
+.orderNumOn {
+  background: var(--brand-primary);
+  color: var(--on-brand-primary);
+}
+
+.orderPick .orderNum:not(.orderNumOn) {
+  border: 1px solid var(--card-border);
+  background: transparent;
 }
 
 .pool {
@@ -512,53 +533,98 @@
   line-height: var(--lh-read-heading);
 }
 
-.feedback > p {
-  font-size: var(--fs-read-control);
-  line-height: var(--lh-read-body);
+/* ── Lesson verdict: a hairline and text, never a box inside a box ── */
+
+.lessonVerdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--card-border);
+  scroll-margin-bottom: var(--space-md);
 }
 
-/* WS1 T6: the right order as a numbered list. */
-.correctOrder {
+.lessonVerdictHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
   margin: 0;
-  padding-left: 1.75em;
-  /* The global reset strips list markers; the numbers are the point here. */
-  list-style: decimal;
+  font-size: var(--fs-read-h3);
+  font-weight: 700;
+  line-height: var(--lh-read-heading);
+}
+
+.lessonVerdictText {
+  margin: 0;
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-body);
+  color: var(--text-primary);
+}
+
+/* Order task after the check: one list in the right order. */
+.orderResult {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orderResultRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--card-border);
   font-size: var(--fs-read-control);
   line-height: var(--lh-read-heading);
   color: var(--text-primary);
 }
 
-.correctOrder li + li {
-  margin-top: var(--space-xs);
+.orderResultRow:last-child {
+  border-bottom: 0;
 }
 
-.correctOrder li::marker {
-  font-weight: 700;
-  color: var(--text-secondary);
+.orderResultRight .orderNum {
+  background: var(--state-success-bg);
+  color: var(--state-success-text);
 }
 
-/* WS1 B4: matched pairs, each on one line. */
+.orderResultRight :global(svg) {
+  flex-shrink: 0;
+  color: var(--state-success-text);
+}
+
+.orderYours {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-read-meta);
+  color: var(--state-danger-text);
+}
+
+/* Match task: a found pair becomes one quiet joined row. */
 .matchedPairs {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .matchedPairs li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-xs);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--card-border);
   font-size: var(--fs-read-control);
   line-height: var(--lh-read-heading);
-  color: var(--option-correct-text);
+  color: var(--text-primary);
 }
 
-.matchedPairs :global(svg) {
-  flex-shrink: 0;
-  margin-top: 2px;
+.matchedPairs li > :first-child {
+  font-weight: 700;
+  color: var(--state-success-text);
 }
 
 /* WS1 B4: the check icon must not reflow the chip's text. */
@@ -572,6 +638,14 @@
   right: var(--space-sm);
   top: 50%;
   transform: translateY(-50%);
+}
+
+/* The task's question leads the screen. */
+:root[data-design-v2='on'] .block > .prompt {
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-h2);
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 /* WS1 B6: the character card is a reference aside, not a floating card;
@@ -663,7 +737,8 @@
 :root[data-design-v2='on'] .verdict,
 :root[data-design-v2='on'] .revealBack,
 :root[data-design-v2='on'] .response,
-:root[data-design-v2='on'] .correctOrder,
+:root[data-design-v2='on'] .lessonVerdict,
+:root[data-design-v2='on'] .orderResult,
 :root[data-design-v2='on'] .matchedPairs li {
   animation: lessonFadeUp var(--duration-fast) var(--ease-smooth) both;
 }

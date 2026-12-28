@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type { Question } from '../src/types/index';
 import type {
   KahootPhase,
@@ -19,7 +20,14 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const REVEAL_MS_AUTO = 5000;
 const LEADERBOARD_MS_AUTO = 4000;
 
+interface RoomIdentity {
+  ownerId: string;
+  profileId?: string;
+  journey?: KahootPlayer['journey'];
+}
+
 interface PlayerRecord extends KahootPlayer {
+  ownerId?: string;
   socketId: string;
   answeredIndex: number | null;
   answeredAt: number | null;
@@ -27,6 +35,7 @@ interface PlayerRecord extends KahootPlayer {
 }
 
 interface Room {
+  instanceId: string;
   code: string;
   hostId: string;
   hostTelegramId?: string;
@@ -71,11 +80,13 @@ export class RoomManager {
     hostName: string,
     rawSettings: KahootRoomSettings,
     hostTelegramId?: string,
+    identity?: RoomIdentity,
   ): KahootRoomState {
     const code = makeCode(new Set(this.rooms.keys()));
     const settings = normalizeKahootSettings(rawSettings);
 
     const host: PlayerRecord = {
+      ...identity,
       id: hostSocketId,
       socketId: hostSocketId,
       name: hostName.trim() || 'Ведучий',
@@ -87,6 +98,7 @@ export class RoomManager {
     };
 
     const room: Room = {
+      instanceId: randomUUID(),
       code,
       hostId: hostSocketId,
       hostTelegramId,
@@ -111,6 +123,13 @@ export class RoomManager {
     return state;
   }
 
+  openLobby(code: string, profileId: string, recipient?: string): string | undefined {
+    const room = this.getRoomByCode(code);
+    const host = room?.players.get(room.hostId);
+    if (recipient && room && [...room.players.values()].some(p => p.profileId === recipient && !p.disconnectedAt)) return undefined;
+    return room?.phase === 'lobby' && host?.profileId === profileId && !host.disconnectedAt ? room.instanceId : undefined;
+  }
+
   getRoomByCode(code: string): Room | undefined {
     return this.rooms.get(code.toUpperCase());
   }
@@ -127,6 +146,7 @@ export class RoomManager {
     socketId: string,
     playerName: string,
     customField?: string,
+    identity?: RoomIdentity,
   ): KahootRoomState {
     const room = this.getRoomByCode(code);
     if (!room) throw new Error('Кімнату не знайдено');
@@ -143,6 +163,7 @@ export class RoomManager {
     if (duplicate) throw new Error('Такий нікнейм уже зайнятий');
 
     room.players.set(socketId, {
+      ...identity,
       id: socketId,
       socketId,
       name,
@@ -158,7 +179,7 @@ export class RoomManager {
     return state;
   }
 
-  rejoinRoom(code: string, socketId: string, playerName: string): KahootRoomState {
+  rejoinRoom(code: string, socketId: string, playerName: string, ownerId?: string): KahootRoomState {
     const room = this.getRoomByCode(code);
     if (!room) throw new Error('Кімнату не знайдено');
 
@@ -166,7 +187,7 @@ export class RoomManager {
     if (!name) throw new Error('Введіть нікнейм');
 
     const existing = [...room.players.values()].find(
-      (p) => p.name.toLowerCase() === name.toLowerCase(),
+      (p) => p.ownerId === ownerId && p.name.toLowerCase() === name.toLowerCase(),
     );
     if (!existing) throw new Error('Гравця з таким нікнеймом не знайдено в кімнаті');
 
@@ -616,6 +637,8 @@ export class RoomManager {
     const players: KahootPlayer[] = sortedPlayers.map((p) => ({
       id: p.id,
       name: p.name,
+      ...(p.journey && { journey: p.journey }),
+      ...(p.profileId && { profileId: p.profileId }),
       score: p.score,
       streak: p.streak,
       lastPoints: p.lastPoints,
@@ -649,6 +672,19 @@ export class RoomManager {
           : undefined,
       playerRanks,
       displayOnly: displayOnly || undefined,
+    };
+  }
+
+  /** Server-graded result for the friend rating; guests without an account are left out. */
+  gameResult(roomCode: string) {
+    const room = this.getRoomByCode(roomCode);
+    if (!room || room.phase !== 'finished') return null;
+    return {
+      id: room.instanceId,
+      questions: room.questions.length,
+      custom: Boolean(room.settings.questionIds?.length || room.settings.playlistId),
+      players: [...room.players.values()].flatMap(p =>
+        p.ownerId && this.isActivePlayer(room, p.socketId) ? [{ owner: p.ownerId, score: p.score }] : []),
     };
   }
 

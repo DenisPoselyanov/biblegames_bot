@@ -1,7 +1,10 @@
+import { FriendsButton } from './FriendsButton';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useResolvedProfile } from '../../hooks/domain/useProfileWriter';
 import { THEMES } from '../../data/themes';
+import { useLessonExperience } from '../../queries/useLearning';
+import { hasApi } from '../../lib/apiClient';
 import { useTelegram } from '../../hooks/useTelegram';
 import { friendChallengeManager } from '../../lib/friendChallenges';
 import { type Difficulty } from '../../types';
@@ -40,6 +43,9 @@ export function Challenges() {
   const profile = useResolvedProfile();
   const [version, setVersion] = useState(0);
   const designSystemV2 = isFeatureEnabled('designSystemV2');
+
+  const showTitle = designSystemV2 && isFeatureEnabled('journeyProfile');
+  const { data: identity } = useLessonExperience(showTitle && hasApi());
 
   const [friendId, setFriendId] = useState('');
   const [friendName, setFriendName] = useState('');
@@ -179,6 +185,15 @@ export function Challenges() {
             </Pill>
           }
         />
+      )}
+
+      {showTitle && <FriendsButton />}
+      {showTitle && identity && (
+        <ContentCard variant="compact">
+          <h2 className={styles.title}>{identity.title} · Рівень {identity.level}</h2>
+          <p className={styles.muted}>У спільній вікторині ви з друзями бачитимете звання одне одного.</p>
+          <Button fullWidth variant="secondary" onClick={() => navigate('/play/kahoot/create')}>Створити кімнату для друзів</Button>
+        </ContentCard>
       )}
 
       {/* Phase 3.5 WS6: `ContentCard` replaces the bespoke `.card` surface;

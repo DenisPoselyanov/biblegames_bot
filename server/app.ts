@@ -32,6 +32,7 @@ import { createSqlRateLimitStore } from './infrastructure/database/repositories/
 import { createSqlContentRepositories } from './infrastructure/database/repositories/content';
 import { createSqlLearningRepositories } from './infrastructure/database/repositories/learning';
 import { createProgressionService } from './services/progressionService';
+import { createCompetition } from './services/competitionService';
 import { createLearningService } from './services/learningService';
 import { createLegacyBlobMirror } from './services/legacyBlobMirror';
 import type { ProgressionCutover } from './services/profileService';
@@ -218,6 +219,7 @@ export function createApp(deps: AppDeps): Express {
         progression: progressionCutover,
         progressionService,
         questionSignals: quality?.signals,
+        competition: createCompetition(deps.database),
       })
     : undefined;
   const roleResolver =

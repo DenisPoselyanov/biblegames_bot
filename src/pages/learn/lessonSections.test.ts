@@ -5,6 +5,7 @@ import {
   lessonResult,
   resumeSectionIndex,
   splitLessonSections,
+  splitTaskSteps,
   unansweredBlocks,
   type LessonSection,
 } from './lessonSections';
@@ -117,5 +118,22 @@ describe('lessonResult (F3)', () => {
   });
   it('returns null for a lesson without graded tasks', () => {
     expect(lessonResult(blocks('text', 'reveal'), {})).toBeNull();
+  });
+});
+
+describe('splitTaskSteps', () => {
+  const kinds = (steps: LessonBlock[][]) => steps.map((step) => step.map((b) => b.blockType));
+
+  it('gives every task its own step and keeps the notes beside it', () => {
+    const steps = splitTaskSteps(blocks('explanation', 'question', 'explanation', 'order_events'));
+    expect(kinds(steps)).toEqual([
+      ['explanation', 'question', 'explanation'],
+      ['order_events'],
+    ]);
+  });
+
+  it('keeps a section without tasks as one step', () => {
+    expect(kinds(splitTaskSteps(blocks('text', 'text')))).toEqual([['text', 'text']]);
+    expect(splitTaskSteps([])).toEqual([]);
   });
 });

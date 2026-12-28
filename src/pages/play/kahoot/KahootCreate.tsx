@@ -1,3 +1,4 @@
+import { useFriends, socialEnabled } from '../../social/useFriends';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../../../components/Icon';
@@ -38,7 +39,9 @@ export function KahootCreate() {
   const presetQuestions = query.get('q');
 
   const [source, setSource] = useState<QuestionSource>('themes');
-  const [hostName, setHostName] = useState('');
+  const [customName, setHostName] = useState('');
+  const { data: inbox } = useFriends();
+  const hostName = socialEnabled() ? inbox?.settings.alias ?? '' : customName;
   const [roomTitle, setRoomTitle] = useState('');
   const [themeIds, setThemeIds] = useState<string[]>(['geography']);
   const [questionCount, setQuestionCount] = useState(KAHOOT_DEFAULTS.questionCount);
@@ -152,7 +155,10 @@ export function KahootCreate() {
     const hostTelegramId = userId !== 'guest' ? userId : undefined;
     const state = await createRoom(hostName.trim(), settings, hostTelegramId);
     setLoading(false);
-    if (state) navigate(`/play/kahoot/room/${state.code}`);
+    if (state) {
+      const invite = query.get('invite');
+      navigate('/play/kahoot/room/' + state.code + (invite ? '?invite=' + encodeURIComponent(invite) : ''));
+    }
   };
 
   return (
@@ -172,11 +178,12 @@ export function KahootCreate() {
 
       <div className={styles.sectionCard}>
         <label className={styles.field}>
-          <span>Твій нікнейм (ведучий)</span>
+          <span>{socialEnabled() ? 'Ведучий · псевдонім із картки' : 'Твій нікнейм (ведучий)'}</span>
           <input
             type="text"
             maxLength={24}
             placeholder="Наприклад: Олександр"
+            readOnly={socialEnabled()}
             value={hostName}
             onChange={(e) => setHostName(e.target.value)}
           />

@@ -460,7 +460,30 @@ export function createSqlLearningRepositories(db: Database): LearningRepositorie
     },
   };
 
+  async function completedCount(exec: Executor, userId: string) {
+    const [row] = await exec.select({ count: sql<number>`count(distinct ${lessonSessions.lessonId})::int` })
+      .from(lessonSessions)
+      .where(and(eq(lessonSessions.userId, userId), eq(lessonSessions.status, 'completed')));
+    return row.count;
+  }
+
   const lessonSessionRepo: LessonSessionRepository = {
+    countDistinctCompleted: userId => completedCount(db, userId),
+    async completeWithHistory(userId, id) {
+      return db.transaction(async tx => {
+        // Serialize simultaneous finishes across devices, including different lessons.
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtext('lesson-xp'), hashtext(${userId}))`);
+        const before = await completedCount(tx, userId);
+        const [row] = await tx.update(lessonSessions)
+          .set({ status: 'completed', lastActivityAt: sql`now()`, completedAt: sql`now()` })
+          .where(and(eq(lessonSessions.id, id), eq(lessonSessions.userId, userId),
+            eq(lessonSessions.status, 'in_progress')))
+          .returning();
+        if (!row) return null;
+        const count = await completedCount(tx, userId);
+        return { session: toLessonSession(row), count, first: count > before };
+      });
+    },
     async latestWithLessons(userId, tx) {
       // One round trip for both dashboard cards, including their lesson metadata.
       const rows = await asExecutor(db, tx)
@@ -545,6 +568,15 @@ export function createSqlLearningRepositories(db: Database): LearningRepositorie
         .returning();
       if (!row) throw new Error(`lesson session ${id} not found`);
       return toLessonSession(row);
+    },
+    async completedIds(userId, lessonIds, tx) {
+      if (!lessonIds.length) return [];
+      const rows = await asExecutor(db, tx)
+        .selectDistinct({ id: lessonSessions.lessonId })
+        .from(lessonSessions)
+        .where(and(eq(lessonSessions.userId, userId), eq(lessonSessions.status, 'completed'),
+          inArray(lessonSessions.lessonId, lessonIds)));
+      return rows.map(row => row.id);
     },
     async countCompletedSince(userId, sinceIso, tx) {
       const rows = await asExecutor(db, tx)

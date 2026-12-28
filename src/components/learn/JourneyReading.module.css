@@ -1,0 +1,21 @@
+.reading {
+  display: grid;
+  gap: var(--space-md);
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-body);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.reading p { margin: 0; }
+.note { font-size: var(--fs-base); color: var(--text-secondary); }
+.mark, .reading summary {
+  cursor: pointer;
+  min-height: 44px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  padding-block: var(--space-md);
+}
+.mark { display: flex; gap: var(--space-sm); align-items: center; }
+.mark input { width: var(--space-xl); height: var(--space-xl); margin: 0; }
+.reading details { border-top: 1px solid var(--border-soft); }
+.reading details p { padding-bottom: var(--space-md); }

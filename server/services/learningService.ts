@@ -13,6 +13,9 @@
  * (§12.1 "no answer key for future questions") on top, it does not fork a
  * parallel reward path.
  */
+import type { Competition } from './competitionService';
+import { INTERACTIVE_LESSON_BLOCK_TYPES } from '../../contracts/schemas/lessonBlocks';
+import { experienceFor, LESSON_XP } from '../domains/learning/experience';
 import { createHash, randomUUID } from 'node:crypto';
 import type {
   DailyGoalView,
@@ -28,6 +31,7 @@ import type {
   ModuleSummary,
   PlanDetail,
   PlanSummary,
+  PlanProgress,
   PracticeSessionAnswerResponse,
   PracticeSessionCreateResponse,
   PracticeSessionView,
@@ -76,6 +80,8 @@ export interface LearningServiceDeps {
    * wild"). Best-effort: a failed increment never fails the player's answer.
    */
   questionSignals?: Pick<QuestionSignalRepository, 'recordPick'>;
+  /** Weekly friend rating; only server-verified results reach it. */
+  competition?: Pick<Competition, 'lessonCompleted' | 'correctAnswer'>;
   now?: () => Date;
 }
 
@@ -83,8 +89,10 @@ export interface LearningService {
   getToday(userId: string, options?: { deferVerse?: boolean }): Promise<TodayView>;
   /** `testament` narrows the published list (§10.3) — omit for the unfiltered browse list. */
   listPlans(testament?: Testament): Promise<PlanSummary[]>;
+  getExperience(userId: string): Promise<ReturnType<typeof experienceFor>>;
+  getPlanProgress(userId: string, planId: string): Promise<PlanProgress | null>;
   getPlan(planId: string): Promise<PlanDetail | null>;
-  getModule(moduleId: string): Promise<ModuleDetail | null>;
+  getModule(moduleId: string, userId: string): Promise<ModuleDetail | null>;
   getLesson(lessonId: string): Promise<LessonDetail | null>;
   getReviewDue(userId: string, limit?: number): Promise<ReviewDueResponse>;
   startLessonSession(userId: string, lessonId: string): Promise<LessonSessionStartResponse>;
@@ -218,6 +226,16 @@ function shuffled<T>(items: T[]): T[] {
   return out;
 }
 
+export function journeyMilestones(planId: string, completed: number, moduleSizes: Map<string, number>): PlanProgress['milestones'] {
+  if (planId !== 'journey-second-chance' || !completed) return [];
+  const milestones: PlanProgress['milestones'] = ['first-step'];
+  if (moduleSizes.get('journey-jonah') === 5) {
+    milestones.push('jonah');
+    if (completed === 8 && moduleSizes.get('journey-luke-15') === 3) milestones.push('second-chance');
+  }
+  return milestones;
+}
+
 export function createLearningService(deps: LearningServiceDeps): LearningService {
   const { learningRepos, contentRepositories, dbStore, preferences, progression, progressionService } = deps;
   const now = deps.now ?? (() => new Date());
@@ -336,11 +354,42 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       return { ...toPlanSummary(plan), modules: modules.filter((m) => m.status === PUBLISHED).map(toModuleSummary) };
     },
 
-    async getModule(moduleId) {
+    async getExperience(userId) {
+      return experienceFor(await learningRepos.lessonSessions.countDistinctCompleted(userId));
+    },
+
+    async getPlanProgress(userId, planId) {
+      const plan = await learningRepos.plans.getById(planId);
+      if (plan?.status !== PUBLISHED) return null;
+      const modules = (await learningRepos.modules.listByPlan(planId)).filter(m => m.status === PUBLISHED);
+      const groups = await Promise.all(modules.map(async m =>
+        (await learningRepos.lessons.listByModule(m.id)).filter(l => l.status === PUBLISHED)));
+      const lessons = groups.flat();
+      const ids = [...new Set(lessons.map(l => l.id))];
+      const done = new Set(await learningRepos.lessonSessions.completedIds(userId, ids));
+      const next = lessons.find(l => !done.has(l.id));
+      const completedModules = new Map<string, number>();
+      modules.forEach((module, i) => {
+        if (groups[i].length && groups[i].every(l => done.has(l.id))) {
+          completedModules.set(module.id, groups[i].length);
+        }
+      });
+      return {
+        completed: done.size,
+        total: ids.length,
+        next: next ? toLessonSummary(next) : null,
+        completedModules: [...completedModules.keys()],
+        milestones: journeyMilestones(planId, done.size, completedModules),
+      };
+    },
+
+    async getModule(moduleId, userId) {
       const module_ = await learningRepos.modules.getById(moduleId);
       if (!module_ || module_.status !== PUBLISHED) return null;
       const lessons = await learningRepos.lessons.listByModule(moduleId);
-      return { ...toModuleSummary(module_), lessons: lessons.filter((l) => l.status === PUBLISHED).map(toLessonSummary) };
+      const visible = lessons.filter(l => l.status === PUBLISHED).map(toLessonSummary);
+      const completedLessonIds = await learningRepos.lessonSessions.completedIds(userId, visible.map(l => l.id));
+      return { ...toModuleSummary(module_), lessons: visible, completedLessonIds };
     },
 
     async getLesson(lessonId) {
@@ -394,8 +443,29 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       if (session.status !== 'in_progress') {
         throw new AppError('session_not_active', 'Session is not in progress', 409);
       }
-      const completed = await learningRepos.lessonSessions.complete(sessionId);
-      return { session: toLessonSessionView(completed) };
+      // The reader keeps answers private. For lessons with a wrap-up, require the
+      // server checkpoint at the end of practice before accepting completion.
+      const blocks = (await learningRepos.blocks.listByLesson(session.lessonId)).filter(b => b.status === PUBLISHED);
+      const checkpoint = blocks.findIndex(block => block.id === session.checkpointBlockId);
+      const practice = blocks.reduce((last, block, index) =>
+        block.blockType !== 'memory_verse' && INTERACTIVE_LESSON_BLOCK_TYPES.some(type => type === block.blockType)
+          ? index : last, -1);
+      const hasWrapUp = ['summary', 'reflection', 'next_step'].includes(blocks.at(-1)?.blockType ?? '');
+      if (hasWrapUp && checkpoint < practice) {
+        throw new AppError('practice_incomplete', 'Complete lesson practice before finishing', 409);
+      }
+      const result = await learningRepos.lessonSessions.completeWithHistory(userId, sessionId);
+      if (!result) throw new AppError('session_not_active', 'Session is not in progress', 409);
+      // The rating never blocks learning.
+      if (result.first) await deps.competition?.lessonCompleted(userId, session.lessonId).catch(() => undefined);
+      return {
+        session: toLessonSessionView(result.session),
+        reward: {
+          gained: result.first ? LESSON_XP : 0,
+          previousLevel: experienceFor(result.count - Number(result.first)).level,
+          experience: experienceFor(result.count),
+        },
+      };
     },
 
     async createPracticeSession(userId, input) {
@@ -472,6 +542,8 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
               errorTag: DEFAULT_ERROR_TAG,
             },
           });
+
+      if (isCorrect) await deps.competition?.correctAnswer(userId, revision.questionId).catch(() => undefined);
 
       const advanced = await learningRepos.practiceSessions.advance(sessionId);
 

@@ -1,3 +1,4 @@
+import { journeyIdentity } from '../schemas/journeyTitle';
 import { z } from 'zod';
 import {
   contentStatusSchema,
@@ -93,8 +94,19 @@ export const planDetail = planSummary.extend({
 });
 export type PlanDetail = z.infer<typeof planDetail>;
 
+/** Self-scoped completion summary. Counts distinct lesson identities, never attempts. */
+export const planProgress = z.object({
+  completed: nonNegativeInt,
+  total: nonNegativeInt,
+  next: lessonSummary.nullable(),
+  completedModules: z.array(entityId),
+  milestones: z.array(z.enum(['first-step', 'jonah', 'second-chance'])),
+});
+export type PlanProgress = z.infer<typeof planProgress>;
+
 export const moduleDetail = moduleSummary.extend({
   lessons: z.array(lessonSummary),
+  completedLessonIds: z.array(entityId).optional(),
 });
 export type ModuleDetail = z.infer<typeof moduleDetail>;
 
@@ -194,7 +206,29 @@ export type LessonSessionProgressResponse = z.infer<typeof lessonSessionProgress
 /** `POST /api/v1/learning/lesson-sessions/:id/complete` */
 export const lessonSessionCompleteRequest = z.object({ idempotencyKey }).strict();
 export type LessonSessionCompleteRequest = z.infer<typeof lessonSessionCompleteRequest>;
-export const lessonSessionCompleteResponse = z.object({ session: lessonSessionView });
+const positiveLevel = z.number().int().positive();
+export const cosmeticUnlock = z.object({
+  slot: z.enum(['background', 'sky', 'air', 'event', 'traveler', 'frame']),
+  id: entityId,
+  level: positiveLevel,
+});
+export type CosmeticUnlock = z.infer<typeof cosmeticUnlock>;
+export const lessonExperience = journeyIdentity.extend({
+  completed: nonNegativeInt,
+  xp: nonNegativeInt,
+  floor: nonNegativeInt,
+  next: positiveLevel,
+  unlocks: z.array(cosmeticUnlock),
+});
+export type LessonExperience = z.infer<typeof lessonExperience>;
+export const lessonSessionCompleteResponse = z.object({
+  session: lessonSessionView,
+  reward: z.object({
+    gained: nonNegativeInt,
+    previousLevel: positiveLevel,
+    experience: lessonExperience,
+  }),
+});
 export type LessonSessionCompleteResponse = z.infer<typeof lessonSessionCompleteResponse>;
 
 // --- Practice / review sessions (§12) ------------------------------------------

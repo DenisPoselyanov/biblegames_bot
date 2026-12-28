@@ -83,6 +83,12 @@ describe('Drizzle schema ↔ server/db/schema.sql parity', () => {
         'question_option_picks',
         // WS11c — content quality gate: golden labels + AI reviewer verdicts
         'question_assessments',
+        // 0015 — public profile settings, friend requests, blocks and invitations
+        'social_accounts',
+        'social_edges',
+        // 0016 — weekly friend rating journal and cups
+        'score_events',
+        'trophy_grants',
       ].sort(),
     );
   });
