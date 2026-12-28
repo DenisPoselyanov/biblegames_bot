@@ -4,7 +4,7 @@
  * kept on this device and walked in the same player. No server calls.
  * The open preview lives in the URL, so Back returns to the catalogue.
  */
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import { AppPage, Button, IconButton, SearchField, SegmentedControl, cx } from '../../components/ui';
@@ -34,6 +34,13 @@ export function LessonCatalogue() {
   const trying = ENTRIES.find((e) => e.key === params.get('try'));
   const playing = params.get('play') === '1' && selection.length > 0;
 
+  // The player replaces the list in the same window, so remember where the reader was.
+  const listScroll = useRef(0);
+  const inPlayer = Boolean(trying) || playing;
+  useLayoutEffect(() => {
+    if (!inPlayer) window.scrollTo({ top: listScroll.current, behavior: 'instant' });
+  }, [inPlayer]);
+
   function update(next: string[]) {
     setSelection(next);
     saveSelection(next);
@@ -43,11 +50,13 @@ export function LessonCatalogue() {
     update(selection.includes(key) ? selection.filter((k) => k !== key) : [...selection, key]);
   }
 
-  const open = (name: 'try' | 'play', value: string) =>
+  const open = (name: 'try' | 'play', value: string) => {
+    listScroll.current = window.scrollY;
     setParams((current) => ({ ...Object.fromEntries(current), [name]: value }));
+  };
   const close = () => setParams(tab === 'mine' ? { tab } : {}, { replace: true });
 
-  if (trying || playing) {
+  if (inPlayer) {
     const { lesson, session } = trying
       ? previewLesson(trying.name, [trying.key])
       : previewLesson('Мій урок', selection);
