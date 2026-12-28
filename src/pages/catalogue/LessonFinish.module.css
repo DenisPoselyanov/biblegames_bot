@@ -147,6 +147,32 @@
   margin-top: var(--space-md);
 }
 
+.verse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+}
+
+.verse blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-body);
+  font-style: italic;
+  line-height: var(--lh-read-body);
+  text-wrap: pretty;
+}
+
+.verse figcaption {
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+}
+
 .next {
   display: flex;
   align-items: flex-start;

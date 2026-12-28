@@ -4,33 +4,22 @@
  * as stops on a path, opened one at a time. «Оповідь» is the real player.
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import type { LessonBlock, LessonDetail } from '../../../contracts/api/learning';
+import type { LessonDetail } from '../../../contracts/api/learning';
 import { Icon } from '../../components/Icon';
 import { LessonAnswersProvider } from '../../components/learn/LessonAnswersProvider';
 import { resolveAssetSrc } from '../../components/learn/interactiveBlockUtils';
-import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import type { LessonAnswers } from '../../components/learn/lessonAnswersStore';
 import { AppPage, Button, cx, ProgressBar } from '../../components/ui';
-import { isInteractiveBlock, isRequiredBlock } from '../learn/lessonSections';
 import { JourneyMap } from './JourneyMap';
-import { JourneyFinish } from './JourneyFinish';
+import { isWaiting } from './formatBlocks';
+import { Blocks } from './formatParts';
+import { LessonFinish } from './LessonFinish';
+import { remember } from '../places/review';
 import { journeyStops } from './journeyStops';
 import session from '../learn/LessonSession.module.css';
 import styles from './LessonFormats.module.css';
 
 const NOTE_KEY = 'bg.lessonCatalogue.note';
-
-function Blocks({ blocks }: { blocks: LessonBlock[] }) {
-  return blocks.map((block) =>
-    isInteractiveBlock(block) ? (
-      <section key={block.id} className={session.taskCard}>
-        <LessonBlockRenderer block={block} richBlocks />
-      </section>
-    ) : (
-      <LessonBlockRenderer key={block.id} block={block} richBlocks />
-    ),
-  );
-}
 
 export function Frame({ label, onClose, action, children }: {
   label: string;
@@ -65,7 +54,7 @@ export function ReadingFormat({ lesson, onExit }: { lesson: LessonDetail; onExit
 
   return (
     <LessonAnswersProvider answers={answers} setAnswers={setAnswers}>
-      <Frame label="Читання" onClose={onExit} action={<Button fullWidth size="lg" onClick={onExit}>Готово</Button>}>
+      <Frame label="Читання" onClose={onExit} action={<Button fullWidth size="lg" onClick={() => { remember(lesson.blocks, answers); onExit(); }}>Готово</Button>}>
         <article className={styles.article}>
           <h1 className={session.lessonTitle}>{lesson.title}</h1>
           <Blocks blocks={lesson.blocks} />
@@ -92,7 +81,7 @@ export function JourneyFormat({ lesson, onExit }: { lesson: LessonDetail; onExit
   const [summing, setSumming] = useState(false);
   const [celebrated, setCelebrated] = useState(false);
   const stop = open === null ? null : stops[open];
-  const waiting = stop?.blocks.some((b) => isRequiredBlock(b) && !answers[b.id]?.done) ?? false;
+  const waiting = stop ? isWaiting(stop.blocks, answers) : false;
 
   function leaveStop() {
     if (open === null) return;
@@ -100,7 +89,10 @@ export function JourneyFormat({ lesson, onExit }: { lesson: LessonDetail; onExit
     setFresh(advanced ? open : null);
     if (advanced) setReached(open + 1);
     // The last stop leads straight to the finish.
-    if (advanced && open + 1 === stops.length) setSumming(true);
+    if (advanced && open + 1 === stops.length) {
+      remember(lesson.blocks, answers);
+      setSumming(true);
+    }
     setOpen(null);
   }
 
@@ -126,16 +118,21 @@ export function JourneyFormat({ lesson, onExit }: { lesson: LessonDetail; onExit
           </div>
         </Frame>
       ) : summing ? (
-        <JourneyFinish
+        <LessonFinish
           lesson={lesson}
-          stops={stops.length}
+          title="Шлях пройдено!"
+          count={stops.length}
+          countLabel="зупинок"
           answers={answers}
           celebrate={!celebrated}
           onDone={onExit}
-          onMap={() => {
-            setCelebrated(true);
-            setFresh(null);
-            setSumming(false);
+          back={{
+            label: 'Переглянути шлях',
+            go: () => {
+              setCelebrated(true);
+              setFresh(null);
+              setSumming(false);
+            },
           }}
         />
       ) : (

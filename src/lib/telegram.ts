@@ -74,6 +74,15 @@ export function parseKahootCodeFromStartParam(startParam: string): string | null
   return match ? match[1].toUpperCase() : null;
 }
 
+/** Opens the share sheet with `text` and a link to the bot; the player picks who gets it. */
+export function shareText(text: string): void {
+  const link = `https://t.me/${BOT_USERNAME}`;
+  const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+  if (isInsideTelegram()) WebApp.openTelegramLink?.(url);
+  else if (navigator.share) void navigator.share({ text: `${text}\n${link}` }).catch(() => undefined);
+  else window.open(url, '_blank', 'noopener');
+}
+
 export function shareKahootRoom(code: string, title?: string): void {
   const link = buildKahootStartLink(code);
   const text = title

@@ -167,6 +167,16 @@
   white-space: nowrap;
 }
 
+.formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: var(--space-xs);
+}
+
+.formats button {
+  padding-inline: var(--space-xs);
+}
+
 .formatAbout {
   margin: var(--space-sm) 0;
   color: var(--text-secondary);

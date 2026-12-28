@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LESSON_BLOCK_PAYLOAD_SCHEMAS } from '../../../contracts/schemas/lessonBlocks';
 import { ENTRIES, filterEntries, loadSelection, moveKey, previewLesson } from './catalogue';
+import { chatTurns } from './chatTurns';
+import { caseOf, cardsOf } from './formatBlocks';
 import { journeyStops } from './journeyStops';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -41,6 +43,21 @@ describe('lesson catalogue', () => {
   it('builds a lesson in the chosen order', () => {
     const { lesson } = previewLesson('Мій урок', ['summary', 'text']);
     expect(lesson.blocks.map((b) => [b.blockType, b.position])).toEqual([['summary', 0], ['text', 1]]);
+  });
+});
+
+describe('other formats', () => {
+  const { lesson } = previewLesson('x', ['heading', 'text', 'question', 'dialogue', 'summary']);
+
+  it('gives chat one message per line of dialogue', () => {
+    expect(chatTurns(lesson.blocks).map((t) => t.kind)).toEqual(['day', 'say', 'card', 'say', 'say', 'say', 'say', 'say', 'say']);
+  });
+
+  it('keeps a heading with its card, and the mystery out of the evidence', () => {
+    expect(cardsOf(lesson.blocks).map((c) => c.length)).toEqual([2, 1, 1, 1]);
+    const { mystery, clues } = caseOf(lesson.blocks);
+    expect(mystery?.blockType).toBe('question');
+    expect(clues.map((c) => c.at(-1)!.blockType)).toEqual(['text', 'dialogue']);
   });
 });
 

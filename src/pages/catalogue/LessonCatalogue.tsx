@@ -9,7 +9,10 @@ import { useSearchParams } from 'react-router-dom';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import { AppPage, Button, IconButton, SearchField, SegmentedControl, cx } from '../../components/ui';
 import { LessonSectionsReader } from '../learn/LessonSectionsReader';
+import { CaseFormat } from './CaseFormat';
+import { ChatFormat } from './ChatFormat';
 import { JourneyFormat, ReadingFormat } from './LessonFormats';
+import { StoriesFormat } from './StoriesFormat';
 import {
   CATEGORIES,
   ENTRIES,
@@ -24,10 +27,13 @@ import {
 import styles from './LessonCatalogue.module.css';
 
 type Tab = 'catalogue' | 'mine';
-type Format = 'story' | 'reading' | 'journey';
+type Format = 'story' | 'chat' | 'cards' | 'case' | 'reading' | 'journey';
 
 const FORMATS: Array<{ value: Format; label: string; about: string }> = [
   { value: 'story', label: 'Оповідь', about: 'Один крок на екрані, як у справжньому уроці.' },
+  { value: 'chat', label: 'Листування', about: 'Урок як чат: репліки з’являються по одній.' },
+  { value: 'cards', label: 'Картки', about: 'Одна думка на екран, гортати як сторіс.' },
+  { value: 'case', label: 'Розслідування', about: 'Спершу запитання, потім докази й відповідь.' },
   { value: 'reading', label: 'Читання', about: 'Суцільна сторінка з нотаткою наприкінці.' },
   { value: 'journey', label: 'Подорож', about: 'Зупинки на шляху, кожна відкривається окремо.' },
 ];
@@ -70,6 +76,9 @@ export function LessonCatalogue() {
     const { lesson, session } = trying
       ? previewLesson(trying.name, [trying.key])
       : previewLesson('Мій урок', selection);
+    if (!trying && format?.value === 'chat') return <ChatFormat lesson={lesson} onExit={close} />;
+    if (!trying && format?.value === 'cards') return <StoriesFormat lesson={lesson} onExit={close} />;
+    if (!trying && format?.value === 'case') return <CaseFormat lesson={lesson} onExit={close} />;
     if (!trying && format?.value === 'reading') return <ReadingFormat lesson={lesson} onExit={close} />;
     if (!trying && format?.value === 'journey') return <JourneyFormat lesson={lesson} onExit={close} />;
     return (
@@ -164,12 +173,20 @@ export function LessonCatalogue() {
           </ol>
           <Button variant="tertiary" onClick={() => update([])}>Очистити урок</Button>
           <div className={styles.action}>
-            <SegmentedControl<Format>
-              label="Формат уроку"
-              value={chosen}
-              onChange={setChosen}
-              options={[FORMATS[0], FORMATS[1], FORMATS[2]]}
-            />
+            <div className={styles.formats} role="radiogroup" aria-label="Формат уроку">
+              {FORMATS.map((f) => (
+                <button
+                  key={f.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={chosen === f.value}
+                  className={cx(styles.chip, chosen === f.value && styles.chipOn)}
+                  onClick={() => setChosen(f.value)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
             <p className={styles.formatAbout}>{FORMATS.find((f) => f.value === chosen)!.about}</p>
             <Button fullWidth size="lg" onClick={() => open('play', chosen)}>Пройти урок</Button>
           </div>
