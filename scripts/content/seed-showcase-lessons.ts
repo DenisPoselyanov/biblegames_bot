@@ -51,8 +51,8 @@ interface Showcase {
   }>;
 }
 
-export function loadShowcase(): Showcase {
-  return JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/showcase-jonah.json'), 'utf8')) as Showcase;
+export function loadShowcase(file = 'showcase-jonah.json'): Showcase {
+  return JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons', file), 'utf8')) as Showcase;
 }
 
 export interface SeedResult {
@@ -64,9 +64,9 @@ export interface SeedResult {
 /** Idempotent: upserts structure, appends a revision only when a lesson's body changed. */
 export async function seedShowcase(
   repos: LearningRepositories,
-  options: { publishStructure?: boolean } = {},
+  options: { publishStructure?: boolean; file?: string } = {},
 ): Promise<SeedResult> {
-  const s = loadShowcase();
+  const s = loadShowcase(options.file);
   const status = options.publishStructure ? 'published' : 'draft';
   await repos.plans.upsert({ ...s.plan, status, source: 'authored' });
   for (const [position, m] of s.modules.entries()) {
@@ -86,7 +86,7 @@ export async function seedShowcase(
       description: lesson.description,
       blocks: lesson.blocks.map((b, i) => ({ id: `${lesson.id}-b${i + 1}`, blockType: b.blockType, schemaVersion: 1, payload: b.payload })),
       source: 'authored',
-      createdBy: 'seed:showcase-jonah',
+      createdBy: `seed:${s.plan.id}`,
       status: 'draft',
     });
     result.lessonRevisionIds.push(outcome.revision.id);

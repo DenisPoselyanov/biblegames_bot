@@ -46,11 +46,13 @@ async function main(): Promise<void> {
     await seedRatingDemo(tdb.db);
     console.log('Loaded eight journey previews and demo friends in memory.');
   } else {
-    const seeded = await seedShowcase(repos, { publishStructure: true });
-    for (const revisionId of seeded.lessonRevisionIds) {
-      await repos.lessonRevisions.publishRevision(revisionId);
+    for (const file of ['showcase-jonah.json', 'premium-jonah.json']) {
+      const seeded = await seedShowcase(repos, { publishStructure: true, file });
+      for (const revisionId of seeded.lessonRevisionIds) {
+        await repos.lessonRevisions.publishRevision(revisionId);
+      }
+      console.log(`Published ${seeded.lessonRevisionIds.length} lessons from ${file}.`);
     }
-    console.log('Published ' + seeded.lessonRevisionIds.length + ' showcase lessons («Йона»).');
   }
 
   const { httpServer } = createHttpServer({
