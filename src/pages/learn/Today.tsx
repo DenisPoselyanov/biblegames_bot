@@ -41,6 +41,8 @@ import {
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
 import { ListPageSkeleton } from '../../components/skeletons';
+import { placesEnabled } from '../places/enabled';
+import { PlacesLink } from '../places/PlacesLink';
 import styles from './Today.module.css';
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'] as const;
@@ -119,6 +121,7 @@ export function Today() {
   const quickActions = designSystemV2 && (
     <section>
       <SectionHeader title="Швидкий підхід" />
+      {placesEnabled() && <PlacesLink className={styles.places} />}
       <div className={styles.quickGrid}>
         <QuickTile
           icon="target"

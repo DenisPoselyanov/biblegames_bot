@@ -19,10 +19,11 @@ interface Props {
   onExit: () => void;
   label?: string;
   finishTitle?: string;
-  onFinish?: () => void;
+  /** What to keep from the answers. */
+  record?: (blocks: LessonDetail['blocks'], answers: LessonAnswers) => void;
 }
 
-export function StoriesFormat({ lesson, onExit, label = 'Картки', finishTitle = 'Усі картки пройдено', onFinish }: Props) {
+export function StoriesFormat({ lesson, onExit, label = 'Картки', finishTitle = 'Усі картки пройдено', record = remember }: Props) {
   const cards = useMemo(() => cardsOf(lesson.blocks), [lesson.blocks]);
   const [answers, setAnswers] = useState<LessonAnswers>({});
   const [at, setAt] = useState(0);
@@ -33,8 +34,7 @@ export function StoriesFormat({ lesson, onExit, label = 'Картки', finishTi
   function go(to: number) {
     if (to < 0 || (to > at && waiting)) return;
     if (to < cards.length) return setAt(to);
-    remember(lesson.blocks, answers);
-    onFinish?.();
+    record(lesson.blocks, answers);
     setFinished(true);
   }
 

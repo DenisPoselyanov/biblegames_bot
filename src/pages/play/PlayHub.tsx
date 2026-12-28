@@ -7,6 +7,8 @@ import { MotionStagger, MotionStaggerItem } from '../../components/motion';
 import { useMotionEntrance } from '../../hooks/useMotionEntrance';
 import { isFeatureEnabled } from '../../lib/flags';
 import { AppPage, Button, CoverArt, HeroCard, PageHeader, Pill, SectionHeader, cx } from '../../components/ui';
+import { placesEnabled } from '../places/enabled';
+import { PlacesLink } from '../places/PlacesLink';
 import styles from './PlayHub.module.css';
 
 type CoverGlyph = 'rays' | 'path' | 'wave';
@@ -216,6 +218,8 @@ export function PlayHub() {
               ))}
             </MotionStagger>
           </section>
+
+          {placesEnabled() && <PlacesLink />}
 
           <Link to="/social/challenges" className={styles.communityRow}>
             <span className={styles.communityIcon}>

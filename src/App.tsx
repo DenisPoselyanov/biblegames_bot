@@ -17,6 +17,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppSkeleton } from './components/skeletons';
 import { useTelegramBackButton } from './hooks/useTelegram';
 import { isFeatureEnabled } from './lib/flags';
+import { placesEnabled } from './pages/places/enabled';
 import { LEGACY_REDIRECTS } from './lib/routes/legacyRedirects';
 import { LearningHub } from './pages/learn/LearningHub';
 import { PlayHub } from './pages/play/PlayHub';
@@ -147,6 +148,10 @@ const StudioGate = lazy(() =>
 
 const LessonCatalogue = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled('designSystemV2')
   ? lazy(() => import('./pages/catalogue/LessonCatalogue').then((m) => ({ default: m.LessonCatalogue })))
+  : null;
+
+const Places = placesEnabled()
+  ? lazy(() => import('./pages/places/Places').then((m) => ({ default: m.Places })))
   : null;
 
 // Dev-only WS3 visual QA harness (DESIGN_RULES §20.3) — tree-shaken out of production builds.
@@ -434,6 +439,10 @@ export default function App() {
 
             {LessonCatalogue && (
               <Route path="learn/catalogue" element={<ErrorBoundary><LazyPage><LessonCatalogue /></LazyPage></ErrorBoundary>} />
+            )}
+
+            {Places && (
+              <Route path="places" element={<ErrorBoundary><LazyPage><Places /></LazyPage></ErrorBoundary>} />
             )}
 
             {DesignSystemFixture && (
