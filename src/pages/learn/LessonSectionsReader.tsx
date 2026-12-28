@@ -2,7 +2,7 @@ import { titleForLevel } from '../../../contracts/schemas/journeyTitle';
 /**
  * Phase 4.5 WS5 — the design-v2 lesson flow, variant C «Розділи» (owner
  * decision 2026-12-04). The lesson is read section by section
- * (`lessonSections.ts`); a sticky stepper shows where the reader is and lets
+ * (`lessonSections.ts`); a fixed stepper shows where the reader is and lets
  * them revisit finished sections. «Далі» stays locked until every task in the
  * section is answered (F2), answers survive leaving the lesson (F1,
  * `lessonAnswersStore.ts`), and the lesson ends on a summary screen with the
@@ -48,7 +48,6 @@ import {
   unansweredBlocks,
   type LessonSection,
 } from './lessonSections';
-import { useContentUnder } from './useContentUnder';
 import styles from './LessonSession.module.css';
 
 function byPosition<T extends { position: number }>(a: T, b: T): number {
@@ -135,7 +134,6 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   // An unchecked order task puts «Перевірити» where «Далі» sits.
   const [actionSlot, setActionSlot] = useState<HTMLDivElement | null>(null);
   const taskHasAction = !!steps && waiting.some((b) => b.blockType === 'order_events');
-  const under = useContentUnder();
 
   function openSection(index: number) {
     setShowHint(false);
@@ -159,12 +157,15 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   // in (`.sectionEnter`) — scrolling a long page back up would read as motion
   // for its own sake.
   const firstRender = useRef(true);
+  const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
     }
+    // The finished screen scrolls as a page; the reader scrolls inside itself.
     window.scrollTo({ top: 0 });
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [viewing, step, finished]);
 
   function showFirstWaiting() {
@@ -325,9 +326,9 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
 
   return (
     <LessonAnswersProvider answers={answers} setAnswers={setAnswers}>
-      <AppPage noBottomNav className={cx(styles.page, calm && styles.calm)}>
+      <AppPage noBottomNav className={cx(styles.page, styles.reader, calm && styles.calm)}>
         {/* F5: the stepper stays on screen while the section scrolls. */}
-        <div className={styles.readerBar} data-under={under.top || undefined}>
+        <div className={styles.readerBar}>
           <button
             type="button"
             className={styles.closeBtn}
@@ -366,6 +367,8 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
           </nav>
         </div>
 
+        {/* Only this middle part scrolls; the bars above and below never move. */}
+        <div ref={scrollRef} className={styles.readerScroll}>
         {/* The title introduces the lesson once; later sections start with content. */}
         {viewing === 0 ? (
           <header className={styles.lessonHead}>
@@ -431,7 +434,9 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
           </LessonActionSlot.Provider>
         </div>
 
-        <div className={styles.readerAction} data-under={under.bottom || undefined}>
+        </div>
+
+        <div className={styles.readerAction}>
           {progress.isError && (
             <p className={styles.lockHint} role="alert">
               Не вдалося зберегти крок. Натисніть «Далі» ще раз.

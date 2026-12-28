@@ -1,6 +1,7 @@
 .aurora {
   position: fixed;
-  max-width: 680px;
+  /* The same phone-width column as AppPage. */
+  max-width: 480px;
   margin-inline: auto;
   opacity: 0.48;
   inset: 0;

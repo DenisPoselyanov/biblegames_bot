@@ -541,8 +541,7 @@
   gap: var(--space-sm);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--card-border);
-  /* Room for the sticky «Далі» bar when scrolled into view. */
-  scroll-margin-bottom: 9rem;
+  scroll-margin-bottom: var(--space-md);
 }
 
 .lessonVerdictHead {
