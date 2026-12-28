@@ -1,0 +1,324 @@
+.map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Cover of the trip: the lesson's own picture, then how far the player is. */
+.hero {
+  overflow: hidden;
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.heroText h1,
+.heroText p {
+  margin: 0;
+}
+
+.heroText h1 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-title);
+  line-height: var(--lh-read-title);
+}
+
+.heroText p {
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A fixed height, so the road between chapters lands exactly on the next stop. */
+.chapterTitle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  height: 72px;
+  margin: 0;
+  /* The road passes on the left of the heading. */
+  padding: 0 0 var(--space-md) 92px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-heading, 1.25rem);
+  line-height: var(--lh-read-heading);
+}
+
+.count {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-read-meta);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.complete .count {
+  color: var(--state-success-text);
+}
+
+.road {
+  margin: 0;
+  /* Room for the ripple around the leftmost stop. */
+  padding: 0 0 0 var(--space-md);
+  list-style: none;
+}
+
+.road li {
+  position: relative;
+  height: 96px;
+}
+
+/* The way to the next stop: dotted ahead, solid once walked. */
+.segment {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ahead {
+  stroke: color-mix(in srgb, var(--text-primary) 22%, transparent);
+  stroke-dasharray: 1 11;
+}
+
+.walked {
+  stroke: var(--accent-spiritual);
+}
+
+/* Coming back from a stop: the road draws, the coin lands, the next stop wakes. */
+.fresh .walked {
+  stroke-dasharray: 1;
+  animation: draw 700ms var(--ease-in-out) 250ms backwards;
+}
+
+.fresh .node {
+  animation: land 500ms var(--ease-out) backwards;
+}
+
+.arrived button {
+  animation: wake 450ms var(--ease-out) 850ms backwards;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes land {
+  from { transform: scale(0.6); }
+  60% { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+
+@keyframes wake {
+  from { opacity: 0.35; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.road button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  height: 100%;
+  padding: 0 0 0 var(--sway);
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.road button:disabled {
+  cursor: default;
+}
+
+.road button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
+}
+
+.node {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--lesson-task-border);
+  border-radius: 50%;
+  /* Opaque, so the road passes behind. */
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  transition: transform var(--duration-micro) var(--ease-out);
+}
+
+.road button:active:not(:disabled) .node {
+  transform: scale(0.94);
+}
+
+/* A walked stop is a coin in the theme's warm accent. */
+.done .node {
+  border-color: transparent;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-spiritual) 78%, white), var(--accent-spiritual));
+  box-shadow:
+    0 8px 16px -10px var(--accent-spiritual),
+    inset 0 -3px 0 color-mix(in srgb, var(--accent-spiritual) 72%, black);
+  color: var(--bg-app);
+}
+
+.current .node {
+  border: 0;
+  background: var(--button-primary-bg);
+  box-shadow: 0 10px 22px -10px var(--brand-primary);
+  color: var(--button-primary-text);
+  animation: beckon 2.4s var(--ease-out) infinite;
+}
+
+/* One moving thing on the map: a ring spreading from where the player stands. */
+.current .node::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--accent-spiritual);
+  border-radius: 50%;
+  animation: ripple 2.4s var(--ease-out) infinite;
+}
+
+.current .node > svg {
+  grid-area: 1 / 1;
+}
+
+@keyframes beckon {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-3px); }
+}
+
+@keyframes ripple {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.5); }
+}
+
+.text {
+  min-width: 0;
+}
+
+.stopTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 700;
+  line-height: var(--lh-read-heading);
+}
+
+.stopHint {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+}
+
+.road button:disabled .stopTitle {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.current .stopTitle {
+  font-size: var(--fs-read-control);
+}
+
+.current .stopHint {
+  color: var(--accent-spiritual-text);
+  font-weight: 700;
+}
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+  color: var(--text-secondary);
+}
+
+.finish span {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 2px dashed var(--lesson-task-border);
+  border-radius: 50%;
+}
+
+.finish p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.finish.reached {
+  color: var(--accent-spiritual-text);
+}
+
+.finish.reached span {
+  border-style: solid;
+  border-color: var(--accent-spiritual);
+  background: var(--accent-spiritual-bg);
+}
+
+.calm .fresh .walked,
+.calm .fresh .node,
+.calm .arrived button,
+.calm .current .node,
+.calm .current .node::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh .walked,
+  .fresh .node,
+  .arrived button {
+    animation: none;
+  }
+
+  .current .node,
+  .current .node::after {
+    animation: none;
+  }
+
+  .current .node::after {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+
+  .node {
+    transition: none;
+  }
+}

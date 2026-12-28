@@ -3,14 +3,17 @@
  * «Читання» — one continuous page with a private note; «Подорож» — the lesson
  * as stops on a path, opened one at a time. «Оповідь» is the real player.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { LessonBlock, LessonDetail } from '../../../contracts/api/learning';
 import { Icon } from '../../components/Icon';
 import { LessonAnswersProvider } from '../../components/learn/LessonAnswersProvider';
+import { resolveAssetSrc } from '../../components/learn/interactiveBlockUtils';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import type { LessonAnswers } from '../../components/learn/lessonAnswersStore';
-import { AppPage, Button, cx } from '../../components/ui';
+import { AppPage, Button, cx, ProgressBar } from '../../components/ui';
 import { isInteractiveBlock, isRequiredBlock } from '../learn/lessonSections';
+import { JourneyMap } from './JourneyMap';
+import { JourneyFinish } from './JourneyFinish';
 import { journeyStops } from './journeyStops';
 import session from '../learn/LessonSession.module.css';
 import styles from './LessonFormats.module.css';
@@ -29,7 +32,7 @@ function Blocks({ blocks }: { blocks: LessonBlock[] }) {
   );
 }
 
-function Frame({ label, onClose, action, children }: {
+export function Frame({ label, onClose, action, children }: {
   label: string;
   onClose: () => void;
   action: ReactNode;
@@ -79,22 +82,25 @@ export function ReadingFormat({ lesson, onExit }: { lesson: LessonDetail; onExit
 
 export function JourneyFormat({ lesson, onExit }: { lesson: LessonDetail; onExit: () => void }) {
   const stops = useMemo(() => journeyStops(lesson.blocks), [lesson.blocks]);
+  const image = lesson.blocks.find((b) => b.blockType === 'image');
+  const cover = image && resolveAssetSrc(String(image.payload.src));
   const [answers, setAnswers] = useState<LessonAnswers>({});
   const [reached, setReached] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const finished = reached >= stops.length;
+  const [fresh, setFresh] = useState<number | null>(null);
+  const [summing, setSumming] = useState(false);
+  const [celebrated, setCelebrated] = useState(false);
   const stop = open === null ? null : stops[open];
   const waiting = stop?.blocks.some((b) => isRequiredBlock(b) && !answers[b.id]?.done) ?? false;
 
-  // Back on the map, bring the next stop into view.
-  const path = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    if (open === null && reached > 0) path.current?.children[reached]?.scrollIntoView({ block: 'center' });
-  }, [open, reached]);
-
   function leaveStop() {
     if (open === null) return;
-    setReached((r) => Math.max(r, open + 1));
+    const advanced = open + 1 > reached;
+    setFresh(advanced ? open : null);
+    if (advanced) setReached(open + 1);
+    // The last stop leads straight to the finish.
+    if (advanced && open + 1 === stops.length) setSumming(true);
     setOpen(null);
   }
 
@@ -104,50 +110,45 @@ export function JourneyFormat({ lesson, onExit }: { lesson: LessonDetail; onExit
         <Frame
           key={open}
           label={`Зупинка ${open! + 1} з ${stops.length}`}
-          onClose={() => setOpen(null)}
+          onClose={() => {
+            setFresh(null);
+            setOpen(null);
+          }}
           action={
             <Button fullWidth size="lg" disabled={waiting} onClick={leaveStop}>
-              {waiting ? 'Спершу виконай завдання' : 'На карту'}
+              {waiting ? 'Спершу виконай завдання' : open === stops.length - 1 && !finished ? 'Фінішувати' : 'На карту'}
             </Button>
           }
         >
+          <ProgressBar value={(open! / stops.length) * 100} label={stop.chapter} />
           <div className={styles.article}>
             <Blocks blocks={stop.blocks} />
           </div>
         </Frame>
+      ) : summing ? (
+        <JourneyFinish
+          lesson={lesson}
+          stops={stops.length}
+          answers={answers}
+          celebrate={!celebrated}
+          onDone={onExit}
+          onMap={() => {
+            setCelebrated(true);
+            setFresh(null);
+            setSumming(false);
+          }}
+        />
       ) : (
         <Frame
           label="Подорож"
           onClose={onExit}
           action={
-            <Button fullWidth size="lg" onClick={finished ? onExit : () => setOpen(reached)}>
-              {finished ? 'Готово' : reached === 0 ? 'Вирушити' : 'Далі в дорогу'}
+            <Button fullWidth size="lg" onClick={finished ? () => setSumming(true) : () => setOpen(reached)}>
+              {finished ? 'До підсумку' : reached === 0 ? 'Вирушити' : 'Далі в дорогу'}
             </Button>
           }
         >
-          <h1 className={session.lessonTitle}>{lesson.title}</h1>
-          <p className={styles.progress} role="status">
-            {finished ? 'Увесь шлях пройдено' : `Пройдено ${reached} з ${stops.length}`}
-          </p>
-          <ol ref={path} className={styles.path}>
-            {stops.map((item, i) => {
-              const done = i < reached;
-              return (
-                <li key={item.blocks[0].id} className={cx(done && styles.done, i === reached && styles.current)}>
-                  <button type="button" disabled={i > reached} onClick={() => setOpen(i)}>
-                    <span className={styles.mark} aria-hidden="true">
-                      {done ? <Icon name="check" size={16} /> : i > reached ? <Icon name="lock" size={14} /> : i + 1}
-                    </span>
-                    <span className={styles.stopText}>
-                      <span className={styles.stopTitle}>{item.title}</span>
-                      {item.kind !== item.title && <span className={styles.stopKind}>{item.kind}</span>}
-                    </span>
-                    {done && <span className="sr-only">пройдено</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          <JourneyMap title={lesson.title} cover={cover} stops={stops} reached={reached} fresh={fresh} onOpen={setOpen} />
         </Frame>
       )}
     </LessonAnswersProvider>

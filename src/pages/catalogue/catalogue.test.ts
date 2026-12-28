@@ -45,6 +45,6 @@ describe('journey stops', () => {
     const stops = journeyStops(lesson.blocks);
     expect(stops.flatMap((s) => s.blocks)).toEqual(lesson.blocks);
     expect(stops.every((s) => s.title)).toBe(true);
-    expect(stops.filter((s) => s.kind === 'Завдання').length).toBeGreaterThan(3);
+    expect(stops.filter((s) => s.task).length).toBeGreaterThan(3);
   });
 });
