@@ -166,3 +166,10 @@
   padding-inline: var(--space-sm);
   white-space: nowrap;
 }
+
+.formatAbout {
+  margin: var(--space-sm) 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  text-align: center;
+}

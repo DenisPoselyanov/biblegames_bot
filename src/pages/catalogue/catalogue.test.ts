@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LESSON_BLOCK_PAYLOAD_SCHEMAS } from '../../../contracts/schemas/lessonBlocks';
 import { ENTRIES, filterEntries, loadSelection, moveKey, previewLesson } from './catalogue';
+import { journeyStops } from './journeyStops';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -35,5 +36,15 @@ describe('lesson catalogue', () => {
   it('builds a lesson in the chosen order', () => {
     const { lesson } = previewLesson('Мій урок', ['summary', 'text']);
     expect(lesson.blocks.map((b) => [b.blockType, b.position])).toEqual([['summary', 0], ['text', 1]]);
+  });
+});
+
+describe('journey stops', () => {
+  it('keeps every block once, in order, with a stop per task', () => {
+    const { lesson } = previewLesson('x', ENTRIES.map((e) => e.key));
+    const stops = journeyStops(lesson.blocks);
+    expect(stops.flatMap((s) => s.blocks)).toEqual(lesson.blocks);
+    expect(stops.every((s) => s.title)).toBe(true);
+    expect(stops.filter((s) => s.kind === 'Завдання').length).toBeGreaterThan(3);
   });
 });

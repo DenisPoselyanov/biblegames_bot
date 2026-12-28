@@ -1,0 +1,149 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.barLabel {
+  margin: 0;
+  font-weight: 700;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.article > * {
+  margin-block: 0;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-weight: 700;
+}
+
+.note textarea {
+  width: 100%;
+  padding: var(--space-md);
+  border: 1px solid var(--option-border);
+  border-radius: var(--radius-lg);
+  background: var(--option-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  /* 16px keeps iOS from zooming into the field. */
+  font-size: 1rem;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.note textarea:focus-visible,
+.path button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.note small {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.progress {
+  margin: var(--space-xs) 0 var(--space-xl);
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+}
+
+/* The road: stops sway left and right, joined by a dashed line. */
+.path {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path li {
+  position: relative;
+  width: 82%;
+  padding-bottom: var(--space-xl);
+}
+
+.path li:nth-child(even) {
+  align-self: flex-end;
+}
+
+.path li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 64px;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed var(--lesson-task-border);
+}
+
+.path li.done:not(:last-child)::after {
+  border-left-color: var(--accent-spiritual);
+}
+
+.path button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-full);
+  background: var(--lesson-task-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.path button:disabled {
+  color: var(--text-secondary);
+  background: none;
+  cursor: default;
+}
+
+.path .current button {
+  border-color: var(--accent-spiritual);
+  box-shadow: 0 0 0 4px var(--accent-bg-strong);
+}
+
+.mark {
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-bg-strong);
+  font-weight: 700;
+}
+
+.done .mark {
+  background: var(--state-success-bg);
+  color: var(--state-success-text);
+}
+
+.stopText {
+  min-width: 0;
+}
+
+.stopTitle {
+  display: block;
+  font-weight: 700;
+  line-height: var(--lh-read-heading);
+}
+
+.stopKind {
+  display: block;
+  font-size: var(--fs-read-meta);
+  color: var(--text-secondary);
+}

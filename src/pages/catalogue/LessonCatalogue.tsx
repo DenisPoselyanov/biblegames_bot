@@ -9,6 +9,7 @@ import { useSearchParams } from 'react-router-dom';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import { AppPage, Button, IconButton, SearchField, SegmentedControl, cx } from '../../components/ui';
 import { LessonSectionsReader } from '../learn/LessonSectionsReader';
+import { JourneyFormat, ReadingFormat } from './LessonFormats';
 import {
   CATEGORIES,
   ENTRIES,
@@ -23,6 +24,13 @@ import {
 import styles from './LessonCatalogue.module.css';
 
 type Tab = 'catalogue' | 'mine';
+type Format = 'story' | 'reading' | 'journey';
+
+const FORMATS: Array<{ value: Format; label: string; about: string }> = [
+  { value: 'story', label: 'Оповідь', about: 'Один крок на екрані, як у справжньому уроці.' },
+  { value: 'reading', label: 'Читання', about: 'Суцільна сторінка з нотаткою наприкінці.' },
+  { value: 'journey', label: 'Подорож', about: 'Зупинки на шляху, кожна відкривається окремо.' },
+];
 
 export function LessonCatalogue() {
   const [params, setParams] = useSearchParams();
@@ -32,7 +40,9 @@ export function LessonCatalogue() {
 
   const tab: Tab = params.get('tab') === 'mine' ? 'mine' : 'catalogue';
   const trying = ENTRIES.find((e) => e.key === params.get('try'));
-  const playing = params.get('play') === '1' && selection.length > 0;
+  const format = FORMATS.find((f) => f.value === params.get('play'));
+  const playing = Boolean(format) && selection.length > 0;
+  const [chosen, setChosen] = useState<Format>('story');
 
   // The player replaces the list in the same window, so remember where the reader was.
   const listScroll = useRef(0);
@@ -60,6 +70,8 @@ export function LessonCatalogue() {
     const { lesson, session } = trying
       ? previewLesson(trying.name, [trying.key])
       : previewLesson('Мій урок', selection);
+    if (!trying && format?.value === 'reading') return <ReadingFormat lesson={lesson} onExit={close} />;
+    if (!trying && format?.value === 'journey') return <JourneyFormat lesson={lesson} onExit={close} />;
     return (
       <LessonSectionsReader
         key={trying?.key ?? 'mine'}
@@ -152,7 +164,14 @@ export function LessonCatalogue() {
           </ol>
           <Button variant="tertiary" onClick={() => update([])}>Очистити урок</Button>
           <div className={styles.action}>
-            <Button fullWidth size="lg" onClick={() => open('play', '1')}>Пройти урок</Button>
+            <SegmentedControl<Format>
+              label="Формат уроку"
+              value={chosen}
+              onChange={setChosen}
+              options={[FORMATS[0], FORMATS[1], FORMATS[2]]}
+            />
+            <p className={styles.formatAbout}>{FORMATS.find((f) => f.value === chosen)!.about}</p>
+            <Button fullWidth size="lg" onClick={() => open('play', chosen)}>Пройти урок</Button>
           </div>
         </>
       )}
