@@ -8,10 +8,12 @@
  * `<button>` (tap-to-place instead of drag-and-drop) so each block works with
  * a keyboard and a screen reader, and state is never shown by color alone.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import type { z } from 'zod';
 import { Icon } from '../Icon';
 import { AnswerFeedback } from '../ui/AnswerFeedback';
+import { LessonActionSlot } from './lessonActionSlot';
 import { AnswerOption } from '../ui/AnswerOption';
 import { Button } from '../ui/Button';
 import { cx } from '../ui/cx';
@@ -190,7 +192,7 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
 
   const pool = shuffled.filter((i) => !placed.includes(i));
   const allPlaced = placed.every((item) => item !== null);
-  const firstEmpty = placed.indexOf(null);
+  const actionSlot = useContext(LessonActionSlot);
   const solved = checked && placed.every((item, position) => item === position);
 
   function place(item: number) {
@@ -202,6 +204,20 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
       return { ...prev, placed: next };
     });
   }
+
+  /** Lesson rows: taking one back renumbers the ones picked after it. */
+  function unpick(item: number) {
+    setOrder((prev) => {
+      const kept = prev.placed.filter((i) => i !== null && i !== item);
+      return { ...prev, placed: prev.placed.map((_, i) => kept[i] ?? null) };
+    });
+  }
+
+  const checkButton = (
+    <Button fullWidth size="lg" disabled={!allPlaced} onClick={() => setOrder((prev) => ({ ...prev, checked: true }))}>
+      Перевірити
+    </Button>
+  );
 
   function unplace(position: number) {
     setOrder((prev) => {
@@ -253,14 +269,35 @@ export function OrderEventsBlock({ blockId, payload, rich }: BlockProps<typeof o
             </Button>
           )}
         </>
+      ) : rich ? (
+        <>
+          <p className={styles.hint}>Торкайся подій у тому порядку, в якому вони сталися</p>
+          <ol className={styles.orderPick} aria-label="Події">
+            {shuffled.map((item) => {
+              const at = placed.indexOf(item);
+              const picked = at >= 0;
+              return (
+                <li key={item}>
+                  <button
+                    type="button"
+                    className={cx(styles.chip, styles.orderChip, picked && styles.chipActive)}
+                    aria-pressed={picked}
+                    onClick={() => (picked ? unpick(item) : place(item))}
+                  >
+                    <span className={cx(styles.orderNum, picked && styles.orderNumOn)}>{picked ? at + 1 : ''}</span>
+                    <span className={styles.chipLabel}>{payload.items[item]}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {actionSlot ? createPortal(checkButton, actionSlot) : checkButton}
+        </>
       ) : (
         <>
       <ol className={styles.orderSlots} aria-label="Твій порядок">
         {payload.items.map((_, position) => {
           const item = placed[position];
-          // WS1 B3: the rich look shows only the next empty slot, not all of
-          // them — six empty rows plus six chips took almost two screens.
-          if (item === null && rich && position !== firstEmpty) return null;
           if (item === null) {
             return (
               <li key={position} className={styles.orderSlotEmpty}>

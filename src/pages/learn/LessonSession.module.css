@@ -123,7 +123,37 @@
   gap: var(--space-sm);
   margin-top: calc(-1 * var(--space-xs));
   padding: var(--space-xs) 0 var(--space-sm);
-  background: var(--bg-app);
+}
+
+/* Both bars are bare canvas until text scrolls under them; then a full-width
+   fade appears, so there is never a box with visible sides. */
+.readerBar::before,
+.readerAction::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.readerBar::before {
+  bottom: calc(-1 * var(--space-md));
+  background: linear-gradient(180deg, var(--bg-app) calc(100% - var(--space-lg)), transparent);
+}
+
+.readerAction::before {
+  background: linear-gradient(180deg, transparent, var(--bg-app) var(--space-md));
+}
+
+.readerBar[data-under]::before,
+.readerAction[data-under]::before {
+  opacity: 1;
 }
 
 .stepper {
@@ -272,10 +302,9 @@
 .readerAction {
   position: sticky;
   bottom: 0;
+  /* Keeps the ::before fade (z-index -1) behind the button, above the text. */
+  z-index: 1;
   padding: var(--space-md) 0 calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
-  /* Fade only over the top padding: the hint (F2) may wrap to two lines and
-     must sit on a solid canvas, not over the section's text (WS7). */
-  background: linear-gradient(180deg, transparent, var(--bg-app) var(--space-md));
 }
 
 /* F2: «Далі» looks muted until the section's tasks are answered, but stays

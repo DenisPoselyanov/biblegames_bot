@@ -19,6 +19,7 @@ import { Icon } from '../../components/Icon';
 import { useMotionCapabilities } from '../../components/motion/MotionProvider';
 import { LessonBlockRenderer } from '../../components/learn/LessonBlockRenderer';
 import { LessonAnswersProvider } from '../../components/learn/LessonAnswersProvider';
+import { LessonActionSlot } from '../../components/learn/lessonActionSlot';
 import {
   clearLessonAnswers,
   loadLessonAnswers,
@@ -47,6 +48,7 @@ import {
   unansweredBlocks,
   type LessonSection,
 } from './lessonSections';
+import { useContentUnder } from './useContentUnder';
 import styles from './LessonSession.module.css';
 
 function byPosition<T extends { position: number }>(a: T, b: T): number {
@@ -130,6 +132,10 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   const waiting = section ? unansweredBlocks({ ...section, blocks: shown }, answers) : [];
   const locked = viewing === reached && waiting.length > 0;
   const moreSteps = !!steps && step < steps.length - 1;
+  // An unchecked order task puts «Перевірити» where «Далі» sits.
+  const [actionSlot, setActionSlot] = useState<HTMLDivElement | null>(null);
+  const taskHasAction = !!steps && waiting.some((b) => b.blockType === 'order_events');
+  const under = useContentUnder();
 
   function openSection(index: number) {
     setShowHint(false);
@@ -321,7 +327,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
     <LessonAnswersProvider answers={answers} setAnswers={setAnswers}>
       <AppPage noBottomNav className={cx(styles.page, calm && styles.calm)}>
         {/* F5: the stepper stays on screen while the section scrolls. */}
-        <div className={styles.readerBar}>
+        <div className={styles.readerBar} data-under={under.top || undefined}>
           <button
             type="button"
             className={styles.closeBtn}
@@ -403,6 +409,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
 
         {/* Keyed by section and task: each screen enters once (§10.5, WS6). */}
         <div key={`${viewing}-${step}`} className={cx(styles.blocksStack, styles.sectionEnter)}>
+          <LessonActionSlot.Provider value={actionSlot}>
           {section ? (
             shown.map((block, i) => {
               // A note after the task explains it — keep it until the answer is in.
@@ -421,9 +428,10 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
           ) : (
             <p>У цьому уроці ще немає вмісту.</p>
           )}
+          </LessonActionSlot.Provider>
         </div>
 
-        <div className={styles.readerAction}>
+        <div className={styles.readerAction} data-under={under.bottom || undefined}>
           {progress.isError && (
             <p className={styles.lockHint} role="alert">
               Не вдалося зберегти крок. Натисніть «Далі» ще раз.
@@ -439,6 +447,8 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
               Спершу дай відповідь на завдання вище
             </p>
           )}
+          {taskHasAction && <div ref={setActionSlot} />}
+          {!taskHasAction && (
           <Button
             fullWidth
             size="lg"
@@ -453,6 +463,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
                 ? 'Завершити урок'
                 : `Далі: ${sections[viewing + 1]?.title ?? ''}`}
           </Button>
+          )}
         </div>
       </AppPage>
     </LessonAnswersProvider>
