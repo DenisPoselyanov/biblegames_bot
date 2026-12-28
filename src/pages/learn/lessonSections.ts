@@ -56,6 +56,8 @@ export function isGradedBlock(block: LessonBlock): boolean {
     case 'order_events':
     case 'fill_blank':
     case 'match_pairs':
+    case 'verse_builder':
+    case 'spot_error':
       return true;
     default:
       return false;

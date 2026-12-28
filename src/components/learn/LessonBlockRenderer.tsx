@@ -26,6 +26,7 @@ import {
   ScenarioBlock,
   TrueFalseBlock,
 } from './InteractiveBlocks';
+import { MemoryPairsBlock, SpotErrorBlock, VerseBuilderBlock } from './GameBlocks';
 import { useBlockState } from './lessonAnswersContext';
 import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
 import { resolveAssetSrc } from './interactiveBlockUtils';
@@ -244,6 +245,12 @@ function BlockByType({
       return <CharacterCardBlock blockId={blockId} payload={payload as PayloadOf<'character_card'>} rich={richBlocks} />;
     case 'memory_verse':
       return <MemoryVerseBlock blockId={blockId} payload={payload as PayloadOf<'memory_verse'>} rich={richBlocks} />;
+    case 'memory_pairs':
+      return <MemoryPairsBlock blockId={blockId} payload={payload as PayloadOf<'memory_pairs'>} />;
+    case 'verse_builder':
+      return <VerseBuilderBlock blockId={blockId} payload={payload as PayloadOf<'verse_builder'>} />;
+    case 'spot_error':
+      return <SpotErrorBlock blockId={blockId} payload={payload as PayloadOf<'spot_error'>} />;
   }
 }
 

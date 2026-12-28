@@ -16,6 +16,7 @@ export {
   headingPayload,
   imagePayload,
   matchPairsPayload,
+  memoryPairsPayload,
   memoryVersePayload,
   nextStepPayload,
   orderEventsPayload,
@@ -24,8 +25,10 @@ export {
   revealPayload,
   scenarioPayload,
   scripturePayload,
+  spotErrorPayload,
   summaryPayload,
   textPayload,
   trueFalsePayload,
+  verseBuilderPayload,
 } from '@contracts';
 export type { KnownLessonBlockType } from '@contracts';

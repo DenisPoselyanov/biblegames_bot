@@ -90,6 +90,9 @@ export const LESSON_BLOCK_TYPES = [
   'scenario',
   'character_card',
   'memory_verse',
+  'memory_pairs',
+  'verse_builder',
+  'spot_error',
 ] as const;
 export type LessonBlockType = (typeof LESSON_BLOCK_TYPES)[number];
 

@@ -133,9 +133,9 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   const waiting = section ? unansweredBlocks({ ...section, blocks: shown }, answers) : [];
   const locked = viewing === reached && waiting.length > 0;
   const moreSteps = !!steps && step < steps.length - 1;
-  // An unchecked order task puts «Перевірити» where «Далі» sits.
+  // An unchecked order or verse task puts «Перевірити» where «Далі» sits.
   const [actionSlot, setActionSlot] = useState<HTMLDivElement | null>(null);
-  const taskHasAction = !!steps && waiting.some((b) => b.blockType === 'order_events');
+  const taskHasAction = !!steps && waiting.some((b) => b.blockType === 'order_events' || b.blockType === 'verse_builder');
 
   function openSection(index: number) {
     setShowHint(false);

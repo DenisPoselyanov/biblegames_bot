@@ -18,10 +18,13 @@ const showcase = JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/showcase-jo
   }>;
 };
 
+/** In the catalogue only so far; published lessons don't use them yet. */
+const NOT_YET_PUBLISHED = new Set<LessonBlockType>(['memory_pairs', 'verse_builder', 'spot_error']);
+
 describe('showcase lessons (data/lessons/showcase-jonah.json)', () => {
-  it('together use every lesson block type', () => {
+  it('together use every published lesson block type', () => {
     const used = new Set(showcase.lessons.flatMap((l) => l.blocks.map((b) => b.blockType)));
-    expect([...LESSON_BLOCK_TYPES].filter((t) => !used.has(t))).toEqual([]);
+    expect(LESSON_BLOCK_TYPES.filter((t) => !used.has(t) && !NOT_YET_PUBLISHED.has(t))).toEqual([]);
   });
 
   it('every payload matches its block schema', () => {

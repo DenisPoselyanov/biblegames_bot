@@ -147,6 +147,37 @@ export const memoryVersePayload = z.object({
   text: z.string().min(1),
 });
 
+/** «Гра пам’яті» — pairs hidden face down; the client shuffles the cards. */
+export const memoryPairsPayload = z.object({
+  prompt: z.string().min(1),
+  pairs: z
+    .array(z.object({ left: z.string().min(1), right: z.string().min(1) }))
+    .min(3)
+    .max(6)
+    .refine((pairs) => !hasDuplicates(pairs.flatMap((p) => [p.left, p.right])), 'every card must differ'),
+});
+
+/** «Склади вірш» — `parts` are authored in order and together make the quoted verse. */
+export const verseBuilderPayload = z.object({
+  reference: z.string().min(1),
+  translation: z.string().min(1),
+  parts: z.array(z.string().min(1)).min(3).max(8),
+});
+
+/** «Знайди помилку» — a retelling in segments, exactly one of which is wrong. */
+export const spotErrorPayload = z
+  .object({
+    prompt: z.string().min(1),
+    segments: z.array(z.string().min(1)).min(3).max(6),
+    wrongIndex: z.number().int().min(0),
+    correction: z.string().min(1),
+    explanation: z.string().optional(),
+  })
+  .refine((p) => p.wrongIndex < p.segments.length, {
+    message: 'wrongIndex must point at a segment',
+    path: ['wrongIndex'],
+  });
+
 /** Every `blockType` the renderer knows how to display, matching the server's `LESSON_BLOCK_TYPES` (§11.3). */
 export const LESSON_BLOCK_PAYLOAD_SCHEMAS = {
   heading: headingPayload,
@@ -167,6 +198,9 @@ export const LESSON_BLOCK_PAYLOAD_SCHEMAS = {
   scenario: scenarioPayload,
   character_card: characterCardPayload,
   memory_verse: memoryVersePayload,
+  memory_pairs: memoryPairsPayload,
+  verse_builder: verseBuilderPayload,
+  spot_error: spotErrorPayload,
 } as const;
 
 export type KnownLessonBlockType = keyof typeof LESSON_BLOCK_PAYLOAD_SCHEMAS;
@@ -181,6 +215,9 @@ export const INTERACTIVE_LESSON_BLOCK_TYPES = [
   'reveal',
   'scenario',
   'memory_verse',
+  'memory_pairs',
+  'verse_builder',
+  'spot_error',
 ] as const satisfies readonly KnownLessonBlockType[];
 
 /**

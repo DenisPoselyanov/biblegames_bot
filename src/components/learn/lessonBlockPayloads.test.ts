@@ -32,6 +32,9 @@ const EXPECTED_BLOCK_TYPES = [
   'scenario',
   'character_card',
   'memory_verse',
+  'memory_pairs',
+  'verse_builder',
+  'spot_error',
 ];
 
 describe('LESSON_BLOCK_PAYLOAD_SCHEMAS', () => {
