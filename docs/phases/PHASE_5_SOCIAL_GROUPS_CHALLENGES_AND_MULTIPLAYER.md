@@ -6,6 +6,8 @@
 
 ---
 
+> **28.12.2026:** порядок і конкретні механіки друзів, дуелі та груп уточнені в [SOCIAL_INTERACTIONS](../SOCIAL_INTERACTIONS.md) (ADR-024).
+
 ## 1. Product outcome
 
 After Phase 5, Bible Games supports real communities, friend challenges, leaderboards and Kahoot-style multiplayer backed by persistent server state and explicit privacy/moderation rules.
