@@ -8,6 +8,7 @@ export type KahootScoringMode = 'classic' | 'simple';
 
 export interface KahootPlayer {
   journey?: JourneyIdentity;
+  profileId?: string;
   id: string;
   name: string;
   score: number;

@@ -2,7 +2,7 @@ import { io, type Socket } from 'socket.io-client';
 import type { KahootRoomState } from '../types/kahoot';
 import { getTelegramInitData } from './telegram';
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:3001';
+const SERVER_URL = import.meta.env.VITE_SERVER_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
 
 let socket: Socket | null = null;
 

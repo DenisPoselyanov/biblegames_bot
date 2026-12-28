@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type { Question } from '../src/types/index';
 import type {
   KahootPhase,
@@ -21,6 +22,7 @@ const LEADERBOARD_MS_AUTO = 4000;
 
 interface RoomIdentity {
   ownerId: string;
+  profileId?: string;
   journey?: KahootPlayer['journey'];
 }
 
@@ -33,6 +35,7 @@ interface PlayerRecord extends KahootPlayer {
 }
 
 interface Room {
+  instanceId: string;
   code: string;
   hostId: string;
   hostTelegramId?: string;
@@ -95,6 +98,7 @@ export class RoomManager {
     };
 
     const room: Room = {
+      instanceId: randomUUID(),
       code,
       hostId: hostSocketId,
       hostTelegramId,
@@ -117,6 +121,13 @@ export class RoomManager {
     const state = this.toPublicState(room);
     this.emit(code, state);
     return state;
+  }
+
+  openLobby(code: string, profileId: string, recipient?: string): string | undefined {
+    const room = this.getRoomByCode(code);
+    const host = room?.players.get(room.hostId);
+    if (recipient && room && [...room.players.values()].some(p => p.profileId === recipient && !p.disconnectedAt)) return undefined;
+    return room?.phase === 'lobby' && host?.profileId === profileId && !host.disconnectedAt ? room.instanceId : undefined;
   }
 
   getRoomByCode(code: string): Room | undefined {
@@ -627,6 +638,7 @@ export class RoomManager {
       id: p.id,
       name: p.name,
       ...(p.journey && { journey: p.journey }),
+      ...(p.profileId && { profileId: p.profileId }),
       score: p.score,
       streak: p.streak,
       lastPoints: p.lastPoints,

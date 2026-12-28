@@ -14,6 +14,9 @@ import type { KahootCreatePayload, KahootJoinPayload, KahootRoomSettings } from 
 import type { ServerConfig } from '../config/env';
 import { installSocketAuth, socketIsAuthenticated } from '../auth/socket';
 import { allowSocketEvent } from '../lib/socketRateLimit';
+import { friendAction } from '../../contracts/api/friends';
+import { createFriendService, SocialError } from '../services/friendService';
+import { sqlFriends } from '../infrastructure/database/repositories/friends';
 import { identityFor } from '../domains/learning/experience';
 import { createSqlLearningRepositories } from '../infrastructure/database/repositories/learning';
 import type { AppDeps } from '../app';
@@ -39,11 +42,15 @@ function ackRateLimited(ack?: (res: unknown) => void): void {
 }
 
 export function createRealtimeServer(httpServer: HttpServer, config: ServerConfig, database?: AppDeps['database']): RealtimeServer {
-  const sessions = database && createSqlLearningRepositories(database).lessonSessions;
+  const learning = database && createSqlLearningRepositories(database);
+  const sessions = learning?.lessonSessions;
+  const accounts = database && sqlFriends(database);
   async function roomIdentity(ownerId: string) {
     if (!sessions) return { ownerId };
     try {
-      return { ownerId, journey: identityFor(await sessions.countDistinctCompleted(ownerId)) };
+      const count = await sessions.countDistinctCompleted(ownerId);
+      const account = await accounts?.account(ownerId);
+      return { ownerId, journey: identityFor(count), profileId: account?.id, alias: account?.settings.alias };
     } catch {
       // A temporary learning outage must not prevent joining a game.
       return { ownerId };
@@ -82,21 +89,44 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
     },
   );
 
+  const friends = accounts && learning && createFriendService(accounts, learning,
+    (code, owner, recipient) => rooms.openLobby(code, owner, recipient),
+    (owner, event) => {
+      const target = io.to('social:' + owner);
+      target.emit('friends_updated');
+      if (event === 'invite' || event === 'request' || event === 'accept') target.emit('friend_notice', event);
+    });
+
   io.on('connection', (socket) => {
     const principal = socket.data.principal;
+    if (principal && friends) {
+      socket.join('social:' + principal.userId);
+      socket.on('friends', async (input: unknown, ack?: (response: unknown) => void) => {
+        if (typeof ack !== 'function') return;
+        const parsed = friendAction.safeParse(input);
+        if (!parsed.success) return ack({ ok: false, error: 'Перевірте дані профілю.' });
+        const event = ['list', 'view'].includes(parsed.data.type) ? 'social_read' : 'friends';
+        if (!(await allowSocketEvent(socket, event, config.rateLimitDisabled))) return ackRateLimited(ack);
+        try {
+          ack({ ok: true, result: await friends.perform(principal.userId, parsed.data) });
+        } catch (e) {
+          ack({ ok: false, error: e instanceof SocialError ? e.message : 'Не вдалося оновити дані.' });
+        }
+      });
+    }
 
     socket.on('create_room', async (payload: KahootCreatePayload, ack?: (res: unknown) => void) => {
       if (!socketIsAuthenticated(socket)) return ackUnauthorized(ack);
       if (!(await allowSocketEvent(socket, 'create_room', config.rateLimitDisabled)))
         return ackRateLimited(ack);
       try {
-        const hostName = principal?.displayName ?? payload.hostName;
+        const hostName = payload.showJourney ? 'Ведучий' : principal?.displayName ?? payload.hostName;
         const hostTelegramId = principal?.telegramUserId ?? payload.hostTelegramId;
         if (!principal) return ackUnauthorized(ack);
         const identity = payload.showJourney === true
           ? await roomIdentity(principal.userId) : { ownerId: principal.userId };
         if (!socket.connected) return;
-        const state = rooms.createRoom(socket.id, hostName, payload.settings, hostTelegramId, identity);
+        const state = rooms.createRoom(socket.id, ('alias' in identity && identity.alias) || hostName, payload.settings, hostTelegramId, identity);
         socket.join(state.code);
         ack?.({ ok: true, state });
       } catch (e) {
@@ -114,6 +144,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
           ? await roomIdentity(principal.userId) : { ownerId: principal.userId };
         if (!socket.connected) return;
         const state = rooms.joinRoom(payload.code, socket.id, payload.playerName, payload.customField, identity);
+        if (payload.showJourney) void friends?.joined(principal.userId, state.code).catch(() => undefined);
         socket.join(state.code);
         ack?.({ ok: true, state });
       } catch (e) {

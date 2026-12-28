@@ -60,6 +60,69 @@ const settings = {
 };
 
 describe('realtime gateway v2 (Phase 2 §15)', () => {
+  it('requires mutual friendship, limits disclosure, and binds invitations to a live lobby', async () => {
+    const db = await createTestDatabase();
+    const h = await start({ REALTIME_GATEWAY_V2: 'true' }, db);
+    const a = await connect(h, 'owner-1');
+    const b = await connect(h, 'owner-2');
+    const act = (client: ClientSocket, type: string, extra: Record<string, unknown> = {}) =>
+      client.timeout(3000).emitWithAck('friends', { type, ...extra });
+    const aId = (await act(a, 'list')).result.id;
+    const bId = (await act(b, 'list')).result.id;
+    const created = await a.emitWithAck('create_room', { hostName: 'A', settings, showJourney: true });
+    const code = created.state.code;
+    expect(created.state.players[0].profileId).toBe(aId);
+    expect(created.state.players[0].name).not.toContain('owner-1');
+    const look = { background: 'lake', sky: 'polar', air: 'aurora', event: 'quiet',
+      traveler: 'cartographer', frame: 'gold-orbit', badge: 'compass' };
+    const publish = (event: string) => act(a, 'settings', {
+      settings: { alias: 'Дослідник', visibility: 'friends', look: { ...look, event } },
+    });
+    expect((await publish('open')).ok).toBe(false);
+    expect((await publish('quiet')).ok).toBe(true);
+    const view = () => act(b, 'view', { id: aId });
+    const basic = (await view()).result;
+    expect(basic.look).toBeNull();
+    expect(JSON.stringify(basic)).not.toContain('owner-1');
+    expect((await act(b, 'request', { id: bId })).ok).toBe(false);
+    expect((await act(a, 'invite', { id: bId, code })).ok).toBe(false);
+    expect((await act(b, 'request', { id: aId })).ok).toBe(true);
+    expect((await act(b, 'accept', { id: aId })).ok).toBe(false);
+    expect((await act(a, 'list')).result.contacts[0].relation).toBe('incoming');
+    expect((await act(a, 'accept', { id: bId })).ok).toBe(true);
+    expect((await view()).result).toMatchObject({ relation: 'friends', look });
+    const anotherDevice = await connect(h, 'owner-2');
+    const saved = await act(anotherDevice, 'list');
+    expect(saved.result.id).toBe(bId);
+    expect(saved.result.contacts[0]).toMatchObject({ id: aId, relation: 'friends', alias: 'Дослідник' });
+    expect((await act(a, 'settings', { settings: { alias: 'Дослідник', visibility: 'basic', look: null } })).ok).toBe(true);
+    expect((await view()).result.look).toBeNull();
+    expect((await publish('quiet')).ok).toBe(true);
+    expect((await act(b, 'invite', { id: aId, code })).ok).toBe(false);
+    expect((await act(a, 'invite', { id: bId, code })).ok).toBe(true);
+    expect((await view()).result.invitation).toMatchObject({ incoming: true, code });
+    expect((await act(b, 'revoke', { id: aId })).ok).toBe(false);
+    await act(a, 'revoke', { id: bId });
+    expect((await view()).result.invitation).toBeNull();
+    await act(a, 'invite', { id: bId, code });
+    await b.emitWithAck('join_room', { code, playerName: 'B', showJourney: true });
+    expect((await view()).result.invitation).toBeNull();
+    expect((await act(a, 'invite', { id: bId, code })).ok).toBe(false);
+    await act(a, 'remove', { id: bId });
+    expect((await view()).result.look).toBeNull();
+    await act(a, 'block', { id: bId });
+    expect((await view()).ok).toBe(false);
+    expect((await act(b, 'request', { id: aId })).ok).toBe(false);
+    expect((await act(b, 'list')).result.contacts).toEqual([]);
+    await act(a, 'unblock', { id: bId });
+    expect((await view()).result.relation).toBe('none');
+    const crossed = await Promise.all([act(a, 'request', { id: bId }), act(b, 'request', { id: aId })]);
+    expect(crossed.filter(reply => reply.ok)).toHaveLength(1);
+    const incoming = (await view()).result.relation === 'incoming';
+    await act(b, incoming ? 'decline' : 'cancel', { id: aId });
+    expect((await view()).result.relation).toBe('none');
+  });
+
   it('shows server titles only for participants sharing them and protects identity on rejoin', async () => {
     const db = await createTestDatabase();
     const h = await start({ REALTIME_GATEWAY_V2: 'true' }, db);

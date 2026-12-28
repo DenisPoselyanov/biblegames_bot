@@ -1410,3 +1410,8 @@
 .leaderboard li:has(.participant):has(.plus, .minus, .streakBadge) {
   grid-template-columns: auto minmax(0, 1fr) auto auto;
 }
+
+button.participant {
+  cursor: pointer; background: transparent; border: 0; padding: 0; min-height: 44px;
+  font: inherit; color: inherit; text-align: left; align-content: center;
+}

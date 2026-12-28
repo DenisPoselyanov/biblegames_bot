@@ -1,3 +1,4 @@
+import { FriendsButton } from './FriendsButton';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useResolvedProfile } from '../../hooks/domain/useProfileWriter';
@@ -186,6 +187,7 @@ export function Challenges() {
         />
       )}
 
+      {showTitle && <FriendsButton />}
       {showTitle && identity && (
         <ContentCard variant="compact">
           <h2 className={styles.title}>{identity.title} · Рівень {identity.level}</h2>

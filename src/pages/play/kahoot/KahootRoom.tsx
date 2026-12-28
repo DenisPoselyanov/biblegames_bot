@@ -1,3 +1,4 @@
+import { FriendsButton } from '../../social/FriendsButton';
 import { PlayerName, visibleJourney } from './PlayerName';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -247,6 +248,8 @@ export function KahootRoom() {
             </Link>
           </div>
         )}
+        <FriendsButton present={room.players.flatMap(p => p.profileId ? [p.profileId] : [])} code={isHost ? room.code : undefined}
+          initialId={isHost ? searchParams.get('invite') ?? undefined : undefined} />
         {shareHint && <p className={styles.muted}>{shareHint}</p>}
         {isHost && (
           <p className={styles.mutedSmall}>
@@ -287,7 +290,7 @@ export function KahootRoom() {
         <MotionStagger as="ul" className={styles.playerList}>
           {room.players.map((p) => (
             <MotionStaggerItem as="li" key={p.id}>
-              <PlayerName player={p} />
+              <PlayerName player={p} inLobby />
               {p.id === room.hostId && <em>ведучий</em>}
             </MotionStaggerItem>
           ))}
