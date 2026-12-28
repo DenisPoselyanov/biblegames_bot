@@ -107,28 +107,6 @@
   color: var(--text-secondary);
 }
 
-.socialQuickStats {
-  display: flex;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-sm);
-}
-
-.socialQuickStats div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.socialQuickStats span {
-  font-size: var(--fs-sm);
-  color: var(--text-secondary);
-}
-
-.socialQuickStats strong {
-  font-size: var(--fs-lg);
-  color: var(--text-primary);
-}
-
 .inviteBtn {
   display: flex;
   align-items: center;

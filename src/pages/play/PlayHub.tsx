@@ -222,10 +222,10 @@ export function PlayHub() {
               <Icon name="challenge" size={18} />
             </span>
             <span className={styles.communityMain}>
-              <span className={styles.communityTitle}>Виклик у спільноті</span>
-              <span className={styles.communityMeta}>Створіть поєдинок для своєї групи</span>
+              <span className={styles.communityTitle}>Виклики друзів</span>
+              <span className={styles.communityMeta}>Дуелі з друзями готуються</span>
             </span>
-            <Pill>Спільнота</Pill>
+            <Pill>Скоро</Pill>
           </Link>
         </div>
       ) : (
