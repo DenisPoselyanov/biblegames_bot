@@ -19,7 +19,9 @@ const showcase = JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/showcase-jo
 };
 
 /** In the catalogue only so far; published lessons don't use them yet. */
-const NOT_YET_PUBLISHED = new Set<LessonBlockType>(['memory_pairs', 'verse_builder', 'spot_error']);
+const NOT_YET_PUBLISHED = new Set<LessonBlockType>([
+  'memory_pairs', 'verse_builder', 'spot_error', 'dialogue', 'places_map', 'timeline', 'comparison', 'branch',
+]);
 
 describe('showcase lessons (data/lessons/showcase-jonah.json)', () => {
   it('together use every published lesson block type', () => {

@@ -15,6 +15,11 @@ describe('lesson catalogue', () => {
     expect(new Set(ENTRIES.map((e) => e.key)).size).toBe(ENTRIES.length);
   });
 
+  it('has a valid sample for every entry', () => {
+    const broken = ENTRIES.filter((e) => !LESSON_BLOCK_PAYLOAD_SCHEMAS[e.blockType as keyof typeof LESSON_BLOCK_PAYLOAD_SCHEMAS].safeParse(e.payload).success);
+    expect(broken.map((e) => e.key)).toEqual([]);
+  });
+
   it('filters by category and by words in the name or description', () => {
     expect(filterEntries('', 'exercise').every((e) => e.category === 'exercise')).toBe(true);
     expect(filterEntries('  ХРОНОЛОГ ', 'all').map((e) => e.key)).toEqual(['order_events']);

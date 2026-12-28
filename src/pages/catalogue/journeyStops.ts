@@ -25,6 +25,7 @@ const TASK_ICONS: Record<string, IconName> = {
   memory_pairs: 'brain',
   verse_builder: 'book-open',
   spot_error: 'warning',
+  branch: 'users',
   reflection: 'sparkles',
 };
 

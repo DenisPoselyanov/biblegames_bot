@@ -1,0 +1,271 @@
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  padding-right: var(--space-xl);
+}
+
+.mine {
+  flex-direction: row-reverse;
+  padding-right: 0;
+  padding-left: var(--space-xl);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-bg-strong);
+  color: var(--text-link);
+  font-weight: 700;
+}
+
+.bubble {
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--option-border);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--space-xs);
+  background: var(--option-bg);
+}
+
+.mine .bubble {
+  border-color: var(--option-selected-border);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--space-xs) var(--radius-lg);
+  background: var(--option-selected-bg);
+}
+
+.from {
+  margin: 0 0 2px;
+  color: var(--text-link);
+  font-size: var(--fs-read-meta);
+  font-weight: 700;
+}
+
+.words {
+  color: var(--text-primary);
+  font-size: var(--fs-read-body);
+  line-height: var(--lh-read-body);
+}
+
+.words > * {
+  margin: 0;
+}
+
+.note {
+  margin: var(--space-xs) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+}
+
+/* ── Scheme of places ── */
+
+.map {
+  position: relative;
+  height: 220px;
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface-subtle);
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map path {
+  fill: none;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.told {
+  stroke: var(--accent-spiritual);
+}
+
+.taken {
+  stroke: var(--text-secondary);
+  stroke-dasharray: 6 6;
+}
+
+.place {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-read-meta);
+  font-weight: 700;
+  transform: translate(-50%, -8px);
+  cursor: pointer;
+}
+
+.pin {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--accent-spiritual);
+  border-radius: 50%;
+  background: var(--option-bg);
+}
+
+.placeOn .pin {
+  background: var(--accent-spiritual);
+  box-shadow: 0 0 0 5px var(--accent-bg-strong);
+}
+
+.place:focus-visible,
+.timeline button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.keyTold,
+.keyTaken {
+  flex: none;
+  width: 24px;
+  border-top: 3px solid var(--accent-spiritual);
+}
+
+.keyTaken {
+  border-top: 3px dashed var(--text-secondary);
+}
+
+.detail {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: var(--lh-normal);
+}
+
+/* ── Timeline ── */
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 28px;
+}
+
+/* The thread and its beads. */
+.timeline li::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: var(--option-border);
+  content: '';
+}
+
+.timeline li:first-child::before {
+  top: 22px;
+}
+
+.timeline li:last-child::before {
+  bottom: auto;
+  height: 22px;
+}
+
+.timeline li::after {
+  position: absolute;
+  top: 15px;
+  left: 1px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent-spiritual);
+  border-radius: 50%;
+  background: var(--bg-surface-subtle);
+  content: '';
+}
+
+.timeline li.eventOn::after {
+  background: var(--accent-spiritual);
+}
+
+.timeline button {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-read-control);
+  text-align: left;
+  cursor: pointer;
+}
+
+.when {
+  flex: none;
+  min-width: 3.5em;
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.eventTitle {
+  font-weight: 700;
+}
+
+.timeline p {
+  margin: 0 0 var(--space-md);
+  color: var(--text-primary);
+  line-height: var(--lh-normal);
+}
+
+/* ── Two passages ── */
+
+.passage {
+  margin: 0;
+}
+
+.passage mark {
+  border-radius: 4px;
+  background: var(--accent-bg-strong);
+  color: inherit;
+  font-weight: 700;
+}

@@ -27,6 +27,7 @@ import {
   TrueFalseBlock,
 } from './InteractiveBlocks';
 import { MemoryPairsBlock, SpotErrorBlock, VerseBuilderBlock } from './GameBlocks';
+import { BranchBlock, ComparisonBlock, DialogueBlock, PlacesMapBlock, TimelineBlock } from './StoryBlocks';
 import { useBlockState } from './lessonAnswersContext';
 import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
 import { resolveAssetSrc } from './interactiveBlockUtils';
@@ -251,6 +252,16 @@ function BlockByType({
       return <VerseBuilderBlock blockId={blockId} payload={payload as PayloadOf<'verse_builder'>} />;
     case 'spot_error':
       return <SpotErrorBlock blockId={blockId} payload={payload as PayloadOf<'spot_error'>} />;
+    case 'dialogue':
+      return <DialogueBlock payload={payload as PayloadOf<'dialogue'>} />;
+    case 'places_map':
+      return <PlacesMapBlock payload={payload as PayloadOf<'places_map'>} />;
+    case 'timeline':
+      return <TimelineBlock payload={payload as PayloadOf<'timeline'>} />;
+    case 'comparison':
+      return <ComparisonBlock payload={payload as PayloadOf<'comparison'>} />;
+    case 'branch':
+      return <BranchBlock blockId={blockId} payload={payload as PayloadOf<'branch'>} />;
   }
 }
 

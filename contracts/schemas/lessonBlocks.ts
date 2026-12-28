@@ -178,6 +178,83 @@ export const spotErrorPayload = z
     path: ['wrongIndex'],
   });
 
+const quote = z.object({ reference: z.string().min(1), translation: z.string().min(1), text: z.string().min(1) });
+
+/** «Голоси» — direct speech quoted from Scripture, one translation; `hero` speaks from the right. */
+export const dialoguePayload = z.object({
+  title: z.string().min(1).optional(),
+  translation: z.string().min(1),
+  hero: z.string().min(1).optional(),
+  lines: z
+    .array(z.object({ speaker: z.string().min(1), text: z.string().min(1), reference: z.string().min(1) }))
+    .min(2)
+    .max(10),
+});
+
+/** «Карта» — a scheme, not to scale: `x`/`y` are percents, routes point at places by index. */
+export const placesMapPayload = z
+  .object({
+    prompt: z.string().min(1),
+    places: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          x: z.number().min(5).max(95),
+          y: z.number().min(5).max(80),
+          note: z.string().min(1),
+          reference: z.string().optional(),
+        }),
+      )
+      .min(2)
+      .max(6),
+    routes: z
+      .array(
+        z.object({
+          from: z.number().int().min(0),
+          to: z.number().int().min(0),
+          kind: z.enum(['told', 'taken']),
+          label: z.string().min(1),
+        }),
+      )
+      .max(4),
+  })
+  .refine((p) => p.routes.every((r) => r.from < p.places.length && r.to < p.places.length), {
+    message: 'routes must point at places',
+    path: ['routes'],
+  });
+
+/** «Стрічка подій» — events in order; a tap opens the detail. */
+export const timelinePayload = z.object({
+  prompt: z.string().min(1).optional(),
+  events: z
+    .array(z.object({ when: z.string().min(1), title: z.string().min(1), detail: z.string().min(1) }))
+    .min(3)
+    .max(8),
+});
+
+/** «Два уривки» — `shared` are the words marked in both. */
+export const comparisonPayload = z.object({
+  prompt: z.string().min(1),
+  passages: z.array(quote).length(2),
+  shared: z.array(z.string().min(1)).min(1).max(6),
+  insight: z.string().min(1),
+});
+
+const consequence = z.object({ text: z.string().min(1), outcome: z.string().min(1), reference: z.string().optional() });
+
+/** «Твій вибір» — no wrong answer; a choice may lead to a second one. */
+export const branchPayload = z.object({
+  situation: z.string().min(1),
+  choices: z
+    .array(
+      consequence.extend({
+        next: z.object({ question: z.string().min(1), choices: z.array(consequence).min(2).max(3) }).optional(),
+      }),
+    )
+    .min(2)
+    .max(3),
+});
+
 /** Every `blockType` the renderer knows how to display, matching the server's `LESSON_BLOCK_TYPES` (§11.3). */
 export const LESSON_BLOCK_PAYLOAD_SCHEMAS = {
   heading: headingPayload,
@@ -201,6 +278,11 @@ export const LESSON_BLOCK_PAYLOAD_SCHEMAS = {
   memory_pairs: memoryPairsPayload,
   verse_builder: verseBuilderPayload,
   spot_error: spotErrorPayload,
+  dialogue: dialoguePayload,
+  places_map: placesMapPayload,
+  timeline: timelinePayload,
+  comparison: comparisonPayload,
+  branch: branchPayload,
 } as const;
 
 export type KnownLessonBlockType = keyof typeof LESSON_BLOCK_PAYLOAD_SCHEMAS;
@@ -218,6 +300,7 @@ export const INTERACTIVE_LESSON_BLOCK_TYPES = [
   'memory_pairs',
   'verse_builder',
   'spot_error',
+  'branch',
 ] as const satisfies readonly KnownLessonBlockType[];
 
 /**

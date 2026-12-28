@@ -93,6 +93,11 @@ export const LESSON_BLOCK_TYPES = [
   'memory_pairs',
   'verse_builder',
   'spot_error',
+  'dialogue',
+  'places_map',
+  'timeline',
+  'comparison',
+  'branch',
 ] as const;
 export type LessonBlockType = (typeof LESSON_BLOCK_TYPES)[number];
 
