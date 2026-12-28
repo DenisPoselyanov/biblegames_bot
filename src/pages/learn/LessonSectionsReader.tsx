@@ -43,7 +43,9 @@ import {
   lessonResult,
   resumeSectionIndex,
   splitLessonSections,
+  splitTaskSteps,
   unansweredBlocks,
+  type LessonSection,
 } from './lessonSections';
 import styles from './LessonSession.module.css';
 
@@ -77,6 +79,16 @@ function textOf(lesson: LessonDetail, blockType: string, field: 'text' | 'prompt
   return typeof value === 'string' && value.trim() ? value : null;
 }
 
+function stepDone(blocks: LessonSection['blocks'], answers: LessonAnswers): boolean {
+  return blocks.every((b) => !isRequiredBlock(b) || answers[b.id]?.done);
+}
+
+/** Where a resumed «Перевір себе» opens: the first task still waiting, else the first. */
+function firstOpenStep(section: LessonSection | undefined, answers: LessonAnswers): number {
+  if (section?.kind !== 'practice') return 0;
+  return Math.max(0, splitTaskSteps(section.blocks).findIndex((s) => !stepDone(s, answers)));
+}
+
 interface Props {
   lesson: LessonDetail;
   session: LessonSessionView;
@@ -107,9 +119,23 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
   const moduleHref = `/learn/plans/${lesson.planId}/modules/${lesson.moduleId}`;
   const section = sections[viewing];
   const isLastSection = viewing === sections.length - 1;
-  const taskCount = section?.blocks.filter(isRequiredBlock).length ?? 0;
-  const waiting = section ? unansweredBlocks(section, answers) : [];
+  // «Перевір себе» is read one task at a time; other sections scroll as a page.
+  const steps = useMemo(
+    () => (section?.kind === 'practice' ? splitTaskSteps(section.blocks) : null),
+    [section],
+  );
+  const [taskAt, setTaskAt] = useState(() => firstOpenStep(sections[reached], answers));
+  const step = steps ? Math.min(taskAt, steps.length - 1) : 0;
+  const shown = steps ? steps[step] : (section?.blocks ?? []);
+  const waiting = section ? unansweredBlocks({ ...section, blocks: shown }, answers) : [];
   const locked = viewing === reached && waiting.length > 0;
+  const moreSteps = !!steps && step < steps.length - 1;
+
+  function openSection(index: number) {
+    setShowHint(false);
+    setTaskAt(firstOpenStep(sections[index], answers));
+    setViewing(index);
+  }
 
   // F1: persist on every answer; stops once the lesson is completed and cleared.
   useEffect(() => {
@@ -133,7 +159,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
       return;
     }
     window.scrollTo({ top: 0 });
-  }, [viewing, finished]);
+  }, [viewing, step, finished]);
 
   function showFirstWaiting() {
     setShowHint(true);
@@ -151,8 +177,12 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
       return;
     }
     setShowHint(false);
+    if (moreSteps) {
+      setTaskAt(step + 1);
+      return;
+    }
     if (viewing < reached) {
-      setViewing(viewing + 1);
+      openSection(viewing + 1);
       return;
     }
     if (isLastSection) {
@@ -169,7 +199,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
     progress.mutate(section.blocks[section.blocks.length - 1].id, {
       onSuccess: () => {
         setReached(viewing + 1);
-        setViewing(viewing + 1);
+        openSection(viewing + 1);
       },
     });
   }
@@ -312,7 +342,7 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
                       className={cx(styles.step, done && styles.stepDone, current && styles.stepCurrent)}
                       disabled={i > reached}
                       aria-current={current ? 'step' : undefined}
-                      onClick={() => setViewing(i)}
+                      onClick={() => openSection(i)}
                     >
                       <span className={styles.stepBar} aria-hidden="true" />
                       <span className={styles.stepLabel}>{s.title}</span>
@@ -330,24 +360,64 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
           </nav>
         </div>
 
-        <header className={styles.lessonHead}>
-          <h1 className={styles.lessonTitle}>{lesson.title}</h1>
-          {lesson.description && <p className={styles.lessonReference}>{lesson.description}</p>}
-        </header>
+        {/* The title introduces the lesson once; later sections start with content. */}
+        {viewing === 0 ? (
+          <header className={styles.lessonHead}>
+            <h1 className={styles.lessonTitle}>{lesson.title}</h1>
+            {lesson.description && <p className={styles.lessonReference}>{lesson.description}</p>}
+          </header>
+        ) : (
+          <h1 className="sr-only">{lesson.title}</h1>
+        )}
 
-        {/* Keyed by section: each section enters once (§10.5, WS6). */}
-        <div key={viewing} className={cx(styles.blocksStack, styles.sectionEnter)}>
+        {steps && steps.length > 1 && (
+          <nav className={styles.tasks} aria-label="Завдання">
+            <p className={styles.taskCounter} role="status">
+              Завдання {step + 1} з {steps.length}
+            </p>
+            <ol>
+              {steps.map((blocks, i) => {
+                const task = blocks.find(isInteractiveBlock);
+                const answer = task ? answers[task.id] : undefined;
+                // Forward only past answered tasks, as with «Далі».
+                const open = i <= step || steps.slice(0, i).every((s) => stepDone(s, answers));
+                const state = !answer?.done ? '' : answer.correct === false ? styles.taskMissed : styles.taskRight;
+                return (
+                  <li key={task?.id ?? i}>
+                    <button
+                      type="button"
+                      className={cx(styles.taskDot, state, i === step && styles.taskNow)}
+                      disabled={!open}
+                      aria-current={i === step ? 'step' : undefined}
+                      aria-label={`Завдання ${i + 1}${answer?.done ? (answer.correct === false ? ', з помилкою' : ', виконано') : ''}`}
+                      onClick={() => setTaskAt(i)}
+                    >
+                      <span aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )}
+
+        {/* Keyed by section and task: each screen enters once (§10.5, WS6). */}
+        <div key={`${viewing}-${step}`} className={cx(styles.blocksStack, styles.sectionEnter)}>
           {section ? (
-            section.blocks.map((block) =>
-              // Interactive blocks read as a distinct "task" surface (DESIGN_RULES §8.8).
-              isInteractiveBlock(block) ? (
-                <section key={block.id} className={styles.taskCard} data-block-id={block.id}>
+            shown.map((block, i) => {
+              // A note after the task explains it — keep it until the answer is in.
+              const afterTask = steps && shown.slice(0, i).some(isRequiredBlock);
+              if (afterTask && waiting.length > 0) return null;
+              // Interactive blocks read as a distinct "task" surface (DESIGN_RULES §8.8);
+              // one task on the screen needs no surface around it.
+              return isInteractiveBlock(block) ? (
+                <section key={block.id} className={steps ? styles.taskOpen : styles.taskCard} data-block-id={block.id}>
                   <LessonBlockRenderer block={block} richBlocks />
                 </section>
               ) : (
                 <LessonBlockRenderer key={block.id} block={block} richBlocks />
-              ),
-            )
+              );
+            })
           ) : (
             <p>У цьому уроці ще немає вмісту.</p>
           )}
@@ -364,11 +434,6 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
               Не вдалося підтвердити завершення. Зачекайте трохи й натисніть «Завершити урок» ще раз.
             </p>
           )}
-          {taskCount > 1 && (
-            <p className={styles.lockHint} role="status">
-              Завдань виконано · {taskCount - waiting.length} з {taskCount}
-            </p>
-          )}
           {locked && showHint && (
             <p className={styles.lockHint} role="status">
               Спершу дай відповідь на завдання вище
@@ -382,7 +447,11 @@ export function LessonSectionsReader({ lesson, session, userId, onPositionChange
             className={cx(locked && styles.actionLocked)}
             disabled={progress.isPending || complete.isPending || !section}
           >
-            {isLastSection ? 'Завершити урок' : `Далі: ${sections[viewing + 1]?.title ?? ''}`}
+            {moreSteps
+              ? 'Наступне завдання'
+              : isLastSection
+                ? 'Завершити урок'
+                : `Далі: ${sections[viewing + 1]?.title ?? ''}`}
           </Button>
         </div>
       </AppPage>

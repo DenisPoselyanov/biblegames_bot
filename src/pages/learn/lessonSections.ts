@@ -103,6 +103,28 @@ export function splitLessonSections(blocks: LessonBlock[]): LessonSection[] {
   return sections;
 }
 
+/**
+ * The practice section shown one task at a time: each step holds one
+ * interactive block. What precedes the first task opens with it; a note that
+ * follows a task stays with that task (the reader shows it after the answer).
+ */
+export function splitTaskSteps(blocks: LessonBlock[]): LessonBlock[][] {
+  const steps: LessonBlock[][] = [];
+  let lead: LessonBlock[] = [];
+  for (const block of blocks) {
+    if (isInteractiveBlock(block)) {
+      steps.push([...lead, block]);
+      lead = [];
+    } else if (steps.length > 0) {
+      steps[steps.length - 1].push(block);
+    } else {
+      lead.push(block);
+    }
+  }
+  if (lead.length > 0) steps.push(lead);
+  return steps;
+}
+
 /** Section to open on resume: the one holding the block after the server's checkpoint. */
 export function resumeSectionIndex(sections: LessonSection[], checkpointBlockId: string | null | undefined): number {
   if (!checkpointBlockId) return 0;

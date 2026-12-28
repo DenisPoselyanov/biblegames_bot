@@ -18,6 +18,7 @@ import {
   CharacterCardBlock,
   FillBlankBlock,
   Kicker,
+  LessonVerdict,
   MatchPairsBlock,
   MemoryVerseBlock,
   OrderEventsBlock,
@@ -70,6 +71,8 @@ function QuestionBlock({
           } else if (index === selected) {
             visualState = 'selected';
           }
+          // After the answer only the choice and the right option stay.
+          if (rich && graded && selected !== null && visualState === 'idle') return null;
           return (
             <AnswerOption
               key={option}
@@ -83,13 +86,17 @@ function QuestionBlock({
           );
         })}
       </div>
-      {selected !== null && graded && (
-        <AnswerFeedback
-          correct={selected === payload.correctIndex}
-          explanation={payload.explanation}
-          className={rich ? styles.lessonFeedback : undefined}
-        />
-      )}
+      {selected !== null && graded &&
+        (rich ? (
+          <LessonVerdict
+            tone={selected === payload.correctIndex ? 'correct' : 'wrong'}
+            title={selected === payload.correctIndex ? 'Вірно' : 'Не зовсім'}
+          >
+            {payload.explanation && <p className={styles.verdictExplanation}>{payload.explanation}</p>}
+          </LessonVerdict>
+        ) : (
+          <AnswerFeedback correct={selected === payload.correctIndex} explanation={payload.explanation} />
+        ))}
       {rich && selected !== null && graded && selected !== payload.correctIndex && (
         <Button variant="tertiary" onClick={() => setSelected(null)}>Спробувати ще раз</Button>
       )}

@@ -36,6 +36,81 @@
   border: 1px solid var(--lesson-task-border);
 }
 
+/* One task on the screen sits straight on the canvas (no box around boxes). */
+.taskOpen {
+  padding: 0;
+}
+
+.tasks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: var(--measure-read);
+  margin-inline: auto;
+}
+
+.taskCounter {
+  margin: 0;
+  font-size: var(--fs-read-meta);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tasks ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taskDot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.taskDot:disabled {
+  cursor: default;
+}
+
+.taskDot span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--progress-track);
+  transition: width var(--duration-fast) var(--ease-smooth);
+}
+
+.taskRight span {
+  background: var(--state-success);
+}
+
+.taskMissed span {
+  background: var(--state-danger);
+}
+
+.taskNow span {
+  width: 20px;
+}
+
+.taskNow:not(.taskRight, .taskMissed) span {
+  background: var(--progress-fill);
+}
+
+.taskDot:focus-visible {
+  outline: 2px solid var(--border-focus);
+  border-radius: var(--radius-sm);
+}
+
 /* ── design-v2 reader chrome — Phase 4.5 WS5 «Розділи» ── */
 
 /* F5: close + section stepper stay on screen while the section scrolls. */
@@ -247,7 +322,9 @@
   color: var(--text-primary);
 }
 
-.doneTitle:focus {
+.doneTitle:focus,
+.lessonTitle:focus {
+  /* The shell moves focus here for screen readers; a heading is not a control. */
   outline: none;
 }
 
