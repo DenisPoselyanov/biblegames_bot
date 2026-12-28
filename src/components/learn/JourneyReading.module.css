@@ -7,15 +7,105 @@
   overflow-wrap: anywhere;
 }
 .reading p { margin: 0; }
-.note { font-size: var(--fs-base); color: var(--text-secondary); }
-.mark, .reading summary {
+/* «Уривок прочитано»: one tappable row that turns calm green once marked. */
+.mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 64px;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--option-border);
+  border-radius: var(--radius-xl);
+  background: var(--option-bg);
   cursor: pointer;
-  min-height: 44px;
-  font-size: var(--fs-md);
-  font-weight: 600;
-  padding-block: var(--space-md);
+  transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
 }
-.mark { display: flex; gap: var(--space-sm); align-items: center; }
-.mark input { width: var(--space-xl); height: var(--space-xl); margin: 0; }
-.reading details { border-top: 1px solid var(--border-soft); }
-.reading details p { padding-bottom: var(--space-md); }
+.mark:has(input:checked) {
+  border-color: var(--option-correct-border);
+  background: var(--option-correct-bg);
+}
+.mark input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--text-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.mark input:checked {
+  border-color: var(--state-success-text);
+  background: var(--state-success-text);
+}
+.mark input:checked::after {
+  content: '';
+  width: 6px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid var(--bg-app);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.mark input:focus-visible,
+.more summary:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+.markTitle,
+.rowTitle {
+  display: block;
+  font-size: var(--fs-read-control);
+  font-weight: 700;
+  line-height: var(--lh-read-heading);
+}
+.markHint,
+.rowHint {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-read-meta);
+  line-height: var(--lh-normal);
+  color: var(--text-secondary);
+}
+
+/* Optional depth: one quiet list, not two browser triangles. */
+.more {
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+}
+.more details + details { border-top: 1px solid var(--lesson-task-border); }
+.more summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 64px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-xl);
+  list-style: none;
+  cursor: pointer;
+}
+.more summary::-webkit-details-marker { display: none; }
+.rowIcon {
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-bg-strong);
+  color: var(--text-link);
+}
+.rowText { flex: 1; min-width: 0; }
+.chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.more details[open] .chevron { transform: rotate(180deg); }
+.more details p { padding: 0 var(--space-lg) var(--space-lg); }
+@media (prefers-reduced-motion: reduce) {
+  .mark, .chevron { transition: none; }
+}
