@@ -22,3 +22,21 @@
 .medals img { display: block; width: 56px; margin: auto; }
 .code { font-size: var(--fs-sm); overflow-wrap: anywhere; user-select: all; }
 .error { color: var(--text-primary); padding: var(--space-sm); border-left: 2px solid var(--accent-spiritual-text); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.chip, .award {
+  min-height: 44px; border-radius: var(--radius-md); border: 2px solid var(--border-soft);
+  background: var(--bg-surface-subtle); color: var(--text-primary); font: inherit; font-size: var(--fs-sm);
+}
+.chip { padding: var(--space-xs) var(--space-md); cursor: pointer; }
+.chip[aria-pressed='true'], .award[aria-pressed='true'], .contact[aria-current] { border-color: var(--accent-spiritual-text); }
+.ranking, .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shelf li { min-width: 0; }
+.award {
+  display: grid; justify-items: center; align-content: start; gap: var(--space-xs);
+  width: 100%; height: 100%; padding: var(--space-sm); text-align: center; overflow-wrap: anywhere;
+}
+button.award { cursor: pointer; }
+button.award:disabled { cursor: default; opacity: 0.6; }
+.award img { width: 56px; }
+.award small { color: var(--text-secondary); }

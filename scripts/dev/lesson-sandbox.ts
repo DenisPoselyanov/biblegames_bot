@@ -10,7 +10,8 @@
  *   `/api/v1/learning/*` path players hit in production.
  * - AUTH_MODE=development: the client's dev identity is `guest`.
  *
- * Pass --journey for the isolated 5 + 3 lesson preview instead.
+ * Pass --journey for the isolated 5 + 3 lesson preview instead (with demo friends
+ * and a finished rating week).
  * Start the web app separately with VITE_API_BASE_URL=http://localhost:3001.
  */
 import { loadConfig } from '../../server/config/env';
@@ -22,6 +23,7 @@ import { createMemoryStore } from '../../server/__tests__/helpers/memoryStore';
 import { createTestDatabase } from '../../server/infrastructure/database/testing';
 import { createSqlLearningRepositories } from '../../server/infrastructure/database/repositories/learning';
 import { seedJourneyPilot } from './journeyPilot';
+import { seedRatingDemo } from './ratingDemo';
 import { seedShowcase } from '../content/seed-showcase-lessons';
 
 const PORT = Number(process.env.SANDBOX_PORT ?? 3001);
@@ -41,7 +43,8 @@ async function main(): Promise<void> {
   const repos = createSqlLearningRepositories(tdb.db);
   if (process.argv.includes('--journey')) {
     await seedJourneyPilot(repos);
-    console.log('Loaded eight journey previews in memory.');
+    await seedRatingDemo(tdb.db);
+    console.log('Loaded eight journey previews and demo friends in memory.');
   } else {
     const seeded = await seedShowcase(repos, { publishStructure: true });
     for (const revisionId of seeded.lessonRevisionIds) {

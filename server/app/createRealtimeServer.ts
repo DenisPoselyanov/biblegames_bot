@@ -15,6 +15,7 @@ import type { ServerConfig } from '../config/env';
 import { installSocketAuth, socketIsAuthenticated } from '../auth/socket';
 import { allowSocketEvent } from '../lib/socketRateLimit';
 import { friendAction } from '../../contracts/api/friends';
+import { createCompetition } from '../services/competitionService';
 import { createFriendService, SocialError } from '../services/friendService';
 import { sqlFriends } from '../infrastructure/database/repositories/friends';
 import { identityFor } from '../domains/learning/experience';
@@ -45,6 +46,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
   const learning = database && createSqlLearningRepositories(database);
   const sessions = learning?.lessonSessions;
   const accounts = database && sqlFriends(database);
+  const competition = database && createCompetition(database);
   async function roomIdentity(ownerId: string) {
     if (!sessions) return { ownerId };
     try {
@@ -84,6 +86,8 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
       else io.to(code).emit('room_state', state);
     },
     (roomCode) => {
+      const result = rooms.gameResult(roomCode);
+      if (result) void competition?.gameFinished(result).catch(() => undefined);
       const exported = rooms.exportSession(roomCode);
       if (exported) saveKahootSession(exported);
     },
@@ -95,7 +99,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
       const target = io.to('social:' + owner);
       target.emit('friends_updated');
       if (event === 'invite' || event === 'request' || event === 'accept') target.emit('friend_notice', event);
-    });
+    }, competition);
 
   io.on('connection', (socket) => {
     const principal = socket.data.principal;
@@ -105,7 +109,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
         if (typeof ack !== 'function') return;
         const parsed = friendAction.safeParse(input);
         if (!parsed.success) return ack({ ok: false, error: 'Перевірте дані профілю.' });
-        const event = ['list', 'view'].includes(parsed.data.type) ? 'social_read' : 'friends';
+        const event = ['list', 'view', 'rating'].includes(parsed.data.type) ? 'social_read' : 'friends';
         if (!(await allowSocketEvent(socket, event, config.rateLimitDisabled))) return ackRateLimited(ack);
         try {
           ack({ ok: true, result: await friends.perform(principal.userId, parsed.data) });

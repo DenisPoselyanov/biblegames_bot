@@ -113,6 +113,13 @@
       "when": 1798453019417,
       "tag": "0015_social_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798456405033,
+      "tag": "0016_friend_ratings",
+      "breakpoints": true
     }
   ]
 }

@@ -86,6 +86,9 @@ describe('Drizzle schema ↔ server/db/schema.sql parity', () => {
         // 0015 — public profile settings, friend requests, blocks and invitations
         'social_accounts',
         'social_edges',
+        // 0016 — weekly friend rating journal and cups
+        'score_events',
+        'trophy_grants',
       ].sort(),
     );
   });

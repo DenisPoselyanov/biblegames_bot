@@ -675,6 +675,19 @@ export class RoomManager {
     };
   }
 
+  /** Server-graded result for the friend rating; guests without an account are left out. */
+  gameResult(roomCode: string) {
+    const room = this.getRoomByCode(roomCode);
+    if (!room || room.phase !== 'finished') return null;
+    return {
+      id: room.instanceId,
+      questions: room.questions.length,
+      custom: Boolean(room.settings.questionIds?.length || room.settings.playlistId),
+      players: [...room.players.values()].flatMap(p =>
+        p.ownerId && this.isActivePlayer(room, p.socketId) ? [{ owner: p.ownerId, score: p.score }] : []),
+    };
+  }
+
   /** Expose room data for session persistence */
   exportSession(roomCode: string) {
     const room = this.getRoomByCode(roomCode);

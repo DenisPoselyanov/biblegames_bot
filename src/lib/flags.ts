@@ -9,6 +9,7 @@ export type FlagName =
   | 'learningShellV2'
   | 'practiceSessionV2'
   | 'journeyProfile'
+  | 'friendRatings'
   | 'profileSettingsV2'
   | 'lightThemeDefault'
   | 'designSystemV2';
@@ -32,6 +33,8 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   learningShellV2: true,
   practiceSessionV2: true,
   journeyProfile: import.meta.env?.DEV ?? false,
+  // Weekly friend rating and cups. Needs migration 0016 before production.
+  friendRatings: import.meta.env?.DEV ?? false,
   profileSettingsV2: true,
   lightThemeDefault: true,
   // Phase 3.5 full rollout (2026-09-22, WS7 close-out): design-v2

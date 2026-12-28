@@ -13,6 +13,7 @@
  * (§12.1 "no answer key for future questions") on top, it does not fork a
  * parallel reward path.
  */
+import type { Competition } from './competitionService';
 import { INTERACTIVE_LESSON_BLOCK_TYPES } from '../../contracts/schemas/lessonBlocks';
 import { experienceFor, LESSON_XP } from '../domains/learning/experience';
 import { createHash, randomUUID } from 'node:crypto';
@@ -79,6 +80,8 @@ export interface LearningServiceDeps {
    * wild"). Best-effort: a failed increment never fails the player's answer.
    */
   questionSignals?: Pick<QuestionSignalRepository, 'recordPick'>;
+  /** Weekly friend rating; only server-verified results reach it. */
+  competition?: Pick<Competition, 'lessonCompleted' | 'correctAnswer'>;
   now?: () => Date;
 }
 
@@ -453,6 +456,8 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
       }
       const result = await learningRepos.lessonSessions.completeWithHistory(userId, sessionId);
       if (!result) throw new AppError('session_not_active', 'Session is not in progress', 409);
+      // The rating never blocks learning.
+      if (result.first) await deps.competition?.lessonCompleted(userId, session.lessonId).catch(() => undefined);
       return {
         session: toLessonSessionView(result.session),
         reward: {
@@ -537,6 +542,8 @@ export function createLearningService(deps: LearningServiceDeps): LearningServic
               errorTag: DEFAULT_ERROR_TAG,
             },
           });
+
+      if (isCorrect) await deps.competition?.correctAnswer(userId, revision.questionId).catch(() => undefined);
 
       const advanced = await learningRepos.practiceSessions.advance(sessionId);
 

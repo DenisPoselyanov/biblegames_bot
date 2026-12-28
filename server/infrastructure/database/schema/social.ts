@@ -1,12 +1,12 @@
 import { sql } from 'drizzle-orm';
-import { check, index, jsonb, pgTable, text, uniqueIndex } from 'drizzle-orm/pg-core';
-import type { FriendSettings } from '../../../../contracts/api/friends';
+import { check, index, integer, jsonb, pgTable, primaryKey, text, uniqueIndex } from 'drizzle-orm/pg-core';
+import type { StoredSettings } from '../../../../contracts/api/friends';
 import { createdAt, updatedAt } from './_shared';
 
 export const socialAccounts = pgTable('social_accounts', {
   id: text('id').primaryKey(),
   owner: text('owner').notNull(),
-  settings: jsonb('settings').$type<FriendSettings>().notNull(),
+  settings: jsonb('settings').$type<StoredSettings>().notNull(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 }, t => [uniqueIndex('uq_social_owner').on(t.owner)]);
@@ -24,3 +24,26 @@ export const socialEdges = pgTable('social_edges', {
   check('social_distinct', sql`${t.from} <> ${t.to}`),
   check('social_status', sql`${t.status} in ('pending', 'friends', 'blocked')`),
 ]);
+
+/** Server-verified actions of players who joined the weekly competition. */
+export const scoreEvents = pgTable('score_events', {
+  accountId: text('account_id').notNull().references(() => socialAccounts.id, { onDelete: 'cascade' }),
+  week: text('week').notNull(),
+  /** Makes one action count once a week: `l:<lesson>`, `q:<question>`, `g:<room>`. */
+  sourceKey: text('source_key').notNull(),
+  category: text('category').$type<'lessons' | 'practice' | 'games'>().notNull(),
+  points: integer('points').notNull(),
+  createdAt: createdAt(),
+}, t => [
+  primaryKey({ columns: [t.accountId, t.week, t.sourceKey] }),
+  check('score_category', sql`${t.category} in ('lessons', 'practice', 'games')`),
+]);
+
+/** Cups of finished weeks. `category = 'closed'` marks a week as already judged. */
+export const trophyGrants = pgTable('trophy_grants', {
+  accountId: text('account_id').notNull().references(() => socialAccounts.id, { onDelete: 'cascade' }),
+  week: text('week').notNull(),
+  category: text('category').notNull(),
+  place: integer('place').notNull(),
+  createdAt: createdAt(),
+}, t => [primaryKey({ columns: [t.accountId, t.week, t.category] })]);

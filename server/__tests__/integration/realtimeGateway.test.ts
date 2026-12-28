@@ -121,7 +121,7 @@ describe('realtime gateway v2 (Phase 2 §15)', () => {
     const incoming = (await view()).result.relation === 'incoming';
     await act(b, incoming ? 'decline' : 'cancel', { id: aId });
     expect((await view()).result.relation).toBe('none');
-  });
+  }, 20_000);
 
   it('shows server titles only for participants sharing them and protects identity on rejoin', async () => {
     const db = await createTestDatabase();

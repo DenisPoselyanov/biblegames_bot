@@ -1,14 +1,16 @@
 import { randomUUID } from 'node:crypto';
-import type { Contact, FriendAction, FriendInbox, FriendSettings, PlayerCard, Relation } from '../../contracts/api/friends';
+import type { Contact, FriendAction, FriendInbox, PlayerCard, Relation, StoredSettings } from '../../contracts/api/friends';
+import { awardsFrom, honorsFrom, type RatingView } from '../../contracts/schemas/competition';
 import { choices } from '../../design/profile-kit/catalog.mjs';
 import { experienceFor, identityFor } from '../domains/learning/experience';
 import type { LearningRepositories } from '../domains/learning/repository';
+import type { Competition } from './competitionService';
 import { journeyMilestones } from './learningService';
 
 export interface SocialAccount {
   id: string;
   owner: string;
-  settings: FriendSettings;
+  settings: StoredSettings;
 }
 export interface Edge {
   from: string;
@@ -19,7 +21,7 @@ export interface Edge {
 export interface FriendStore {
   account(owner: string): Promise<SocialAccount>;
   find(id: string): Promise<SocialAccount | undefined>;
-  save(id: string, settings: FriendSettings): Promise<void>;
+  save(id: string, settings: StoredSettings): Promise<void>;
   contacts(id: string): Promise<Array<{ account: SocialAccount; edge: Edge }>>;
   edge(id: string, other: string): Promise<Edge | undefined>;
   change(id: string, other: string, fn: (edge?: Edge) => Edge | undefined): Promise<void>;
@@ -57,7 +59,8 @@ interface Invite { from: string; code: string; expires: number; roomId: string }
 
 export function createFriendService(store: FriendStore, learning: LearningRepositories,
   lobby: (code: string, owner: string, recipient?: string) => string | undefined,
-  notify: (owner: string, event?: FriendAction['type']) => void) {
+  notify: (owner: string, event?: FriendAction['type']) => void,
+  competition?: Competition) {
   function valid(invite: Invite) {
     return invite.expires > Date.now() && lobby(invite.code, invite.from) === invite.roomId;
   }
@@ -91,26 +94,64 @@ export function createFriendService(store: FriendStore, learning: LearningReposi
     return journeyMilestones(plan, completed, sizes);
   }
 
-  function allowed(look: FriendSettings['look'], count: number) {
+  function allowed(look: StoredSettings['look'], count: number) {
     if (!look) return false;
     const { unlocks, level } = experienceFor(count);
     return (Object.keys(look) as (keyof typeof look)[]).every(slot => Object.hasOwn(choices[slot], look[slot]))
       && !unlocks.some(item => item.level > level && look[item.slot] === item.id);
   }
 
-  async function perform(owner: string, action: FriendAction): Promise<FriendInbox | PlayerCard> {
+  function ratings() {
+    if (!competition) throw new SocialError('Рейтинг зараз недоступний');
+    return competition;
+  }
+
+  async function share(owner: string) {
+    for (const { account, edge } of await store.contacts(owner)) {
+      if (edge.status !== 'blocked') notify(account.owner);
+    }
+  }
+
+  /** The cups and title the owner chose to show; cards still open if ratings fail. */
+  async function showcase(account: SocialAccount) {
+    const trophies = await competition?.cups(account.id).catch(() => []) ?? [];
+    const chosen = account.settings.showcase ?? [];
+    const earned = awardsFrom(trophies);
+    const honor = honorsFrom(trophies).find(title => title === account.settings.honor) ?? null;
+    return { awards: chosen.flatMap(id => earned.find(a => a.id === id) ?? []), honor };
+  }
+
+  async function perform(owner: string, action: FriendAction): Promise<FriendInbox | PlayerCard | RatingView> {
     const me = await store.account(owner);
     if (action.type === 'list') return inbox(me);
     if (action.type === 'settings') {
       if (action.settings.look && !allowed(action.settings.look, await learning.lessonSessions.countDistinctCompleted(owner))) {
         throw new SocialError('Оберіть доступне оформлення.');
       }
-      await store.save(me.id, action.settings);
-      for (const { account, edge } of await store.contacts(me.id)) {
-        if (edge.status !== 'blocked') notify(account.owner);
-      }
+      const settings = { ...me.settings, ...action.settings };
+      await store.save(me.id, settings);
+      await share(me.id);
       notify(owner);
-      return inbox({ ...me, settings: action.settings });
+      return inbox({ ...me, settings });
+    }
+    if (action.type === 'rating') return ratings().view(me.id);
+    if (action.type === 'compete') {
+      await store.save(me.id, { ...me.settings, compete: action.on });
+      await share(me.id);
+      notify(owner);
+      return ratings().view(me.id);
+    }
+    if (action.type === 'showcase') {
+      const trophies = await ratings().cups(me.id);
+      const earned = awardsFrom(trophies).map(a => a.id);
+      if (action.awards.some(id => !earned.includes(id)) ||
+          (action.honor && !honorsFrom(trophies).includes(action.honor as never))) {
+        throw new SocialError('Цю нагороду ще не здобуто.');
+      }
+      await store.save(me.id, { ...me.settings, showcase: [...new Set(action.awards)], honor: action.honor });
+      await share(me.id);
+      notify(owner);
+      return ratings().view(me.id);
     }
     const target = await store.find(action.id);
     if (!target) throw new SocialError('Профіль недоступний');
@@ -122,9 +163,14 @@ export function createFriendService(store: FriendStore, learning: LearningReposi
         (visibility === 'friends' && ['self', 'friends'].includes(card.relation));
       const count = await learning.lessonSessions.countDistinctCompleted(target.owner);
       return { ...card, journey: identityFor(count), look: full && allowed(look, count) ? look : null,
-        medals: full ? await medals(target.owner) : [] };
+        medals: full ? await medals(target.owner) : [],
+        ...(full ? await showcase(target) : { awards: [], honor: null }) };
     }
     if (target.id === me.id) throw new SocialError('Це ваш профіль');
+    // Judge finished weeks while the circle still is what it was back then.
+    if (['accept', 'remove', 'block'].includes(action.type)) {
+      for (const id of [me.id, target.id]) await competition?.settle(id).catch(() => undefined);
+    }
     await store.change(me.id, target.id, current => {
       if (action.type !== 'invite' && action.type !== 'dismiss' && action.type !== 'revoke') {
         return transition(me.id, target.id, action.type, current);

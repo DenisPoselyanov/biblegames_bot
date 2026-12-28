@@ -7,9 +7,11 @@ import { hasApi } from '../../lib/apiClient';
 
 export const socialEnabled = () => hasApi() && isFeatureEnabled('designSystemV2') && isFeatureEnabled('journeyProfile');
 
+export const ratingsEnabled = () => socialEnabled() && isFeatureEnabled('friendRatings');
+
 export async function sendFriendAction(action: FriendAction) {
   const socket = getKahootSocket();
-  if (!socket.connected && !['view', 'list'].includes(action.type)) throw new Error('Немає з’єднання з грою.');
+  if (!socket.connected && !['view', 'list', 'rating'].includes(action.type)) throw new Error('Немає з’єднання з грою.');
   const reply = await socket.timeout(7000).emitWithAck('friends', action)
     .catch(() => { throw new Error('Сервер недоступний. Спробуйте ще раз.'); });
   const result = friendReply.parse(reply);
@@ -29,6 +31,21 @@ export function useFriends(enabled = true) {
       return data;
     },
     refetchInterval: q => q.state.data?.contacts.some(c => c.invitation) ? 30_000 : false,
+    refetchOnMount: 'always',
+    retry: false,
+  });
+}
+
+export function useRating(enabled: boolean) {
+  const { userId } = useAuthSession();
+  return useQuery({
+    queryKey: ['friends', userId, 'rating'],
+    enabled: enabled && ratingsEnabled(),
+    queryFn: async () => {
+      const data = await sendFriendAction({ type: 'rating' });
+      if (!('rows' in data)) throw new Error('Рейтинг недоступний');
+      return data;
+    },
     refetchOnMount: 'always',
     retry: false,
   });

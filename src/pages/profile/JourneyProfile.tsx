@@ -1,4 +1,5 @@
 import { FriendsButton } from '../social/FriendsButton';
+import { ratingsEnabled } from '../social/useFriends';
 import { useMemo, useState } from 'react';
 import type { LessonExperience } from '../../../contracts/api/learning';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -184,6 +185,7 @@ export default function JourneyProfile({ profile, displayName, userId }: {
         <Button variant="secondary" fullWidth onClick={() => void xpQuery.refetch()}>Завантажити рівень ще раз</Button>
       ) : <p className={styles.note}>{hasApi() ? 'Завантажуємо рівень…' : 'Для розвитку профілю під’єднайтеся до сервера.'}</p>}
       <FriendsButton />
+      {ratingsEnabled() && <FriendsButton rating />}
       <Link to="/progress" className={styles.progress}>
         <span className={styles.note}>Ігровий ранг</span>
         <span className={styles.row}><strong>{formatRankLabel(rank.tier, rank.plaque)} · {tier}/{DIFFICULTIES.length}</strong>
