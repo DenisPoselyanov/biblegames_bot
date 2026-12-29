@@ -95,6 +95,34 @@ describe('map blocks of the gallery', () => {
   });
 });
 
+describe('the place in focus', () => {
+  it.each([264, 304, 334, 560])('keeps its name even where the routes leave no free side, at %i px', (width) => {
+    for (const block of mapBlocks) {
+      const shown: string[] = [];
+      for (const step of block.steps ?? []) {
+        shown.push(...step.routes);
+        if (!step.focus) continue;
+        const scene = buildScene({ ...block, routes: [...new Set(shown)], focus: step.focus }, 'HOM')!;
+        const sheet = SHEETS[scene.sheet];
+        const frame = focusFrame(frameFor(sheet, scene.box, scene.aspect), project(sheet, PLACES[step.focus].at!));
+        const height = width / scene.aspect;
+        const screen = ([x, y]: readonly [number, number]): [number, number] => [
+          ((x - frame.x) / frame.width) * width,
+          ((y - frame.y) / frame.height) * height,
+        ];
+        const places = scene.places.map((p) => {
+          const [x, y] = screen(project(sheet, p.at));
+          return { x, y, text: p.name, main: p.main };
+        });
+        const lines = scene.routes.flatMap((r) => r.legs.map((leg) => samplePath(leg.points.map((p) => project(sheet, p))).map(screen)));
+        const layout = layoutLabels(width, height, places, [], lines);
+        const at = scene.places.findIndex((p) => p.id === step.focus);
+        expect(layout.places[at], `${block.view}: ${step.focus}`).not.toBeNull();
+      }
+    }
+  });
+});
+
 describe('sample maps', () => {
   it.each([264, 304, 334])('name everything without touching routes, points or each other at %i px', (width) => {
     for (const { id, scene } of SAMPLE_MAPS) {

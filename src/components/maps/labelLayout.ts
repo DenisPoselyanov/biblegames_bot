@@ -174,7 +174,12 @@ export function layoutLabels(
     const place = places[i];
     if (!visible(place) || !shown[i]) continue;
     const preferred = place.side ? [place.side, ...SIDES.filter((s) => s !== place.side)] : SIDES;
-    const side = preferred.find((s) => free(placeBox(place, s), dots[i]));
+    let side = preferred.find((s) => free(placeBox(place, s), dots[i]));
+    // The place in focus is never left unnamed: a route may run under its name, and at worst another point.
+    if (!side && place.main) {
+      const clear = (s: Side) => inside(placeBox(place, s)) && !taken.some((t) => overlaps(placeBox(place, s), t));
+      side = preferred.find((s) => clear(s) && !dots.some((d) => d !== dots[i] && overlaps(placeBox(place, s), d))) ?? preferred.find(clear);
+    }
     if (!side) {
       if (place.extra) shown[i] = false;
       continue;
