@@ -1578,6 +1578,82 @@ drop table reference_sources;` безпечний (немає вхідних FK)
 
 ---
 
+# ADR-024 — Біблійні карти: власні аркуші замість картографічної бібліотеки
+
+**Дата:** 29.12.2026 · **Статус:** прийнято (рішення Дениса в [плані](BIBLE_MAPS.md) §2); вигляд ще чекає перегляду на телефоні.
+
+## Контекст
+
+Урокам потрібні карти одного стилю, без витрат на генерацію кожної й без запитів
+до зовнішніх картографічних сервісів із телефона гравця. Сучасні плиткові карти
+показують нинішні міста, дороги й водосховища.
+
+## Рішення
+
+1. Скрипт `npm run maps:build` один раз будує аркуші: рельєф (WebP, світлий і
+   темний) та векторні береги, річки й озера. Клієнт малює їх своїм SVG.
+   MapLibre, Leaflet і плиткові сервіси не додаємо.
+2. Проєкція Web Mercator, одна функція `src/lib/maps/projection.ts` для скрипта й
+   клієнта.
+3. Dev-пакети `geotiff`, `sharp`, `mapshaper` (дозвіл Дениса 29.12.2026). У
+   застосунок гравця не потрапляють.
+4. Джерела:
+
+| Дані | Джерело | Умови |
+|---|---|---|
+| Висоти | Copernicus DEM GLO-90 (AWS `copernicus-dem-90m`) | ліцензія WorldDEM-90, див. нижче |
+| Береги, річки, озера | [Natural Earth 10m](https://www.naturalearthdata.com/about/terms-of-use/) | суспільне надбання |
+| Точки місць | [OpenBible Geocoding](https://github.com/openbibleinfo/Bible-Geocoding-Data) | CC BY 4.0; геометрію з OpenStreetMap (ODbL) не беремо |
+
+## Ліцензія GLO-90 (перевірено 29.12.2026)
+
+Прочитано [документ ESA з ліцензіями Copernicus DEM](https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf),
+розділ «Licence for COP-DEM-GLO-90-F Global 90m Full, Free & Open», с. 19–21.
+На нього веде [сторінка колекції](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM),
+а на неї — [реєстр AWS](https://registry.opendata.aws/copernicus-dem/).
+
+- Ст. 3–5: права всесвітні, безстрокові й безплатні: відтворення, поширення,
+  показ широкому загалу, адаптація, зміна й поєднання з іншими даними. Обмеження
+  мети (некомерційність) у цій ліцензії немає.
+- Заборона некомерційного використання на початку того самого PDF (п. 3.4.3)
+  належить до загальної ліцензії на інші дані місій, не до GLO-90: GLO-90 має
+  власну окрему ліцензію.
+- Ст. 6(b), обов'язковий підпис для змінених даних (наші тіні рельєфу):
+  «produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus
+  Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+  Union and ESA; all rights reserved».
+- Ст. 6(c): поруч із правовою приміткою має стояти речення (можна перекладом):
+  «The organisations in charge of the Copernicus programme by law or by delegation
+  do not incur any liability for any use of the Copernicus WorldDEM™-90».
+- Ст. 6(d): не створювати враження, що нас підтримують ESA, ЄС чи Airbus.
+  Ст. 9: порушення умов припиняє ліцензію.
+
+Це прочитання тексту, а не висновок юриста. NASA SRTM як запасний варіант не
+знадобився, і його умови не перевірялись.
+
+## Alternatives
+
+- **MapLibre або Leaflet із плитками** — мережа, чужий стиль, сучасна географія,
+  більший бандл.
+- **Готові карти з атласів чи Біблій** — авторське право.
+- **SVG від AI на кожен урок** — неточна географія й витрати на кожну карту.
+
+## Наслідки
+
+- Рядок «Джерела карти» з обома реченнями GLO-90 і підписом OpenBible зберігається
+  в `data/maps/credits.json` і показується біля карти.
+- Сирі дані лежать у `.local/maps/` (не в git), готові файли — у `src/assets/maps/`.
+- **Migration/security impact:** міграцій немає; телефон гравця не звертається до
+  сторонніх сервісів.
+
+## Rollback
+
+Вимкнути прапорець (`lessonCatalogue` для зразка, `lessonMaps` для блоку) — карти
+зникають, уроки працюють. Видалення `src/assets/maps/` і `scripts/maps/` нічого
+іншого не зачіпає.
+
+---
+
 # Як додавати нові рішення
 
 Кожен новий ADR містить:
