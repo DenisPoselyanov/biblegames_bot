@@ -240,6 +240,8 @@ export const mapPayload = z
           text: z.string().min(1),
           routes: z.array(z.string().min(1)).max(2),
           focus: z.string().min(1).optional(),
+          /** A river of the sheet or a realm of the period that lights up with this step. */
+          highlight: z.array(z.string().min(1)).max(2).optional(),
         }),
       )
       .min(1)

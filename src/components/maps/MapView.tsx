@@ -65,8 +65,10 @@ export interface MapScene {
   openAt?: LonLat;
   realms: string[];
   places: ScenePlace[];
-  texts: Array<{ kind: TextKind; name: string; at: LonLat }>;
+  texts: Array<{ kind: TextKind; name: string; at: LonLat; lit?: boolean }>;
   routes: SceneRoute[];
+  /** Ids of rivers and realms that the step speaks of. */
+  highlight?: string[];
   /** What a screen reader hears instead of the picture. */
   summary: string;
 }
@@ -76,6 +78,7 @@ interface VectorSheet {
   lakes: string;
   rivers: string;
   approximateCoast: string;
+  named: Record<string, string>;
 }
 
 const vectors = import.meta.glob<VectorSheet>('../../assets/maps/vector-*.json', { import: 'default' });
@@ -288,12 +291,21 @@ export function MapView({
             {scene.realms.map((realm, index) => (
               <rect
                 key={realm}
-                className={cx(styles.blob, styles[`blob${index % 3}`])}
+                className={cx(styles.blob, styles[`blob${index % 3}`], scene.highlight?.includes(realm) && styles.lit)}
                 mask={`url(#${id}${realm})`}
                 {...realms[realm]}
               />
             ))}
             <path className={styles.rivers} d={vector.rivers} />
+            {scene.highlight?.map(
+              (river) =>
+                vector.named[river] && (
+                  <g key={river} data-river={river}>
+                    <path className={styles.litGlow} d={vector.named[river]} />
+                    <path className={styles.litRiver} d={vector.named[river]} />
+                  </g>
+                ),
+            )}
             <path className={styles.lakes} d={vector.lakes} />
             <path className={styles.approximate} d={vector.approximateCoast} />
           </g>
@@ -360,7 +372,7 @@ export function MapView({
             return (
               spot && (
                 <div key={text.name} {...carrier(spot)} aria-hidden>
-                  <span className={cx(styles.text, styles[text.kind])}>{text.name}</span>
+                  <span className={cx(styles.text, styles[text.kind], text.lit && styles.litText)}>{text.name}</span>
                 </div>
               )
             );

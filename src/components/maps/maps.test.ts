@@ -58,6 +58,17 @@ describe('gazetteer (data/maps)', () => {
 describe('map blocks of the gallery', () => {
   it('has at least one', () => expect(mapBlocks.length).toBeGreaterThan(0));
 
+  it('highlights only rivers of the sheet and realms of the period', () => {
+    const vectors: Record<string, { named: Record<string, string> }> = { galilee, israel, 'near-east': nearEast, world };
+    for (const block of mapBlocks) {
+      const { sheet } = VIEWS[block.view];
+      const realms = PERIODS[block.period].realms.filter((r) => r.sheet === sheet).map((r) => r.id);
+      for (const id of (block.steps ?? []).flatMap((s) => s.highlight ?? [])) {
+        expect([...realms, ...Object.keys(vectors[sheet].named)], `${block.view}: ${id}`).toContain(id);
+      }
+    }
+  });
+
   // The inner width of a lesson block at 320, 360 and 390 px screens, and a wide one.
   it.each([264, 304, 334, 560])('keeps every place inside the frame and named without overlaps at %i px', (width) => {
     for (const block of mapBlocks) {

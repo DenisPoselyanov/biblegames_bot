@@ -389,6 +389,14 @@ function oval({ center: [lon, lat], widthKm, heightKm }) {
 
 const polygon = (ring) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } });
 
+/** Highlight id → what Natural Earth calls the river along its course. */
+const NAMED_RIVERS = {
+  tigris: ['Tigris', 'Dicle'],
+  euphrates: ['Euphrates', 'Firat', 'Al Furat'],
+  jordan: ['Jordan'],
+  nile: ['Nile'],
+};
+
 async function buildVector(sheet, corrections, shores, beds) {
   const settings = SETTINGS[sheet.id];
   // A correction may name the sheets it is for; without the list it serves them all.
@@ -428,6 +436,13 @@ async function buildVector(sheet, corrections, shores, beds) {
     }
   }
 
+  // Rivers a lesson step may light up, each as a path of its own.
+  const named = {};
+  for (const [id, names] of Object.entries(NAMED_RIVERS)) {
+    const course = linesOf(await shape(rivers.filter((f) => names.includes(f.properties.name)), sheet, simplify));
+    if (course.length) named[id] = toPath(sheet, course, false);
+  }
+
   const vector = {
     width: sheet.width,
     height: sheetHeight(sheet),
@@ -435,6 +450,7 @@ async function buildVector(sheet, corrections, shores, beds) {
     lakes: toPath(sheet, lakeRings, true),
     rivers: toPath(sheet, riverLines, false),
     approximateCoast: toPath(sheet, approximate, false),
+    named,
   };
   await writeFile(path.join(out, `vector-${sheet.id}.json`), `${JSON.stringify(vector)}\n`);
 }

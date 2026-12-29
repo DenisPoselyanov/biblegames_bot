@@ -160,6 +160,32 @@
   fill: var(--map-realm-3);
 }
 
+/* What the step speaks of: a wider river with a glow, a denser land. */
+.litRiver,
+.litGlow {
+  fill: none;
+  stroke: var(--map-river);
+}
+
+.litRiver {
+  stroke-width: 4px;
+}
+
+.litGlow {
+  stroke-width: 14px;
+  opacity: 0.4;
+}
+
+.blob.lit {
+  opacity: calc(var(--map-realm-opacity) * 2.5);
+}
+
+.text.realm.litText {
+  font-size: 0.75rem;
+  font-weight: 800;
+  opacity: 1;
+}
+
 .routeHalo,
 .route {
   fill: none;

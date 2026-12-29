@@ -66,6 +66,8 @@ export interface MapRequest {
   now?: string[];
   /** Gets the gold dot. */
   focus?: string;
+  /** Rivers and realms that light up. */
+  highlight?: string[];
 }
 
 function sceneRoute(id: string): SceneRoute | null {
@@ -114,8 +116,17 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
     openAt: view.openAt,
     realms: realms.map((realm) => realm.id),
     places,
-    texts: [...view.texts, ...realms.map((realm) => ({ kind: 'realm' as const, name: realm.name, at: realm.labelAt }))],
+    texts: [
+      ...view.texts,
+      ...realms.map((realm) => ({
+        kind: 'realm' as const,
+        name: realm.name,
+        at: realm.labelAt,
+        lit: request.highlight?.includes(realm.id),
+      })),
+    ],
     routes,
+    highlight: request.highlight,
     summary: `Карта. Місця: ${places.filter((p) => !p.extra).map((p) => p.name).join(', ')}.${routes.length ? ` Шляхи: ${routes.map((r) => r.label).join(', ')}.` : ''}`,
   };
 }

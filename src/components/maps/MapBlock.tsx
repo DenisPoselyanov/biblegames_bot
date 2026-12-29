@@ -36,7 +36,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
   // What earlier steps showed stays on the map, faded; only the newest way is drawn.
   const routeIds = steps ? [...new Set(steps.slice(0, step + 1).flatMap((s) => s.routes))] : (payload.routes ?? []);
   const scene = buildScene(
-    { view: payload.view, period: payload.period, places: payload.places, routes: routeIds, now: current?.routes, focus: current?.focus },
+    { view: payload.view, period: payload.period, places: payload.places, routes: routeIds, now: current?.routes, focus: current?.focus, highlight: current?.highlight },
     bibleTranslation,
   );
 
@@ -75,6 +75,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
           routes: routeIds,
           now: current?.routes,
           focus: current?.focus,
+          highlight: current?.highlight,
         },
         bibleTranslation,
       )
