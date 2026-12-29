@@ -12,6 +12,9 @@ import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText, roadBetween } from './gazetteer';
 import { samplePath } from '../../lib/maps/route';
 import { mapTaskPayload } from '../../../contracts/schemas/lessonBlocks';
+import galilee from '../../assets/maps/vector-galilee.json';
+import israel from '../../assets/maps/vector-israel.json';
+import nearEast from '../../assets/maps/vector-near-east.json';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
 import { crosses, crossesLine, dotRadius, layoutLabels, overlaps } from './labelLayout';
@@ -123,10 +126,9 @@ describe('sample maps', () => {
   });
 });
 
-describe('sea legs', () => {
-  const sheet = SHEETS.world;
-  // toPath in the build script: "M x y" and then relative steps of one "l".
-  const rings = world.land
+// toPath in the build script: "M x y" and then relative steps of one "l".
+const ringsOf = (path: string) =>
+  path
     .split('M')
     .filter(Boolean)
     .map((part) => {
@@ -138,16 +140,62 @@ describe('sea legs', () => {
       }
       return ring;
     });
-  const onLand = ([x, y]: readonly [number, number]) =>
-    rings.filter((ring) => {
-      let inside = false;
-      for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
-        const [ax, ay] = ring[i];
-        const [bx, by] = ring[j];
-        if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+
+/** Even-odd, as the map fills its paths: an island in a lake is dry. */
+const within = (rings: [number, number][][], [x, y]: readonly [number, number]) =>
+  rings.filter((ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+      const [ax, ay] = ring[i];
+      const [bx, by] = ring[j];
+      if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+    }
+    return inside;
+  }).length % 2 === 1;
+
+/** The point itself and a ring around it. */
+const around = (clearance: number) => [
+  [0, 0],
+  ...Array.from({ length: 16 }, (_, i) => [clearance * Math.cos((i * Math.PI) / 8), clearance * Math.sin((i * Math.PI) / 8)]),
+];
+
+// Rivers are lines, not areas: fording one is allowed.
+describe('land legs', () => {
+  const sheets = [
+    // The last number is how far into the water a drawn shore may be trusted, in degrees.
+    { id: 'galilee', vector: galilee, shore: 0.004 },
+    { id: 'israel', vector: israel, shore: 0.008 },
+    { id: 'near-east', vector: nearEast, shore: 0.04 },
+  ] as const;
+
+  it.each(sheets)('walk round the lakes and the seas of the $id sheet', ({ id, vector, shore }) => {
+    const sheet = SHEETS[id];
+    const land = ringsOf(vector.land);
+    const lakes = ringsOf(vector.lakes);
+    const degree = sheet.width / (sheet.east - sheet.west);
+    const wet: string[] = [];
+    for (const [name, route] of Object.entries(ROUTES)) {
+      for (const leg of route.legs.filter((l) => l.mode === 'land')) {
+        const points = leg.through.map((p) => (typeof p === 'string' ? PLACES[p].at! : p));
+        if (points.some(([lon, lat]) => lon < sheet.west || lon > sheet.east || lat < sheet.south || lat > sheet.north)) continue;
+        for (const [x, y] of samplePath(points.map((p) => project(sheet, p)), 80)) {
+          // Water all round: deeper in than the shore can be off by.
+          const deep = around(shore * degree).every(([dx, dy]) => {
+            const at = [x + dx, y + dy] as const;
+            return within(lakes, at) || !within(land, at);
+          });
+          if (deep) wet.push(`${name} at ${(x / degree + sheet.west).toFixed(3)}° E, y ${y.toFixed(0)}`);
+        }
       }
-      return inside;
-    }).length % 2 === 1;
+    }
+    expect([...new Set(wet.map((w) => w.split(' ')[0]))], wet.filter((_, i) => i % 10 === 0).join('\n')).toEqual([]);
+  });
+});
+
+describe('sea legs', () => {
+  const sheet = SHEETS.world;
+  const rings = ringsOf(world.land);
+  const onLand = (at: readonly [number, number]) => within(rings, at);
 
   /** Sheet pixels per degree of longitude. */
   const degree = sheet.width / (sheet.east - sheet.west);
@@ -164,8 +212,7 @@ describe('sea legs', () => {
           if (toPort < 0.7 * degree) continue;
           const narrow = x > west && x < east;
           const clearance = narrow || toPort < 1.5 * degree ? 0 : 0.4 * degree;
-          const near = [[0, 0], ...Array.from({ length: 16 }, (_, i) => [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)])];
-          const hit = near.some(([dx, dy]) => onLand([x + dx * clearance, y + dy * clearance]));
+          const hit = around(clearance).some(([dx, dy]) => onLand([x + dx, y + dy]));
           expect(hit, `${id} at ${(x / degree + sheet.west).toFixed(2)}° E, y ${y.toFixed(0)}`).toBe(false);
         }
       }

@@ -16,9 +16,9 @@
     },
     {
       "id": "sea-of-galilee",
-      "name": "Берег Галілейського моря крупним планом",
+      "name": "Берег Галілейського моря",
       "sheet": "galilee",
-      "sheets": ["galilee"],
+      "sheets": ["galilee", "israel"],
       "replaces": ["Sea of Galilee"],
       "box": [35.5, 32.69, 35.67, 32.92],
       "seed": [35.59, 32.82],
