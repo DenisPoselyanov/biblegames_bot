@@ -15,7 +15,8 @@ describe('migration framework (§18.1)', () => {
   let tdb: TestDatabase;
 
   beforeAll(async () => {
-    tdb = await createTestDatabase();
+    // The real migrations, not the run's snapshot of them.
+    tdb = await createTestDatabase({ fromMigrations: true });
   });
   afterAll(async () => {
     await tdb.close();
@@ -32,6 +33,15 @@ describe('migration framework (§18.1)', () => {
     );
     const actual = new Set(rows.map((r) => r.table_name));
     for (const name of expected) expect(actual, `missing table ${name}`).toContain(name);
+  });
+
+  it('opens each other test database from a snapshot of the same, isolated', async () => {
+    const tables = sql`select table_name from information_schema.tables where table_schema = 'public' order by 1`;
+    const [one, two] = await Promise.all([createTestDatabase(), createTestDatabase()]);
+    expect((await one.raw.execute(tables)).rows).toEqual((await tdb.raw.execute(tables)).rows);
+    await one.raw.execute(sql`delete from roles`);
+    expect((await two.raw.execute(sql`select key from roles`)).rows).toHaveLength(ROLES.length);
+    await Promise.all([one.close(), two.close()]);
   });
 
   it('records the run in the drizzle journal table', async () => {
@@ -72,7 +82,7 @@ describe('migration framework (§18.1)', () => {
   it('the adopt migration survives running against an already-populated database', async () => {
     // Simulate a Phase 1 database created from server/db/schema.sql: a second
     // fresh pglite where we apply schema.sql first, then the migration.
-    const populated = await createTestDatabase();
+    const populated = await createTestDatabase({ fromMigrations: true });
     try {
       // createTestDatabase already migrated it; re-applying the raw SQL must not throw
       // because every statement is IF NOT EXISTS.
