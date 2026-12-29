@@ -26,7 +26,19 @@ export interface PlaceLabel {
   side?: Side;
   /** Shown only with a name, and clear of the others' touch targets. */
   extra?: boolean;
+  disputed?: boolean;
+  quiet?: boolean;
+  mark?: string;
 }
+
+/** How far the drawn dot reaches, its ring included: matches MapView.module.css. */
+export function dotRadius({ main, disputed, quiet, mark }: Pick<PlaceLabel, 'main' | 'disputed' | 'quiet' | 'mark'>): number {
+  if (mark || (quiet && !main)) return 8;
+  return main || disputed ? 7 : 5;
+}
+
+/** From the point to its label. */
+export const labelGap = (place: Parameters<typeof dotRadius>[0]) => dotRadius(place) + 2;
 
 export interface TextLabel {
   x: number;
@@ -46,7 +58,6 @@ export interface Layout {
 }
 
 const SIDES: Side[] = ['right', 'top', 'bottom', 'left', 'corner', 'cornerLeft', 'under', 'underLeft'];
-const GAP = 7;
 /** Touch targets of two points this far apart do not overlap. */
 const TAP = 44;
 /** Average glyph width in ems, measured in Chrome and rounded up. */
@@ -59,20 +70,22 @@ const LINE_GAP = 1;
 /** How far a name may move from its spot: a land's name has to stay on its land. */
 const REACH: Record<TextKind, number> = { realm: 40, sea: 80, water: 48 };
 
-function placeBox({ x, y, text, main }: PlaceLabel, side: Side): Box {
+function placeBox(place: PlaceLabel, side: Side): Box {
+  const { x, y, text, main } = place;
+  const gap = labelGap(place);
   const size = main ? 14 : 12;
   const width = text.length * size * GLYPH;
   const height = size * 1.1;
-  const above = y - GAP - height;
+  const above = y - gap - height;
   const [left, top] = {
-    left: [x - GAP - width, y - height / 2],
-    right: [x + GAP, y - height / 2],
+    left: [x - gap - width, y - height / 2],
+    right: [x + gap, y - height / 2],
     top: [x - width / 2, above],
-    bottom: [x - width / 2, y + GAP],
+    bottom: [x - width / 2, y + gap],
     corner: [x - 6, above],
     cornerLeft: [x + 6 - width, above],
-    under: [x - 6, y + GAP],
-    underLeft: [x + 6 - width, y + GAP],
+    under: [x - 6, y + gap],
+    underLeft: [x + 6 - width, y + gap],
   }[side];
   return { left, top, right: left + width, bottom: top + height };
 }
@@ -141,9 +154,11 @@ export function layoutLabels(
     shown[i] = visible(place) && places.every((o, j) => !shown[j] || Math.max(Math.abs(o.x - place.x), Math.abs(o.y - place.y)) >= TAP);
   });
   // A point that is not shown covers nothing.
-  const dots: Box[] = places.map(({ x, y }, i) =>
-    shown[i] ? { left: x - 5, top: y - 5, right: x + 5, bottom: y + 5 } : { left: 0, top: 0, right: 0, bottom: 0 },
-  );
+  const dots: Box[] = places.map((place, i) => {
+    const { x, y } = place;
+    const r = dotRadius(place);
+    return shown[i] ? { left: x - r, top: y - r, right: x + r, bottom: y + r } : { left: 0, top: 0, right: 0, bottom: 0 };
+  });
   const taken: Box[] = [];
   const free = (box: Box, own?: Box) =>
     inside(box) &&

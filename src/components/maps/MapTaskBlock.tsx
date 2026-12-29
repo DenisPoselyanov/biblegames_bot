@@ -14,9 +14,10 @@ import { Kicker, LessonVerdict } from '../learn/InteractiveBlocks';
 import { useBlockState } from '../learn/lessonAnswersContext';
 import { seededShuffle } from '../learn/interactiveBlockUtils';
 import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
+import { plural } from '../../pages/studio/lib/plural';
 import { AnswerOption } from '../ui/AnswerOption';
 import { Button } from '../ui/Button';
-import { buildScene, PLACES, placeName, placeText } from './gazetteer';
+import { buildScene, PLACES, placeName, placeText, roadBetween } from './gazetteer';
 import { MapCredits } from './MapCredits';
 import type { MapScene, ScenePlace, SceneRoute } from './MapView';
 import { useMapTone } from './useMapTone';
@@ -73,14 +74,29 @@ function TaskMap({
   );
 }
 
-function Verdict({ correct, title, explanation, onRetry }: { correct: boolean; title: string; explanation: string; onRetry: () => void }) {
+function Verdict({
+  correct,
+  title,
+  note,
+  explanation,
+  onRetry,
+}: {
+  correct: boolean;
+  title: string;
+  /** Said quietly under the title. */
+  note?: string;
+  explanation: string;
+  /** Offered after a wrong answer, and wherever `note` reports slips. */
+  onRetry: () => void;
+}) {
   const { bibleTranslation } = usePreferences();
   return (
     <>
       <LessonVerdict tone={correct ? 'correct' : 'wrong'} title={title}>
+        {note && <p className={styles.note}>{note}</p>}
         <p className={lesson.lessonVerdictText}>{placeText(explanation, bibleTranslation)}</p>
       </LessonVerdict>
-      {!correct && (
+      {(!correct || note) && (
         <Button variant="tertiary" onClick={onRetry}>
           Спробувати ще раз
         </Button>
@@ -175,8 +191,10 @@ function RouteTask({ blockId, payload }: { blockId: string; payload: Of<'route'>
       id: `leg-${i}`,
       tone: 'main',
       label: 'Твій шлях',
-      // Dashed, as every way the text does not describe.
-      legs: [{ mode: 'land', probable: true, points: [PLACES[stops[i]]?.at, PLACES[to]?.at] as LonLat[] }],
+      // The road the gazetteer knows; else straight, dashed as every way the text does not describe.
+      legs: roadBetween(stops[i], to, payload.period) ?? [
+        { mode: 'land', probable: true, points: [PLACES[stops[i]]?.at, PLACES[to]?.at] as LonLat[] },
+      ],
     }),
   );
   const numbered = (id: string, name: string) => (taken(id) ? `${stops.indexOf(id) + 1}. ${name}` : name);
@@ -219,8 +237,10 @@ function RouteTask({ blockId, payload }: { blockId: string; payload: Of<'route'>
       />
       {done && (
         <Verdict
-          correct={mistakes === 0}
-          title={mistakes === 0 ? 'Шлях прокладено' : `Шлях прокладено. Хибних дотиків: ${mistakes}`}
+          // The road is laid. Slips are counted as before, but they are not a failure.
+          correct
+          title="Шлях прокладено"
+          note={mistakes ? `По дорозі: ${mistakes} ${plural(mistakes, 'хибний дотик', 'хибні дотики', 'хибних дотиків')}.` : undefined}
           explanation={payload.explanation}
           onRetry={retry}
         />

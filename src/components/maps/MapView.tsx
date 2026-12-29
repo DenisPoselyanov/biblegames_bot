@@ -5,12 +5,22 @@
  * only and redraws it once it has stopped. The routes are a picture of their
  * own, so a growing line does not repaint the land under it.
  */
-import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import { frameFor, project, sheetHeight, type Frame, type LonLat, type Point, type Sheet } from '../../lib/maps/projection';
 import { samplePath, smoothPath } from '../../lib/maps/route';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { cx } from '../ui/cx';
-import { layoutLabels, type Side, type TextKind } from './labelLayout';
+import { labelGap, layoutLabels, type Side, type TextKind } from './labelLayout';
 import { carried, focusFrame, frameTransform } from './mapCamera';
 import styles from './MapView.module.css';
 
@@ -355,6 +365,7 @@ export function MapView({
               place.quiet && styles.quiet,
               place.mark && styles[place.mark],
             );
+            const gap = { '--gap': `${labelGap(place)}px` } as CSSProperties;
             const inside = (
               <>
                 <span className={styles.dot} />
@@ -367,6 +378,7 @@ export function MapView({
                   <button
                     type="button"
                     className={cx(className, styles.button)}
+                    style={gap}
                     aria-label={place.ariaLabel ?? `${place.name}: про це місце`}
                     tabIndex={outside ? -1 : undefined}
                     aria-hidden={outside || undefined}
@@ -375,7 +387,9 @@ export function MapView({
                     <span className={styles.anchor}>{inside}</span>
                   </button>
                 ) : (
-                  <span className={className}>{inside}</span>
+                  <span className={className} style={gap}>
+                    {inside}
+                  </span>
                 )}
               </div>
             );

@@ -9,12 +9,12 @@ import {
 } from '../../../contracts';
 import { frameFor, project, sheetHeight } from '../../lib/maps/projection';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
-import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText } from './gazetteer';
+import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText, roadBetween } from './gazetteer';
 import { samplePath } from '../../lib/maps/route';
 import { mapTaskPayload } from '../../../contracts/schemas/lessonBlocks';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
-import { crosses, crossesLine, layoutLabels, overlaps } from './labelLayout';
+import { crosses, crossesLine, dotRadius, layoutLabels, overlaps } from './labelLayout';
 import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame, openFrame, carried, glide, throwSpeed, type Sample } from './mapCamera';
 
 const mapBlocks = gallery.lessons
@@ -385,4 +385,39 @@ describe('map_task payload', () => {
     { kind: 'route', ...base, stops: ['cana', 'sychar', 'cana'] },
     { kind: 'event', ...base, place: 'cana', prompt: 'x', options: ['a', 'b'], correctIndex: 2 },
   ])('rejects %j', (payload) => expect(mapTaskPayload.safeParse(payload).success).toBe(false));
+});
+
+describe('roads of a route task', () => {
+  const ends = (legs: ReturnType<typeof roadBetween>) => [legs![0].points[0], legs!.at(-1)!.points.at(-1)];
+
+  it('follows the route of the gazetteer between two of its places, either way round', () => {
+    const there = roadBetween('jerusalem', 'sychar', 'jesus')!;
+    expect(there.flatMap((l) => l.points).length).toBeGreaterThan(2);
+    expect(ends(there)).toEqual([PLACES.jerusalem.at, PLACES.sychar.at]);
+    expect(ends(roadBetween('sychar', 'jerusalem', 'jesus'))).toEqual([PLACES.sychar.at, PLACES.jerusalem.at]);
+    // Across two legs of one route, each keeping its mode.
+    expect(roadBetween('gath-hepher', 'tarshish', 'assyria')!.map((l) => l.mode)).toEqual(['land', 'sea']);
+  });
+
+  it('knows none for places no route passes, or for another period', () => {
+    expect(roadBetween('jerusalem', 'capernaum', 'jesus')).toBeNull();
+    expect(roadBetween('jerusalem', 'sychar', 'assyria')).toBeNull();
+  });
+});
+
+describe('labels and dots', () => {
+  it.each([{}, { main: true }, { disputed: true }, { mark: 'correct' }, { mark: 'wrong', disputed: true }])(
+    'keeps the name clear of the dot: %j',
+    (state) => {
+      // Near each edge in turn, so that every side gets used.
+      for (const [x, y] of [[20, 100], [180, 100], [100, 12], [100, 188], [100, 100]]) {
+        const place = { x, y, text: 'Капернаум', ...state };
+        const r = dotRadius(place);
+        const dot = { left: x - r, top: y - r, right: x + r, bottom: y + r };
+        const { boxes, places } = layoutLabels(200, 200, [place], []);
+        expect(places[0]).not.toBeNull();
+        for (const box of boxes) expect(overlaps(box, dot), `${x},${y} ${places[0]}`).toBe(false);
+      }
+    },
+  );
 });

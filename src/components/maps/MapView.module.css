@@ -221,27 +221,27 @@
 }
 
 .left {
-  right: 7px;
+  right: var(--gap, 7px);
   translate: 0 -50%;
 }
 
 .right {
-  left: 7px;
+  left: var(--gap, 7px);
   translate: 0 -50%;
 }
 
 .top {
-  bottom: 7px;
+  bottom: var(--gap, 7px);
   translate: -50% 0;
 }
 
 .corner {
-  bottom: 7px;
+  bottom: var(--gap, 7px);
   left: -6px;
 }
 
 .bottom {
-  top: 7px;
+  top: var(--gap, 7px);
   translate: -50% 0;
 }
 
@@ -259,17 +259,17 @@
 }
 
 .cornerLeft {
-  bottom: 7px;
+  bottom: var(--gap, 7px);
   right: -6px;
 }
 
 .under {
-  top: 7px;
+  top: var(--gap, 7px);
   left: -6px;
 }
 
 .underLeft {
-  top: 7px;
+  top: var(--gap, 7px);
   right: -6px;
 }
 

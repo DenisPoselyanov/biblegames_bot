@@ -27,6 +27,34 @@ export function placeText(text: string, translation: BollsTranslation): string {
   return text.replace(/\{([a-z0-9-]+)\}/g, (_, id: string) => placeName(id, translation));
 }
 
+/**
+ * The way from one place to another as a route of the period goes it, either
+ * way round; null when no route passes through both.
+ */
+export function roadBetween(from: string, to: string, period: string): SceneRoute['legs'] | null {
+  for (const route of Object.values(ROUTES)) {
+    if (route.period !== period) continue;
+    const steps = route.legs.flatMap((leg) =>
+      leg.through.slice(1).map((end, i) => ({ start: leg.through[i], end, leg })),
+    );
+    for (const [first, last] of [[from, to], [to, from]]) {
+      const a = steps.findIndex((s) => s.start === first);
+      const b = steps.findIndex((s, i) => i >= a && s.end === last);
+      if (a < 0 || b < 0) continue;
+      const legs: SceneRoute['legs'] = [];
+      let of: (typeof steps)[number]['leg'] | undefined;
+      const at = (point: string | LonLat): LonLat => (typeof point === 'string' ? PLACES[point].at! : point);
+      for (const { start, end, leg } of steps.slice(a, b + 1)) {
+        if (leg !== of) legs.push({ mode: leg.mode, probable: leg.certainty !== 'certain', points: [at(start)] });
+        of = leg;
+        legs[legs.length - 1].points.push(at(end));
+      }
+      return first === from ? legs : legs.reverse().map((leg) => ({ ...leg, points: leg.points.reverse() }));
+    }
+  }
+  return null;
+}
+
 export interface MapRequest {
   view: string;
   period: string;

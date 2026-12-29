@@ -4,7 +4,8 @@
  * moves there with its period (stage 5). Points: OpenBible.info Geocoding
  * (CC BY 4.0), names: the Ogienko translation; route lines are schematic.
  */
-import { buildScene, PERIODS, PLACES, placeText } from '../../../components/maps/gazetteer';
+import { buildScene, PERIODS, PLACES, placeText, ROUTES } from '../../../components/maps/gazetteer';
+import type { LonLat } from '../../../lib/maps/projection';
 import type { MapScene } from '../../../components/maps/MapView';
 
 export interface SampleMap {
@@ -16,6 +17,10 @@ export interface SampleMap {
 }
 
 const realm = (id: string) => PERIODS.jesus.realms.find((r) => r.id === id)!.labelAt;
+
+/** The points of a route of the gazetteer that has a single leg. */
+const road = (id: string): LonLat[] =>
+  ROUTES[id].legs[0].through.map((point) => (typeof point === 'string' ? PLACES[point].at! : point));
 
 const jonah = buildScene(
   {
@@ -72,13 +77,7 @@ export const SAMPLE_MAPS: SampleMap[] = [
           {
             mode: 'land',
             probable: true,
-            // Along the watershed road: Gibeah, Bethel, Lebonah, Sychar and Dothan as
-            // OpenBible.info locates them, then Ginea (today's Jenin), past Nazareth.
-            points: [
-              [35.234, 31.777], [35.231, 31.823], [35.241, 31.923], [35.25, 32.059], [35.289, 32.218],
-              [35.255, 32.29], [35.24, 32.414], [35.3, 32.46], [35.285, 32.57], [35.34, 32.66],
-              [35.325, 32.74], [35.303, 32.822],
-            ],
+            points: road('jesus-judea-galilee'),
           },
         ],
       },
