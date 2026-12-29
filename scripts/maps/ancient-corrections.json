@@ -2,7 +2,7 @@
   "note": "Сучасна географія не дорівнює біблійній (docs/BIBLE_MAPS.md §3).",
   "drop": {
     "featureClasses": ["Reservoir", "Canal"],
-    "names": ["Suez Canal", "Great Bitter Lake", "Dead Sea"]
+    "names": ["Suez Canal", "Ismailiya Canal", "Great Bitter Lake", "Dead Sea"]
   },
   "contours": [
     {
