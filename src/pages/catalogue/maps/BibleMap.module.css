@@ -1,0 +1,242 @@
+.map {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--map-sea);
+  isolation: isolate;
+}
+
+/* The frame's soft edge. */
+.map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 28px var(--map-vignette);
+  pointer-events: none;
+}
+
+.canvas,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sea {
+  fill: var(--map-sea);
+}
+
+.shallowsWide,
+.shallows {
+  fill: none;
+  stroke: var(--map-shallows);
+}
+
+.shallowsWide {
+  stroke-width: 14px;
+  opacity: 0.35;
+}
+
+.shallows {
+  stroke-width: 6px;
+  opacity: 0.7;
+}
+
+.landFill {
+  fill: var(--map-land);
+  stroke: var(--map-coast);
+  stroke-width: 1px;
+}
+
+.lakes {
+  fill: var(--map-shallows);
+  stroke: var(--map-river);
+  stroke-width: 0.75px;
+}
+
+.rivers {
+  fill: none;
+  stroke: var(--map-river);
+  stroke-width: 1.25px;
+}
+
+.approximate {
+  fill: none;
+  stroke: var(--map-river);
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 4;
+}
+
+.blob {
+  opacity: var(--map-realm-opacity);
+}
+
+.blob0 {
+  fill: var(--map-realm-1);
+}
+
+.blob1 {
+  fill: var(--map-realm-2);
+}
+
+.blob2 {
+  fill: var(--map-realm-3);
+}
+
+.routeHalo,
+.route {
+  fill: none;
+}
+
+.routeHalo {
+  stroke: var(--map-halo);
+  stroke-width: 6px;
+  opacity: 0.75;
+}
+
+.route {
+  stroke: var(--map-route);
+  stroke-width: 2.5px;
+}
+
+.routeAlt {
+  stroke: var(--map-route-alt);
+}
+
+.probable {
+  stroke-dasharray: 7 5;
+}
+
+.overlay {
+  pointer-events: none;
+  color: var(--map-label);
+  font-family: var(--font-sans);
+  text-shadow:
+    0 0 3px var(--map-halo),
+    0 0 3px var(--map-halo),
+    0 0 2px var(--map-halo);
+}
+
+.place {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  border-radius: var(--radius-full);
+  background: var(--map-label);
+  box-shadow: 0 0 0 1.5px var(--map-halo);
+}
+
+.label {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.left {
+  right: 7px;
+  translate: 0 -50%;
+}
+
+.right {
+  left: 7px;
+  translate: 0 -50%;
+}
+
+.top {
+  bottom: 7px;
+  translate: -50% 0;
+}
+
+.corner {
+  bottom: 7px;
+  left: -6px;
+}
+
+.bottom {
+  top: 7px;
+  translate: -50% 0;
+}
+
+.main .dot {
+  width: 10px;
+  height: 10px;
+  background: var(--map-route);
+  box-shadow:
+    0 0 0 2px var(--map-halo),
+    0 0 12px 3px var(--map-route);
+}
+
+.main .label {
+  font-size: 0.875rem;
+}
+
+.disputed .dot {
+  background: transparent;
+  border: 1.5px dashed var(--map-label);
+  width: 11px;
+  height: 11px;
+}
+
+.text {
+  position: absolute;
+  translate: -50% -50%;
+  font-family: var(--font-serif);
+  white-space: nowrap;
+}
+
+.text.realm {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.text.sea {
+  font-style: italic;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.text.water {
+  font-style: italic;
+  font-size: 0.6875rem;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+  width: 5.5em;
+}
+
+/* A sea name on a narrow strip of water breaks into two lines. */
+.portrait .text.sea {
+  white-space: normal;
+  width: 4.5em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.failed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--map-label);
+}

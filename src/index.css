@@ -572,3 +572,39 @@ input:focus, select:focus, textarea:focus {
 .app-toast__icon {
   flex-shrink: 0;
 }
+
+/* Bible maps (docs/BIBLE_MAPS.md §4.4). The relief colours themselves are baked
+   into the pictures by scripts/maps/build.mjs. */
+[data-map-tone='light'] {
+  --map-land: #efe6d2;
+  --map-sea: #a3bed9;
+  --map-shallows: #c9dcea;
+  --map-coast: #8fa9c4;
+  --map-river: #5f86b4;
+  --map-label: #2a2140;
+  --map-halo: #f7f1e2;
+  --map-route: #a66e0c;
+  --map-route-alt: #9b3f78;
+  --map-realm-1: #b5543c;
+  --map-realm-2: #5b7f4a;
+  --map-realm-3: #7b56a8;
+  --map-realm-opacity: 0.3;
+  --map-vignette: rgb(90 70 50 / 0.22);
+}
+
+[data-map-tone='dark'] {
+  --map-land: #2b2745;
+  --map-sea: #0f1230;
+  --map-shallows: #1b2145;
+  --map-coast: #4a5590;
+  --map-river: #6f8fd0;
+  --map-label: #f6f4ff;
+  --map-halo: #17132e;
+  --map-route: #f0c05a;
+  --map-route-alt: #ee8fc0;
+  --map-realm-1: #e08a62;
+  --map-realm-2: #86c28a;
+  --map-realm-3: #a98bf0;
+  --map-realm-opacity: 0.26;
+  --map-vignette: rgb(5 3 16 / 0.6);
+}

@@ -150,6 +150,10 @@ const LessonCatalogue = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled(
   ? lazy(() => import('./pages/catalogue/LessonCatalogue').then((m) => ({ default: m.LessonCatalogue })))
   : null;
 
+const MapSample = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled('designSystemV2')
+  ? lazy(() => import('./pages/catalogue/maps/MapSample').then((m) => ({ default: m.MapSample })))
+  : null;
+
 const Places = placesEnabled()
   ? lazy(() => import('./pages/places/Places').then((m) => ({ default: m.Places })))
   : null;
@@ -439,6 +443,10 @@ export default function App() {
 
             {LessonCatalogue && (
               <Route path="learn/catalogue" element={<ErrorBoundary><LazyPage><LessonCatalogue /></LazyPage></ErrorBoundary>} />
+            )}
+
+            {MapSample && (
+              <Route path="learn/maps" element={<ErrorBoundary><LazyPage><MapSample /></LazyPage></ErrorBoundary>} />
             )}
 
             {Places && (
