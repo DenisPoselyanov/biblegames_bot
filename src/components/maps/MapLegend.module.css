@@ -26,4 +26,30 @@
 
 .dashed {
   border-top-style: dashed;
+  border-bottom-style: dashed;
+}
+
+/* The same double line as on the map. */
+.double {
+  height: 6px;
+  border-top-width: 2px;
+  border-bottom: 2px solid var(--map-route);
+}
+
+.double.alt {
+  border-bottom-color: var(--map-route-alt);
+}
+
+.double.dashed {
+  border-bottom-style: dashed;
+}
+
+/* A way of an earlier step, as faint as on the map; its name stays readable. */
+.past {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.past .line {
+  opacity: 0.4;
 }

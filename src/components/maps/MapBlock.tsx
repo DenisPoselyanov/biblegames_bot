@@ -33,10 +33,10 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
   const closePlace = useCallback(() => setOpen(null), []);
   const steps = payload.steps;
   const current = steps?.[step];
-  // What earlier steps showed stays on the map; only the newest way is drawn.
+  // What earlier steps showed stays on the map, faded; only the newest way is drawn.
   const routeIds = steps ? [...new Set(steps.slice(0, step + 1).flatMap((s) => s.routes))] : (payload.routes ?? []);
   const scene = buildScene(
-    { view: payload.view, period: payload.period, places: payload.places, routes: routeIds, focus: current?.focus },
+    { view: payload.view, period: payload.period, places: payload.places, routes: routeIds, now: current?.routes, focus: current?.focus },
     bibleTranslation,
   );
 
@@ -73,6 +73,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
           places: payload.places,
           extras: [...new Set(stops.filter((p): p is string => typeof p === 'string'))],
           routes: routeIds,
+          now: current?.routes,
           focus: current?.focus,
         },
         bibleTranslation,

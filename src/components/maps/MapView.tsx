@@ -49,6 +49,10 @@ export interface SceneRoute {
   id: string;
   /** `alt` — the second way on the same map, told apart by colour. */
   tone: 'main' | 'alt';
+  /** A second mark besides colour: every other way of a map is a double line. */
+  double?: boolean;
+  /** Walked at an earlier step: still there, but faint. */
+  past?: boolean;
   label: string;
   legs: Array<{ mode: 'land' | 'sea'; probable: boolean; points: LonLat[] }>;
 }
@@ -303,11 +307,16 @@ export function MapView({
           aria-hidden
         >
           <g clipPath={frame ? `url(#${id}sheet)` : undefined}>
-            {scene.routes.map((route) => {
+            {/* The way of this step lies over the faded ones. */}
+            {[...scene.routes].sort((a, b) => Number(b.past ?? false) - Number(a.past ?? false)).map((route) => {
               const legs = route.legs.map((leg) => ({ ...leg, d: smoothPath(leg.points.map((p) => project(sheet, p))) }));
               const draws = !calm && drawing?.includes(route.id);
               return (
-                <g key={route.id} mask={draws ? `url(#${id}draw-${route.id})` : undefined}>
+                <g
+                  key={route.id}
+                  className={cx(route.past && styles.pastRoute, route.double && styles.doubleRoute)}
+                  mask={draws ? `url(#${id}draw-${route.id})` : undefined}
+                >
                   {draws && (
                     <mask id={`${id}draw-${route.id}`} maskUnits="userSpaceOnUse" {...whole}>
                       <path
@@ -333,6 +342,10 @@ export function MapView({
                       d={leg.d}
                     />
                   ))}
+                  {route.double &&
+                    legs.map((leg) => (
+                      <path key={`core ${leg.d}`} className={cx(styles.routeCore, leg.probable && styles.probable)} d={leg.d} />
+                    ))}
                 </g>
               );
             })}

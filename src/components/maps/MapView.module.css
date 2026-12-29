@@ -184,6 +184,37 @@
   stroke-dasharray: 7 5;
 }
 
+/* The gap inside a double line; its dashes are the line's own. */
+.routeCore {
+  fill: none;
+  stroke: var(--map-halo);
+  stroke-width: 1.75px;
+}
+
+.doubleRoute .route {
+  stroke-width: 5px;
+}
+
+.doubleRoute .routeHalo {
+  stroke-width: 8px;
+}
+
+.pastRoute {
+  opacity: 0.4;
+}
+
+.pastRoute .route {
+  stroke-width: 2px;
+}
+
+.pastRoute.doubleRoute .route {
+  stroke-width: 4px;
+}
+
+.pastRoute .routeCore {
+  stroke-width: 1.5px;
+}
+
 .overlay {
   pointer-events: none;
   color: var(--map-label);

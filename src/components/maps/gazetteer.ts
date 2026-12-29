@@ -62,6 +62,8 @@ export interface MapRequest {
   /** Named only where there is room for a name and a finger of their own. */
   extras?: string[];
   routes: string[];
+  /** The ways of the step being told; the others fade. Without it all are bright. */
+  now?: string[];
   /** Gets the gold dot. */
   focus?: string;
 }
@@ -102,7 +104,9 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
       },
     ];
   });
-  const routes = request.routes.flatMap((id) => sceneRoute(id) ?? []);
+  const routes = request.routes
+    .flatMap((id) => sceneRoute(id) ?? [])
+    .map((route, i) => ({ ...route, double: i % 2 === 1, past: request.now !== undefined && !request.now.includes(route.id) }));
   return {
     sheet: view.sheet as SheetId,
     box: view.box,
