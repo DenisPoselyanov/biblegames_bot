@@ -20,8 +20,11 @@ const showcase = JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/showcase-jo
 
 /** In the catalogue only so far; published lessons don't use them yet. */
 const NOT_YET_PUBLISHED = new Set<LessonBlockType>([
-  'memory_pairs', 'verse_builder', 'spot_error', 'dialogue', 'places_map', 'timeline', 'comparison', 'branch',
+  'memory_pairs', 'verse_builder', 'spot_error', 'dialogue', 'places_map', 'map', 'timeline', 'comparison', 'branch',
 ]);
+
+/** Replaced by `map`; kept until Denis accepts the new one (docs/BIBLE_MAPS.md §4.6). */
+const RETIRED = new Set<LessonBlockType>(['places_map']);
 
 describe('showcase lessons (data/lessons/showcase-jonah.json)', () => {
   it('together use every published lesson block type', () => {
@@ -68,7 +71,7 @@ describe('component gallery (data/lessons/components-gallery.json, sandbox and c
 
   it('shows every block type, so a new one cannot be forgotten', () => {
     const used = new Set(blocks.map((b) => b.blockType));
-    expect([...LESSON_BLOCK_TYPES].filter((t) => !used.has(t))).toEqual([]);
+    expect(LESSON_BLOCK_TYPES.filter((t) => !used.has(t) && !RETIRED.has(t))).toEqual([]);
   });
 
   it('every payload matches its block schema', () => {

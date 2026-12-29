@@ -4,12 +4,13 @@
  */
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import credits from '../../../../data/maps/credits.json';
-import { AppPage, PageHeader, SegmentedControl, cx } from '../../../components/ui';
+import { MapCredits } from '../../../components/maps/MapCredits';
+import { MapLegend } from '../../../components/maps/MapLegend';
+import { MapView, type MapTone } from '../../../components/maps/MapView';
+import { AppPage, PageHeader, SegmentedControl } from '../../../components/ui';
 import { resolveDefaultCosmeticThemeId } from '../../../data/cosmetics';
 import { applyCosmeticThemeById } from '../../../lib/cosmeticTheme';
 import { usePlayerProfileStore } from '../../../stores/playerProfileStore';
-import { BibleMap, type MapTone } from './BibleMap';
 import { SAMPLE_MAPS } from './sampleMaps';
 import styles from './MapSample.module.css';
 
@@ -41,18 +42,8 @@ export function MapSample() {
         <section key={map.id} className={styles.card}>
           <h2 className={styles.title}>{map.title}</h2>
           <p className={styles.description}>{map.description}</p>
-          <BibleMap map={map} tone={tone} />
-          <ul className={styles.legend} data-map-tone={tone}>
-            {map.routes.map((route) => (
-              <li key={route.id}>
-                <span
-                  className={cx(styles.line, route.tone === 'alt' && styles.alt, route.probable && styles.dashed)}
-                  aria-hidden
-                />
-                {route.label}
-              </li>
-            ))}
-          </ul>
+          <MapView scene={map.scene} tone={tone} />
+          <MapLegend routes={map.scene.routes} tone={tone} />
           {map.notes.map((note) => (
             <p key={note} className={styles.note}>
               {note}
@@ -60,12 +51,7 @@ export function MapSample() {
           ))}
         </section>
       ))}
-      <details className={styles.credits}>
-        <summary>{credits.heading}</summary>
-        {credits.lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-      </details>
+      <MapCredits />
     </AppPage>
   );
 }

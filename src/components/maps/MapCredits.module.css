@@ -1,0 +1,11 @@
+.credits {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.credits summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}

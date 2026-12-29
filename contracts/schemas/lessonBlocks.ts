@@ -223,6 +223,35 @@ export const placesMapPayload = z
     path: ['routes'],
   });
 
+/**
+ * «Біблійна карта» (docs/BIBLE_MAPS.md §4.6): only ids from data/maps/, never
+ * coordinates. With `steps` the map follows the telling; without them `routes`
+ * are shown at once. Unknown ids are caught by the lesson quality checks.
+ */
+export const mapPayload = z
+  .object({
+    view: z.string().min(1),
+    period: z.string().min(1),
+    places: z.array(z.string().min(1)).min(1).max(7),
+    routes: z.array(z.string().min(1)).max(2).optional(),
+    steps: z
+      .array(
+        z.object({
+          text: z.string().min(1),
+          routes: z.array(z.string().min(1)).max(2),
+          focus: z.string().min(1).optional(),
+        }),
+      )
+      .min(1)
+      .max(6)
+      .optional(),
+    caption: z.string().min(1).optional(),
+  })
+  .refine((p) => !p.steps || p.steps.every((s) => !s.focus || p.places.includes(s.focus)), {
+    message: 'focus must be one of places',
+    path: ['steps'],
+  });
+
 /** «Стрічка подій» — events in order; a tap opens the detail. */
 export const timelinePayload = z.object({
   prompt: z.string().min(1).optional(),
@@ -280,6 +309,7 @@ export const LESSON_BLOCK_PAYLOAD_SCHEMAS = {
   spot_error: spotErrorPayload,
   dialogue: dialoguePayload,
   places_map: placesMapPayload,
+  map: mapPayload,
   timeline: timelinePayload,
   comparison: comparisonPayload,
   branch: branchPayload,

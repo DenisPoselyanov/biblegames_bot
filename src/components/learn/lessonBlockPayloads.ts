@@ -18,6 +18,7 @@ export {
   glossaryPayload,
   headingPayload,
   imagePayload,
+  mapPayload,
   matchPairsPayload,
   memoryPairsPayload,
   memoryVersePayload,

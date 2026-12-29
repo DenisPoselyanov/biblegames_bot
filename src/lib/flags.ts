@@ -11,6 +11,7 @@ export type FlagName =
   | 'journeyProfile'
   | 'friendRatings'
   | 'lessonCatalogue'
+  | 'lessonMaps'
   | 'profileSettingsV2'
   | 'lightThemeDefault'
   | 'designSystemV2';
@@ -38,6 +39,8 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   friendRatings: import.meta.env?.DEV ?? false,
   // Component catalogue and «Мій урок» (/learn/catalogue). Hidden from players.
   lessonCatalogue: import.meta.env?.DEV ?? false,
+  // Bible maps in lessons (`map` block). Off: the block tells the same as text.
+  lessonMaps: import.meta.env?.DEV ?? false,
   profileSettingsV2: true,
   lightThemeDefault: true,
   // Phase 3.5 full rollout (2026-09-22, WS7 close-out): design-v2

@@ -95,6 +95,7 @@ export const LESSON_BLOCK_TYPES = [
   'spot_error',
   'dialogue',
   'places_map',
+  'map',
   'timeline',
   'comparison',
   'branch',

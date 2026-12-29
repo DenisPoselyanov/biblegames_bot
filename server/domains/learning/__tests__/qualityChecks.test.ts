@@ -146,3 +146,25 @@ describe('runLessonQualityChecks — objective mapping', () => {
     expect(findings.map((f) => f.kind).sort()).toEqual(['empty_lesson', 'orphan_objective']);
   });
 });
+
+describe('runLessonQualityChecks — map references', () => {
+  const lesson = (payload: Record<string, unknown>) =>
+    lessonBody({
+      blocks: [
+        block({ id: 'b1', blockType: 'map', payload }),
+        block({ id: 'b2', blockType: 'reveal', payload: { front: 'A', back: 'B' } }),
+        block({ id: 'b3', blockType: 'summary', payload: { text: 'C' } }),
+      ],
+    });
+  const known = { view: 'jonah-flight', period: 'assyria', places: ['joppa'], routes: ['jonah-flight'] };
+
+  it('accepts ids from the gazetteer', () => {
+    expect(runLessonQualityChecks(lesson(known))).toEqual([]);
+  });
+
+  it('blocks an id the gazetteer does not have', () => {
+    const findings = runLessonQualityChecks(lesson({ ...known, places: ['atlantis'] }));
+    expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref', severity: 'blocking' })]);
+    expect(findings[0].detail).toContain('atlantis');
+  });
+});

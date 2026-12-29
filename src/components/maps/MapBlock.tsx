@@ -1,0 +1,110 @@
+/**
+ * The `map` lesson block (docs/BIBLE_MAPS.md §4.6): the map follows the telling
+ * step by step. With the `lessonMaps` flag off, or when the sheet does not load,
+ * the same content is shown as text.
+ */
+import { lazy, Suspense, useState } from 'react';
+import type { z } from 'zod';
+import type { mapPayload } from '../../../contracts/schemas/lessonBlocks';
+import { usePreferences } from '../../hooks/usePreferences';
+import { isFeatureEnabled } from '../../lib/flags';
+import { Kicker } from '../learn/InteractiveBlocks';
+import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
+import { Button } from '../ui/Button';
+import { buildScene, PERIODS, PLACES, placeName, ROUTES } from './gazetteer';
+import { MapCredits } from './MapCredits';
+import { MapLegend } from './MapLegend';
+import { useMapTone } from './useMapTone';
+import styles from './MapBlock.module.css';
+
+const MapView = lazy(() => import('./MapView').then((m) => ({ default: m.MapView })));
+
+export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
+  const { bibleTranslation } = usePreferences();
+  const tone = useMapTone();
+  const calm = useOptionalMotionCapabilities()?.effectiveIntensity === 'minimal';
+  const [step, setStep] = useState(0);
+  const steps = payload.steps;
+  const current = steps?.[step];
+  // What earlier steps showed stays on the map; only the newest way is drawn.
+  const routeIds = steps ? [...new Set(steps.slice(0, step + 1).flatMap((s) => s.routes))] : (payload.routes ?? []);
+  const scene = buildScene(
+    { view: payload.view, period: payload.period, places: payload.places, routes: routeIds, focus: current?.focus },
+    bibleTranslation,
+  );
+
+  const allRoutes = [...new Set(steps ? steps.flatMap((s) => s.routes) : (payload.routes ?? []))];
+  const asText = (
+    <div className={styles.text}>
+      <ul>
+        {payload.places.map((id) => (
+          <li key={id}>
+            <strong>{placeName(id, bibleTranslation)}.</strong> {PLACES[id]?.about}
+          </li>
+        ))}
+      </ul>
+      {allRoutes.map((id) => {
+        const route = ROUTES[id];
+        if (!route) return null;
+        const stops = route.legs.flatMap((leg) => leg.through).filter((p): p is string => typeof p === 'string');
+        return (
+          <p key={id}>
+            {route.label}: {[...new Set(stops)].map((p) => placeName(p, bibleTranslation)).join(' → ')}
+          </p>
+        );
+      })}
+    </div>
+  );
+
+  const showMap = isFeatureEnabled('lessonMaps') && scene !== null;
+  const focusAt = current?.focus ? PLACES[current.focus]?.at : undefined;
+  const doubts = payload.places.filter((id) => PLACES[id]?.certainty === 'disputed');
+
+  return (
+    <div className={styles.block}>
+      <Kicker icon="globe">Карта</Kicker>
+      {current && (
+        <p className={styles.step} aria-live="polite">
+          {current.text}
+        </p>
+      )}
+      {showMap ? (
+        <>
+          <Suspense fallback={<div className={styles.loading} data-map-tone={tone} style={{ aspectRatio: scene.aspect }} />}>
+            <MapView scene={scene} tone={tone} focus={focusAt} drawing={current?.routes} calm={calm} fallback={asText} />
+          </Suspense>
+          <MapLegend routes={scene.routes} tone={tone} />
+        </>
+      ) : (
+        asText
+      )}
+      {steps && steps.length > 1 && (
+        <div className={styles.controls}>
+          <Button variant="tertiary" disabled={step === 0} onClick={() => setStep(step - 1)}>
+            Назад
+          </Button>
+          <span className={styles.count}>
+            {step + 1} з {steps.length}
+          </span>
+          <Button variant="secondary" disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}>
+            Далі
+          </Button>
+        </div>
+      )}
+      {payload.caption && <p className={styles.note}>{payload.caption}</p>}
+      {showMap && (
+        <details className={styles.about}>
+          <summary>Що тут точно, а що ні</summary>
+          {doubts.map((id) => (
+            <p key={id}>
+              <strong>{placeName(id, bibleTranslation)} ?</strong> {PLACES[id].doubt}
+            </p>
+          ))}
+          <p>Пунктир — приблизний шлях: дорогу текст не називає.</p>
+          {PERIODS[payload.period]?.note && <p>{PERIODS[payload.period].note}</p>}
+        </details>
+      )}
+      {showMap && <MapCredits />}
+    </div>
+  );
+}

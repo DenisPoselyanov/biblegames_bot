@@ -36,7 +36,7 @@ const META: Record<string, [name: string, about: string, category: CategoryKey]>
   verse_builder: ['Складання вірша', 'Зібрати вірш із частин', 'exercise'],
   spot_error: ['Пошук помилки', 'Де переказ розходиться з Біблією', 'exercise'],
   dialogue: ['Голоси', 'Пряма мова з Писання, як у чаті', 'content'],
-  places_map: ['Карта', 'Куди послано і куди пішов', 'interaction'],
+  map: ['Біблійна карта', 'Справжня географія, шляхи крок за кроком', 'content'],
   timeline: ['Стрічка подій', 'Події по порядку, деталі за дотиком', 'interaction'],
   comparison: ['Два уривки', 'Порівняти й побачити спільне', 'content'],
   branch: ['Вибір із наслідками', 'Один вибір веде до наступного', 'interaction'],

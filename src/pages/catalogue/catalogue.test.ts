@@ -11,8 +11,9 @@ const stored = (value: string) => vi.stubGlobal('localStorage', { getItem: () =>
 
 describe('lesson catalogue', () => {
   it('has a named entry for every block type', () => {
+    // `places_map` is retired: `map` replaces it (docs/BIBLE_MAPS.md §4.6).
     const types = new Set(ENTRIES.map((e) => e.blockType));
-    expect(Object.keys(LESSON_BLOCK_PAYLOAD_SCHEMAS).filter((t) => !types.has(t))).toEqual([]);
+    expect(Object.keys(LESSON_BLOCK_PAYLOAD_SCHEMAS).filter((t) => !types.has(t) && t !== 'places_map')).toEqual([]);
     expect(ENTRIES.filter((e) => e.name === e.key)).toEqual([]);
     expect(new Set(ENTRIES.map((e) => e.key)).size).toBe(ENTRIES.length);
   });

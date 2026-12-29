@@ -9,7 +9,12 @@
  * (`contracts/schemas/lessonBlocks.ts`, formerly duplicated only on the
  * client at `src/components/learn/lessonBlockPayloads.ts`).
  */
+import periods from '../../../data/maps/periods.json';
+import places from '../../../data/maps/places.json';
+import routes from '../../../data/maps/routes.json';
+import views from '../../../data/maps/views.json';
 import { INTERACTIVE_LESSON_BLOCK_TYPES, LESSON_BLOCK_PAYLOAD_SCHEMAS } from '../../../contracts/index';
+import { mapPayload } from '../../../contracts/schemas/lessonBlocks';
 import type { NewValidationFinding } from '../shared/validationFindings';
 import type { LessonRevisionBlock } from './types';
 
@@ -99,6 +104,33 @@ function malformedPayloadCheck(body: LessonBody): NewValidationFinding[] {
   return findings;
 }
 
+/** A `map` block may only name what the gazetteer (data/maps/) has. */
+function unknownMapRefCheck(body: LessonBody): NewValidationFinding[] {
+  const findings: NewValidationFinding[] = [];
+  for (const block of body.blocks) {
+    if (block.blockType !== 'map') continue;
+    const parsed = mapPayload.safeParse(block.payload);
+    if (!parsed.success) continue; // the malformed-payload finding covers this block
+    const { view, period, steps = [] } = parsed.data;
+    const unknown = [
+      ...(Object.hasOwn(views, view) ? [] : [view]),
+      ...(Object.hasOwn(periods, period) ? [] : [period]),
+      ...parsed.data.places.filter((id) => !Object.hasOwn(places, id)),
+      ...[...(parsed.data.routes ?? []), ...steps.flatMap((s) => s.routes)].filter((id) => !Object.hasOwn(routes, id)),
+    ];
+    if (unknown.length === 0) continue;
+    findings.push({
+      revisionType: 'lesson',
+      revisionId: body.lessonId,
+      kind: 'unknown_map_ref',
+      severity: 'blocking',
+      label: 'Невідоме посилання на карті',
+      detail: `Блок «${block.id}»: у довіднику карт немає ${[...new Set(unknown)].join(', ')}.`,
+    });
+  }
+  return findings;
+}
+
 const REQUIRED_BLOCK_TYPES: LessonRevisionBlock['blockType'][] = ['summary'];
 
 function missingRequiredBlocksCheck(body: LessonBody): NewValidationFinding[] {
@@ -165,6 +197,7 @@ export function runLessonQualityChecks(
     ...duplicateBlockIdCheck(body),
     ...unknownBlockTypeCheck(body),
     ...malformedPayloadCheck(body),
+    ...unknownMapRefCheck(body),
     ...missingRequiredBlocksCheck(body),
     ...missingInteractiveBlockCheck(body),
     ...orphanObjectiveCheck(body, context.knownObjectiveIds),

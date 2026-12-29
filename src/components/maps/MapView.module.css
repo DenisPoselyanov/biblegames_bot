@@ -31,6 +31,61 @@
   stroke-linecap: round;
 }
 
+.canvas {
+  overflow: visible;
+  transform-origin: 0 0;
+}
+
+.moving {
+  transition: transform var(--duration-emphasis) var(--ease-in-out);
+}
+
+.place,
+.text {
+  transition:
+    left var(--duration-emphasis) var(--ease-in-out),
+    top var(--duration-emphasis) var(--ease-in-out);
+}
+
+.seaLeg.route {
+  stroke-width: 2px;
+}
+
+/* The growing line: a wide stroke in a mask, measured as one unit long. */
+.canvas path.reveal {
+  vector-effect: none;
+  fill: none;
+  stroke: white;
+  stroke-dasharray: 1 1;
+  animation: reveal var(--duration-ceremony) var(--ease-in-out) both;
+}
+
+@keyframes reveal {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.calm .place,
+.calm .text {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving,
+  .place,
+  .text {
+    transition: none;
+  }
+
+  .canvas path.reveal {
+    animation: none;
+  }
+}
+
 .sea {
   fill: var(--map-sea);
 }
