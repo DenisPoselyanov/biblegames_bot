@@ -177,7 +177,7 @@
 }
 
 .blob.lit {
-  opacity: calc(var(--map-realm-opacity) * 2.5);
+  opacity: var(--map-realm-lit);
 }
 
 .text.realm.litText {

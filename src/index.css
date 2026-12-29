@@ -589,6 +589,7 @@ input:focus, select:focus, textarea:focus {
   --map-realm-2: #5b7f4a;
   --map-realm-3: #7b56a8;
   --map-realm-opacity: 0.3;
+  --map-realm-lit: 0.5;
   --map-vignette: rgb(90 70 50 / 0.22);
 }
 
@@ -606,5 +607,6 @@ input:focus, select:focus, textarea:focus {
   --map-realm-2: #86c28a;
   --map-realm-3: #a98bf0;
   --map-realm-opacity: 0.26;
+  --map-realm-lit: 0.65;
   --map-vignette: rgb(5 3 16 / 0.6);
 }
