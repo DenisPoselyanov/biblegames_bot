@@ -1,1 +1,0 @@
-import{T as e,a as t,s as n}from"./today-zpb-1UNn.js";async function r(r,i){return fetch(t(`/api/v1${r}`),{...i,headers:{"Content-Type":`application/json`,"x-request-id":n(),...e(),...i?.headers??{}}})}export{r as t};
