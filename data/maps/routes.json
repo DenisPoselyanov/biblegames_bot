@@ -145,5 +145,103 @@
       "Івана 4:46"
     ],
     "source": "Реконструкція давньою дорогою по верхів’ях; точки за OpenBible.info, дорогу текст не описує."
+  },
+  "israel-exile": {
+    "period": "assyria",
+    "role": "taken",
+    "label": "Вигнання Ізраїлю",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "samaria",
+          "damascus",
+          "hamath",
+          [
+            37.16,
+            36.2
+          ],
+          [
+            39.033,
+            36.864
+          ],
+          "gozan",
+          [
+            43.153,
+            36.359
+          ],
+          [
+            45.4,
+            35.5
+          ],
+          "media"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 17:6"
+    ],
+    "source": "Реконструкція давніми шляхами через Дамаск і Харан; текст дороги не називає."
+  },
+  "samaria-settlers": {
+    "period": "assyria",
+    "role": "told",
+    "label": "Переселенці в Самарію",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "cuthah",
+          "babylon",
+          [
+            42.4,
+            34.0
+          ],
+          [
+            40.9,
+            34.55
+          ],
+          [
+            38.28,
+            34.55
+          ],
+          "damascus",
+          "samaria"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 17:24"
+    ],
+    "source": "Реконструкція шляхом уздовж Євфрату й через пустельну оазу Тадмор; текст дороги не називає."
+  },
+  "assyria-envoys": {
+    "period": "assyria",
+    "role": "told",
+    "label": "Посланці царя Ассирії",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "lachish",
+          [
+            34.98,
+            31.69
+          ],
+          [
+            35.1,
+            31.73
+          ],
+          "jerusalem"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 18:17"
+    ],
+    "source": "Реконструкція долинами до нагір’я; текст дороги не називає."
   }
 }

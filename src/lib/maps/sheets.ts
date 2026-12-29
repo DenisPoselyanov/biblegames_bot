@@ -3,6 +3,7 @@ import type { Sheet } from './projection';
 /** The sheets built so far; the rest of docs/BIBLE_MAPS.md §4.1 comes with their periods. */
 export const SHEETS = {
   world: { id: 'world', west: -10, south: 12, east: 60, north: 47, width: 2048 },
+  'near-east': { id: 'near-east', west: 24, south: 24, east: 50, north: 42, width: 2048 },
   israel: { id: 'israel', west: 34, south: 29, east: 37, north: 34, width: 1400 },
 } as const satisfies Record<string, Sheet>;
 
