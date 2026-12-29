@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { fromUrl } from 'geotiff';
 import mapshaper from 'mapshaper';
 import sharp from 'sharp';
-import { project, sheetHeight, unproject } from '../../src/lib/maps/projection.ts';
+import { frameFor, project, sheetHeight, unproject } from '../../src/lib/maps/projection.ts';
 import { SHEETS } from '../../src/lib/maps/sheets.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -415,7 +415,7 @@ async function buildVector(sheet, corrections, shores, beds) {
   const simplify = `-simplify dp interval=${settings.simplify} keep-shapes`;
   const landRings = ringsOf(await shape(land, sheet, `${simplify} -filter-islands min-area=${settings.minIsland}`));
   const lakeRings = ringsOf(await shape([...lakes, ...shores.filter(here).map((item) => polygon(item.smooth ? soften(item.ring, item.smooth) : item.ring))], sheet, simplify));
-  const traced = beds.filter(here).map((item) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: item.line } }));
+    const traced = beds.filter(here).map((item) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: item.line } }));
   const riverLines = linesOf(await shape([...rivers, ...traced], sheet, simplify));
 
   const approximate = [];
@@ -457,10 +457,25 @@ async function buildVector(sheet, corrections, shores, beds) {
 
 // ── Realm blobs ─────────────────────────────────────────────────────────────
 
+/** How soft an edge looks: the blur as a share of the frame the land is seen in. */
+const REALM_SOFTNESS = 1 / 35;
+
+/** Rounds the corners of an outline given by a few points (Chaikin). */
+function rounded(points, passes) {
+  let ring = points;
+  for (let pass = 0; pass < passes; pass += 1) {
+    ring = ring.flatMap((a, i) => {
+      const next = ring[(i + 1) % ring.length];
+      return [0.25, 0.75].map((t) => [mix(a[0], next[0], t), mix(a[1], next[1], t)]);
+    });
+  }
+  return ring;
+}
+
 /** A blurred white shape on a transparent picture, at most 256 px; the app tints it. */
-async function buildRealm({ id, sheet: sheetId, area }) {
+async function buildRealm({ id, sheet: sheetId, area }, frameWidths) {
   const sheet = SHEETS[sheetId];
-  const points = area.map((lonlat) => project(sheet, lonlat));
+  const points = rounded(area.map((lonlat) => project(sheet, lonlat)), 3);
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);
   const pad = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 0.3;
@@ -474,7 +489,7 @@ async function buildRealm({ id, sheet: sheetId, area }) {
   const size = { width: Math.round(box.width * scale), height: Math.round(box.height * scale) };
   const shapePoints = points.map(([x, y]) => `${((x - box.x) * scale).toFixed(1)},${((y - box.y) * scale).toFixed(1)}`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}"><polygon points="${shapePoints.join(' ')}" fill="#fff"/></svg>`;
-  const alpha = await sharp(Buffer.from(svg)).extractChannel('alpha').blur(sheet.id === 'israel' || sheet.id === 'galilee' ? 3.5 : 10).raw().toBuffer();
+  const alpha = await sharp(Buffer.from(svg)).extractChannel('alpha').blur(Math.min(10, Math.max(3.5, frameWidths[sheet.id] * REALM_SOFTNESS * scale))).raw().toBuffer();
   await sharp({ create: { ...size, channels: 3, background: '#fff' } })
     .joinChannel(alpha, { raw: { ...size, channels: 1 } })
     .webp({ quality: 70, alphaQuality: 60, effort: 6 })
@@ -509,6 +524,14 @@ for (const sheet of Object.values(SHEETS)) {
 const periods = await readJson(path.join(root, 'data/maps/periods.json'));
 const realms = Object.values(periods).flatMap((period) => period.realms);
 const boxes = [];
-for (const realm of realms) boxes.push(await buildRealm(realm));
+// The usual width of a frame on each sheet, in its pixels: the median of its views.
+const views = Object.values(await readJson(path.join(root, 'data/maps/views.json')));
+const frameWidths = Object.fromEntries(
+  Object.values(SHEETS).map((sheet) => {
+    const widths = views.filter((v) => v.sheet === sheet.id).map((v) => frameFor(sheet, v.box, v.aspect).width);
+    return [sheet.id, widths.sort((a, b) => a - b)[Math.floor(widths.length / 2)] ?? sheet.width];
+  }),
+);
+for (const realm of realms) boxes.push(await buildRealm(realm, frameWidths));
 await writeFile(path.join(out, 'realms.json'), `${JSON.stringify(Object.fromEntries(boxes), null, 2)}\n`);
 console.log('done');
