@@ -312,7 +312,7 @@
   "jesus-to-caesarea": {
     "period": "jesus",
     "role": "taken",
-    "label": "До Кесарії Пилипової",
+    "label": "До міста {caesarea-philippi}",
     "legs": [
       {
         "mode": "land",

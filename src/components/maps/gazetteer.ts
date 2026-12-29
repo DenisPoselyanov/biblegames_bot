@@ -70,7 +70,7 @@ export interface MapRequest {
   highlight?: string[];
 }
 
-function sceneRoute(id: string): SceneRoute | null {
+function sceneRoute(id: string, translation: BollsTranslation): SceneRoute | null {
   const route = ROUTES[id];
   if (!route) return null;
   const legs = route.legs.map((leg) => ({
@@ -82,7 +82,7 @@ function sceneRoute(id: string): SceneRoute | null {
       return at ? [at] : [];
     }),
   }));
-  return { id, tone: route.role === 'told' ? 'main' : 'alt', label: route.label, legs };
+  return { id, tone: route.role === 'told' ? 'main' : 'alt', label: placeText(route.label, translation), legs };
 }
 
 /** Null when the view or period is unknown; unknown places and routes are left out. */
@@ -107,7 +107,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
     ];
   });
   const routes = request.routes
-    .flatMap((id) => sceneRoute(id) ?? [])
+    .flatMap((id) => sceneRoute(id, translation) ?? [])
     .map((route, i) => ({ ...route, double: i % 2 === 1, past: request.now !== undefined && !request.now.includes(route.id) }));
   return {
     sheet: view.sheet as SheetId,

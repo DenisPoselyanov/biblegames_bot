@@ -56,7 +56,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
         const stops = route.legs.flatMap((leg) => leg.through).filter((p): p is string => typeof p === 'string');
         return (
           <p key={id}>
-            {route.label}: {[...new Set(stops)].map((p) => placeName(p, bibleTranslation)).join(' → ')}
+            {placeText(route.label, bibleTranslation)}: {[...new Set(stops)].map((p) => placeName(p, bibleTranslation)).join(' → ')}
           </p>
         );
       })}

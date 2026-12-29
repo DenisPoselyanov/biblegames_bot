@@ -306,6 +306,18 @@ describe('place names in gazetteer texts', () => {
     }
   });
 
+  it('calls no place in a route name in its own words where translations differ, in any case', () => {
+    // Word by word: «До Кесарії Пилипової» spells the name out though the whole of it is not there.
+    const words = Object.values(PLACES)
+      .map((p) => new Set(Object.values(p.names)))
+      .filter((names) => names.size > 1)
+      .flatMap((names) => [...names].flatMap((name) => name.replace(/ \(.*\)/, '').split(' ')))
+      .filter((word) => word.length >= 5);
+    for (const [id, route] of Object.entries(ROUTES)) {
+      for (const word of words) expect(route.label, `${id}: ${word}`).not.toContain(word.slice(0, -2));
+    }
+  });
+
   it('writes every placeholder out in each translation', () => {
     for (const text of written) {
       for (const [, id] of text.matchAll(/\{([^}]*)\}/g)) expect(PLACES, id).toHaveProperty(id);
