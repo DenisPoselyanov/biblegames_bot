@@ -65,16 +65,16 @@ const picture = (name: string) => pictures[`../../assets/maps/${name}.webp`];
 const realms = Object.values(realmBoxes)[0] ?? {};
 
 /** The frame the drawn layer is made for: the target, once the camera has arrived. */
-function useSettledFrame(target: Frame, calm: boolean) {
+function useSettledFrame(target: Frame, calm: boolean, free: boolean) {
   const [settled, setSettled] = useState(target);
   const { x, y, width, height } = target;
   useEffect(() => {
-    if (calm) return undefined;
-    // Longer than --duration-emphasis, the camera's transition.
-    const timer = window.setTimeout(() => setSettled({ x, y, width, height }), 600);
+    if (calm && !free) return undefined;
+    // Under a finger: once it rests. Otherwise longer than --duration-emphasis, the camera's transition.
+    const timer = window.setTimeout(() => setSettled({ x, y, width, height }), free ? 150 : 600);
     return () => window.clearTimeout(timer);
-  }, [x, y, width, height, calm]);
-  return calm ? target : settled;
+  }, [x, y, width, height, calm, free]);
+  return calm && !free ? target : settled;
 }
 
 function useWidth() {
@@ -97,6 +97,8 @@ export function MapView({
   drawing,
   calm = false,
   fallback,
+  frame,
+  onPlace,
 }: {
   scene: MapScene;
   tone: MapTone;
@@ -108,11 +110,15 @@ export function MapView({
   calm?: boolean;
   /** Shown instead of the map when its files do not load. */
   fallback?: ReactNode;
+  /** The camera is in the reader's hands: draw exactly this frame, edge to edge. */
+  frame?: Frame;
+  /** Places become buttons. */
+  onPlace?: (id: string) => void;
 }) {
   const sheet: Sheet = SHEETS[scene.sheet];
   const base = frameFor(sheet, scene.box, scene.aspect);
-  const target = focus && !calm ? focusFrame(base, project(sheet, focus)) : base;
-  const settled = useSettledFrame(target, calm);
+  const target = frame ?? (focus && !calm ? focusFrame(base, project(sheet, focus)) : base);
+  const settled = useSettledFrame(target, calm, frame !== undefined);
   const [ref, width] = useWidth();
   const id = useId();
   const [vector, setVector] = useState<VectorSheet | null>(null);
@@ -159,16 +165,17 @@ export function MapView({
   return (
     <div
       ref={ref}
-      className={cx(styles.map, scene.aspect < 1 && styles.portrait, calm && styles.calm)}
+      className={cx(styles.map, scene.aspect < 1 && styles.portrait, calm && styles.calm, frame && styles.free)}
       data-map-tone={tone}
-      style={{ aspectRatio: scene.aspect }}
-      role="img"
+      style={frame ? undefined : { aspectRatio: scene.aspect }}
+        // A picture hides what is inside it from screen readers, buttons included.
+      role={onPlace ? 'group' : 'img'}
       aria-label={scene.summary}
     >
       {failed && <p className={styles.failed}>Карта не завантажилась.</p>}
       {vector && (
         <svg
-          className={cx(styles.canvas, moving && styles.moving)}
+          className={cx(styles.canvas, moving && !frame && styles.moving)}
           style={moving ? { transform: frameTransform(settled, target) } : undefined}
           viewBox={`${settled.x} ${settled.y} ${settled.width} ${settled.height}`}
           aria-hidden
@@ -182,86 +189,107 @@ export function MapView({
                 <image href={picture(`realm-${realm}`)} {...realms[realm]} preserveAspectRatio="none" />
               </mask>
             ))}
+            <clipPath id={`${id}sheet`}>
+              <rect {...whole} />
+            </clipPath>
           </defs>
-          <rect className={styles.sea} {...whole} />
-          {/* The land drawn above hides the inner half, so these read as depth along the shore. */}
-          <path className={styles.shallowsWide} d={vector.land} />
-          <path className={styles.shallows} d={vector.land} />
-          <path className={styles.landFill} d={vector.land} />
-          <image
-            href={picture(`relief-${sheet.id}-${tone}`)}
-            width={whole.width}
-            height={whole.height}
-            clipPath={`url(#${id}land)`}
-          />
-          {scene.realms.map((realm, index) => (
-            <rect
-              key={realm}
-              className={cx(styles.blob, styles[`blob${index % 3}`])}
-              mask={`url(#${id}${realm})`}
-              {...realms[realm]}
+          {/* A free camera can see past the sheet: nothing is drawn there. */}
+          <g clipPath={frame ? `url(#${id}sheet)` : undefined}>
+            <rect className={styles.sea} {...whole} />
+            {/* The land drawn above hides the inner half, so these read as depth along the shore. */}
+            <path className={styles.shallowsWide} d={vector.land} />
+            <path className={styles.shallows} d={vector.land} />
+            <path className={styles.landFill} d={vector.land} />
+            <image
+              href={picture(`relief-${sheet.id}-${tone}`)}
+              width={whole.width}
+              height={whole.height}
+              clipPath={`url(#${id}land)`}
             />
-          ))}
-          <path className={styles.rivers} d={vector.rivers} />
-          <path className={styles.lakes} d={vector.lakes} />
-          <path className={styles.approximate} d={vector.approximateCoast} />
-          {scene.routes.map((route) => {
-            const legs = route.legs.map((leg) => ({ ...leg, d: smoothPath(leg.points.map((p) => project(sheet, p))) }));
-            const draws = !calm && drawing?.includes(route.id);
-            return (
-              <g key={route.id} mask={draws ? `url(#${id}draw-${route.id})` : undefined}>
-                {draws && (
-                  <mask id={`${id}draw-${route.id}`} maskUnits="userSpaceOnUse" {...whole}>
+            {scene.realms.map((realm, index) => (
+              <rect
+                key={realm}
+                className={cx(styles.blob, styles[`blob${index % 3}`])}
+                mask={`url(#${id}${realm})`}
+                {...realms[realm]}
+              />
+            ))}
+            <path className={styles.rivers} d={vector.rivers} />
+            <path className={styles.lakes} d={vector.lakes} />
+            <path className={styles.approximate} d={vector.approximateCoast} />
+            {scene.routes.map((route) => {
+              const legs = route.legs.map((leg) => ({ ...leg, d: smoothPath(leg.points.map((p) => project(sheet, p))) }));
+              const draws = !calm && drawing?.includes(route.id);
+              return (
+                <g key={route.id} mask={draws ? `url(#${id}draw-${route.id})` : undefined}>
+                  {draws && (
+                    <mask id={`${id}draw-${route.id}`} maskUnits="userSpaceOnUse" {...whole}>
+                      <path
+                        className={styles.reveal}
+                        d={legs.map((leg, i) => (i === 0 ? leg.d : leg.d.replace(/^M[^C]*/, ''))).join('')}
+                        pathLength={1}
+                        strokeWidth={base.width * 0.05}
+                      />
+                    </mask>
+                  )}
+                  {legs.map((leg) => (
+                    <path key={`halo ${leg.d}`} className={styles.routeHalo} d={leg.d} />
+                  ))}
+                  {legs.map((leg) => (
                     <path
-                      className={styles.reveal}
-                      d={legs.map((leg, i) => (i === 0 ? leg.d : leg.d.replace(/^M[^C]*/, ''))).join('')}
-                      pathLength={1}
-                      strokeWidth={base.width * 0.05}
+                      key={leg.d}
+                      className={cx(
+                        styles.route,
+                        route.tone === 'alt' && styles.routeAlt,
+                        leg.mode === 'sea' && styles.seaLeg,
+                        leg.probable && styles.probable,
+                      )}
+                      d={leg.d}
                     />
-                  </mask>
-                )}
-                {legs.map((leg) => (
-                  <path key={`halo ${leg.d}`} className={styles.routeHalo} d={leg.d} />
-                ))}
-                {legs.map((leg) => (
-                  <path
-                    key={leg.d}
-                    className={cx(
-                      styles.route,
-                      route.tone === 'alt' && styles.routeAlt,
-                      leg.mode === 'sea' && styles.seaLeg,
-                      leg.probable && styles.probable,
-                    )}
-                    d={leg.d}
-                  />
-                ))}
-              </g>
-            );
-          })}
+                  ))}
+                </g>
+              );
+            })}
+          </g>
         </svg>
       )}
       {vector && (
-        <div className={styles.overlay} aria-hidden>
+        <div className={styles.overlay} aria-hidden={onPlace ? undefined : true}>
           {texts.map((text, i) => {
             const spot = layout.texts[i];
             return (
               spot && (
-                <span key={text.name} className={cx(styles.text, styles[text.kind])} style={percent(spot)}>
+                <span key={text.name} className={cx(styles.text, styles[text.kind])} style={percent(spot)} aria-hidden>
                   {text.name}
                 </span>
               )
             );
           })}
           {places.map((place, i) => {
+            // Off the screen in a free camera: nothing to show, and nothing to tab to.
+            if (place.x < 0 || place.y < 0 || place.x > width || place.y > height) return null;
             const side = layout.places[i];
-            return (
-              <span
-                key={place.id}
-                className={cx(styles.place, place.main && styles.main, place.disputed && styles.disputed)}
-                style={percent(place)}
-              >
+            const className = cx(styles.place, place.main && styles.main, place.disputed && styles.disputed);
+            const inside = (
+              <>
                 <span className={styles.dot} />
                 {side && <span className={cx(styles.label, styles[side])}>{place.text}</span>}
+              </>
+            );
+            return onPlace ? (
+              <button
+                key={place.id}
+                type="button"
+                className={cx(className, styles.button)}
+                style={percent(place)}
+                aria-label={`${place.name}: про це місце`}
+                onClick={() => onPlace(place.id)}
+              >
+                <span className={styles.anchor}>{inside}</span>
+              </button>
+            ) : (
+              <span key={place.id} className={className} style={percent(place)}>
+                {inside}
               </span>
             );
           })}

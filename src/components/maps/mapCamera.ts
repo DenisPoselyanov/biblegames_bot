@@ -22,3 +22,41 @@ export function frameTransform(from: Frame, to: Frame): string {
   const y = ((from.y - to.y) / to.height) * 100;
   return `translate(${x}%, ${y}%) scale(${from.width / to.width})`;
 }
+
+/** The frame widened or heightened to another shape, around the same centre. */
+export function containFrame(base: Frame, aspect: number): Frame {
+  const width = Math.max(base.width, base.height * aspect);
+  const height = width / aspect;
+  return { x: base.x + (base.width - width) / 2, y: base.y + (base.height - height) / 2, width, height };
+}
+
+/** Keeps the frame on the sheet; a side longer than the sheet is centred on it. */
+export function clampFrame(frame: Frame, sheet: { width: number; height: number }): Frame {
+  const place = (start: number, size: number, limit: number) =>
+    size >= limit ? (limit - size) / 2 : Math.min(Math.max(start, 0), limit - size);
+  return {
+    ...frame,
+    x: place(frame.x, frame.width, sheet.width),
+    y: place(frame.y, frame.height, sheet.height),
+  };
+}
+
+/**
+ * Zooms around a point of the frame, given as fractions of its sides.
+ * `factor` above 1 comes closer; the width stays between `min` and `max`.
+ */
+export function zoomFrame(frame: Frame, factor: number, [fx, fy]: Point, { min, max }: { min: number; max: number }): Frame {
+  const width = Math.min(Math.max(frame.width / factor, min), max);
+  const height = (width * frame.height) / frame.width;
+  return {
+    x: frame.x + fx * (frame.width - width),
+    y: frame.y + fy * (frame.height - height),
+    width,
+    height,
+  };
+}
+
+/** Moves the picture with the finger: distances as fractions of the frame's sides. */
+export function panFrame(frame: Frame, dx: number, dy: number): Frame {
+  return { ...frame, x: frame.x - dx * frame.width, y: frame.y - dy * frame.height };
+}

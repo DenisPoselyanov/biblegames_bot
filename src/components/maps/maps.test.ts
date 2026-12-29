@@ -14,7 +14,7 @@ import { samplePath } from '../../lib/maps/route';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
 import { crosses, crossesLine, layoutLabels, overlaps } from './labelLayout';
-import { focusFrame, frameTransform } from './mapCamera';
+import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame } from './mapCamera';
 
 const mapBlocks = gallery.lessons
   .flatMap((l) => l.blocks)
@@ -169,6 +169,33 @@ describe('sea legs', () => {
         }
       }
     }
+  });
+});
+
+describe('free camera', () => {
+  const sheet = { width: 1000, height: 600 };
+  const limits = { min: 100, max: 800 };
+
+  it('shows the whole lesson frame on a screen of another shape', () => {
+    expect(containFrame({ x: 100, y: 100, width: 400, height: 200 }, 0.5)).toEqual({ x: 100, y: -200, width: 400, height: 800 });
+  });
+
+  it('stays on the sheet and centres what is longer than it', () => {
+    expect(clampFrame({ x: -50, y: 500, width: 400, height: 200 }, sheet)).toEqual({ x: 0, y: 400, width: 400, height: 200 });
+    expect(clampFrame({ x: 100, y: 100, width: 400, height: 800 }, sheet)).toEqual({ x: 100, y: -100, width: 400, height: 800 });
+  });
+
+  it('keeps the point under the fingers while zooming, within the limits', () => {
+    const frame = { x: 100, y: 100, width: 400, height: 200 };
+    const closer = zoomFrame(frame, 2, [0.25, 0.5], limits);
+    expect(closer).toEqual({ x: 150, y: 150, width: 200, height: 100 });
+    expect(closer.x + 0.25 * closer.width).toBe(frame.x + 0.25 * frame.width);
+    expect(zoomFrame(frame, 100, [0, 0], limits).width).toBe(100);
+    expect(zoomFrame(frame, 0.01, [0, 0], limits).width).toBe(800);
+  });
+
+  it('moves with the finger', () => {
+    expect(panFrame({ x: 100, y: 100, width: 400, height: 200 }, 0.5, -0.5)).toEqual({ x: -100, y: 200, width: 400, height: 200 });
   });
 });
 

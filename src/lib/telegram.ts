@@ -119,6 +119,21 @@ export function syncTelegramChromeColors(backgroundColor: string): void {
   }
 }
 
+/**
+ * While something is dragged by finger, Telegram must not read a downward swipe
+ * as «close the app» (Bot API 7.7+). Returns the undo.
+ */
+export function holdVerticalSwipes(): () => void {
+  try {
+    if (!WebApp.isVersionAtLeast?.('7.7') || !WebApp.isVerticalSwipesEnabled) return () => {};
+    WebApp.disableVerticalSwipes();
+    return () => WebApp.enableVerticalSwipes();
+  } catch (e) {
+    console.warn('Vertical swipes toggle failed:', e);
+    return () => {};
+  }
+}
+
 /** Apply Telegram theme colors to CSS custom properties */
 export function syncTelegramTheme(): void {
   try {

@@ -311,3 +311,44 @@
   place-content: center;
   color: var(--map-label);
 }
+
+/* A place that opens its card: a 44 px target around the dot; the name is part of it. */
+.place.button {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.button:focus-visible {
+  outline: none;
+}
+
+.button:focus-visible .dot {
+  outline: 2px solid var(--map-label);
+  outline-offset: 4px;
+}
+
+/* Over the whole screen: no card corners or edge, and no sea beyond the sheet. */
+.map.free {
+  height: 100%;
+  border-radius: 0;
+  background: var(--bg-app);
+}
+
+.free::after {
+  content: none;
+}
