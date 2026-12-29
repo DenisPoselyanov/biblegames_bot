@@ -82,5 +82,33 @@
     "y": 659,
     "width": 437,
     "height": 567
+  },
+  "egypt-exodus": {
+    "sheet": "exodus",
+    "x": -23,
+    "y": 200,
+    "width": 845,
+    "height": 1127
+  },
+  "midian": {
+    "sheet": "exodus",
+    "x": 1077,
+    "y": 776,
+    "width": 461,
+    "height": 532
+  },
+  "edom": {
+    "sheet": "exodus",
+    "x": 1169,
+    "y": 415,
+    "width": 281,
+    "height": 394
+  },
+  "moab": {
+    "sheet": "exodus",
+    "x": 1274,
+    "y": 255,
+    "width": 198,
+    "height": 246
   }
 }

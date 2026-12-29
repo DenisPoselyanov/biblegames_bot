@@ -12,6 +12,7 @@ import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText, roadBetween } from './gazetteer';
 import { samplePath } from '../../lib/maps/route';
 import { mapTaskPayload } from '../../../contracts/schemas/lessonBlocks';
+import exodus from '../../assets/maps/vector-exodus.json';
 import galilee from '../../assets/maps/vector-galilee.json';
 import israel from '../../assets/maps/vector-israel.json';
 import nearEast from '../../assets/maps/vector-near-east.json';
@@ -59,7 +60,7 @@ describe('map blocks of the gallery', () => {
   it('has at least one', () => expect(mapBlocks.length).toBeGreaterThan(0));
 
   it('highlights only rivers of the sheet and realms of the period', () => {
-    const vectors: Record<string, { named: Record<string, string> }> = { galilee, israel, 'near-east': nearEast, world };
+    const vectors: Record<string, { named: Record<string, string> }> = { exodus, galilee, israel, 'near-east': nearEast, world };
     for (const block of mapBlocks) {
       const { sheet } = VIEWS[block.view];
       const realms = PERIODS[block.period].realms.filter((r) => r.sheet === sheet).map((r) => r.id);
@@ -70,7 +71,7 @@ describe('map blocks of the gallery', () => {
   });
 
   it('draws only rivers that the sheet of the view has', () => {
-    const vectors: Record<string, { named: Record<string, string> }> = { galilee, israel, 'near-east': nearEast, world };
+    const vectors: Record<string, { named: Record<string, string> }> = { exodus, galilee, israel, 'near-east': nearEast, world };
     for (const view of Object.values(VIEWS)) {
       for (const id of view.rivers ?? []) expect(vectors[view.sheet].named).toHaveProperty(id);
     }
@@ -211,6 +212,7 @@ describe('land legs', () => {
     // The last number is how far into the water a drawn shore may be trusted, in degrees.
     { id: 'galilee', vector: galilee, shore: 0.004 },
     { id: 'israel', vector: israel, shore: 0.008 },
+    { id: 'exodus', vector: exodus, shore: 0.02 },
     { id: 'near-east', vector: nearEast, shore: 0.04 },
   ] as const;
 
@@ -311,7 +313,11 @@ describe('place names in gazetteer texts', () => {
       .flat();
     for (const text of written) {
       // Without its last letter, so that the other cases of the word are caught too.
-      for (const name of differing) expect(text, `${name} in «${text}»`).not.toContain(name.slice(0, -1));
+      for (const name of differing) {
+        // A short name is matched as a whole word: «Ор» is not in «Оронт», nor «Мара» in «Марія».
+        if (name.length <= 4) expect(text, `${name} in «${text}»`).not.toMatch(new RegExp(`(?<!\\p{L})${name}(?!\\p{L})`, 'u'));
+        else expect(text, `${name} in «${text}»`).not.toContain(name.slice(0, -1));
+      }
     }
   });
 

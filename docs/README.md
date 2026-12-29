@@ -43,6 +43,7 @@
 - [BIBLE_MAPS_JESUS.md](./BIBLE_MAPS_JESUS.md) — те саме для періоду «Життя Ісуса».
 - [BIBLE_MAPS_PRIMEVAL.md](./BIBLE_MAPS_PRIMEVAL.md) — те саме для періоду «Початки».
 - [BIBLE_MAPS_PATRIARCHS.md](./BIBLE_MAPS_PATRIARCHS.md) — те саме для періоду «Патріархи».
+- [BIBLE_MAPS_EXODUS.md](./BIBLE_MAPS_EXODUS.md) — те саме для періоду «Вихід і пустеля».
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи

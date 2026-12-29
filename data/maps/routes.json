@@ -788,5 +788,285 @@
       "Буття 37:28"
     ],
     "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "moses-to-midian": {
+    "period": "exodus",
+    "role": "told",
+    "label": "Утеча Мойсея",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "rameses",
+          [
+            32.3,
+            30.25
+          ],
+          [
+            33.2,
+            29.9
+          ],
+          [
+            34.3,
+            29.7
+          ],
+          [
+            34.95,
+            29.68
+          ],
+          [
+            35.12,
+            29.4
+          ],
+          [
+            35.15,
+            28.9
+          ],
+          [
+            35,
+            28.5
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Вихід 2:15"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "exodus-to-sea": {
+    "period": "exodus",
+    "role": "told",
+    "label": "Від міста {rameses} до моря",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "rameses",
+          "succoth-egypt",
+          "etham",
+          "pi-hahiroth"
+        ]
+      }
+    ],
+    "verses": [
+      "Вихід 12:37",
+      "Вихід 13:20",
+      "Вихід 14:2"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "exodus-across": {
+    "period": "exodus",
+    "role": "told",
+    "label": "Через море в пустелю",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "pi-hahiroth",
+          [
+            32.6,
+            30.45
+          ],
+          [
+            32.75,
+            29.9
+          ],
+          "marah"
+        ]
+      }
+    ],
+    "verses": [
+      "Вихід 14:21–22",
+      "Вихід 15:22–23"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "exodus-to-sinai": {
+    "period": "exodus",
+    "role": "told",
+    "label": "До гори {sinai}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "rephidim",
+          "sinai"
+        ]
+      }
+    ],
+    "verses": [
+      "Вихід 19:1–2"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "wilderness-to-kadesh": {
+    "period": "exodus",
+    "role": "told",
+    "label": "До оази {kadesh}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "sinai",
+          [
+            34.42,
+            28.9
+          ],
+          [
+            34.75,
+            29.6
+          ],
+          "kadesh"
+        ]
+      }
+    ],
+    "verses": [
+      "Повторення Закону 1:2",
+      "Числа 13:26"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "wilderness-to-hor": {
+    "period": "exodus",
+    "role": "told",
+    "label": "До гори {hor}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "kadesh",
+          "hor"
+        ]
+      }
+    ],
+    "verses": [
+      "Числа 20:22"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "wilderness-round-edom": {
+    "period": "exodus",
+    "role": "told",
+    "label": "В обхід краю Едом",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "hor",
+          [
+            35.05,
+            30.2
+          ],
+          [
+            34.98,
+            29.55
+          ],
+          [
+            35.4,
+            29.65
+          ],
+          [
+            35.95,
+            30
+          ],
+          [
+            36.05,
+            30.7
+          ],
+          [
+            36,
+            31.35
+          ],
+          [
+            35.67,
+            31.84
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Числа 21:4",
+      "Числа 21:13",
+      "Числа 22:1"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "exodus-to-elim": {
+    "period": "exodus",
+    "role": "told",
+    "label": "До оази {elim}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "marah",
+          "elim"
+        ]
+      }
+    ],
+    "verses": [
+      "Вихід 15:27"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "exodus-to-rephidim": {
+    "period": "exodus",
+    "role": "told",
+    "label": "Пустелею далі",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "elim",
+          [
+            33.35,
+            29.02
+          ],
+          [
+            33.6,
+            28.8
+          ],
+          "rephidim"
+        ]
+      }
+    ],
+    "verses": [
+      "Вихід 16:1",
+      "Вихід 17:1"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "moses-to-nebo": {
+    "period": "exodus",
+    "role": "told",
+    "label": "Мойсей на горі {nebo}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            35.67,
+            31.84
+          ],
+          "nebo"
+        ]
+      }
+    ],
+    "verses": [
+      "Повторення Закону 34:1"
+    ],
+    "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
   }
 }
