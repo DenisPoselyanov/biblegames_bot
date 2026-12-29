@@ -400,7 +400,7 @@ describe('roads of a route task', () => {
   });
 
   it('knows none for places no route passes, or for another period', () => {
-    expect(roadBetween('jerusalem', 'capernaum', 'jesus')).toBeNull();
+    expect(roadBetween('jerusalem', 'tiberias', 'jesus')).toBeNull();
     expect(roadBetween('jerusalem', 'sychar', 'assyria')).toBeNull();
   });
 });

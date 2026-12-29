@@ -36,6 +36,7 @@ const SETTINGS = {
   world: { level: 2, tile: 75, exaggeration: 16, smooth: 1, lowAt: 0, highAt: 2400, simplify: 3200, minIsland: '60km2', rivers: 6, quality: 80 },
   'near-east': { level: 2, tile: 75, exaggeration: 12, smooth: 1, lowAt: 0, highAt: 2600, simplify: 1600, minIsland: '20km2', rivers: 7, quality: 78 },
   israel: { level: 1, tile: 600, exaggeration: 2.6, smooth: 1, lowAt: -100, highAt: 1400, simplify: 180, minIsland: '0.2km2', rivers: 12, quality: 72 },
+  galilee: { level: 0, tile: 1200, exaggeration: 1.8, smooth: 1, lowAt: -220, highAt: 1100, simplify: 40, minIsland: '0.05km2', rivers: 12, quality: 70 },
 };
 
 // ── Elevation ───────────────────────────────────────────────────────────────
@@ -293,6 +294,88 @@ function contour(elevationAt, { box: [west, south, east, north], seed, below }, 
   return [...ring, ring[0]];
 }
 
+/**
+ * The bed of a river where Natural Earth is too coarse for a close sheet: from
+ * point to point along the valley floor, paying dearly for every metre uphill.
+ */
+function valley(elevationAt, { through }, step = 0.0015) {
+  const moves = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  const line = [];
+  for (let leg = 1; leg < through.length; leg += 1) {
+    const [from, to] = [through[leg - 1], through[leg]];
+    const west = Math.min(from[0], to[0]) - 0.04;
+    const south = Math.min(from[1], to[1]) - 0.04;
+    const columns = Math.round((Math.max(from[0], to[0]) + 0.04 - west) / step) + 1;
+    const rows = Math.round((Math.max(from[1], to[1]) + 0.04 - south) / step) + 1;
+    const cell = ([x, y]) => Math.round((y - south) / step) * columns + Math.round((x - west) / step);
+    const at = (i) => [west + (i % columns) * step, south + Math.floor(i / columns) * step];
+    const height = Float32Array.from({ length: columns * rows }, (_, i) => elevationAt(at(i)));
+    const floor = height.reduce((low, h) => Math.min(low, h), Infinity);
+    const cost = new Float64Array(columns * rows).fill(Infinity);
+    const back = new Int32Array(columns * rows).fill(-1);
+    const [start, goal] = [cell(from), cell(to)];
+    cost[start] = 0;
+    // A small binary heap of [cost, cell].
+    const heap = [[0, start]];
+    const push = (item) => {
+      let i = heap.push(item) - 1;
+      for (let p = (i - 1) >> 1; i > 0 && heap[p][0] > item[0]; i = p, p = (i - 1) >> 1) heap[i] = heap[p];
+      heap[i] = item;
+    };
+    const pop = () => {
+      const top = heap[0];
+      const item = heap.pop();
+      if (heap.length) {
+        let i = 0;
+        for (let c = 1; c < heap.length; i = c, c = c * 2 + 1) {
+          if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c += 1;
+          if (heap[c][0] >= item[0]) break;
+          heap[i] = heap[c];
+        }
+        heap[i] = item;
+      }
+      return top;
+    };
+    while (heap.length) {
+      const [paid, i] = pop();
+      if (i === goal) break;
+      if (paid > cost[i]) continue;
+      for (const [dx, dy] of moves) {
+        const x = (i % columns) + dx;
+        const y = Math.floor(i / columns) + dy;
+        if (x < 0 || y < 0 || x >= columns || y >= rows) continue;
+        const j = y * columns + x;
+        const next = paid + Math.hypot(dx, dy) * (1 + (height[j] - floor) / 25 + Math.max(0, height[j] - height[i]) * 4);
+        if (next < cost[j]) {
+          cost[j] = next;
+          back[j] = i;
+          push([next, j]);
+        }
+      }
+    }
+    const part = [];
+    for (let i = goal; i >= 0; i = back[i]) part.unshift(at(i));
+    line.push(...part.slice(line.length ? 1 : 0));
+  }
+  return line;
+}
+
+/** Evens out the steps of a traced line; the ends stay (a ring's ends are one point). */
+function soften(points, passes) {
+  const ring = points[0][0] === points.at(-1)[0] && points[0][1] === points.at(-1)[1];
+  let line = points;
+  for (let pass = 0; pass < passes; pass += 1) {
+    const last = line.length - 1;
+    line = line.map((point, i) => {
+      if (!ring && (i === 0 || i === last)) return point;
+      const before = line[i === 0 ? last - 1 : i - 1];
+      const after = line[i === last ? 1 : i + 1];
+      return [0, 1].map((k) => (before[k] + point[k] * 2 + after[k]) / 4);
+    });
+  }
+  return line;
+}
+
 function oval({ center: [lon, lat], widthKm, heightKm }) {
   const ring = Array.from({ length: 24 }, (_, i) => {
     const angle = (i / 24) * Math.PI * 2;
@@ -306,11 +389,13 @@ function oval({ center: [lon, lat], widthKm, heightKm }) {
 
 const polygon = (ring) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } });
 
-async function buildVector(sheet, corrections, shores) {
+async function buildVector(sheet, corrections, shores, beds) {
   const settings = SETTINGS[sheet.id];
+  // A correction may name the sheets it is for; without the list it serves them all.
+  const here = (item) => !item.sheets || item.sheets.includes(sheet.id);
+  const names = [...corrections.drop.names, ...[...shores, ...beds].filter(here).flatMap((item) => item.replaces ?? [])];
   const dropped = (feature) =>
-    corrections.drop.featureClasses.includes(feature.properties.featurecla) ||
-    corrections.drop.names.includes(feature.properties.name);
+    corrections.drop.featureClasses.includes(feature.properties.featurecla) || names.includes(feature.properties.name);
 
   const land = [...(await naturalEarth('ne_10m_land')), ...(await naturalEarth('ne_10m_minor_islands'))];
   const lakes = (await naturalEarth('ne_10m_lakes')).filter((f) => !dropped(f));
@@ -321,8 +406,9 @@ async function buildVector(sheet, corrections, shores) {
 
   const simplify = `-simplify dp interval=${settings.simplify} keep-shapes`;
   const landRings = ringsOf(await shape(land, sheet, `${simplify} -filter-islands min-area=${settings.minIsland}`));
-  const lakeRings = ringsOf(await shape([...lakes, ...shores.map(polygon)], sheet, simplify));
-  const riverLines = linesOf(await shape(rivers, sheet, simplify));
+  const lakeRings = ringsOf(await shape([...lakes, ...shores.filter(here).map((item) => polygon(item.smooth ? soften(item.ring, item.smooth) : item.ring))], sheet, simplify));
+  const traced = beds.filter(here).map((item) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: item.line } }));
+  const riverLines = linesOf(await shape([...rivers, ...traced], sheet, simplify));
 
   const approximate = [];
   for (const { box: [west, south, east, north] } of corrections.approximateCoasts) {
@@ -372,7 +458,7 @@ async function buildRealm({ id, sheet: sheetId, area }) {
   const size = { width: Math.round(box.width * scale), height: Math.round(box.height * scale) };
   const shapePoints = points.map(([x, y]) => `${((x - box.x) * scale).toFixed(1)},${((y - box.y) * scale).toFixed(1)}`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}"><polygon points="${shapePoints.join(' ')}" fill="#fff"/></svg>`;
-  const alpha = await sharp(Buffer.from(svg)).extractChannel('alpha').blur(sheet.id === 'israel' ? 3.5 : 10).raw().toBuffer();
+  const alpha = await sharp(Buffer.from(svg)).extractChannel('alpha').blur(sheet.id === 'israel' || sheet.id === 'galilee' ? 3.5 : 10).raw().toBuffer();
   await sharp({ create: { ...size, channels: 3, background: '#fff' } })
     .joinChannel(alpha, { raw: { ...size, channels: 1 } })
     .webp({ quality: 70, alphaQuality: 60, effort: 6 })
@@ -392,14 +478,16 @@ for (const sheet of Object.values(SHEETS)) {
   await buildRelief(sheet, elevations[sheet.id]);
 }
 
-// Shores that Natural Earth does not have; the finer sheet's heights serve all sheets.
+// Shores and river beds that Natural Earth does not have or draws too coarsely.
+const beds = corrections.riverBeds.map((item) => ({ ...item, line: soften(valley(elevations[item.sheet], item), 8) }));
+// The finer sheet's heights serve all sheets.
 const shores = [
-  ...corrections.contours.map((item) => contour(elevations[item.sheet], item)),
-  ...corrections.lakes.map(oval),
+  ...corrections.contours.map((item) => ({ ...item, ring: contour(elevations[item.sheet], item, item.step) })),
+  ...corrections.lakes.map((item) => ({ ...item, ring: oval(item) })),
 ];
 for (const sheet of Object.values(SHEETS)) {
   console.log(`${sheet.id}: vector`);
-  await buildVector(sheet, corrections, shores);
+  await buildVector(sheet, corrections, shores, beds);
 }
 
 const periods = await readJson(path.join(root, 'data/maps/periods.json'));

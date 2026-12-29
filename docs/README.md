@@ -40,6 +40,7 @@
 - [MONETIZATION_STRATEGY.md](./MONETIZATION_STRATEGY.md)
 - [BIBLE_MAPS.md](./BIBLE_MAPS.md) — біблійні карти в уроках: рішення власника, джерела, будова, етапи.
 - [BIBLE_MAPS_ASSYRIA.md](./BIBLE_MAPS_ASSYRIA.md) — таблиця місць і шляхів періоду «Ассирія» для перевірки.
+- [BIBLE_MAPS_JESUS.md](./BIBLE_MAPS_JESUS.md) — те саме для періоду «Життя Ісуса».
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи

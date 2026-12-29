@@ -40,5 +40,12 @@
     "y": 881,
     "width": 683,
     "height": 825
+  },
+  "galilee-close": {
+    "sheet": "galilee",
+    "x": -267,
+    "y": 151,
+    "width": 1382,
+    "height": 1641
   }
 }
