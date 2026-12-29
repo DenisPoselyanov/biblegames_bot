@@ -47,5 +47,19 @@
     "y": 151,
     "width": 1382,
     "height": 1641
+  },
+  "ararat": {
+    "sheet": "near-east",
+    "x": 1256,
+    "y": 79,
+    "width": 529,
+    "height": 482
+  },
+  "babylonia": {
+    "sheet": "near-east",
+    "x": 1438,
+    "y": 759,
+    "width": 479,
+    "height": 440
   }
 }
