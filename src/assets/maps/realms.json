@@ -61,5 +61,26 @@
     "y": 759,
     "width": 479,
     "height": 440
+  },
+  "canaan": {
+    "sheet": "near-east",
+    "x": 752,
+    "y": 800,
+    "width": 244,
+    "height": 357
+  },
+  "egypt": {
+    "sheet": "near-east",
+    "x": 391,
+    "y": 997,
+    "width": 336,
+    "height": 349
+  },
+  "gilead": {
+    "sheet": "israel",
+    "x": 631,
+    "y": 638,
+    "width": 465,
+    "height": 618
   }
 }

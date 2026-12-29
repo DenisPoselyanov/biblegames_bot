@@ -520,5 +520,273 @@
       "Марка 11:1"
     ],
     "source": "Реконструкція шляхом за Йорданом і вгору від Єрихона; текст називає лише окремі місця."
+  },
+  "abraham-from-ur": {
+    "period": "patriarchs",
+    "role": "taken",
+    "label": "Від Ура до міста {haran}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "ur",
+          [
+            44.42,
+            32.55
+          ],
+          [
+            42.3,
+            34.4
+          ],
+          [
+            40.4,
+            35.2
+          ],
+          "haran"
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 11:31"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "abraham-to-canaan": {
+    "period": "patriarchs",
+    "role": "told",
+    "label": "До землі Ханаан",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "haran",
+          [
+            37.9,
+            36.3
+          ],
+          [
+            36.75,
+            34.75
+          ],
+          [
+            36.306,
+            33.511
+          ],
+          [
+            35.75,
+            32.75
+          ],
+          "shechem"
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 12:1",
+      "Буття 12:5"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "abraham-to-egypt": {
+    "period": "patriarchs",
+    "role": "taken",
+    "label": "Під час голоду в Єгипет",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "shechem",
+          "bethel",
+          "hebron",
+          "beersheba",
+          [
+            34,
+            30.95
+          ],
+          [
+            32.6,
+            30.85
+          ],
+          [
+            31.5,
+            30.45
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 12:10"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "jacob-to-haran": {
+    "period": "patriarchs",
+    "role": "taken",
+    "label": "Утеча від Ісава",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "beersheba",
+          "hebron",
+          [
+            35.21,
+            31.75
+          ],
+          "bethel",
+          "shechem",
+          [
+            35.5,
+            32.52
+          ],
+          [
+            35.8,
+            32.75
+          ],
+          [
+            36.3,
+            33.45
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 28:10"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "jacob-return": {
+    "period": "patriarchs",
+    "role": "told",
+    "label": "Повернення додому",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            36.3,
+            32.6
+          ],
+          [
+            35.9,
+            32.3
+          ],
+          "penuel",
+          [
+            35.62,
+            32.19
+          ],
+          [
+            35.53,
+            32.12
+          ],
+          "shechem"
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 31:3",
+      "Буття 32:30",
+      "Буття 33:18"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "jacob-to-hebron": {
+    "period": "patriarchs",
+    "role": "taken",
+    "label": "До батька в місто {hebron}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "shechem",
+          "bethel",
+          [
+            35.21,
+            31.75
+          ],
+          "hebron"
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 35:6",
+      "Буття 35:27"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "joseph-search": {
+    "period": "patriarchs",
+    "role": "told",
+    "label": "Йосип шукає братів",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "hebron",
+          [
+            35.21,
+            31.75
+          ],
+          "bethel",
+          "shechem",
+          "dothan"
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 37:14",
+      "Буття 37:17"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
+  },
+  "joseph-caravan": {
+    "period": "patriarchs",
+    "role": "taken",
+    "label": "Караван до Єгипту",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            36.05,
+            32.6
+          ],
+          [
+            35.5,
+            32.49
+          ],
+          "dothan",
+          [
+            35.02,
+            32.4
+          ],
+          [
+            34.8,
+            31.95
+          ],
+          [
+            34.55,
+            31.55
+          ],
+          [
+            34.25,
+            31.25
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Буття 37:25",
+      "Буття 37:28"
+    ],
+    "source": "Реконструкція давніми дорогами; текст шляху не називає."
   }
 }

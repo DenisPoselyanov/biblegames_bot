@@ -291,8 +291,9 @@ describe('place names in gazetteer texts', () => {
   // `modern` is left out: it is what the place is called today, not in a translation.
   const written = [
     ...Object.values(PLACES).flatMap((p) => [p.about, p.doubt]),
-    ...Object.values(PERIODS).flatMap((p) => [p.title, p.note]),
+    ...Object.values(PERIODS).flatMap((p) => [p.title, p.note, ...p.realms.map((r) => r.name)]),
     ...Object.values(ROUTES).map((r) => r.label),
+    ...mapBlocks.flatMap((b) => [b.caption, ...(b.steps ?? []).map((s) => s.text)]),
   ].filter((t): t is string => t !== undefined);
 
   it('never spells out a name that the translations spell differently', () => {
