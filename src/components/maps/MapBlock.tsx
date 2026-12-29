@@ -3,7 +3,7 @@
  * step by step. With the `lessonMaps` flag off, or when the sheet does not load,
  * the same content is shown as text.
  */
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useState, type CSSProperties } from 'react';
 import type { z } from 'zod';
 import type { mapPayload } from '../../../contracts/schemas/lessonBlocks';
 import { usePreferences } from '../../hooks/usePreferences';
@@ -86,6 +86,20 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
   return (
     <div className={styles.block}>
       <Kicker icon="globe">Карта</Kicker>
+      {/* Above what a step changes: never under the lesson's bottom bar, and still between steps. */}
+      {steps && steps.length > 1 && (
+        <div className={styles.controls}>
+          <Button variant="tertiary" disabled={step === 0} onClick={() => setStep(step - 1)}>
+            Назад
+          </Button>
+          <span className={styles.count}>
+            {step + 1} з {steps.length}
+          </span>
+          <Button variant="secondary" disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}>
+            Далі
+          </Button>
+        </div>
+      )}
       {current && (
         <p className={styles.step} aria-live="polite">
           {current.text}
@@ -93,9 +107,11 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
       )}
       {showMap ? (
         <>
-          <Suspense fallback={<div className={styles.loading} data-map-tone={tone} style={{ aspectRatio: scene.aspect }} />}>
-            <MapView scene={scene} tone={tone} focus={focusAt} drawing={current?.routes} calm={calm} fallback={asText} onPlace={setOpen} />
-          </Suspense>
+          <div className={styles.frame} style={{ '--map-aspect': scene.aspect } as CSSProperties}>
+            <Suspense fallback={<div className={styles.loading} data-map-tone={tone} style={{ aspectRatio: scene.aspect }} />}>
+              <MapView scene={scene} tone={tone} focus={focusAt} drawing={current?.routes} calm={calm} fallback={asText} onPlace={setOpen} />
+            </Suspense>
+          </div>
           <MapLegend routes={scene.routes} tone={tone} />
           <Button variant="tertiary" onClick={() => setFull(true)}>
             <Icon name="maximize" size={18} /> На весь екран
@@ -109,19 +125,6 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
         </>
       ) : (
         asText
-      )}
-      {steps && steps.length > 1 && (
-        <div className={styles.controls}>
-          <Button variant="tertiary" disabled={step === 0} onClick={() => setStep(step - 1)}>
-            Назад
-          </Button>
-          <span className={styles.count}>
-            {step + 1} з {steps.length}
-          </span>
-          <Button variant="secondary" disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}>
-            Далі
-          </Button>
-        </div>
       )}
       {payload.caption && <p className={styles.note}>{payload.caption}</p>}
       {showMap && (
