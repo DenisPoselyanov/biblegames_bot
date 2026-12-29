@@ -268,6 +268,23 @@ describe('sea legs', () => {
   });
 });
 
+// The one exception to «land legs keep out of the water»: Israel walks through the sea (Exodus 14).
+// It is a mode of its own, held to one short stretch from shore to shore, so the rule above stays whole.
+describe('the crossing of the sea', () => {
+  it('is one short leg of one route, from shore to shore across water', () => {
+    const crossings = Object.entries(ROUTES).flatMap(([id, route]) => route.legs.filter((l) => l.mode === 'crossing').map((leg) => ({ id, leg })));
+    expect(crossings.map((c) => c.id)).toEqual(['exodus-across']);
+    const sheet = SHEETS.exodus;
+    const land = ringsOf(exodus.land);
+    const [from, to] = crossings[0].leg.through.map((p) => (typeof p === 'string' ? PLACES[p].at! : p));
+    expect(crossings[0].leg.through).toHaveLength(2);
+    expect(Math.hypot(to[0] - from[0], to[1] - from[1])).toBeLessThan(0.45);
+    expect(within(land, project(sheet, from))).toBe(true);
+    expect(within(land, project(sheet, to))).toBe(true);
+    expect(within(land, project(sheet, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]))).toBe(false);
+  });
+});
+
 describe('free camera', () => {
   const sheet = { width: 1000, height: 600 };
   const limits = { min: 100, max: 800 };

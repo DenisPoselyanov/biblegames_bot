@@ -54,7 +54,7 @@ export interface SceneRoute {
   /** Walked at an earlier step: still there, but faint. */
   past?: boolean;
   label: string;
-  legs: Array<{ mode: 'land' | 'sea'; probable: boolean; points: LonLat[] }>;
+  legs: Array<{ mode: 'land' | 'sea' | 'crossing'; probable: boolean; points: LonLat[] }>;
 }
 
 export interface MapScene {

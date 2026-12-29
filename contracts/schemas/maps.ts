@@ -36,7 +36,8 @@ export const mapRouteSchema = z.object({
   legs: z
     .array(
       z.object({
-        mode: z.enum(['land', 'sea']),
+        /** `crossing` — on foot through the sea (Exodus 14); drawn like a land leg. */
+        mode: z.enum(['land', 'sea', 'crossing']),
         certainty: mapCertainty,
         /** Place ids and helper points; the curve is computed by the client. */
         through: z.array(z.union([z.string().min(1), lonLat])).min(2),

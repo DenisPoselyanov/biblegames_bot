@@ -829,8 +829,8 @@
   },
   "etham": {
     "at": [
-      31.9636,
-      30.5475
+      32.33,
+      30.52
     ],
     "kind": "site",
     "certainty": "disputed",
@@ -844,12 +844,12 @@
     "verses": [
       "Вихід 13:20"
     ],
-    "source": "openbible:7eb18a5"
+    "source": "Наше розміщення за традиційним південним варіантом, а не координата OpenBible."
   },
   "pi-hahiroth": {
     "at": [
-      32.1714,
-      30.8606
+      32.38,
+      29.77
     ],
     "kind": "site",
     "certainty": "disputed",
@@ -863,7 +863,7 @@
     "verses": [
       "Вихід 14:2"
     ],
-    "source": "openbible:7eb18a5"
+    "source": "Наше розміщення за традиційним південним варіантом, а не координата OpenBible."
   },
   "midian": {
     "at": [

@@ -847,6 +847,10 @@
           "rameses",
           "succoth-egypt",
           "etham",
+          [
+            32.36,
+            30.15
+          ],
           "pi-hahiroth"
         ]
       }
@@ -864,17 +868,27 @@
     "label": "Через море в пустелю",
     "legs": [
       {
-        "mode": "land",
+        "mode": "crossing",
         "certainty": "probable",
         "through": [
           "pi-hahiroth",
           [
-            32.6,
-            30.45
+            32.72,
+            29.73
+          ]
+        ]
+      },
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            32.72,
+            29.73
           ],
           [
-            32.75,
-            29.9
+            32.84,
+            29.55
           ],
           "marah"
         ]
