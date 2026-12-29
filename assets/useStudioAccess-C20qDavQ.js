@@ -1,0 +1,1 @@
+import{D as e,O as t,i as n,o as r}from"./today-DlRTjp0-.js";import{n as i}from"./AuthSessionContext-D4dauyOi.js";var a=new Set([`content_reviewer`,`content_publisher`,`admin`]);function o(){let{userId:o}=i();return(t({queryKey:e.studio.identity(o),queryFn:()=>n(`/me`),enabled:!!o&&r(),staleTime:6e4,retry:!1}).data?.roles??[]).some(e=>a.has(e))}export{o as t};
