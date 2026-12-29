@@ -243,6 +243,21 @@
   font-size: 0.875rem;
 }
 
+.cornerLeft {
+  bottom: 7px;
+  right: -6px;
+}
+
+.under {
+  top: 7px;
+  left: -6px;
+}
+
+.underLeft {
+  top: 7px;
+  right: -6px;
+}
+
 .disputed .dot {
   background: transparent;
   border: 1.5px dashed var(--map-label);
@@ -254,13 +269,14 @@
   position: absolute;
   translate: -50% -50%;
   font-family: var(--font-serif);
+  line-height: 1.15;
   white-space: nowrap;
 }
 
 .text.realm {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.68;
 }

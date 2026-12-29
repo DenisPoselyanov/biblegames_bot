@@ -6,6 +6,7 @@
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { frameFor, project, sheetHeight, type Frame, type LonLat, type Point, type Sheet } from '../../lib/maps/projection';
+import { samplePath, smoothPath } from '../../lib/maps/route';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { cx } from '../ui/cx';
 import { layoutLabels, type Side, type TextKind } from './labelLayout';
@@ -62,19 +63,6 @@ const realmBoxes = import.meta.glob<Record<string, Frame>>('../../assets/maps/re
 
 const picture = (name: string) => pictures[`../../assets/maps/${name}.webp`];
 const realms = Object.values(realmBoxes)[0] ?? {};
-
-/** A smooth line through the points (Catmull-Rom as cubic Béziers). */
-function smoothPath(points: Point[]): string {
-  let d = `M${points[0][0]} ${points[0][1]}`;
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const [p0, p1, p2, p3] = [points[i - 1] ?? points[i], points[i], points[i + 1], points[i + 2] ?? points[i + 1]];
-    const k = 1 / 7;
-    d += `C${p1[0] + (p2[0] - p0[0]) * k} ${p1[1] + (p2[1] - p0[1]) * k} ${p2[0] - (p3[0] - p1[0]) * k} ${
-      p2[1] - (p3[1] - p1[1]) * k
-    } ${p2[0]} ${p2[1]}`;
-  }
-  return d;
-}
 
 /** The frame the drawn layer is made for: the target, once the camera has arrived. */
 function useSettledFrame(target: Frame, calm: boolean) {
@@ -155,7 +143,15 @@ export function MapView({
     text: place.disputed ? `${place.name} ?` : place.name,
   }));
   const texts = scene.texts.map((text) => ({ ...text, ...toScreen(text.at), text: text.name }));
-  const layout = layoutLabels(width, height, places, texts);
+  const lines = scene.routes.flatMap((route) =>
+    route.legs.map((leg) =>
+      samplePath(leg.points.map((point) => project(sheet, point))).map(([x, y]): Point => [
+        ((x - target.x) / target.width) * width,
+        ((y - target.y) / target.height) * height,
+      ]),
+    ),
+  );
+  const layout = layoutLabels(width, height, places, texts, lines);
   const moving = settled.x !== target.x || settled.y !== target.y || settled.width !== target.width;
   const percent = ({ x, y }: { x: number; y: number }) => ({ left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` });
   const whole = { x: 0, y: 0, width: sheet.width, height: sheetHeight(sheet) };
@@ -246,14 +242,16 @@ export function MapView({
       )}
       {vector && (
         <div className={styles.overlay} aria-hidden>
-          {texts.map(
-            (text, i) =>
-              layout.texts[i] && (
-                <span key={text.name} className={cx(styles.text, styles[text.kind])} style={percent(text)}>
+          {texts.map((text, i) => {
+            const spot = layout.texts[i];
+            return (
+              spot && (
+                <span key={text.name} className={cx(styles.text, styles[text.kind])} style={percent(spot)}>
                   {text.name}
                 </span>
-              ),
-          )}
+              )
+            );
+          })}
           {places.map((place, i) => {
             const side = layout.places[i];
             return (

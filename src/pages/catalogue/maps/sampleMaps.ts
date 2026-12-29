@@ -15,6 +15,8 @@ export interface SampleMap {
   notes: string[];
 }
 
+const realm = (id: string) => PERIODS.jesus.realms.find((r) => r.id === id)!.labelAt;
+
 const jonah = buildScene(
   {
     view: 'jonah-flight',
@@ -40,7 +42,7 @@ export const SAMPLE_MAPS: SampleMap[] = [
     description: 'Шлях із Юдеї в Галілею через Самарію (Івана 4:3–46).',
     scene: {
     sheet: 'israel',
-    box: [34.4, 31.45, 36.3, 33.35],
+    box: [34.65, 31.52, 35.85, 33.06],
     aspect: 4 / 5,
     realms: ['galilee', 'samaria', 'judea'],
     places: [
@@ -53,9 +55,9 @@ export const SAMPLE_MAPS: SampleMap[] = [
       { id: 'Капернаум', name: 'Капернаум', at: [35.575, 32.881], side: 'top' },
     ],
     texts: [
-      { kind: 'realm', name: 'Галілея', at: [35.06, 33.05] },
-      { kind: 'realm', name: 'Самарія', at: [35.02, 32.28] },
-      { kind: 'realm', name: 'Юдея', at: [34.91, 31.54] },
+      { kind: 'realm', name: 'Галілея', at: realm('galilee') },
+      { kind: 'realm', name: 'Самарія', at: realm('samaria') },
+      { kind: 'realm', name: 'Юдея', at: realm('judea') },
       { kind: 'sea', name: 'Велике море', at: [34.62, 32.62] },
       { kind: 'water', name: 'Галілейське море', at: [35.9, 32.76] },
       { kind: 'water', name: 'Йордан', at: [35.76, 32.25] },
@@ -70,7 +72,13 @@ export const SAMPLE_MAPS: SampleMap[] = [
           {
             mode: 'land',
             probable: true,
-            points: [[35.234, 31.777], [35.25, 32.0], [35.289, 32.218], [35.3, 32.5], [35.303, 32.822]],
+            // Along the watershed road: Gibeah, Bethel, Lebonah, Sychar and Dothan as
+            // OpenBible.info locates them, then Ginea (today's Jenin), past Nazareth.
+            points: [
+              [35.234, 31.777], [35.231, 31.823], [35.241, 31.923], [35.25, 32.059], [35.289, 32.218],
+              [35.255, 32.29], [35.24, 32.414], [35.3, 32.46], [35.285, 32.57], [35.34, 32.66],
+              [35.325, 32.74], [35.303, 32.822],
+            ],
           },
         ],
       },
@@ -79,7 +87,8 @@ export const SAMPLE_MAPS: SampleMap[] = [
     },
     notes: [
       'Кана — ймовірне місце (Хорбат-Кана).',
-      'Дорогу показано приблизно. Плями — області, а не точні межі.',
+      'Дорогу показано приблизно: давнім шляхом по верхів’ях через Самарію.',
+      'Області — приблизні, за описом Йосифа Флавія (I ст.); точних кордонів карта не показує.',
     ],
   },
 ];

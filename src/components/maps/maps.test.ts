@@ -10,7 +10,10 @@ import {
 import { frameFor, project } from '../../lib/maps/projection';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { buildScene, PERIODS, PLACES, ROUTES, VIEWS } from './gazetteer';
-import { layoutLabels, overlaps } from './labelLayout';
+import { samplePath } from '../../lib/maps/route';
+import world from '../../assets/maps/vector-world.json';
+import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
+import { crosses, crossesLine, layoutLabels, overlaps } from './labelLayout';
 import { focusFrame, frameTransform } from './mapCamera';
 
 const mapBlocks = gallery.lessons
@@ -77,7 +80,105 @@ describe('map blocks of the gallery', () => {
   });
 });
 
+describe('sample maps', () => {
+  it.each([264, 304, 334])('name everything without touching routes, points or each other at %i px', (width) => {
+    for (const { id, scene } of SAMPLE_MAPS) {
+      const sheet = SHEETS[scene.sheet];
+      const frame = frameFor(sheet, scene.box, scene.aspect);
+      const height = width / scene.aspect;
+      const screen = ([x, y]: readonly [number, number]): [number, number] => [
+        ((x - frame.x) / frame.width) * width,
+        ((y - frame.y) / frame.height) * height,
+      ];
+      const at = (lonlat: readonly [number, number]) => {
+        const [x, y] = screen(project(sheet, lonlat));
+        return { x, y };
+      };
+      const places = scene.places.map((p) => ({ ...at(p.at), text: p.disputed ? `${p.name} ?` : p.name, main: p.main, side: p.side }));
+      const lines = scene.routes.flatMap((r) => r.legs.map((leg) => samplePath(leg.points.map((p) => project(sheet, p))).map(screen)));
+      const layout = layoutLabels(width, height, places, scene.texts.map((t) => ({ ...at(t.at), text: t.name, kind: t.kind })), lines);
+      layout.places.forEach((side, i) => expect(side, `${id}: ${places[i].text}`).not.toBeNull());
+      layout.texts.forEach((spot, i) => expect(spot, `${id}: ${scene.texts[i].name}`).not.toBeNull());
+      // A land's name stays on its land.
+      scene.texts.forEach((text, i) => {
+        const realm = id === 'jesus' && text.kind === 'realm' && PERIODS.jesus.realms.find((r) => r.labelAt === text.at);
+        if (!realm) return;
+        const spot = layout.texts[i]!;
+        const ring = realm.area.map((p) => screen(project(sheet, p)));
+        // Its middle and most of its width: about 3.5 px for each letter.
+        for (const x of [-1, 0, 1].map((k) => spot.x + k * text.name.length * 3.5)) {
+          const east = ring.filter(([ax, ay], j) => {
+            const [bx, by] = ring.at(j - 1)!;
+            return ay > spot.y !== by > spot.y && x < ((bx - ax) * (spot.y - ay)) / (by - ay) + ax;
+          });
+          expect(east.length % 2, `${text.name} off its area at ${width}`).toBe(1);
+        }
+      });
+      layout.boxes.forEach((box, i) => {
+        for (const line of lines) expect(crossesLine(box, line), `${id}: box ${i} on a route`).toBe(false);
+        layout.boxes.slice(i + 1).forEach((other) => expect(overlaps(box, other)).toBe(false));
+      });
+    }
+  });
+});
+
+describe('sea legs', () => {
+  const sheet = SHEETS.world;
+  // toPath in the build script: "M x y" and then relative steps of one "l".
+  const rings = world.land
+    .split('M')
+    .filter(Boolean)
+    .map((part) => {
+      const n = part.match(/-?(\d*\.)?\d+/g)!.map(Number);
+      const ring: [number, number][] = [[n[0], n[1]]];
+      for (let i = 2; i + 1 < n.length; i += 2) {
+        const [x, y] = ring[ring.length - 1];
+        ring.push([x + n[i], y + n[i + 1]]);
+      }
+      return ring;
+    });
+  const onLand = ([x, y]: readonly [number, number]) =>
+    rings.filter((ring) => {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+        const [ax, ay] = ring[i];
+        const [bx, by] = ring[j];
+        if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+      }
+      return inside;
+    }).length % 2 === 1;
+
+  /** Sheet pixels per degree of longitude. */
+  const degree = sheet.width / (sheet.east - sheet.west);
+
+  it('stay at sea, and away from the shore outside ports and the Strait of Gibraltar', () => {
+    for (const [id, route] of Object.entries(ROUTES)) {
+      for (const leg of route.legs.filter((l) => l.mode === 'sea')) {
+        const points = leg.through.map((p) => (typeof p === 'string' ? PLACES[p].at! : p));
+        const ends = [points[0], points.at(-1)!].map((p) => project(sheet, p));
+        const [west] = project(sheet, [-6.8, 36]);
+        const [east] = project(sheet, [-4.5, 36]);
+        for (const [x, y] of samplePath(points.map((p) => project(sheet, p)), 80)) {
+          const toPort = Math.min(...ends.map(([ex, ey]) => Math.hypot(ex - x, ey - y)));
+          if (toPort < 0.7 * degree) continue;
+          const narrow = x > west && x < east;
+          const clearance = narrow || toPort < 1.5 * degree ? 0 : 0.4 * degree;
+          const near = [[0, 0], ...Array.from({ length: 16 }, (_, i) => [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)])];
+          const hit = near.some(([dx, dy]) => onLand([x + dx * clearance, y + dy * clearance]));
+          expect(hit, `${id} at ${(x / degree + sheet.west).toFixed(2)}° E, y ${y.toFixed(0)}`).toBe(false);
+        }
+      }
+    }
+  });
+});
+
 describe('labelLayout', () => {
+  it('knows when a segment passes through a box', () => {
+    const box = { left: 0, top: 0, right: 10, bottom: 10 };
+    expect(crosses(box, [-5, 5], [15, 5])).toBe(true);
+    expect(crosses(box, [-5, -5], [15, -1])).toBe(false);
+  });
+
   it('moves a label to a free side, and drops it when there is none', () => {
     const near = [{ x: 100, y: 50, text: 'Назарет' }, { x: 130, y: 50, text: 'Кана' }];
     const { places } = layoutLabels(200, 100, near, []);
