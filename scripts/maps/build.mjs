@@ -371,7 +371,7 @@ async function buildRealm({ id, sheet: sheetId, area }) {
   const size = { width: Math.round(box.width * scale), height: Math.round(box.height * scale) };
   const shapePoints = points.map(([x, y]) => `${((x - box.x) * scale).toFixed(1)},${((y - box.y) * scale).toFixed(1)}`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}"><polygon points="${shapePoints.join(' ')}" fill="#fff"/></svg>`;
-  const alpha = await sharp(Buffer.from(svg)).extractChannel('alpha').blur(10).raw().toBuffer();
+  const alpha = await sharp(Buffer.from(svg)).extractChannel('alpha').blur(sheet.id === 'israel' ? 3.5 : 10).raw().toBuffer();
   await sharp({ create: { ...size, channels: 3, background: '#fff' } })
     .joinChannel(alpha, { raw: { ...size, channels: 1 } })
     .webp({ quality: 70, alphaQuality: 60, effort: 6 })

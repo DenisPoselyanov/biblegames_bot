@@ -8,23 +8,23 @@
   },
   "galilee": {
     "sheet": "israel",
-    "x": 422,
-    "y": 412,
-    "width": 417,
-    "height": 489
+    "x": 399,
+    "y": 388,
+    "width": 471,
+    "height": 560
   },
   "samaria": {
     "sheet": "israel",
-    "x": 366,
-    "y": 788,
-    "width": 411,
-    "height": 402
+    "x": 305,
+    "y": 615,
+    "width": 530,
+    "height": 566
   },
   "judea": {
     "sheet": "israel",
-    "x": 265,
-    "y": 1069,
-    "width": 515,
-    "height": 526
+    "x": 191,
+    "y": 881,
+    "width": 683,
+    "height": 825
   }
 }
