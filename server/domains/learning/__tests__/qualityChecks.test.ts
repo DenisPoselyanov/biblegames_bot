@@ -168,6 +168,11 @@ describe('runLessonQualityChecks — map references', () => {
     expect(findings[0].detail).toContain('atlantis');
   });
 
+  it('checks a place written as {id} in the text of a step', () => {
+    const findings = runLessonQualityChecks(lesson({ ...known, steps: [{ text: 'Іде до міста {atlantis}.', routes: [] }] }));
+    expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref' })]);
+  });
+
   it('checks the places of a map task too', () => {
     const task = lessonBody({
       blocks: [

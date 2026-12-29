@@ -129,10 +129,12 @@ function unknownMapRefCheck(body: LessonBody): NewValidationFinding[] {
   for (const block of body.blocks) {
     const refs = mapRefs(block); // the malformed-payload finding covers a null
     if (!refs) continue;
+    // Names written as `{id}` in the block's texts come from the gazetteer too.
+    const written = [...JSON.stringify(block.payload).matchAll(/\{([a-z0-9-]+)\}/g)].map((m) => m[1]!);
     const unknown = [
       ...(Object.hasOwn(views, refs.view) ? [] : [refs.view]),
       ...(Object.hasOwn(periods, refs.period) ? [] : [refs.period]),
-      ...refs.places.filter((id) => !Object.hasOwn(places, id)),
+      ...[...refs.places, ...written].filter((id) => !Object.hasOwn(places, id)),
       ...refs.routes.filter((id) => !Object.hasOwn(routes, id)),
     ];
     if (unknown.length === 0) continue;

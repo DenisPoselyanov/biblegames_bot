@@ -120,7 +120,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
       ...view.texts,
       ...realms.map((realm) => ({
         kind: 'realm' as const,
-        name: realm.name,
+        name: placeText(realm.name, translation),
         at: realm.labelAt,
         lit: request.highlight?.includes(realm.id),
       })),

@@ -104,7 +104,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
       )}
       {current && (
         <p className={styles.step} aria-live="polite">
-          {current.text}
+          {placeText(current.text, bibleTranslation)}
         </p>
       )}
       {showMap ? (
@@ -128,7 +128,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
       ) : (
         asText
       )}
-      {payload.caption && <p className={styles.note}>{payload.caption}</p>}
+      {payload.caption && <p className={styles.note}>{placeText(payload.caption, bibleTranslation)}</p>}
       {showMap && (
         <details className={styles.about}>
           <summary>Що тут точно, а що ні</summary>
