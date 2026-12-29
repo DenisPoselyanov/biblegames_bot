@@ -1,6 +1,6 @@
 # Біблійні карти в уроках
 
-29.12.2026 · Статус: **етапи 1–4 прийняті й у `main`. Етап 5: період «Ассирія» прийнятий і в `main`** ([таблиця](BIBLE_MAPS_ASSYRIA.md)); **«Життя Ісуса» зроблений і чекає перегляду** ([таблиця](BIBLE_MAPS_JESUS.md)). Подивитися: `/learn/catalogue?try=map-4`, `?try=map-5`, `?try=map-6`.
+29.12.2026 · Статус: **етапи 1–4 прийняті й у `main`. Етап 5: період «Ассирія» прийнятий і в `main`** ([таблиця](BIBLE_MAPS_ASSYRIA.md)); **«Життя Ісуса» прийнятий і в `main`** ([таблиця](BIBLE_MAPS_JESUS.md)). Подивитися: `/learn/catalogue?try=map-4`, `?try=map-5`, `?try=map-6`.
 Відповідає пунктам A3, A10 і C10 з [каталогу варіантів](FUTURE_UPGRADE_OPTIONS.md)
 та блоку `map` із [референсної архітектури](OPEN_SOURCE_REFERENCE_ARCHITECTURE.md) §3.6.
 
