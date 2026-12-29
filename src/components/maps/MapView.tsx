@@ -1,16 +1,17 @@
 /**
  * A map drawn from a prebuilt sheet (docs/BIBLE_MAPS.md §4): relief picture,
  * vector shores and rivers, soft realm blobs, routes, and HTML labels that keep
- * one size on every screen. The camera moves the drawn layer with a CSS
- * transform and redraws it once it has stopped.
+ * one size on every screen. The camera moves what is drawn with CSS transforms
+ * only and redraws it once it has stopped. The routes are a picture of their
+ * own, so a growing line does not repaint the land under it.
  */
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { frameFor, project, sheetHeight, type Frame, type LonLat, type Point, type Sheet } from '../../lib/maps/projection';
 import { samplePath, smoothPath } from '../../lib/maps/route';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { cx } from '../ui/cx';
 import { layoutLabels, type Side, type TextKind } from './labelLayout';
-import { focusFrame, frameTransform } from './mapCamera';
+import { carried, focusFrame, frameTransform } from './mapCamera';
 import styles from './MapView.module.css';
 
 export type MapTone = 'light' | 'dark';
@@ -67,17 +68,28 @@ const realmBoxes = import.meta.glob<Record<string, Frame>>('../../assets/maps/re
 const picture = (name: string) => pictures[`../../assets/maps/${name}.webp`];
 const realms = Object.values(realmBoxes)[0] ?? {};
 
+/** Moves a free camera between redraws, without React. */
+export interface MapCamera {
+  preview: (frame: Frame) => void;
+}
+
+const sameFrame = (a: Frame, b: Frame) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+
+/** A label or point, put at fractions of the map's sides by a transform. */
+const carry = (u: number, v: number) => `translate(${u * 100}%, ${v * 100}%)`;
+
 /** The frame the drawn layer is made for: the target, once the camera has arrived. */
 function useSettledFrame(target: Frame, calm: boolean, free: boolean) {
   const [settled, setSettled] = useState(target);
   const { x, y, width, height } = target;
   useEffect(() => {
-    if (calm && !free) return undefined;
-    // Under a finger: once it rests. Otherwise longer than --duration-emphasis, the camera's transition.
-    const timer = window.setTimeout(() => setSettled({ x, y, width, height }), free ? 150 : 600);
+    if (calm || free) return undefined;
+    // Longer than --duration-emphasis, the camera's transition.
+    const timer = window.setTimeout(() => setSettled({ x, y, width, height }), 600);
     return () => window.clearTimeout(timer);
   }, [x, y, width, height, calm, free]);
-  return calm && !free ? target : settled;
+  // A free camera is redrawn only when the reader's hand has stopped: at once.
+  return calm || free ? target : settled;
 }
 
 function useWidth() {
@@ -102,6 +114,7 @@ export function MapView({
   fallback,
   frame,
   onPlace,
+  camera,
 }: {
   scene: MapScene;
   tone: MapTone;
@@ -117,6 +130,7 @@ export function MapView({
   frame?: Frame;
   /** Places become buttons. */
   onPlace?: (id: string) => void;
+  camera?: Ref<MapCamera>;
 }) {
   const sheet: Sheet = SHEETS[scene.sheet];
   const base = frameFor(sheet, scene.box, scene.aspect);
@@ -130,14 +144,47 @@ export function MapView({
   useEffect(() => {
     let alive = true;
     const load = vectors[`../../assets/maps/vector-${scene.sheet}.json`];
-    (load ? load() : Promise.reject(new Error('sheet not built'))).then(
+    // The relief is decoded before anything is drawn, not under the first gesture.
+    const relief = new Image();
+    relief.src = picture(`relief-${scene.sheet}-${tone}`);
+    const decoded = relief.decode?.().catch(() => undefined);
+    (load ? Promise.all([load(), decoded]).then(([loaded]) => loaded) : Promise.reject(new Error('sheet not built'))).then(
       (loaded) => alive && setVector(loaded),
       () => alive && setFailed(true),
     );
     return () => {
       alive = false;
     };
-  }, [scene.sheet]);
+  }, [scene.sheet, tone]);
+
+  const root = useRef<HTMLDivElement | null>(null);
+  const layer = useRef<HTMLDivElement>(null);
+  const live = useRef<{ from: Frame; to: Frame } | null>(null);
+
+  /** Puts the drawn layer and the labels where `to` has them, or back where they were drawn. */
+  const show = (to: Frame | null) => {
+    if (!frame || !layer.current || !root.current) return;
+    layer.current.style.transform = to ? frameTransform(frame, to) : '';
+    root.current.classList.toggle(styles.held, to !== null);
+    for (const node of root.current.querySelectorAll<HTMLElement>('[data-u]')) {
+      const at: Point = [Number(node.dataset.u), Number(node.dataset.v)];
+      node.style.transform = carry(...(to ? carried(at, frame, to) : at));
+    }
+  };
+  useImperativeHandle(camera, () => ({
+    preview: (to) => {
+      if (!frame) return;
+      live.current = { from: frame, to };
+      show(to);
+    },
+  }));
+  // After a redraw everything stands at its own place again, unless the hand has
+  // already taken this same frame further.
+  useLayoutEffect(() => {
+    if (!frame) return;
+    if (live.current && !sameFrame(live.current.from, frame)) live.current = null;
+    show(live.current?.to ?? null);
+  });
 
   if (failed && fallback) return <>{fallback}</>;
 
@@ -162,12 +209,20 @@ export function MapView({
   );
   const layout = layoutLabels(width, height, places, texts, lines);
   const moving = settled.x !== target.x || settled.y !== target.y || settled.width !== target.width;
-  const percent = ({ x, y }: { x: number; y: number }) => ({ left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` });
+  const carrier = ({ x, y }: { x: number; y: number }) => ({
+    className: styles.carry,
+    'data-u': x / width,
+    'data-v': y / height,
+    style: { transform: carry(x / width, y / height) },
+  });
   const whole = { x: 0, y: 0, width: sheet.width, height: sheetHeight(sheet) };
 
   return (
     <div
-      ref={ref}
+      ref={(node) => {
+        ref.current = node;
+        root.current = node;
+      }}
       className={cx(styles.map, scene.aspect < 1 && styles.portrait, calm && styles.calm, frame && styles.free)}
       data-map-tone={tone}
       style={frame ? undefined : { aspectRatio: scene.aspect }}
@@ -177,12 +232,13 @@ export function MapView({
     >
       {failed && <p className={styles.failed}>Карта не завантажилась.</p>}
       {vector && (
-        <svg
-          className={cx(styles.canvas, moving && !frame && styles.moving)}
+        <div
+          ref={layer}
+          className={cx(styles.camera, moving && styles.moving)}
+          // A free camera's transform belongs to `show`.
           style={moving ? { transform: frameTransform(settled, target) } : undefined}
-          viewBox={`${settled.x} ${settled.y} ${settled.width} ${settled.height}`}
-          aria-hidden
         >
+        <svg className={styles.canvas} viewBox={`${settled.x} ${settled.y} ${settled.width} ${settled.height}`} aria-hidden>
           <defs>
             <clipPath id={`${id}land`}>
               <path d={vector.land} />
@@ -220,6 +276,17 @@ export function MapView({
             <path className={styles.rivers} d={vector.rivers} />
             <path className={styles.lakes} d={vector.lakes} />
             <path className={styles.approximate} d={vector.approximateCoast} />
+          </g>
+        </svg>
+        <svg
+          className={styles.canvas}
+          viewBox={`${settled.x} ${settled.y} ${settled.width} ${settled.height}`}
+          // Its own layer only while a line grows.
+          onAnimationStart={(event) => event.currentTarget.classList.add(styles.growing)}
+          onAnimationEnd={(event) => event.currentTarget.classList.remove(styles.growing)}
+          aria-hidden
+        >
+          <g clipPath={frame ? `url(#${id}sheet)` : undefined}>
             {scene.routes.map((route) => {
               const legs = route.legs.map((leg) => ({ ...leg, d: smoothPath(leg.points.map((p) => project(sheet, p))) }));
               const draws = !calm && drawing?.includes(route.id);
@@ -255,6 +322,7 @@ export function MapView({
             })}
           </g>
         </svg>
+        </div>
       )}
       {vector && (
         <div className={styles.overlay} aria-hidden={onPlace ? undefined : true}>
@@ -262,17 +330,18 @@ export function MapView({
             const spot = layout.texts[i];
             return (
               spot && (
-                <span key={text.name} className={cx(styles.text, styles[text.kind])} style={percent(spot)} aria-hidden>
-                  {text.name}
-                </span>
+                <div key={text.name} {...carrier(spot)} aria-hidden>
+                  <span className={cx(styles.text, styles[text.kind])}>{text.name}</span>
+                </div>
               )
             );
           })}
           {places.map((place, i) => {
-            // Off the screen in a free camera: nothing to show, and nothing to tab to.
-            if (place.x < 0 || place.y < 0 || place.x > width || place.y > height) return null;
-            if (!layout.shown[i]) return null;
-            const side = layout.places[i];
+            // Off the screen: a free camera may bring it in before the next redraw, so
+            // it is drawn, but there is nothing to tab to.
+            const outside = place.x < 0 || place.y < 0 || place.x > width || place.y > height;
+            if (outside ? !frame || place.extra : !layout.shown[i]) return null;
+            const side = outside ? (place.side ?? 'right') : layout.places[i];
             const className = cx(styles.place, place.main && styles.main, place.disputed && styles.disputed);
             const inside = (
               <>
@@ -280,21 +349,23 @@ export function MapView({
                 {side && <span className={cx(styles.label, styles[side])}>{place.text}</span>}
               </>
             );
-            return onPlace ? (
-              <button
-                key={place.id}
-                type="button"
-                className={cx(className, styles.button)}
-                style={percent(place)}
-                aria-label={`${place.name}: про це місце`}
-                onClick={() => onPlace(place.id)}
-              >
-                <span className={styles.anchor}>{inside}</span>
-              </button>
-            ) : (
-              <span key={place.id} className={className} style={percent(place)}>
-                {inside}
-              </span>
+            return (
+              <div key={place.id} {...carrier(place)}>
+                {onPlace ? (
+                  <button
+                    type="button"
+                    className={cx(className, styles.button)}
+                    aria-label={`${place.name}: про це місце`}
+                    tabIndex={outside ? -1 : undefined}
+                    aria-hidden={outside || undefined}
+                    onClick={() => onPlace(place.id)}
+                  >
+                    <span className={styles.anchor}>{inside}</span>
+                  </button>
+                ) : (
+                  <span className={className}>{inside}</span>
+                )}
+              </div>
             );
           })}
         </div>

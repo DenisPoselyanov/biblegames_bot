@@ -17,8 +17,10 @@
   pointer-events: none;
 }
 
+.camera,
 .canvas,
-.overlay {
+.overlay,
+.carry {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -33,6 +35,9 @@
 
 .canvas {
   overflow: visible;
+}
+
+.camera {
   transform-origin: 0 0;
 }
 
@@ -40,11 +45,21 @@
   transition: transform var(--duration-emphasis) var(--ease-in-out);
 }
 
-.place,
-.text {
-  transition:
-    left var(--duration-emphasis) var(--ease-in-out),
-    top var(--duration-emphasis) var(--ease-in-out);
+/* As large as the map, so that a percent of translate is a percent of the map. */
+.carry {
+  pointer-events: none;
+  transition: transform var(--duration-emphasis) var(--ease-in-out);
+}
+
+/* Promoted only while something moves. */
+.held .camera,
+.held .carry,
+.growing {
+  will-change: transform;
+}
+
+.free .carry {
+  transition: none;
 }
 
 .seaLeg.route {
@@ -69,15 +84,13 @@
   }
 }
 
-.calm .place,
-.calm .text {
+.calm .carry {
   transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .moving,
-  .place,
-  .text {
+  .carry {
     transition: none;
   }
 
@@ -183,6 +196,8 @@
 
 .place {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 0;
   height: 0;
 }
@@ -267,6 +282,8 @@
 
 .text {
   position: absolute;
+  top: 0;
+  left: 0;
   translate: -50% -50%;
   font-family: var(--font-serif);
   line-height: 1.15;

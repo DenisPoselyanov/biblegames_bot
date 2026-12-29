@@ -14,7 +14,7 @@ import { samplePath } from '../../lib/maps/route';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
 import { crosses, crossesLine, layoutLabels, overlaps } from './labelLayout';
-import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame, openFrame } from './mapCamera';
+import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame, openFrame, carried, glide, throwSpeed, type Sample } from './mapCamera';
 
 const mapBlocks = gallery.lessons
   .flatMap((l) => l.blocks)
@@ -249,6 +249,43 @@ describe('the full screen of the Jonah view', () => {
       const [x] = project(sheet, PLACES[id].at!);
       expect(x > whole.x && x < whole.x + whole.width, id).toBe(true);
     }
+  });
+});
+
+describe('moving without redrawing', () => {
+  const drawn = { x: 100, y: 200, width: 400, height: 800 };
+
+  it('keeps a label over its point of the sheet', () => {
+    const to = { x: 140, y: 100, width: 200, height: 400 };
+    const [u, v] = carried([0.5, 0.25], drawn, to);
+    expect(to.x + u * to.width).toBeCloseTo(drawn.x + 0.5 * drawn.width);
+    expect(to.y + v * to.height).toBeCloseTo(drawn.y + 0.25 * drawn.height);
+    expect(carried([0.3, 0.7], drawn, drawn)).toEqual([0.3, 0.7]);
+  });
+
+  it('throws only a map that was still moving', () => {
+    const swipe: Sample[] = [[0, 0, 0], [16, 16, -8], [32, 32, -16]];
+    expect(throwSpeed(swipe, 40)).toEqual([1, -0.5]);
+    expect(throwSpeed(swipe, 400)).toEqual([0, 0]);
+    expect(throwSpeed([[0, 0, 0]], 5)).toEqual([0, 0]);
+    expect(Math.hypot(...throwSpeed([[0, 0, 0], [1, 500, 0]], 2))).toBeCloseTo(3);
+  });
+
+  it('glides the same distance whatever the frame rate and comes to rest', () => {
+    const run = (dt: number) => {
+      let speed: ReturnType<typeof glide>['speed'] = [1, 0];
+      let distance = 0;
+      for (let t = 0; t < 3000 && speed[0]; t += dt) {
+        const next = glide(speed, dt);
+        distance += next.move[0];
+        speed = next.speed;
+      }
+      expect(speed).toEqual([0, 0]);
+      return distance;
+    };
+    expect(Math.abs(run(16) - run(50))).toBeLessThan(10);
+    expect(run(16)).toBeGreaterThan(200);
+    expect(run(16)).toBeLessThan(270);
   });
 });
 

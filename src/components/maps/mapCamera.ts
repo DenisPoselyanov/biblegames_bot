@@ -70,3 +70,48 @@ export function openFrame(whole: Frame, [x, y]: Point, sheet: { width: number; h
   const width = (height * whole.width) / whole.height;
   return clampFrame({ x: x - width / 2, y: y - height / 2, width, height }, sheet);
 }
+
+/**
+ * Where a point of one frame, as fractions of its sides, lies in another: how the
+ * labels follow a camera that has moved on from the frame they were laid out in.
+ */
+export function carried([u, v]: Point, from: Frame, to: Frame): Point {
+  return [(from.x + u * from.width - to.x) / to.width, (from.y + v * from.height - to.y) / to.height];
+}
+
+/** A finger's position on the screen at a moment in milliseconds. */
+export type Sample = [t: number, x: number, y: number];
+
+/** Only the last moments before the release say how fast the map was thrown. */
+const THROW_WINDOW = 100;
+/** Time in which a thrown map loses most of its speed. */
+const GLIDE_TIME = 260;
+/** Slower than this, in screen pixels per millisecond, the map stands. */
+const REST = 0.03;
+const FASTEST = 3;
+
+/** Speed of the finger as it left, in pixels per millisecond; zero if it had stopped. */
+export function throwSpeed(samples: readonly Sample[], released: number): Point {
+  const recent = samples.filter(([t]) => released - t <= THROW_WINDOW);
+  if (recent.length < 2) return [0, 0];
+  const [t0, x0, y0] = recent[0];
+  const [t1, x1, y1] = recent[recent.length - 1];
+  if (t1 <= t0) return [0, 0];
+  const vx = (x1 - x0) / (t1 - t0);
+  const vy = (y1 - y0) / (t1 - t0);
+  const speed = Math.hypot(vx, vy);
+  if (speed < REST * 4) return [0, 0];
+  const cap = Math.min(1, FASTEST / speed);
+  return [vx * cap, vy * cap];
+}
+
+/** One step of the glide after a throw: how far it goes in `dt` and what speed is left. */
+export function glide([vx, vy]: Point, dt: number): { move: Point; speed: Point } {
+  const left = Math.exp(-dt / GLIDE_TIME);
+  const travelled = GLIDE_TIME * (1 - left);
+  const speed: Point = [vx * left, vy * left];
+  return {
+    move: [vx * travelled, vy * travelled],
+    speed: Math.hypot(...speed) < REST ? [0, 0] : speed,
+  };
+}

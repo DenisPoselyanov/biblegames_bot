@@ -102,7 +102,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
           </Button>
           {fullScene && (
             <Suspense fallback={null}>
-              <MapFullscreen scene={fullScene} tone={tone} onPlace={setOpen} onClose={closeFull} covered={open !== null} />
+              <MapFullscreen scene={fullScene} tone={tone} onPlace={setOpen} onClose={closeFull} covered={open !== null} calm={calm} />
             </Suspense>
           )}
           <PlaceSheet id={open} translation={bibleTranslation} onClose={closePlace} />
