@@ -6,13 +6,6 @@
     "width": 267,
     "height": 223
   },
-  "israel-kingdom": {
-    "sheet": "world",
-    "x": 1294,
-    "y": 507,
-    "width": 77,
-    "height": 89
-  },
   "galilee": {
     "sheet": "israel",
     "x": 422,
