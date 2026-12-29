@@ -1,18 +1,18 @@
 /**
  * The map over the whole screen (docs/BIBLE_MAPS.md §4.5): drag, pinch, «+», «−»,
- * «на весь кадр» and the sources. The camera starts with the lesson's frame and
- * never leaves the sheet.
+ * «на весь кадр» and the sources. The camera opens where the view says, else on
+ * the lesson's frame, and never leaves the sheet.
  */
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useOverlayDismiss } from '../../hooks/useOverlayDismiss';
-import { frameFor, sheetHeight, type Frame, type Point } from '../../lib/maps/projection';
+import { frameFor, project, sheetHeight, type Frame, type Point } from '../../lib/maps/projection';
 import { SHEETS } from '../../lib/maps/sheets';
 import { holdVerticalSwipes } from '../../lib/telegram';
 import { IconButton } from '../ui/IconButton';
-import { clampFrame, containFrame, panFrame, zoomFrame } from './mapCamera';
+import { clampFrame, containFrame, openFrame, panFrame, zoomFrame } from './mapCamera';
 import { MapCredits } from './MapCredits';
 import { MapLegend } from './MapLegend';
 import { MapView, type MapScene, type MapTone } from './MapView';
@@ -56,13 +56,14 @@ export function MapFullscreen({
   const sheet = SHEETS[scene.sheet];
   const [setStage, stage, size] = useStage();
   const aspect = size ? size.width / size.height : scene.aspect;
-  const whole = containFrame(frameFor(sheet, scene.box, scene.aspect), aspect);
-  const limits = { min: Math.min(CLOSEST, whole.width), max: whole.width };
+  const contained = containFrame(frameFor(sheet, scene.box, scene.aspect), aspect);
+  const limits = { min: Math.min(CLOSEST, contained.width), max: contained.width };
   const bounds = { width: sheet.width, height: sheetHeight(sheet) };
-  const home = clampFrame(whole, bounds);
+  const whole = clampFrame(contained, bounds);
+  const opening = scene.openAt ? openFrame(contained, project(sheet, scene.openAt), bounds) : whole;
   // Where the reader has taken the camera. Turning the phone starts over.
   const [moved, setMoved] = useState<{ aspect: number; frame: Frame } | null>(null);
-  const frame = moved?.aspect === aspect ? moved.frame : home;
+  const frame = moved?.aspect === aspect ? moved.frame : opening;
 
   const dialog = useFocusTrap(!covered);
   useBodyScrollLock(true);
@@ -70,7 +71,7 @@ export function MapFullscreen({
   useEffect(() => holdVerticalSwipes(), []);
 
   const change = (make: (from: Frame) => Frame) =>
-    setMoved((from) => ({ aspect, frame: clampFrame(make(from?.aspect === aspect ? from.frame : home), bounds) }));
+    setMoved((from) => ({ aspect, frame: clampFrame(make(from?.aspect === aspect ? from.frame : opening), bounds) }));
 
   const pointers = useRef(new Map<number, Point>());
   const travelled = useRef(0);
@@ -147,7 +148,7 @@ export function MapFullscreen({
       <div className={styles.zoom}>
         <IconButton icon="plus" label="Наблизити" variant="surface" disabled={frame.width <= limits.min} onClick={() => zoom(STEP)} />
         <IconButton icon="minus" label="Віддалити" variant="surface" disabled={frame.width >= limits.max} onClick={() => zoom(1 / STEP)} />
-        <IconButton icon="maximize" label="На весь кадр" variant="surface" onClick={() => setMoved(null)} />
+        <IconButton icon="maximize" label="На весь кадр" variant="surface" onClick={() => change(() => whole)} />
       </div>
       <div className={styles.foot}>
         <MapLegend routes={scene.routes} tone={tone} />

@@ -7,14 +7,14 @@ import {
   mapRoutesSchema,
   mapViewsSchema,
 } from '../../../contracts';
-import { frameFor, project } from '../../lib/maps/projection';
+import { frameFor, project, sheetHeight } from '../../lib/maps/projection';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
-import { buildScene, PERIODS, PLACES, ROUTES, VIEWS } from './gazetteer';
+import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText } from './gazetteer';
 import { samplePath } from '../../lib/maps/route';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
 import { crosses, crossesLine, layoutLabels, overlaps } from './labelLayout';
-import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame } from './mapCamera';
+import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame, openFrame } from './mapCamera';
 
 const mapBlocks = gallery.lessons
   .flatMap((l) => l.blocks)
@@ -196,6 +196,78 @@ describe('free camera', () => {
 
   it('moves with the finger', () => {
     expect(panFrame({ x: 100, y: 100, width: 400, height: 200 }, 0.5, -0.5)).toEqual({ x: -100, y: 200, width: 400, height: 200 });
+  });
+});
+
+describe('place names in gazetteer texts', () => {
+  const translations = ['UBIO', 'HOM', 'UTT'] as const;
+  // `modern` is left out: it is what the place is called today, not in a translation.
+  const written = [
+    ...Object.values(PLACES).flatMap((p) => [p.about, p.doubt]),
+    ...Object.values(PERIODS).flatMap((p) => [p.title, p.note]),
+    ...Object.values(ROUTES).map((r) => r.label),
+  ].filter((t): t is string => t !== undefined);
+
+  it('never spells out a name that the translations spell differently', () => {
+    const differing = Object.values(PLACES)
+      .map((p) => translations.map((t) => p.names[t] ?? p.names.UBIO))
+      .filter((names) => new Set(names).size > 1)
+      .flat();
+    for (const text of written) {
+      // Without its last letter, so that the other cases of the word are caught too.
+      for (const name of differing) expect(text, `${name} in «${text}»`).not.toContain(name.slice(0, -1));
+    }
+  });
+
+  it('writes every placeholder out in each translation', () => {
+    for (const text of written) {
+      for (const [, id] of text.matchAll(/\{([^}]*)\}/g)) expect(PLACES, id).toHaveProperty(id);
+      for (const t of translations) expect(placeText(text, t)).not.toMatch(/[{}]/);
+    }
+    expect(placeText('Де був {tarshish}?', 'UTT')).toBe('Де був Тарсіс?');
+  });
+});
+
+describe('the full screen of the Jonah view', () => {
+  const view = VIEWS['jonah-flight'];
+  const sheet = SHEETS[view.sheet as 'world'];
+  const bounds = { width: sheet.width, height: sheetHeight(sheet) };
+
+  it.each([0.45, 0.55, 0.65])('opens filled by the eastern part and can show the whole way, aspect %f', (aspect) => {
+    const contained = containFrame(frameFor(sheet, view.box, view.aspect), aspect);
+    const open = openFrame(contained, project(sheet, view.openAt!), bounds);
+    const inside = (frame: typeof open, id: string) => {
+      const [x, y] = project(sheet, PLACES[id].at!);
+      const [fx, fy] = [(x - frame.x) / frame.width, (y - frame.y) / frame.height];
+      return fx > 0.08 && fx < 0.92 && fy > 0 && fy < 1;
+    };
+    expect(open.height).toBeCloseTo(bounds.height);
+    expect(inside(open, 'joppa')).toBe(true);
+    expect(inside(open, 'nineveh')).toBe(true);
+    const whole = clampFrame(contained, bounds);
+    for (const id of ['tarshish', 'joppa', 'nineveh']) {
+      const [x] = project(sheet, PLACES[id].at!);
+      expect(x > whole.x && x < whole.x + whole.width, id).toBe(true);
+    }
+  });
+});
+
+describe('extra places', () => {
+  const near = [
+    { x: 100, y: 100, text: 'Йоппія' },
+    { x: 120, y: 90, text: 'Ґетховер', extra: true },
+  ];
+
+  it('are left out while their touch target would overlap another', () => {
+    const layout = layoutLabels(320, 200, near, []);
+    expect(layout.shown).toEqual([true, false]);
+    expect(layout.places[1]).toBeNull();
+  });
+
+  it('come with a name once there is room', () => {
+    const layout = layoutLabels(320, 200, [near[0], { ...near[1], x: 160, y: 60 }], []);
+    expect(layout.shown).toEqual([true, true]);
+    expect(layout.places[1]).not.toBeNull();
   });
 });
 

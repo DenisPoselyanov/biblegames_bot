@@ -2,7 +2,8 @@
 import type { MapPlaceEntry } from '../../../contracts/schemas/maps';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Pill } from '../ui/Pill';
-import { PLACES } from './gazetteer';
+import type { BollsTranslation } from '../../lib/bollsConstants';
+import { PLACES, placeName, placeText } from './gazetteer';
 import styles from './PlaceSheet.module.css';
 
 const CERTAINTY: Record<MapPlaceEntry['certainty'], string> = {
@@ -12,15 +13,24 @@ const CERTAINTY: Record<MapPlaceEntry['certainty'], string> = {
   unknown: 'Місце невідоме',
 };
 
-export function PlaceSheet({ id, name, onClose }: { id: string | null; name: string; onClose: () => void }) {
+export function PlaceSheet({
+  id,
+  translation,
+  onClose,
+}: {
+  id: string | null;
+  translation: BollsTranslation;
+  onClose: () => void;
+}) {
   const place = id ? PLACES[id] : undefined;
+  const name = id ? placeName(id, translation) : '';
   return (
     <BottomSheet open={place !== undefined} onClose={onClose} title={name}>
       {place && (
         <div className={styles.card}>
           <Pill>{CERTAINTY[place.certainty]}</Pill>
-          <p>{place.about}</p>
-          {place.doubt && <p className={styles.doubt}>{place.doubt}</p>}
+          <p>{placeText(place.about, translation)}</p>
+          {place.doubt && <p className={styles.doubt}>{placeText(place.doubt, translation)}</p>}
           <dl>
             {place.modern && (
               <>

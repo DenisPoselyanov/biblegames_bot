@@ -60,3 +60,13 @@ export function zoomFrame(frame: Frame, factor: number, [fx, fy]: Point, { min, 
 export function panFrame(frame: Frame, dx: number, dy: number): Frame {
   return { ...frame, x: frame.x - dx * frame.width, y: frame.y - dy * frame.height };
 }
+
+/**
+ * The frame that fills a screen from top to bottom around a point, as far as the
+ * sheet goes; the whole frame when that would not come any closer.
+ */
+export function openFrame(whole: Frame, [x, y]: Point, sheet: { width: number; height: number }): Frame {
+  const height = Math.min(sheet.height, whole.height);
+  const width = (height * whole.width) / whole.height;
+  return clampFrame({ x: x - width / 2, y: y - height / 2, width, height }, sheet);
+}

@@ -71,6 +71,8 @@ export const mapViewSchema = z.object({
   box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
   /** Width / height of the frame. */
   aspect: z.number().positive(),
+  /** Where the full screen opens, filled from top to bottom; without it, on the whole frame. */
+  openAt: lonLat.optional(),
   texts: z.array(z.object({ kind: z.enum(['sea', 'water']), name: z.string().min(1), at: lonLat })),
 });
 

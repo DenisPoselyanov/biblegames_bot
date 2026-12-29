@@ -19,10 +19,20 @@ export function placeName(id: string, translation: BollsTranslation): string {
   return names ? (names[translation] ?? names.UBIO) : id;
 }
 
+/**
+ * A gazetteer text with `{place-id}` written out as the reader's translation
+ * calls the place. It is the dictionary form: word the sentence so that it fits.
+ */
+export function placeText(text: string, translation: BollsTranslation): string {
+  return text.replace(/\{([a-z0-9-]+)\}/g, (_, id: string) => placeName(id, translation));
+}
+
 export interface MapRequest {
   view: string;
   period: string;
   places: string[];
+  /** Named only where there is room for a name and a finger of their own. */
+  extras?: string[];
   routes: string[];
   /** Gets the gold dot. */
   focus?: string;
@@ -49,7 +59,8 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
   const period = PERIODS[request.period];
   if (!view || !period) return null;
   const realms = period.realms.filter((realm) => realm.sheet === view.sheet);
-  const places = request.places.flatMap((id) => {
+  const extras = (request.extras ?? []).filter((id) => !request.places.includes(id));
+  const places = [...request.places, ...extras].flatMap((id) => {
     const place = PLACES[id];
     if (!place?.at) return [];
     return [
@@ -59,6 +70,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
         at: place.at,
         main: id === request.focus,
         disputed: place.certainty === 'disputed',
+        extra: extras.includes(id),
       },
     ];
   });
@@ -67,10 +79,11 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
     sheet: view.sheet as SheetId,
     box: view.box,
     aspect: view.aspect,
+    openAt: view.openAt,
     realms: realms.map((realm) => realm.id),
     places,
     texts: [...view.texts, ...realms.map((realm) => ({ kind: 'realm' as const, name: realm.name, at: realm.labelAt }))],
     routes,
-    summary: `Карта. Місця: ${places.map((p) => p.name).join(', ')}.${routes.length ? ` Шляхи: ${routes.map((r) => r.label).join(', ')}.` : ''}`,
+    summary: `Карта. Місця: ${places.filter((p) => !p.extra).map((p) => p.name).join(', ')}.${routes.length ? ` Шляхи: ${routes.map((r) => r.label).join(', ')}.` : ''}`,
   };
 }

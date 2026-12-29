@@ -12,7 +12,7 @@ import { Kicker } from '../learn/InteractiveBlocks';
 import { Icon } from '../Icon';
 import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
 import { Button } from '../ui/Button';
-import { buildScene, PERIODS, PLACES, placeName, ROUTES } from './gazetteer';
+import { buildScene, PERIODS, PLACES, placeName, placeText, ROUTES } from './gazetteer';
 import { MapCredits } from './MapCredits';
 import { MapLegend } from './MapLegend';
 import { PlaceSheet } from './PlaceSheet';
@@ -46,7 +46,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
       <ul>
         {payload.places.map((id) => (
           <li key={id}>
-            <strong>{placeName(id, bibleTranslation)}.</strong> {PLACES[id]?.about}
+            <strong>{placeName(id, bibleTranslation)}.</strong> {placeText(PLACES[id]?.about ?? '', bibleTranslation)}
           </li>
         ))}
       </ul>
@@ -70,7 +70,8 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
         {
           view: payload.view,
           period: payload.period,
-          places: [...new Set([...payload.places, ...stops.filter((p): p is string => typeof p === 'string')])],
+          places: payload.places,
+          extras: [...new Set(stops.filter((p): p is string => typeof p === 'string'))],
           routes: routeIds,
           focus: current?.focus,
         },
@@ -104,7 +105,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
               <MapFullscreen scene={fullScene} tone={tone} onPlace={setOpen} onClose={closeFull} covered={open !== null} />
             </Suspense>
           )}
-          <PlaceSheet id={open} name={open ? placeName(open, bibleTranslation) : ''} onClose={closePlace} />
+          <PlaceSheet id={open} translation={bibleTranslation} onClose={closePlace} />
         </>
       ) : (
         asText
@@ -128,11 +129,11 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
           <summary>Що тут точно, а що ні</summary>
           {doubts.map((id) => (
             <p key={id}>
-              <strong>{placeName(id, bibleTranslation)} ?</strong> {PLACES[id].doubt}
+              <strong>{placeName(id, bibleTranslation)} ?</strong> {placeText(PLACES[id].doubt ?? '', bibleTranslation)}
             </p>
           ))}
           <p>Пунктир — приблизний шлях: дорогу текст не називає.</p>
-          {PERIODS[payload.period]?.note && <p>{PERIODS[payload.period].note}</p>}
+          {PERIODS[payload.period]?.note && <p>{placeText(PERIODS[payload.period].note!, bibleTranslation)}</p>}
         </details>
       )}
       {showMap && <MapCredits />}

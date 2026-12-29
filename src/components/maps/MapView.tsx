@@ -24,6 +24,8 @@ export interface ScenePlace {
   main?: boolean;
   /** Identification is argued about: «?» and a note below the map. */
   disputed?: boolean;
+  /** Left out, dot and all, until there is room for its name and a tap of its own. */
+  extra?: boolean;
 }
 
 export interface SceneRoute {
@@ -39,6 +41,7 @@ export interface MapScene {
   /** west, south, east, north */
   box: readonly [number, number, number, number];
   aspect: number;
+  openAt?: LonLat;
   realms: string[];
   places: ScenePlace[];
   texts: Array<{ kind: TextKind; name: string; at: LonLat }>;
@@ -268,6 +271,7 @@ export function MapView({
           {places.map((place, i) => {
             // Off the screen in a free camera: nothing to show, and nothing to tab to.
             if (place.x < 0 || place.y < 0 || place.x > width || place.y > height) return null;
+            if (!layout.shown[i]) return null;
             const side = layout.places[i];
             const className = cx(styles.place, place.main && styles.main, place.disputed && styles.disputed);
             const inside = (

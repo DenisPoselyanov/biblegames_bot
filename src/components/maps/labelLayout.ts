@@ -24,6 +24,8 @@ export interface PlaceLabel {
   main?: boolean;
   /** Tried first. */
   side?: Side;
+  /** Shown only with a name, and clear of the others' touch targets. */
+  extra?: boolean;
 }
 
 export interface TextLabel {
@@ -36,6 +38,8 @@ export interface TextLabel {
 export interface Layout {
   /** Per place: the side of its label, or null when there is no room for it. */
   places: (Side | null)[];
+  /** Per place: whether its point is shown at all. */
+  shown: boolean[];
   /** Per name of a sea or a land: where it went, or null. */
   texts: ({ x: number; y: number } | null)[];
   boxes: Box[];
@@ -43,6 +47,8 @@ export interface Layout {
 
 const SIDES: Side[] = ['right', 'top', 'bottom', 'left', 'corner', 'cornerLeft', 'under', 'underLeft'];
 const GAP = 7;
+/** Touch targets of two points this far apart do not overlap. */
+const TAP = 44;
 /** Average glyph width in ems, measured in Chrome and rounded up. */
 const GLYPH = 0.62;
 /** The same for the serif names: italic seas and waters, spaced capitals of lands. */
@@ -129,7 +135,15 @@ export function layoutLabels(
 ): Layout {
   const inside = (box: Box) => box.left >= 0 && box.top >= 0 && box.right <= width && box.bottom <= height;
   const visible = ({ x, y }: { x: number; y: number }) => x >= 0 && y >= 0 && x <= width && y <= height;
-  const dots: Box[] = places.map(({ x, y }) => ({ left: x - 5, top: y - 5, right: x + 5, bottom: y + 5 }));
+  const shown = places.map((place) => !place.extra);
+  places.forEach((place, i) => {
+    if (!place.extra) return;
+    shown[i] = visible(place) && places.every((o, j) => !shown[j] || Math.max(Math.abs(o.x - place.x), Math.abs(o.y - place.y)) >= TAP);
+  });
+  // A point that is not shown covers nothing.
+  const dots: Box[] = places.map(({ x, y }, i) =>
+    shown[i] ? { left: x - 5, top: y - 5, right: x + 5, bottom: y + 5 } : { left: 0, top: 0, right: 0, bottom: 0 },
+  );
   const taken: Box[] = [];
   const free = (box: Box, own?: Box) =>
     inside(box) &&
@@ -138,14 +152,18 @@ export function layoutLabels(
     !lines.some((line) => crossesLine(box, line));
 
   const sides: (Side | null)[] = places.map(() => null);
-  // The main place picks first, the rest in the order the lesson lists them.
-  const order = places.map((_, i) => i).sort((a, b) => Number(places[b].main ?? false) - Number(places[a].main ?? false));
+  // The main place picks first, then the rest in the order the lesson lists them, extras last.
+  const rank = (i: number) => (places[i].main ? 0 : places[i].extra ? 2 : 1);
+  const order = places.map((_, i) => i).sort((a, b) => rank(a) - rank(b));
   for (const i of order) {
     const place = places[i];
-    if (!visible(place)) continue;
+    if (!visible(place) || !shown[i]) continue;
     const preferred = place.side ? [place.side, ...SIDES.filter((s) => s !== place.side)] : SIDES;
     const side = preferred.find((s) => free(placeBox(place, s), dots[i]));
-    if (!side) continue;
+    if (!side) {
+      if (place.extra) shown[i] = false;
+      continue;
+    }
     sides[i] = side;
     taken.push(placeBox(place, side));
   }
@@ -161,5 +179,5 @@ export function layoutLabels(
     return null;
   });
 
-  return { places: sides, texts: spots, boxes: taken };
+  return { places: sides, shown, texts: spots, boxes: taken };
 }

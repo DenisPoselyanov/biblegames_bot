@@ -4,7 +4,7 @@
  * moves there with its period (stage 5). Points: OpenBible.info Geocoding
  * (CC BY 4.0), names: the Ogienko translation; route lines are schematic.
  */
-import { buildScene, PERIODS, PLACES } from '../../../components/maps/gazetteer';
+import { buildScene, PERIODS, PLACES, placeText } from '../../../components/maps/gazetteer';
 import type { MapScene } from '../../../components/maps/MapView';
 
 export interface SampleMap {
@@ -34,7 +34,7 @@ export const SAMPLE_MAPS: SampleMap[] = [
     title: 'Куди тікав Йона',
     description: 'Господь посилає його в Ніневію, а він пливе в інший бік (Йони 1:1–3).',
     scene: jonah,
-    notes: [PLACES.tarshish.doubt!, 'Обидва шляхи схематичні: текст не каже, якими дорогами йшов Йона.', PERIODS.assyria.note!],
+    notes: [placeText(PLACES.tarshish.doubt!, 'UBIO'), 'Обидва шляхи схематичні: текст не каже, якими дорогами йшов Йона.', PERIODS.assyria.note!],
   },
   {
     id: 'jesus',
