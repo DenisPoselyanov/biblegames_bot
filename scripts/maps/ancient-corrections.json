@@ -1,0 +1,35 @@
+{
+  "note": "Сучасна географія не дорівнює біблійній (docs/BIBLE_MAPS.md §3).",
+  "drop": {
+    "featureClasses": ["Reservoir", "Canal"],
+    "names": ["Suez Canal", "Great Bitter Lake", "Dead Sea"]
+  },
+  "contours": [
+    {
+      "id": "dead-sea",
+      "name": "Мертве море в повніших межах",
+      "sheet": "israel",
+      "box": [35.3, 30.85, 35.72, 31.86],
+      "seed": [35.48, 31.55],
+      "below": -392,
+      "source": "Контур за висотами GLO-90: приблизно рівень початку XX століття. Рівень моря в біблійні часи змінювався."
+    }
+  ],
+  "lakes": [
+    {
+      "id": "hula",
+      "name": "Озеро Хула (осушене в 1950-х)",
+      "center": [35.61, 33.075],
+      "widthKm": 4.4,
+      "heightKm": 5.3,
+      "source": "Схематичний овал за розмірами 5,3 × 4,4 км: https://en.wikipedia.org/wiki/Hula_Valley"
+    }
+  ],
+  "approximateCoasts": [
+    {
+      "id": "persian-gulf-head",
+      "name": "Голова Перської затоки: давній берег проходив інакше",
+      "box": [46.5, 28.8, 51, 32]
+    }
+  ]
+}
