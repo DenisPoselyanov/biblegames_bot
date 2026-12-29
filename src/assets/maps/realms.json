@@ -1,0 +1,37 @@
+{
+  "assyria": {
+    "sheet": "world",
+    "x": 1398,
+    "y": 323,
+    "width": 267,
+    "height": 223
+  },
+  "israel-kingdom": {
+    "sheet": "world",
+    "x": 1294,
+    "y": 507,
+    "width": 77,
+    "height": 89
+  },
+  "galilee": {
+    "sheet": "israel",
+    "x": 422,
+    "y": 412,
+    "width": 417,
+    "height": 489
+  },
+  "samaria": {
+    "sheet": "israel",
+    "x": 366,
+    "y": 788,
+    "width": 411,
+    "height": 402
+  },
+  "judea": {
+    "sheet": "israel",
+    "x": 265,
+    "y": 1069,
+    "width": 515,
+    "height": 526
+  }
+}
