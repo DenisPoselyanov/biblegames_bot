@@ -19,6 +19,7 @@ export {
   headingPayload,
   imagePayload,
   mapPayload,
+  mapTaskPayload,
   matchPairsPayload,
   memoryPairsPayload,
   memoryVersePayload,

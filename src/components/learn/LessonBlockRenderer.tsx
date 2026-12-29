@@ -27,6 +27,7 @@ import {
   TrueFalseBlock,
 } from './InteractiveBlocks';
 import { MapBlock } from '../maps/MapBlock';
+import { MapTaskBlock } from '../maps/MapTaskBlock';
 import { MemoryPairsBlock, SpotErrorBlock, VerseBuilderBlock } from './GameBlocks';
 import { BranchBlock, ComparisonBlock, DialogueBlock, PlacesMapBlock, TimelineBlock } from './StoryBlocks';
 import { useBlockState } from './lessonAnswersContext';
@@ -259,6 +260,8 @@ function BlockByType({
       return <PlacesMapBlock payload={payload as PayloadOf<'places_map'>} />;
     case 'map':
       return <MapBlock payload={payload as PayloadOf<'map'>} />;
+    case 'map_task':
+      return <MapTaskBlock blockId={blockId} payload={payload as PayloadOf<'map_task'>} />;
     case 'timeline':
       return <TimelineBlock payload={payload as PayloadOf<'timeline'>} />;
     case 'comparison':

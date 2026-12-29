@@ -27,6 +27,12 @@ export interface ScenePlace {
   disputed?: boolean;
   /** Left out, dot and all, until there is room for its name and a tap of its own. */
   extra?: boolean;
+  /** No name: it would give a task's answer away. */
+  quiet?: boolean;
+  /** The answer of a task, shown on the point. */
+  mark?: 'correct' | 'wrong';
+  /** What the button is called, when not «name: about this place». */
+  ariaLabel?: string;
 }
 
 export interface SceneRoute {
@@ -196,7 +202,7 @@ export function MapView({
   const places = scene.places.map((place) => ({
     ...place,
     ...toScreen(place.at),
-    text: place.disputed ? `${place.name} ?` : place.name,
+    text: place.quiet ? '' : place.disputed ? `${place.name} ?` : place.name,
   }));
   const texts = scene.texts.map((text) => ({ ...text, ...toScreen(text.at), text: text.name }));
   const lines = scene.routes.flatMap((route) =>
@@ -342,11 +348,17 @@ export function MapView({
             const outside = place.x < 0 || place.y < 0 || place.x > width || place.y > height;
             if (outside ? !frame || place.extra : !layout.shown[i]) return null;
             const side = outside ? (place.side ?? 'right') : layout.places[i];
-            const className = cx(styles.place, place.main && styles.main, place.disputed && styles.disputed);
+            const className = cx(
+              styles.place,
+              place.main && styles.main,
+              place.disputed && styles.disputed,
+              place.quiet && styles.quiet,
+              place.mark && styles[place.mark],
+            );
             const inside = (
               <>
                 <span className={styles.dot} />
-                {side && <span className={cx(styles.label, styles[side])}>{place.text}</span>}
+                {side && place.text && <span className={cx(styles.label, styles[side])}>{place.text}</span>}
               </>
             );
             return (
@@ -355,7 +367,7 @@ export function MapView({
                   <button
                     type="button"
                     className={cx(className, styles.button)}
-                    aria-label={`${place.name}: про це місце`}
+                    aria-label={place.ariaLabel ?? `${place.name}: про це місце`}
                     tabIndex={outside ? -1 : undefined}
                     aria-hidden={outside || undefined}
                     onClick={() => onPlace(place.id)}

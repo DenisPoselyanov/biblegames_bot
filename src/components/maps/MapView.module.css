@@ -369,3 +369,26 @@
 .free::after {
   content: none;
 }
+
+/* A task's answer. The words under the map say it too: never colour alone. */
+.place.correct .dot,
+.place.wrong .dot {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  box-shadow: 0 0 0 2px var(--map-halo);
+}
+
+.place.correct .dot {
+  background: var(--state-success-text);
+}
+
+.place.wrong .dot {
+  background: var(--state-danger-text);
+}
+
+/* Unnamed points are the thing to tap: larger than a named dot. */
+.button.quiet:not(.main) .dot {
+  width: 12px;
+  height: 12px;
+}

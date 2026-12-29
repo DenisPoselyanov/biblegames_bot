@@ -20,7 +20,7 @@ const showcase = JSON.parse(fs.readFileSync(join(ROOT, 'data/lessons/showcase-jo
 
 /** In the catalogue only so far; published lessons don't use them yet. */
 const NOT_YET_PUBLISHED = new Set<LessonBlockType>([
-  'memory_pairs', 'verse_builder', 'spot_error', 'dialogue', 'places_map', 'map', 'timeline', 'comparison', 'branch',
+  'memory_pairs', 'verse_builder', 'spot_error', 'dialogue', 'places_map', 'map', 'map_task', 'timeline', 'comparison', 'branch',
 ]);
 
 /** Replaced by `map`; kept until Denis accepts the new one (docs/BIBLE_MAPS.md §4.6). */

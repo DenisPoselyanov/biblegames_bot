@@ -167,4 +167,20 @@ describe('runLessonQualityChecks — map references', () => {
     expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref', severity: 'blocking' })]);
     expect(findings[0].detail).toContain('atlantis');
   });
+
+  it('checks the places of a map task too', () => {
+    const task = lessonBody({
+      blocks: [
+        block({
+          id: 'b1',
+          blockType: 'map_task',
+          payload: { kind: 'find', view: 'jesus-israel', period: 'jesus', target: 'cana', decoys: ['atlantis'], explanation: 'x' },
+        }),
+        block({ id: 'b2', blockType: 'summary', payload: { text: 'C' } }),
+      ],
+    });
+    const findings = runLessonQualityChecks(task);
+    expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref' })]);
+    expect(findings[0].detail).toContain('atlantis');
+  });
 });

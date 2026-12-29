@@ -58,6 +58,7 @@ export function isGradedBlock(block: LessonBlock): boolean {
     case 'match_pairs':
     case 'verse_builder':
     case 'spot_error':
+    case 'map_task':
       return true;
     default:
       return false;

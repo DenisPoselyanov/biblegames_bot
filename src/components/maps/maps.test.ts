@@ -11,6 +11,7 @@ import { frameFor, project, sheetHeight } from '../../lib/maps/projection';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText } from './gazetteer';
 import { samplePath } from '../../lib/maps/route';
+import { mapTaskPayload } from '../../../contracts/schemas/lessonBlocks';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
 import { crosses, crossesLine, layoutLabels, overlaps } from './labelLayout';
@@ -343,4 +344,45 @@ describe('buildScene', () => {
   it('is null for an unknown view', () => {
     expect(buildScene({ view: 'nope', period: 'assyria', places: [], routes: [] }, 'UBIO')).toBeNull();
   });
+});
+
+describe('map tasks of the gallery', () => {
+  const tasks = gallery.lessons[0].blocks
+    .filter((b) => b.blockType === 'map_task')
+    .map((b) => mapTaskPayload.parse(b.payload));
+  const named = (task: (typeof tasks)[number]) =>
+    task.kind === 'find' ? [task.target, ...task.decoys] : task.kind === 'route' ? task.stops : [task.place];
+
+  it('has all three kinds', () => expect(tasks.map((t) => t.kind).sort()).toEqual(['event', 'find', 'route']));
+
+  // §7: on a 320 px screen (a map 264 px wide) no two points share a finger.
+  it('keeps the points of a task inside the frame and 44 px apart', () => {
+    const width = 264;
+    for (const task of tasks) {
+      const scene = buildScene({ view: task.view, period: task.period, places: named(task), routes: [] }, 'UBIO')!;
+      expect(scene.places.map((p) => p.id)).toEqual(named(task));
+      const sheet = SHEETS[scene.sheet];
+      const frame = frameFor(sheet, scene.box, scene.aspect);
+      const points = scene.places.map((p) => {
+        const [x, y] = project(sheet, p.at);
+        return [((x - frame.x) / frame.width) * width, ((y - frame.y) / frame.height) * (width / scene.aspect)];
+      });
+      points.forEach(([x, y], i) => {
+        expect(x >= 0 && x <= width && y >= 0 && y <= width / scene.aspect, scene.places[i].id).toBe(true);
+        points.slice(i + 1).forEach(([x2, y2], j) => {
+          expect(Math.hypot(x - x2, y - y2), `${scene.places[i].id}–${scene.places[i + j + 1].id}`).toBeGreaterThanOrEqual(44);
+        });
+      });
+    }
+  });
+});
+
+describe('map_task payload', () => {
+  const base = { view: 'jesus-israel', period: 'jesus', explanation: 'x' };
+  it.each([
+    { kind: 'find', ...base, target: 'cana', decoys: ['cana'] },
+    { kind: 'route', ...base, stops: ['cana', 'sychar'] },
+    { kind: 'route', ...base, stops: ['cana', 'sychar', 'cana'] },
+    { kind: 'event', ...base, place: 'cana', prompt: 'x', options: ['a', 'b'], correctIndex: 2 },
+  ])('rejects %j', (payload) => expect(mapTaskPayload.safeParse(payload).success).toBe(false));
 });

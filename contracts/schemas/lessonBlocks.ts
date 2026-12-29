@@ -252,6 +252,38 @@ export const mapPayload = z
     path: ['steps'],
   });
 
+const taskBase = { view: z.string().min(1), period: z.string().min(1), explanation: z.string().min(1) };
+
+/**
+ * A task on the map (docs/BIBLE_MAPS.md §4.6). The wording of `find` is made
+ * from `target`, so the name matches the reader's translation; in other texts
+ * such a name is written `{place-id}`.
+ */
+export const mapTaskPayload = z
+  .discriminatedUnion('kind', [
+    z.object({ kind: z.literal('find'), ...taskBase, target: z.string().min(1), decoys: z.array(z.string().min(1)).min(1).max(4) }),
+    z.object({
+      kind: z.literal('route'),
+      ...taskBase,
+      prompt: z.string().min(1).optional(),
+      stops: z.array(z.string().min(1)).min(3).max(6),
+    }),
+    z.object({
+      kind: z.literal('event'),
+      ...taskBase,
+      place: z.string().min(1),
+      prompt: z.string().min(1),
+      options: z.array(z.string().min(1)).min(2).max(4),
+      correctIndex: z.number().int().min(0),
+    }),
+  ])
+  .superRefine((p, ctx) => {
+    const fail = (path: string, message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
+    if (p.kind === 'find' && new Set([p.target, ...p.decoys]).size !== p.decoys.length + 1) fail('decoys', 'places must differ');
+    if (p.kind === 'route' && new Set(p.stops).size !== p.stops.length) fail('stops', 'stops must differ');
+    if (p.kind === 'event' && p.correctIndex >= p.options.length) fail('correctIndex', 'correctIndex must point at an option');
+  });
+
 /** «Стрічка подій» — events in order; a tap opens the detail. */
 export const timelinePayload = z.object({
   prompt: z.string().min(1).optional(),
@@ -310,6 +342,7 @@ export const LESSON_BLOCK_PAYLOAD_SCHEMAS = {
   dialogue: dialoguePayload,
   places_map: placesMapPayload,
   map: mapPayload,
+  map_task: mapTaskPayload,
   timeline: timelinePayload,
   comparison: comparisonPayload,
   branch: branchPayload,
@@ -328,6 +361,7 @@ export const INTERACTIVE_LESSON_BLOCK_TYPES = [
   'scenario',
   'memory_verse',
   'memory_pairs',
+  'map_task',
   'verse_builder',
   'spot_error',
   'branch',
