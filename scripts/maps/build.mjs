@@ -401,7 +401,8 @@ for (const sheet of Object.values(SHEETS)) {
   await buildVector(sheet, corrections, shores);
 }
 
-const { realms } = await readJson(path.join(root, 'scripts/maps/sample-realms.json'));
+const periods = await readJson(path.join(root, 'data/maps/periods.json'));
+const realms = Object.values(periods).flatMap((period) => period.realms);
 const boxes = [];
 for (const realm of realms) boxes.push(await buildRealm(realm));
 await writeFile(path.join(out, 'realms.json'), `${JSON.stringify(Object.fromEntries(boxes), null, 2)}\n`);

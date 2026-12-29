@@ -20,3 +20,4 @@ export * as learningContract from './api/learning';
 export * as contentReportsContract from './api/contentReports';
 
 export * as realtimeContract from './events/realtime';
+export * from './schemas/maps';

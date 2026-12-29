@@ -1,0 +1,84 @@
+{
+  "jonah-call": {
+    "period": "assyria",
+    "role": "told",
+    "label": "Куди послано",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "gath-hepher",
+          [
+            36.306,
+            33.511
+          ],
+          [
+            39.033,
+            36.864
+          ],
+          "nineveh"
+        ]
+      }
+    ],
+    "verses": [
+      "Йона 1:2"
+    ],
+    "source": "Реконструкція давнім шляхом через Дамаск і Харан; текст дороги не називає."
+  },
+  "jonah-flight": {
+    "period": "assyria",
+    "role": "taken",
+    "label": "Куди втік",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "gath-hepher",
+          "joppa"
+        ]
+      },
+      {
+        "mode": "sea",
+        "certainty": "disputed",
+        "through": [
+          "joppa",
+          [
+            28,
+            33.8
+          ],
+          [
+            19,
+            34.8
+          ],
+          [
+            11.8,
+            37.4
+          ],
+          [
+            4,
+            37.6
+          ],
+          [
+            -2,
+            36.2
+          ],
+          [
+            -5.6,
+            35.95
+          ],
+          [
+            -7.6,
+            36.5
+          ],
+          "tarshish"
+        ]
+      }
+    ],
+    "verses": [
+      "Йона 1:3"
+    ],
+    "source": "Реконструкція; текст називає лише порт і мету плавання."
+  }
+}
