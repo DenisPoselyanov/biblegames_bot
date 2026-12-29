@@ -336,7 +336,18 @@
           35.48,
           31.4
         ]
+      },
+      {
+        "kind": "water",
+        "name": "{jabbok}",
+        "at": [
+          35.87,
+          32.14
+        ]
       }
+    ],
+    "rivers": [
+      "jabbok"
     ]
   },
   "patriarchs-joseph": {

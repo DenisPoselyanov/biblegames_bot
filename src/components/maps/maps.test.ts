@@ -69,6 +69,13 @@ describe('map blocks of the gallery', () => {
     }
   });
 
+  it('draws only rivers that the sheet of the view has', () => {
+    const vectors: Record<string, { named: Record<string, string> }> = { galilee, israel, 'near-east': nearEast, world };
+    for (const view of Object.values(VIEWS)) {
+      for (const id of view.rivers ?? []) expect(vectors[view.sheet].named).toHaveProperty(id);
+    }
+  });
+
   // The inner width of a lesson block at 320, 360 and 390 px screens, and a wide one.
   it.each([264, 304, 334, 560])('keeps every place inside the frame and named without overlaps at %i px', (width) => {
     for (const block of mapBlocks) {
@@ -293,6 +300,7 @@ describe('place names in gazetteer texts', () => {
     ...Object.values(PLACES).flatMap((p) => [p.about, p.doubt]),
     ...Object.values(PERIODS).flatMap((p) => [p.title, p.note, ...p.realms.map((r) => r.name)]),
     ...Object.values(ROUTES).map((r) => r.label),
+    ...Object.values(VIEWS).flatMap((v) => v.texts.map((t) => t.name)),
     ...mapBlocks.flatMap((b) => [b.caption, ...(b.steps ?? []).map((s) => s.text)]),
   ].filter((t): t is string => t !== undefined);
 

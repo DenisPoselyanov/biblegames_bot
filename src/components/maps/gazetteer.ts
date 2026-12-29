@@ -117,7 +117,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
     realms: realms.map((realm) => realm.id),
     places,
     texts: [
-      ...view.texts,
+      ...view.texts.map((text) => ({ ...text, name: placeText(text.name, translation) })),
       ...realms.map((realm) => ({
         kind: 'realm' as const,
         name: placeText(realm.name, translation),
@@ -127,6 +127,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
     ],
     routes,
     highlight: request.highlight,
+    rivers: view.rivers,
     summary: `Карта. Місця: ${places.filter((p) => !p.extra).map((p) => p.name).join(', ')}.${routes.length ? ` Шляхи: ${routes.map((r) => r.label).join(', ')}.` : ''}`,
   };
 }

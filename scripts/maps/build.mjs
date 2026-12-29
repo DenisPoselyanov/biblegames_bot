@@ -415,7 +415,8 @@ async function buildVector(sheet, corrections, shores, beds) {
   const simplify = `-simplify dp interval=${settings.simplify} keep-shapes`;
   const landRings = ringsOf(await shape(land, sheet, `${simplify} -filter-islands min-area=${settings.minIsland}`));
   const lakeRings = ringsOf(await shape([...lakes, ...shores.filter(here).map((item) => polygon(item.smooth ? soften(item.ring, item.smooth) : item.ring))], sheet, simplify));
-    const traced = beds.filter(here).map((item) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: item.line } }));
+  // A bed with `named` is a river of its own: drawn only by the views that ask for it.
+  const traced = beds.filter((item) => here(item) && !item.named).map((item) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: item.line } }));
   const riverLines = linesOf(await shape([...rivers, ...traced], sheet, simplify));
 
   const approximate = [];
@@ -441,6 +442,11 @@ async function buildVector(sheet, corrections, shores, beds) {
   for (const [id, names] of Object.entries(NAMED_RIVERS)) {
     const course = linesOf(await shape(rivers.filter((f) => names.includes(f.properties.name)), sheet, simplify));
     if (course.length) named[id] = toPath(sheet, course, false);
+  }
+
+  for (const item of beds.filter((bed) => here(bed) && bed.named)) {
+    const line = { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: item.line } };
+    named[item.named] = toPath(sheet, linesOf(await shape([line], sheet, simplify)), false);
   }
 
   const vector = {

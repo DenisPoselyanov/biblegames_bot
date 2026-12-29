@@ -69,6 +69,8 @@ export interface MapScene {
   routes: SceneRoute[];
   /** Ids of rivers and realms that the step speaks of. */
   highlight?: string[];
+  /** Rivers of the view that are not part of every map of the sheet. */
+  rivers?: string[];
   /** What a screen reader hears instead of the picture. */
   summary: string;
 }
@@ -297,6 +299,7 @@ export function MapView({
               />
             ))}
             <path className={styles.rivers} d={vector.rivers} />
+            {scene.rivers?.map((river) => vector.named[river] && <path key={river} className={styles.rivers} d={vector.named[river]} />)}
             {scene.highlight?.map(
               (river) =>
                 vector.named[river] && (
