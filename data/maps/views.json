@@ -1379,5 +1379,109 @@
         ]
       }
     ]
+  },
+  "paul-damascus": {
+    "sheet": "near-east",
+    "box": [
+      32.6,
+      31.2,
+      38.2,
+      37.7
+    ],
+    "aspect": 0.8,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.6,
+          34
+        ]
+      }
+    ]
+  },
+  "paul-first": {
+    "sheet": "aegean",
+    "box": [
+      29.2,
+      34,
+      37,
+      39.2
+    ],
+    "aspect": 1.25,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          31.2,
+          35.4
+        ]
+      }
+    ]
+  },
+  "paul-second": {
+    "sheet": "aegean",
+    "box": [
+      21,
+      31.2,
+      37,
+      42
+    ],
+    "aspect": 1.25,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          27,
+          34
+        ]
+      }
+    ]
+  },
+  "paul-third": {
+    "sheet": "aegean",
+    "box": [
+      21,
+      31,
+      37,
+      42
+    ],
+    "aspect": 1.2,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          27,
+          34
+        ]
+      }
+    ]
+  },
+  "paul-rome": {
+    "sheet": "aegean",
+    "box": [
+      10.5,
+      30.6,
+      37,
+      42.8
+    ],
+    "aspect": 1.7,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          20,
+          34
+        ]
+      }
+    ],
+    "openAt": [
+      27,
+      37
+    ]
   }
 }

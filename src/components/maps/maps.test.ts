@@ -12,6 +12,7 @@ import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { buildScene, PERIODS, PLACES, ROUTES, VIEWS, placeText, roadBetween } from './gazetteer';
 import { samplePath } from '../../lib/maps/route';
 import { mapTaskPayload } from '../../../contracts/schemas/lessonBlocks';
+import aegean from '../../assets/maps/vector-aegean.json';
 import exodus from '../../assets/maps/vector-exodus.json';
 import galilee from '../../assets/maps/vector-galilee.json';
 import israel from '../../assets/maps/vector-israel.json';
@@ -70,7 +71,7 @@ describe('map blocks of the gallery', () => {
   it('has at least one', () => expect(mapBlocks.length).toBeGreaterThan(0));
 
   it('highlights only rivers of the sheet, realms of the period and places of the block', () => {
-    const vectors: Record<string, { named: Record<string, string> }> = { exodus, galilee, israel, 'near-east': nearEast, world };
+    const vectors: Record<string, { named: Record<string, string> }> = { aegean, exodus, galilee, israel, 'near-east': nearEast, world };
     for (const block of mapBlocks) {
       const { sheet } = VIEWS[block.view];
       const shown = VIEWS[block.view].realms;
@@ -82,7 +83,7 @@ describe('map blocks of the gallery', () => {
   });
 
   it('draws only rivers that the sheet of the view has', () => {
-    const vectors: Record<string, { named: Record<string, string> }> = { exodus, galilee, israel, 'near-east': nearEast, world };
+    const vectors: Record<string, { named: Record<string, string> }> = { aegean, exodus, galilee, israel, 'near-east': nearEast, world };
     for (const view of Object.values(VIEWS)) {
       for (const id of view.rivers ?? []) expect(vectors[view.sheet].named).toHaveProperty(id);
     }
@@ -225,6 +226,7 @@ describe('land legs', () => {
     { id: 'israel', vector: israel, shore: 0.008 },
     { id: 'exodus', vector: exodus, shore: 0.02 },
     { id: 'near-east', vector: nearEast, shore: 0.04 },
+    { id: 'aegean', vector: aegean, shore: 0.04 },
   ] as const;
 
   it.each(sheets)('walk round the lakes and the seas of the $id sheet', ({ id, vector, shore }) => {
@@ -252,30 +254,49 @@ describe('land legs', () => {
 });
 
 describe('sea legs', () => {
-  const sheet = SHEETS.world;
-  const rings = ringsOf(world.land);
-  const onLand = (at: readonly [number, number]) => within(rings, at);
+  const pointsOf = (leg: (typeof ROUTES)[string]['legs'][number]) => leg.through.map((p) => (typeof p === 'string' ? PLACES[p].at! : p));
+  const legs = Object.entries(ROUTES).flatMap(([id, route]) =>
+    route.legs.filter((l) => l.mode === 'sea').map((leg) => ({ id, points: pointsOf(leg) })),
+  );
+  const { west, south, east, north } = SHEETS.aegean;
+  const inAegean = (points: readonly (readonly [number, number])[]) =>
+    points.every(([lon, lat]) => lon > west && lon < east && lat > south && lat < north);
 
-  /** Sheet pixels per degree of longitude. */
-  const degree = sheet.width / (sheet.east - sheet.west);
+  /** Fails where a leg comes nearer to the shore than `clearance` degrees, given the distance to its nearer end. */
+  const sail = (id: 'world' | 'aegean', land: string, points: [number, number][], name: string, clearance: (toPort: number, lon: number) => number | null) => {
+    const sheet = SHEETS[id];
+    const rings = ringsOf(land);
+    const degree = sheet.width / (sheet.east - sheet.west);
+    const ends = [points[0], points.at(-1)!].map((p) => project(sheet, p));
+    const hits: string[] = [];
+    for (const [x, y] of samplePath(points.map((p) => project(sheet, p)), 80)) {
+      const lon = x / degree + sheet.west;
+      const gap = clearance(Math.min(...ends.map(([ex, ey]) => Math.hypot(ex - x, ey - y))) / degree, lon);
+      if (gap === null) continue;
+      if (around(gap * degree).some(([dx, dy]) => within(rings, [x + dx, y + dy]))) hits.push(`${name} at ${lon.toFixed(2)}° E, y ${y.toFixed(0)}`);
+    }
+    return hits;
+  };
 
   it('stay at sea, and away from the shore outside ports and the Strait of Gibraltar', () => {
-    for (const [id, route] of Object.entries(ROUTES)) {
-      for (const leg of route.legs.filter((l) => l.mode === 'sea')) {
-        const points = leg.through.map((p) => (typeof p === 'string' ? PLACES[p].at! : p));
-        const ends = [points[0], points.at(-1)!].map((p) => project(sheet, p));
-        const [west] = project(sheet, [-6.8, 36]);
-        const [east] = project(sheet, [-4.5, 36]);
-        for (const [x, y] of samplePath(points.map((p) => project(sheet, p)), 80)) {
-          const toPort = Math.min(...ends.map(([ex, ey]) => Math.hypot(ex - x, ey - y)));
-          if (toPort < 0.7 * degree) continue;
-          const narrow = x > west && x < east;
-          const clearance = narrow || toPort < 1.5 * degree ? 0 : 0.4 * degree;
-          const hit = around(clearance).some(([dx, dy]) => onLand([x + dx, y + dy]));
-          expect(hit, `${id} at ${(x / degree + sheet.west).toFixed(2)}° E, y ${y.toFixed(0)}`).toBe(false);
-        }
-      }
-    }
+    const hits = legs
+      .filter(({ points }) => !inAegean(points))
+      .flatMap(({ id, points }) =>
+        sail('world', world.land, points, id, (toPort, lon) => {
+          if (toPort < 0.7) return null;
+          return (lon > -6.8 && lon < -4.5) || toPort < 1.5 ? 0 : 0.4;
+        }),
+      );
+    expect(hits).toEqual([]);
+  });
+
+  // Paul sails between islands that lie closer than 0.4° to each other, and calls at ports
+  // on the way. The finer sheet knows these shores, so there the ships only have to stay on the water.
+  it('pass between the islands of the Aegean sheet', () => {
+    const hits = legs
+      .filter(({ points }) => inAegean(points))
+      .flatMap(({ id, points }) => sail('aegean', aegean.land, points, id, (toPort) => (toPort < 0.15 ? null : 0)));
+    expect(hits.filter((_, i) => i % 5 === 0)).toEqual([]);
   });
 });
 
@@ -370,7 +391,8 @@ describe('place names in gazetteer texts', () => {
       .flatMap((names) => [...names].flatMap((name) => name.replace(/ \(.*\)/, '').split(' ')))
       .filter((word) => word.length >= 5);
     for (const [id, route] of Object.entries(ROUTES)) {
-      for (const word of words) expect(route.label, `${id}: ${word}`).not.toContain(word.slice(0, -2));
+      // At least four letters stay: «Дер» of «Дерба» would also catch «Дерево».
+      for (const word of words) expect(route.label, `${id}: ${word}`).not.toContain(word.slice(0, Math.max(4, word.length - 2)));
     }
   });
 

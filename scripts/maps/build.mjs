@@ -35,6 +35,7 @@ const THEMES = {
 const SETTINGS = {
   world: { level: 2, tile: 75, exaggeration: 16, smooth: 1, lowAt: 0, highAt: 2400, simplify: 3200, minIsland: '60km2', rivers: 6, quality: 80 },
   'near-east': { level: 2, tile: 75, exaggeration: 12, smooth: 1, lowAt: 0, highAt: 2600, simplify: 1600, minIsland: '20km2', rivers: 7, quality: 78 },
+  aegean: { level: 2, tile: 75, exaggeration: 12, smooth: 1, lowAt: 0, highAt: 2400, simplify: 1200, minIsland: '20km2', rivers: 6, quality: 76 },
   exodus: { level: 2, tile: 300, exaggeration: 5, smooth: 1, lowAt: -100, highAt: 2300, simplify: 500, minIsland: '2km2', rivers: 6, quality: 74 },
   israel: { level: 1, tile: 600, exaggeration: 2.6, smooth: 1, lowAt: -100, highAt: 1400, simplify: 180, minIsland: '0.2km2', rivers: 12, quality: 72 },
   galilee: { level: 0, tile: 1200, exaggeration: 1.8, smooth: 1, lowAt: -220, highAt: 1100, simplify: 40, minIsland: '0.05km2', rivers: 12, quality: 70 },
