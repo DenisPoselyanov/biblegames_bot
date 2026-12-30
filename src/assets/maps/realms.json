@@ -201,5 +201,33 @@
     "y": 386,
     "width": 546,
     "height": 509
+  },
+  "philistia": {
+    "sheet": "israel",
+    "x": 170,
+    "y": 1097,
+    "width": 340,
+    "height": 427
+  },
+  "gilead-judges": {
+    "sheet": "israel",
+    "x": 653,
+    "y": 687,
+    "width": 411,
+    "height": 498
+  },
+  "ammon": {
+    "sheet": "israel",
+    "x": 794,
+    "y": 974,
+    "width": 364,
+    "height": 345
+  },
+  "moab-judges": {
+    "sheet": "israel",
+    "x": 648,
+    "y": 1179,
+    "width": 420,
+    "height": 525
   }
 }

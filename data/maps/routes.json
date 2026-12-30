@@ -1269,5 +1269,410 @@
       "Ісуса Навина 11:10"
     ],
     "source": "Схематичний шлях між названими місцями."
+  },
+  "barak-to-tabor": {
+    "period": "judges",
+    "role": "told",
+    "label": "Барак збирає військо",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "kedesh-naphtali",
+          [
+            35.48,
+            32.715
+          ],
+          "tabor"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 4:10",
+      "Суддів 4:12"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "sisera-to-kishon": {
+    "period": "judges",
+    "role": "taken",
+    "label": "Колісниці Сісери",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "disputed",
+        "through": [
+          "harosheth",
+          [
+            35.13,
+            32.695
+          ],
+          [
+            35.19,
+            32.645
+          ],
+          [
+            35.265,
+            32.603
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 4:13"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "barak-down": {
+    "period": "judges",
+    "role": "told",
+    "label": "Барак спускається з гори",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "tabor",
+          [
+            35.33,
+            32.645
+          ],
+          [
+            35.265,
+            32.603
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 4:14"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "sisera-flight": {
+    "period": "judges",
+    "role": "taken",
+    "label": "Втеча Сісери",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            35.265,
+            32.603
+          ],
+          [
+            35.36,
+            32.625
+          ],
+          [
+            35.46,
+            32.67
+          ],
+          "kedesh-naphtali"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 4:17"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "gideon-to-harod": {
+    "period": "judges",
+    "role": "told",
+    "label": "Гедеон іде до джерела",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "disputed",
+        "through": [
+          "ophrah",
+          [
+            35.31,
+            32.57
+          ],
+          "harod"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 7:1"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "camp-flight": {
+    "period": "judges",
+    "role": "taken",
+    "label": "Втеча ворожого табору",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            35.37,
+            32.6
+          ],
+          [
+            35.47,
+            32.51
+          ],
+          "abel-meholah"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 7:22"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "gideon-over-jordan": {
+    "period": "judges",
+    "role": "told",
+    "label": "Гедеон за Йорданом",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "abel-meholah",
+          [
+            35.575,
+            32.28
+          ],
+          "succoth-jordan",
+          "penuel-town"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 8:4",
+      "Суддів 8:8"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "gideon-nomads": {
+    "period": "judges",
+    "role": "told",
+    "label": "Дорогою кочовиків",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "penuel-town",
+          [
+            35.8,
+            32.11
+          ],
+          "jogbehah"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 8:11"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "jephthah-home": {
+    "period": "judges",
+    "role": "told",
+    "label": "Їфтах повертається",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "disputed",
+        "through": [
+          "tob",
+          [
+            36.02,
+            32.38
+          ],
+          "mizpah-gilead"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 11:5",
+      "Суддів 11:11"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "jephthah-campaign": {
+    "period": "judges",
+    "role": "told",
+    "label": "Похід Їфтаха",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "disputed",
+        "through": [
+          "mizpah-gilead",
+          [
+            35.83,
+            32.05
+          ],
+          "aroer-ammon",
+          [
+            35.9,
+            31.89
+          ],
+          "minnith"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 11:29",
+      "Суддів 11:33"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "samson-to-timnah": {
+    "period": "judges",
+    "role": "told",
+    "label": "Самсон іде по дружину",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "zorah",
+          "timnah"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 14:1",
+      "Суддів 14:5"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "samson-to-ashkelon": {
+    "period": "judges",
+    "role": "told",
+    "label": "Самсон іде до моря",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "timnah",
+          [
+            34.75,
+            31.74
+          ],
+          "ashkelon"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 14:19"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "gaza-gates": {
+    "period": "judges",
+    "role": "told",
+    "label": "Самсон несе міську браму",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "gaza",
+          [
+            34.68,
+            31.47
+          ],
+          [
+            34.9,
+            31.5
+          ],
+          "hebron"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 16:3"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "samson-captive": {
+    "period": "judges",
+    "role": "taken",
+    "label": "Самсона ведуть у полон",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          [
+            35.04,
+            31.75
+          ],
+          [
+            34.88,
+            31.69
+          ],
+          [
+            34.7,
+            31.6
+          ],
+          "gaza"
+        ]
+      }
+    ],
+    "verses": [
+      "Суддів 16:4",
+      "Суддів 16:21"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "ruth-road": {
+    "period": "judges",
+    "role": "told",
+    "label": "Дорога до Моаву й назад",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "bethlehem",
+          [
+            35.32,
+            31.8
+          ],
+          [
+            35.45,
+            31.85
+          ],
+          [
+            35.55,
+            31.85
+          ],
+          [
+            35.7,
+            31.81
+          ],
+          [
+            35.78,
+            31.65
+          ],
+          [
+            35.8,
+            31.45
+          ]
+        ]
+      }
+    ],
+    "verses": [
+      "Рут 1:1",
+      "Рут 1:7",
+      "Рут 1:19"
+    ],
+    "source": "Сам шлях у книзі не описано; показано дорогу на північ від Солоного моря."
   }
 }
