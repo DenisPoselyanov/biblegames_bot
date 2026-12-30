@@ -1047,5 +1047,98 @@
         ]
       }
     ]
+  },
+  "babylon-rise": {
+    "sheet": "near-east",
+    "box": [
+      29.4,
+      28.4,
+      48.2,
+      38.4
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "babylonia",
+      "egypt"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          32.4,
+          34
+        ]
+      }
+    ]
+  },
+  "babylon-exile": {
+    "sheet": "near-east",
+    "box": [
+      31.4,
+      29.4,
+      47.8,
+      37.6
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "babylonia"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          33.9
+        ]
+      }
+    ]
+  },
+  "babylon-siege": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      31.2,
+      35.75,
+      32.15
+    ],
+    "aspect": 1.15,
+    "realms": [
+      "judah-kingdom"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "babylon-remnant": {
+    "sheet": "exodus",
+    "box": [
+      31.2,
+      29.8,
+      36.7,
+      32.7
+    ],
+    "aspect": 1.4,
+    "realms": [
+      "egypt-exodus"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          31.8
+        ]
+      }
+    ]
   }
 }
