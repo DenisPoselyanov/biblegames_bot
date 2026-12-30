@@ -45,6 +45,8 @@ export interface TextLabel {
   y: number;
   text: string;
   kind: TextKind;
+  /** A lit land's name is drawn larger and bolder. */
+  lit?: boolean;
 }
 
 export interface Layout {
@@ -90,8 +92,8 @@ function placeBox(place: PlaceLabel, side: Side): Box {
   return { left, top, right: left + width, bottom: top + height };
 }
 
-function textBox({ x, y, text, kind }: TextLabel, portrait: boolean): Box {
-  const size = { realm: 11, sea: 13, water: 11 }[kind];
+function textBox({ x, y, text, kind, lit }: TextLabel, portrait: boolean): Box {
+  const size = { realm: lit ? 12 : 11, sea: 13, water: 11 }[kind];
   const full = text.length * size * SERIF[kind];
   // Waters, and seas on a narrow sheet, have a fixed width and wrap inside it.
   const fixed = kind === 'water' ? 5.5 * size : kind === 'sea' && portrait ? 4.5 * size : null;

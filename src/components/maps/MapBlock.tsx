@@ -28,7 +28,9 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
   const calm = useOptionalMotionCapabilities()?.effectiveIntensity === 'minimal';
   const [step, setStep] = useState(0);
   const [full, setFull] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
+  // One id shows its card; several, the choice between them.
+  const [open, setOpen] = useState<string[] | null>(null);
+  const openNear = useCallback((_id: string, near: string[]) => setOpen(near), []);
   const closeFull = useCallback(() => setFull(false), []);
   const closePlace = useCallback(() => setOpen(null), []);
   const steps = payload.steps;
@@ -111,7 +113,7 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
         <>
           <div className={styles.frame} style={{ '--map-aspect': scene.aspect } as CSSProperties}>
             <Suspense fallback={<div className={styles.loading} data-map-tone={tone} style={{ aspectRatio: scene.aspect }} />}>
-              <MapView scene={scene} tone={tone} focus={focusAt} drawing={current?.routes} calm={calm} fallback={asText} onPlace={setOpen} />
+              <MapView scene={scene} tone={tone} focus={focusAt} drawing={current?.routes} calm={calm} fallback={asText} onPlace={openNear} />
             </Suspense>
           </div>
           <MapLegend routes={scene.routes} tone={tone} />
@@ -120,10 +122,10 @@ export function MapBlock({ payload }: { payload: z.infer<typeof mapPayload> }) {
           </Button>
           {fullScene && (
             <Suspense fallback={null}>
-              <MapFullscreen scene={fullScene} tone={tone} onPlace={setOpen} onClose={closeFull} covered={open !== null} calm={calm} />
+              <MapFullscreen scene={fullScene} tone={tone} onPlace={openNear} onClose={closeFull} covered={open !== null} calm={calm} />
             </Suspense>
           )}
-          <PlaceSheet id={open} translation={bibleTranslation} onClose={closePlace} />
+          <PlaceSheet ids={open} translation={bibleTranslation} onPick={(id) => setOpen([id])} onClose={closePlace} />
         </>
       ) : (
         asText

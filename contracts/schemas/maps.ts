@@ -74,6 +74,8 @@ export const mapViewSchema = z.object({
   aspect: z.number().positive(),
   /** Where the full screen opens, filled from top to bottom; without it, on the whole frame. */
   openAt: lonLat.optional(),
+  /** The realms of the period shown here; without it, all that lie on the sheet. */
+  realms: z.array(z.string().min(1)).optional(),
   /** Rivers the sheet keeps apart, drawn in this view; a step may light them up. */
   rivers: z.array(z.string().min(1)).optional(),
   texts: z.array(z.object({ kind: z.enum(['sea', 'water']), name: z.string().min(1), at: lonLat })),

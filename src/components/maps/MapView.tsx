@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type ReactNode,
   type Ref,
 } from 'react';
@@ -21,7 +22,7 @@ import { samplePath, smoothPath } from '../../lib/maps/route';
 import { SHEETS, type SheetId } from '../../lib/maps/sheets';
 import { cx } from '../ui/cx';
 import { labelGap, layoutLabels, type Side, type TextKind } from './labelLayout';
-import { carried, focusFrame, frameTransform } from './mapCamera';
+import { carried, focusFrame, frameTransform, underFinger } from './mapCamera';
 import styles from './MapView.module.css';
 
 export type MapTone = 'light' | 'dark';
@@ -153,8 +154,8 @@ export function MapView({
   fallback?: ReactNode;
   /** The camera is in the reader's hands: draw exactly this frame, edge to edge. */
   frame?: Frame;
-  /** Places become buttons. */
-  onPlace?: (id: string) => void;
+  /** Places become buttons. `near` is every place the tap could have meant, `id` among them. */
+  onPlace?: (id: string, near: string[]) => void;
   camera?: Ref<MapCamera>;
 }) {
   const sheet: Sheet = SHEETS[scene.sheet];
@@ -210,6 +211,16 @@ export function MapView({
     if (live.current && !sameFrame(live.current.from, frame)) live.current = null;
     show(live.current?.to ?? null);
   });
+
+  /** A press from the keyboard means its own button; a tap may land between close places. */
+  const press = (id: string, event: MouseEvent) => {
+    const spots = [...(root.current?.querySelectorAll<HTMLElement>('[data-place]') ?? [])].map((node): [string, Point] => {
+      const { x, y } = node.getBoundingClientRect();
+      return [node.dataset.place!, [x, y]];
+    });
+    const near = event.detail ? underFinger([event.clientX, event.clientY], spots) : [];
+    onPlace?.(near[0] ?? id, near.length ? near : [id]);
+  };
 
   if (failed && fallback) return <>{fallback}</>;
 
@@ -374,7 +385,7 @@ export function MapView({
             const spot = layout.texts[i];
             return (
               spot && (
-                <div key={text.name} {...carrier(spot)} aria-hidden>
+                <div key={`${text.name} ${text.at}`} {...carrier(spot)} aria-hidden>
                   <span className={cx(styles.text, styles[text.kind], text.lit && styles.litText)}>{text.name}</span>
                 </div>
               )
@@ -410,9 +421,11 @@ export function MapView({
                     aria-label={place.ariaLabel ?? `${place.name}: про це місце`}
                     tabIndex={outside ? -1 : undefined}
                     aria-hidden={outside || undefined}
-                    onClick={() => onPlace(place.id)}
+                    onClick={(event) => press(place.id, event)}
                   >
-                    <span className={styles.anchor}>{inside}</span>
+                    <span className={styles.anchor} data-place={place.id}>
+                      {inside}
+                    </span>
                   </button>
                 ) : (
                   <span className={className} style={gap}>

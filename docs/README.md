@@ -44,6 +44,15 @@
 - [BIBLE_MAPS_PRIMEVAL.md](./BIBLE_MAPS_PRIMEVAL.md) — те саме для періоду «Початки».
 - [BIBLE_MAPS_PATRIARCHS.md](./BIBLE_MAPS_PATRIARCHS.md) — те саме для періоду «Патріархи».
 - [BIBLE_MAPS_EXODUS.md](./BIBLE_MAPS_EXODUS.md) — те саме для періоду «Вихід і пустеля».
+- [BIBLE_MAPS_CONQUEST.md](./BIBLE_MAPS_CONQUEST.md) — те саме для періоду «Завоювання й племена».
+- [BIBLE_MAPS_JUDGES.md](./BIBLE_MAPS_JUDGES.md) — те саме для періоду «Судді».
+- [BIBLE_MAPS_KINGDOM.md](./BIBLE_MAPS_KINGDOM.md) — те саме для періоду «Єдине царство».
+- [BIBLE_MAPS_DIVIDED.md](./BIBLE_MAPS_DIVIDED.md) — те саме для періоду «Два царства».
+- [BIBLE_MAPS_BABYLON.md](./BIBLE_MAPS_BABYLON.md) — те саме для періоду «Вавилон і вигнання».
+- [BIBLE_MAPS_PERSIA.md](./BIBLE_MAPS_PERSIA.md) — те саме для періоду «Персія й повернення».
+- [BIBLE_MAPS_BETWEEN.md](./BIBLE_MAPS_BETWEEN.md) — те саме для періоду «Між Завітами, греки й Рим».
+- [BIBLE_MAPS_PAUL.md](./BIBLE_MAPS_PAUL.md) — те саме для періоду «Подорожі Павла».
+- [BIBLE_MAPS_CHURCH.md](./BIBLE_MAPS_CHURCH.md) — те саме для періоду «Рання церква й сім громад».
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи

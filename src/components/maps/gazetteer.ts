@@ -66,7 +66,7 @@ export interface MapRequest {
   now?: string[];
   /** Gets the gold dot. */
   focus?: string;
-  /** Rivers and realms that light up. */
+  /** Rivers, realms and places that light up; places get the gold dot, the camera stays. */
   highlight?: string[];
 }
 
@@ -90,7 +90,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
   const view = VIEWS[request.view];
   const period = PERIODS[request.period];
   if (!view || !period) return null;
-  const realms = period.realms.filter((realm) => realm.sheet === view.sheet);
+  const realms = period.realms.filter((realm) => realm.sheet === view.sheet && (view.realms?.includes(realm.id) ?? true));
   const extras = (request.extras ?? []).filter((id) => !request.places.includes(id));
   const places = [...request.places, ...extras].flatMap((id) => {
     const place = PLACES[id];
@@ -100,7 +100,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
         id,
         name: placeName(id, translation),
         at: place.at,
-        main: id === request.focus,
+        main: id === request.focus || (request.highlight?.includes(id) ?? false),
         disputed: place.certainty === 'disputed',
         extra: extras.includes(id),
       },

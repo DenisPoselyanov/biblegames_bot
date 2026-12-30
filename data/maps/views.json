@@ -489,5 +489,1075 @@
         ]
       }
     ]
+  },
+  "conquest-jordan": {
+    "sheet": "israel",
+    "box": [
+      35.15,
+      31.68,
+      35.78,
+      32.18
+    ],
+    "aspect": 1.1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.59,
+          31.98
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.5,
+          31.7
+        ]
+      }
+    ]
+  },
+  "conquest-south": {
+    "sheet": "israel",
+    "box": [
+      34.75,
+      31.36,
+      35.55,
+      31.98
+    ],
+    "aspect": 1.1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.47,
+          31.55
+        ]
+      }
+    ]
+  },
+  "conquest-north": {
+    "sheet": "galilee",
+    "box": [
+      35.25,
+      32.74,
+      35.85,
+      33.18
+    ],
+    "aspect": 1.2,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ],
+    "openAt": [
+      35.55,
+      33
+    ]
+  },
+  "conquest-tribes": {
+    "sheet": "israel",
+    "box": [
+      34.4,
+      31,
+      36.4,
+      33.3
+    ],
+    "aspect": 0.85,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.6,
+          32.55
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.45
+        ]
+      }
+    ]
+  },
+  "conquest-refuge": {
+    "sheet": "israel",
+    "box": [
+      34.6,
+      31.3,
+      36.3,
+      33.25
+    ],
+    "aspect": 0.8,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.75,
+          32.55
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.57,
+          32.25
+        ]
+      }
+    ]
+  },
+  "judges-deborah": {
+    "sheet": "galilee",
+    "box": [
+      35.055,
+      32.47,
+      35.66,
+      32.86
+    ],
+    "aspect": 1.3,
+    "realms": [],
+    "rivers": [
+      "kishon"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "{kishon}",
+        "at": [
+          35.2,
+          32.7
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ]
+  },
+  "judges-gideon": {
+    "sheet": "israel",
+    "box": [
+      35.1,
+      31.93,
+      36.1,
+      32.72
+    ],
+    "aspect": 1.05,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.53,
+          32
+        ]
+      }
+    ]
+  },
+  "judges-jephthah": {
+    "sheet": "israel",
+    "box": [
+      35.4,
+      31.7,
+      36.45,
+      32.68
+    ],
+    "aspect": 0.9,
+    "realms": [
+      "gilead-judges",
+      "ammon"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.5,
+          32.25
+        ]
+      }
+    ]
+  },
+  "judges-samson": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.33,
+      35.25,
+      31.98
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "philistia"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.45,
+          31.86
+        ]
+      }
+    ]
+  },
+  "judges-ruth": {
+    "sheet": "israel",
+    "box": [
+      35.05,
+      31.1,
+      36.1,
+      31.98
+    ],
+    "aspect": 1,
+    "realms": [
+      "moab-judges"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-saul": {
+    "sheet": "israel",
+    "box": [
+      34.95,
+      31.74,
+      36.42,
+      32.66
+    ],
+    "aspect": 1.3,
+    "realms": [
+      "ammon"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.5,
+          32.12
+        ]
+      }
+    ]
+  },
+  "kingdom-elah": {
+    "sheet": "israel",
+    "box": [
+      34.62,
+      31.5,
+      35.34,
+      31.94
+    ],
+    "aspect": 1.35,
+    "realms": [
+      "philistia"
+    ],
+    "texts": []
+  },
+  "kingdom-flight": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      31.3,
+      35.55,
+      31.92
+    ],
+    "aspect": 1.3,
+    "realms": [
+      "philistia"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-david": {
+    "sheet": "israel",
+    "box": [
+      34.88,
+      31.46,
+      35.55,
+      31.93
+    ],
+    "aspect": 1.2,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-solomon": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.5,
+      36.1,
+      33.45
+    ],
+    "aspect": 0.8,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.55,
+          32.85
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-sheba": {
+    "sheet": "world",
+    "box": [
+      29,
+      12.8,
+      51,
+      34
+    ],
+    "aspect": 0.95,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Червоне море",
+        "at": [
+          37.5,
+          21.5
+        ]
+      }
+    ]
+  },
+  "divided-split": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.2,
+      36.3,
+      33.4
+    ],
+    "aspect": 0.85,
+    "realms": [
+      "israel-kingdom",
+      "judah-kingdom"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.55,
+          32.6
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "divided-elijah": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      32.2,
+      36,
+      33.6
+    ],
+    "aspect": 0.9,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.78,
+          33.1
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ]
+  },
+  "divided-horeb": {
+    "sheet": "exodus",
+    "box": [
+      32.9,
+      28.2,
+      36.5,
+      32.95
+    ],
+    "aspect": 0.85,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.6,
+          31.9
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Червоне море",
+        "at": [
+          34.62,
+          28.45
+        ]
+      }
+    ]
+  },
+  "divided-chariot": {
+    "sheet": "israel",
+    "box": [
+      35.02,
+      31.62,
+      35.78,
+      32.14
+    ],
+    "aspect": 1.2,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.55,
+          31.68
+        ]
+      }
+    ]
+  },
+  "divided-elisha": {
+    "sheet": "israel",
+    "box": [
+      34.5,
+      32,
+      36.85,
+      33.75
+    ],
+    "aspect": 1.1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ]
+  },
+  "divided-amos": {
+    "sheet": "israel",
+    "box": [
+      34.45,
+      31.3,
+      36.05,
+      32.55
+    ],
+    "aspect": 1.05,
+    "realms": [
+      "israel-kingdom",
+      "judah-kingdom"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "babylon-rise": {
+    "sheet": "near-east",
+    "box": [
+      29.4,
+      28.4,
+      48.2,
+      38.4
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "babylonia",
+      "egypt"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          32.4,
+          34
+        ]
+      }
+    ]
+  },
+  "babylon-exile": {
+    "sheet": "near-east",
+    "box": [
+      31.4,
+      29.4,
+      47.8,
+      37.6
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "babylonia"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          33.9
+        ]
+      }
+    ]
+  },
+  "babylon-siege": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      31.2,
+      35.75,
+      32.15
+    ],
+    "aspect": 1.15,
+    "realms": [
+      "judah-kingdom"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "babylon-remnant": {
+    "sheet": "exodus",
+    "box": [
+      31.2,
+      29.8,
+      36.7,
+      32.7
+    ],
+    "aspect": 1.4,
+    "realms": [
+      "egypt-exodus"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          31.8
+        ]
+      }
+    ]
+  },
+  "persia-return": {
+    "sheet": "near-east",
+    "box": [
+      31.4,
+      29.4,
+      47.8,
+      37.6
+    ],
+    "aspect": 1.25,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          33.9
+        ]
+      }
+    ]
+  },
+  "persia-temple": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.35,
+      36.1,
+      33.75
+    ],
+    "aspect": 0.85,
+    "realms": [
+      "judea-province"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.5,
+          32.95
+        ]
+      }
+    ]
+  },
+  "persia-scroll": {
+    "sheet": "near-east",
+    "box": [
+      31.4,
+      29.2,
+      49.95,
+      38
+    ],
+    "aspect": 1.3,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          33.9
+        ]
+      }
+    ]
+  },
+  "persia-esther": {
+    "sheet": "world",
+    "box": [
+      25,
+      24,
+      59.5,
+      43
+    ],
+    "aspect": 1.3,
+    "realms": [
+      "persia-empire"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          29.5,
+          33.8
+        ]
+      }
+    ]
+  },
+  "persia-ezra": {
+    "sheet": "near-east",
+    "box": [
+      31.4,
+      29.4,
+      47.8,
+      37.6
+    ],
+    "aspect": 1.25,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          33.9
+        ]
+      }
+    ]
+  },
+  "persia-nehemiah": {
+    "sheet": "near-east",
+    "box": [
+      31.4,
+      29.2,
+      49.95,
+      38
+    ],
+    "aspect": 1.3,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.1,
+          33.9
+        ]
+      }
+    ]
+  },
+  "persia-walls": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      31.4,
+      35.75,
+      32.5
+    ],
+    "aspect": 1.05,
+    "realms": [
+      "judea-province"
+    ],
+    "texts": []
+  },
+  "greek-alexander": {
+    "sheet": "world",
+    "box": [
+      19,
+      25,
+      52.5,
+      45
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "persia-empire"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          27,
+          33.6
+        ]
+      }
+    ]
+  },
+  "greek-kings": {
+    "sheet": "near-east",
+    "box": [
+      28,
+      28.8,
+      40.5,
+      38
+    ],
+    "aspect": 1.15,
+    "realms": [
+      "egypt",
+      "syria-greek"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          31.8,
+          33.7
+        ]
+      }
+    ]
+  },
+  "roman-world": {
+    "sheet": "world",
+    "box": [
+      -9.5,
+      26.5,
+      47,
+      46.9
+    ],
+    "aspect": 1.9,
+    "realms": [
+      "roman-empire"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          19,
+          34.8
+        ]
+      }
+    ]
+  },
+  "herod-land": {
+    "sheet": "israel",
+    "box": [
+      34.35,
+      31.15,
+      36.25,
+      33.4
+    ],
+    "aspect": 0.85,
+    "realms": [
+      "judea",
+      "samaria",
+      "galilee"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.6,
+          32.9
+        ]
+      }
+    ]
+  },
+  "paul-damascus": {
+    "sheet": "near-east",
+    "box": [
+      32.6,
+      31.2,
+      38.2,
+      37.7
+    ],
+    "aspect": 0.8,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.6,
+          34
+        ]
+      }
+    ]
+  },
+  "paul-first": {
+    "sheet": "aegean",
+    "box": [
+      29.2,
+      34,
+      37,
+      39.2
+    ],
+    "aspect": 1.25,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          31.2,
+          35.4
+        ]
+      }
+    ]
+  },
+  "paul-second": {
+    "sheet": "aegean",
+    "box": [
+      21,
+      31.2,
+      37,
+      42
+    ],
+    "aspect": 1.25,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          27,
+          34
+        ]
+      }
+    ]
+  },
+  "paul-third": {
+    "sheet": "aegean",
+    "box": [
+      21,
+      31,
+      37,
+      42
+    ],
+    "aspect": 1.2,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          27,
+          34
+        ]
+      }
+    ]
+  },
+  "paul-rome": {
+    "sheet": "aegean",
+    "box": [
+      10.5,
+      30.6,
+      37,
+      42.8
+    ],
+    "aspect": 1.7,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          20,
+          34
+        ]
+      }
+    ],
+    "openAt": [
+      27,
+      37
+    ]
+  },
+  "church-pentecost": {
+    "sheet": "world",
+    "box": [
+      10,
+      25.5,
+      54,
+      45
+    ],
+    "aspect": 1.6,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          19,
+          35.2
+        ]
+      }
+    ]
+  },
+  "church-philip": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.3,
+      35.75,
+      32.75
+    ],
+    "aspect": 0.9,
+    "realms": [
+      "judea",
+      "samaria"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.52,
+          32.2
+        ]
+      }
+    ]
+  },
+  "church-peter": {
+    "sheet": "israel",
+    "box": [
+      34.4,
+      31.6,
+      35.6,
+      32.7
+    ],
+    "aspect": 1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.58,
+          32.4
+        ]
+      }
+    ]
+  },
+  "church-seven": {
+    "sheet": "aegean",
+    "box": [
+      25.9,
+      37.05,
+      29.7,
+      39.5
+    ],
+    "aspect": 1.2,
+    "texts": []
   }
 }
