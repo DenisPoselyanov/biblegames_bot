@@ -752,5 +752,144 @@
         ]
       }
     ]
+  },
+  "kingdom-saul": {
+    "sheet": "israel",
+    "box": [
+      34.95,
+      31.74,
+      36.42,
+      32.66
+    ],
+    "aspect": 1.3,
+    "realms": [
+      "ammon"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.5,
+          32.12
+        ]
+      }
+    ]
+  },
+  "kingdom-elah": {
+    "sheet": "israel",
+    "box": [
+      34.62,
+      31.5,
+      35.34,
+      31.94
+    ],
+    "aspect": 1.35,
+    "realms": [
+      "philistia"
+    ],
+    "texts": []
+  },
+  "kingdom-flight": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      31.3,
+      35.55,
+      31.92
+    ],
+    "aspect": 1.3,
+    "realms": [
+      "philistia"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-david": {
+    "sheet": "israel",
+    "box": [
+      34.88,
+      31.46,
+      35.55,
+      31.93
+    ],
+    "aspect": 1.2,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-solomon": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.5,
+      36.1,
+      33.45
+    ],
+    "aspect": 0.8,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.55,
+          32.85
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "kingdom-sheba": {
+    "sheet": "world",
+    "box": [
+      29,
+      12.8,
+      51,
+      34
+    ],
+    "aspect": 0.95,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Червоне море",
+        "at": [
+          37.5,
+          21.5
+        ]
+      }
+    ]
   }
 }

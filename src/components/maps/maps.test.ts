@@ -56,6 +56,16 @@ describe('gazetteer (data/maps)', () => {
   });
 });
 
+describe('lands shared by periods', () => {
+  it('are the same land wherever the id repeats: one id has one picture', () => {
+    const seen = new Map<string, unknown>();
+    for (const realm of Object.values(PERIODS).flatMap((p) => p.realms)) {
+      if (seen.has(realm.id)) expect(realm, realm.id).toEqual(seen.get(realm.id));
+      seen.set(realm.id, realm);
+    }
+  });
+});
+
 describe('map blocks of the gallery', () => {
   it('has at least one', () => expect(mapBlocks.length).toBeGreaterThan(0));
 
