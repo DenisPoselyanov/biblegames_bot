@@ -4884,5 +4884,281 @@
       "Дії 28:15"
     ],
     "source": "Міста названі в Діях; шлях між ними — припущення."
+  },
+  "philip-north": {
+    "period": "early-church",
+    "role": "taken",
+    "label": "На північ",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jerusalem",
+          [
+            35.22,
+            32
+          ],
+          "samaria"
+        ]
+      }
+    ],
+    "verses": [
+      "Дії 8:5"
+    ],
+    "source": "Міста названі в Діях; шлях між ними — припущення."
+  },
+  "philip-gaza": {
+    "period": "early-church",
+    "role": "told",
+    "label": "Куди послав ангел",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jerusalem",
+          [
+            35.08,
+            31.69
+          ],
+          [
+            34.85,
+            31.62
+          ],
+          [
+            34.65,
+            31.54
+          ],
+          "gaza"
+        ]
+      }
+    ],
+    "verses": [
+      "Дії 8:26"
+    ],
+    "source": "Дорогу названо, але місце зустрічі невідоме."
+  },
+  "philip-coast": {
+    "period": "early-church",
+    "role": "taken",
+    "label": "Уздовж моря",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "azotus",
+          [
+            34.79,
+            31.95
+          ],
+          [
+            34.86,
+            32.15
+          ],
+          [
+            34.91,
+            32.35
+          ],
+          "caesarea"
+        ]
+      }
+    ],
+    "verses": [
+      "Дії 8:40"
+    ],
+    "source": "Міста названі в Діях; шлях між ними — припущення."
+  },
+  "peter-coast": {
+    "period": "early-church",
+    "role": "taken",
+    "label": "До моря",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jerusalem",
+          [
+            35.05,
+            31.87
+          ],
+          "lydda",
+          "joppa-acts"
+        ]
+      }
+    ],
+    "verses": [
+      "Дії 9:32",
+      "Дії 9:38",
+      "Дії 9:39"
+    ],
+    "source": "Міста названі в Діях; шлях між ними — припущення."
+  },
+  "peter-caesarea": {
+    "period": "early-church",
+    "role": "taken",
+    "label": "До Корнилія",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "joppa-acts",
+          [
+            34.84,
+            32.2
+          ],
+          [
+            34.9,
+            32.36
+          ],
+          "caesarea"
+        ]
+      }
+    ],
+    "verses": [
+      "Дії 10:23",
+      "Дії 10:24"
+    ],
+    "source": "Міста названі в Діях; шлях між ними — припущення."
+  },
+  "peter-back": {
+    "period": "early-church",
+    "role": "taken",
+    "label": "Назад",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "caesarea",
+          [
+            35,
+            32.3
+          ],
+          [
+            35.02,
+            32.08
+          ],
+          [
+            35.12,
+            31.9
+          ],
+          "jerusalem"
+        ]
+      }
+    ],
+    "verses": [
+      "Дії 11:2"
+    ],
+    "source": "Міста названі в Діях; шлях між ними — припущення."
+  },
+  "letters-sea": {
+    "period": "early-church",
+    "role": "told",
+    "label": "З острова",
+    "legs": [
+      {
+        "mode": "sea",
+        "certainty": "probable",
+        "through": [
+          "patmos",
+          [
+            26.66,
+            37.37
+          ],
+          [
+            26.66,
+            37.49
+          ],
+          [
+            26.45,
+            37.66
+          ],
+          [
+            26.48,
+            37.82
+          ],
+          [
+            26.77,
+            37.93
+          ],
+          "ephesus"
+        ]
+      }
+    ],
+    "verses": [
+      "Об’явлення 1:9",
+      "Об’явлення 1:11"
+    ],
+    "source": "З’єднує міста в порядку листів. Об’явлення не каже, як їх доставляли."
+  },
+  "letters-north": {
+    "period": "early-church",
+    "role": "told",
+    "label": "Перші листи",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "ephesus",
+          [
+            27.2,
+            38.18
+          ],
+          "smyrna",
+          [
+            27.1,
+            38.62
+          ],
+          [
+            27.05,
+            38.85
+          ],
+          "pergamum",
+          [
+            27.5,
+            39.08
+          ],
+          "thyatira"
+        ]
+      }
+    ],
+    "verses": [
+      "Об’явлення 1:11"
+    ],
+    "source": "З’єднує міста в порядку листів. Об’явлення не каже, як їх доставляли."
+  },
+  "letters-south": {
+    "period": "early-church",
+    "role": "told",
+    "label": "Останні листи",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "thyatira",
+          [
+            27.9,
+            38.7
+          ],
+          "sardis",
+          "philadelphia",
+          [
+            28.85,
+            38.12
+          ],
+          "laodicea"
+        ]
+      }
+    ],
+    "verses": [
+      "Об’явлення 1:11"
+    ],
+    "source": "З’єднує міста в порядку листів. Об’явлення не каже, як їх доставляли."
   }
 }

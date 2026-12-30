@@ -52,6 +52,7 @@
 - [BIBLE_MAPS_PERSIA.md](./BIBLE_MAPS_PERSIA.md) — те саме для періоду «Персія й повернення».
 - [BIBLE_MAPS_BETWEEN.md](./BIBLE_MAPS_BETWEEN.md) — те саме для періоду «Між Завітами, греки й Рим».
 - [BIBLE_MAPS_PAUL.md](./BIBLE_MAPS_PAUL.md) — те саме для періоду «Подорожі Павла».
+- [BIBLE_MAPS_CHURCH.md](./BIBLE_MAPS_CHURCH.md) — те саме для періоду «Рання церква й сім громад».
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи

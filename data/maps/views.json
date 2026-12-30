@@ -1483,5 +1483,81 @@
       27,
       37
     ]
+  },
+  "church-pentecost": {
+    "sheet": "world",
+    "box": [
+      10,
+      25.5,
+      54,
+      45
+    ],
+    "aspect": 1.6,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          19,
+          35.2
+        ]
+      }
+    ]
+  },
+  "church-philip": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.3,
+      35.75,
+      32.75
+    ],
+    "aspect": 0.9,
+    "realms": [
+      "judea",
+      "samaria"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.52,
+          32.2
+        ]
+      }
+    ]
+  },
+  "church-peter": {
+    "sheet": "israel",
+    "box": [
+      34.4,
+      31.6,
+      35.6,
+      32.7
+    ],
+    "aspect": 1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.58,
+          32.4
+        ]
+      }
+    ]
+  },
+  "church-seven": {
+    "sheet": "aegean",
+    "box": [
+      25.9,
+      37.05,
+      29.7,
+      39.5
+    ],
+    "aspect": 1.2,
+    "texts": []
   }
 }
