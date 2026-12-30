@@ -16,6 +16,21 @@ export function focusFrame(base: Frame, [x, y]: Point, zoom = FOCUS_ZOOM): Frame
   };
 }
 
+/** A finger covers this much around the tap, in screen pixels: half of a 44 px target. */
+export const FINGER = 22;
+
+/**
+ * The places a tap could have meant, nearest first. Targets of close places
+ * overlap, so the one on top is not always the one aimed at.
+ */
+export function underFinger(tap: Point, spots: Array<[id: string, at: Point]>, radius = FINGER): string[] {
+  return spots
+    .map(([id, [x, y]]) => ({ id, far: Math.hypot(x - tap[0], y - tap[1]) }))
+    .filter((spot) => spot.far <= radius)
+    .sort((a, b) => a.far - b.far)
+    .map((spot) => spot.id);
+}
+
 /** The CSS transform that makes a picture drawn for `from` look like `to`. */
 export function frameTransform(from: Frame, to: Frame): string {
   const x = ((from.x - to.x) / to.width) * 100;

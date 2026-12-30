@@ -49,7 +49,7 @@ export function MapFullscreen({
 }: {
   scene: MapScene;
   tone: MapTone;
-  onPlace: (id: string) => void;
+  onPlace: (id: string, near: string[]) => void;
   onClose: () => void;
   /** A place card lies over the map: it owns Escape, Back and the focus. */
   covered: boolean;

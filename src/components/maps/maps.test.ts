@@ -19,7 +19,7 @@ import nearEast from '../../assets/maps/vector-near-east.json';
 import world from '../../assets/maps/vector-world.json';
 import { SAMPLE_MAPS } from '../../pages/catalogue/maps/sampleMaps';
 import { crosses, crossesLine, dotRadius, layoutLabels, overlaps } from './labelLayout';
-import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame, openFrame, carried, glide, throwSpeed, type Sample } from './mapCamera';
+import { focusFrame, frameTransform, clampFrame, containFrame, panFrame, zoomFrame, openFrame, carried, glide, throwSpeed, underFinger, type Sample } from './mapCamera';
 
 const mapBlocks = gallery.lessons
   .flatMap((l) => l.blocks)
@@ -282,6 +282,19 @@ describe('the crossing of the sea', () => {
     expect(within(land, project(sheet, from))).toBe(true);
     expect(within(land, project(sheet, to))).toBe(true);
     expect(within(land, project(sheet, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]))).toBe(false);
+  });
+});
+
+describe('a tap among close places', () => {
+  const spots: Array<[string, [number, number]]> = [['marah', [100, 100]], ['elim', [101, 112]], ['sinai', [180, 160]]];
+
+  it('offers every place under the finger, the nearest first', () => {
+    expect(underFinger([101, 111], spots)).toEqual(['elim', 'marah']);
+  });
+
+  it('means one place when no other is close', () => {
+    expect(underFinger([182, 158], spots)).toEqual(['sinai']);
+    expect(underFinger([240, 160], spots)).toEqual([]);
   });
 });
 

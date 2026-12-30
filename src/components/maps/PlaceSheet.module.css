@@ -1,3 +1,9 @@
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
 .card {
   display: flex;
   flex-direction: column;
