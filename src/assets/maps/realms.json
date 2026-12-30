@@ -236,5 +236,19 @@
     "y": 225,
     "width": 931,
     "height": 1133
+  },
+  "persia-empire": {
+    "sheet": "world",
+    "x": 859,
+    "y": 4,
+    "width": 1401,
+    "height": 954
+  },
+  "judea-province": {
+    "sheet": "israel",
+    "x": 375,
+    "y": 1061,
+    "width": 376,
+    "height": 389
   }
 }

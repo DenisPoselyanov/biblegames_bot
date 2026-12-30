@@ -49,6 +49,7 @@
 - [BIBLE_MAPS_KINGDOM.md](./BIBLE_MAPS_KINGDOM.md) — те саме для періоду «Єдине царство».
 - [BIBLE_MAPS_DIVIDED.md](./BIBLE_MAPS_DIVIDED.md) — те саме для періоду «Два царства».
 - [BIBLE_MAPS_BABYLON.md](./BIBLE_MAPS_BABYLON.md) — те саме для періоду «Вавилон і вигнання».
+- [BIBLE_MAPS_PERSIA.md](./BIBLE_MAPS_PERSIA.md) — те саме для періоду «Персія й повернення».
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи
