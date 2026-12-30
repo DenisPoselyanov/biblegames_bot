@@ -47,6 +47,7 @@
 - [BIBLE_MAPS_CONQUEST.md](./BIBLE_MAPS_CONQUEST.md) — те саме для періоду «Завоювання й племена».
 - [BIBLE_MAPS_JUDGES.md](./BIBLE_MAPS_JUDGES.md) — те саме для періоду «Судді».
 - [BIBLE_MAPS_KINGDOM.md](./BIBLE_MAPS_KINGDOM.md) — те саме для періоду «Єдине царство».
+- [BIBLE_MAPS_DIVIDED.md](./BIBLE_MAPS_DIVIDED.md) — те саме для періоду «Два царства».
 - [FUTURE_UPGRADE_OPTIONS.md](./FUTURE_UPGRADE_OPTIONS.md) — advisory-каталог; кожен код потребує окремого вибору власника.
 
 ## Операційні документи

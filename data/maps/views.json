@@ -891,5 +891,161 @@
         ]
       }
     ]
+  },
+  "divided-split": {
+    "sheet": "israel",
+    "box": [
+      34.3,
+      31.2,
+      36.3,
+      33.4
+    ],
+    "aspect": 0.85,
+    "realms": [
+      "israel-kingdom",
+      "judah-kingdom"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.55,
+          32.6
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
+  },
+  "divided-elijah": {
+    "sheet": "israel",
+    "box": [
+      34.55,
+      32.2,
+      36,
+      33.6
+    ],
+    "aspect": 0.9,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.78,
+          33.1
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ]
+  },
+  "divided-horeb": {
+    "sheet": "exodus",
+    "box": [
+      32.9,
+      28.2,
+      36.5,
+      32.95
+    ],
+    "aspect": 0.85,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          33.6,
+          31.9
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Червоне море",
+        "at": [
+          34.62,
+          28.45
+        ]
+      }
+    ]
+  },
+  "divided-chariot": {
+    "sheet": "israel",
+    "box": [
+      35.02,
+      31.62,
+      35.78,
+      32.14
+    ],
+    "aspect": 1.2,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.55,
+          31.68
+        ]
+      }
+    ]
+  },
+  "divided-elisha": {
+    "sheet": "israel",
+    "box": [
+      34.5,
+      32,
+      36.85,
+      33.75
+    ],
+    "aspect": 1.1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ]
+  },
+  "divided-amos": {
+    "sheet": "israel",
+    "box": [
+      34.45,
+      31.3,
+      36.05,
+      32.55
+    ],
+    "aspect": 1.05,
+    "realms": [
+      "israel-kingdom",
+      "judah-kingdom"
+    ],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      }
+    ]
   }
 }

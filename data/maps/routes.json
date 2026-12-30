@@ -2081,5 +2081,355 @@
       "1 Царів 10:2"
     ],
     "source": "Сам шлях у книзі не описано; показано відому пізніше дорогу пахощів через Аравію."
+  },
+  "heir-to-shechem": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Спадкоємець іде на збори",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jerusalem",
+          [
+            35.24,
+            32
+          ],
+          "shechem-kingdom"
+        ]
+      }
+    ],
+    "verses": [
+      "1 Царів 12:1"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "elijah-to-zarephath": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Ілля йде до вдови",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "cherith",
+          [
+            35.52,
+            32.62
+          ],
+          [
+            35.42,
+            32.95
+          ],
+          [
+            35.36,
+            33.25
+          ],
+          "zarephath"
+        ]
+      }
+    ],
+    "verses": [
+      "1 Царів 17:9",
+      "1 Царів 17:10"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "elijah-to-carmel": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Ілля повертається до царя",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "zarephath",
+          [
+            35.3,
+            33.2
+          ],
+          [
+            35.22,
+            32.9
+          ],
+          "carmel"
+        ]
+      }
+    ],
+    "verses": [
+      "1 Царів 18:1",
+      "1 Царів 18:20"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "elijah-to-jezreel": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Ілля біжить під дощем",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "carmel",
+          [
+            35.17,
+            32.61
+          ],
+          "jezreel"
+        ]
+      }
+    ],
+    "verses": [
+      "1 Царів 18:46"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "elijah-to-horeb": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Утеча на південь",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jezreel",
+          [
+            35.2,
+            32.1
+          ],
+          [
+            35.12,
+            31.6
+          ],
+          "beersheba-kingdom",
+          [
+            34.5,
+            30.5
+          ],
+          [
+            34.15,
+            29.5
+          ],
+          "horeb"
+        ]
+      }
+    ],
+    "verses": [
+      "1 Царів 19:3",
+      "1 Царів 19:8"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "elijah-from-horeb": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Дорога назад",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "disputed",
+        "through": [
+          "horeb",
+          [
+            34.55,
+            29.35
+          ],
+          [
+            35.05,
+            29.75
+          ],
+          [
+            35.65,
+            30.6
+          ],
+          [
+            35.85,
+            31.4
+          ],
+          [
+            35.75,
+            32.1
+          ],
+          "abel-meholah"
+        ]
+      }
+    ],
+    "verses": [
+      "1 Царів 19:15",
+      "1 Царів 19:19"
+    ],
+    "source": "Шлях назад у книзі не описано; показано лише напрямок."
+  },
+  "last-road": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Остання спільна дорога",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "gilgal-elijah",
+          "bethel-kingdom",
+          "jericho",
+          "jordan-elijah"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 2:1",
+      "2 Царів 2:6"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "elisha-back": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Єлисей повертається сам",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jordan-elijah",
+          [
+            35.49,
+            31.815
+          ],
+          "jericho"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 2:13",
+      "2 Царів 2:18"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "mother-to-carmel": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Мати їде до пророка",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "shunem",
+          [
+            35.18,
+            32.63
+          ],
+          "carmel"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 4:25"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "naaman-to-samaria": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Нааман їде до пророка",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "damascus",
+          [
+            36,
+            33.1
+          ],
+          [
+            35.75,
+            32.65
+          ],
+          [
+            35.5,
+            32.47
+          ],
+          "samaria"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 5:5",
+      "2 Царів 5:9"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "naaman-to-jordan": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Нааман іде до річки",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "samaria",
+          [
+            35.38,
+            32.31
+          ],
+          "jordan-naaman"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 5:14"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "army-to-samaria": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Єлисей веде військо",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "dothan-kingdom",
+          "samaria"
+        ]
+      }
+    ],
+    "verses": [
+      "2 Царів 6:19"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "amos-to-bethel": {
+    "period": "divided-kingdom",
+    "role": "told",
+    "label": "Амос іде на північ",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "tekoa",
+          [
+            35.19,
+            31.75
+          ],
+          "bethel-kingdom"
+        ]
+      }
+    ],
+    "verses": [
+      "Амос 7:13",
+      "Амос 7:15"
+    ],
+    "source": "Схематичний шлях між названими місцями."
   }
 }
