@@ -1,6 +1,6 @@
 # Біблійні карти в уроках
 
-29.12.2026 · Статус: **етапи 1–4 прийняті й у `main`. Етап 5: період «Ассирія» прийнятий і в `main`** ([таблиця](BIBLE_MAPS_ASSYRIA.md)); **«Життя Ісуса»** ([таблиця](BIBLE_MAPS_JESUS.md)) і **«Початки»** ([таблиця](BIBLE_MAPS_PRIMEVAL.md)) **прийняті й у `main`. «Патріархи»** ([таблиця](BIBLE_MAPS_PATRIARCHS.md)) **прийняті й у `main`. «Вихід» чекає перегляду** (`?try=map-11`…`map-14`, [таблиця](BIBLE_MAPS_EXODUS.md)).
+29.12.2026 · Статус: **етапи 1–4 прийняті й у `main`. Етап 5: період «Ассирія» прийнятий і в `main`** ([таблиця](BIBLE_MAPS_ASSYRIA.md)); **«Життя Ісуса»** ([таблиця](BIBLE_MAPS_JESUS.md)) і **«Початки»** ([таблиця](BIBLE_MAPS_PRIMEVAL.md)) **прийняті й у `main`. «Патріархи»** ([таблиця](BIBLE_MAPS_PATRIARCHS.md)) **прийняті й у `main`. «Вихід» прийнятий і в `main`** ([таблиця](BIBLE_MAPS_EXODUS.md)). **«Завоювання й племена» чекає перегляду** (`?try=map-15`…`map-19`, [таблиця](BIBLE_MAPS_CONQUEST.md)).
 Відповідає пунктам A3, A10 і C10 з [каталогу варіантів](FUTURE_UPGRADE_OPTIONS.md)
 та блоку `map` із [референсної архітектури](OPEN_SOURCE_REFERENCE_ARCHITECTURE.md) §3.6.
 

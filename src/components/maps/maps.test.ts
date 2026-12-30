@@ -63,7 +63,8 @@ describe('map blocks of the gallery', () => {
     const vectors: Record<string, { named: Record<string, string> }> = { exodus, galilee, israel, 'near-east': nearEast, world };
     for (const block of mapBlocks) {
       const { sheet } = VIEWS[block.view];
-      const realms = PERIODS[block.period].realms.filter((r) => r.sheet === sheet).map((r) => r.id);
+      const shown = VIEWS[block.view].realms;
+      const realms = PERIODS[block.period].realms.filter((r) => r.sheet === sheet && (shown?.includes(r.id) ?? true)).map((r) => r.id);
       for (const id of (block.steps ?? []).flatMap((s) => s.highlight ?? [])) {
         expect([...realms, ...Object.keys(vectors[sheet].named)], `${block.view}: ${id}`).toContain(id);
       }

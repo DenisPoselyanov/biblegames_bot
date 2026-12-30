@@ -489,5 +489,141 @@
         ]
       }
     ]
+  },
+  "conquest-jordan": {
+    "sheet": "israel",
+    "box": [
+      35.15,
+      31.68,
+      35.78,
+      32.18
+    ],
+    "aspect": 1.1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.59,
+          31.98
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.5,
+          31.7
+        ]
+      }
+    ]
+  },
+  "conquest-south": {
+    "sheet": "israel",
+    "box": [
+      34.75,
+      31.36,
+      35.55,
+      31.98
+    ],
+    "aspect": 1.1,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.47,
+          31.55
+        ]
+      }
+    ]
+  },
+  "conquest-north": {
+    "sheet": "israel",
+    "box": [
+      35.25,
+      32.74,
+      35.85,
+      33.18
+    ],
+    "aspect": 1.2,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "water",
+        "name": "Галілейське море",
+        "at": [
+          35.59,
+          32.82
+        ]
+      }
+    ]
+  },
+  "conquest-tribes": {
+    "sheet": "israel",
+    "box": [
+      34.4,
+      31,
+      36.4,
+      33.3
+    ],
+    "aspect": 0.85,
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.6,
+          32.55
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.45
+        ]
+      }
+    ]
+  },
+  "conquest-refuge": {
+    "sheet": "israel",
+    "box": [
+      34.6,
+      31.3,
+      36.3,
+      33.25
+    ],
+    "aspect": 0.8,
+    "realms": [],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.75,
+          32.55
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Солоне море",
+        "at": [
+          35.48,
+          31.5
+        ]
+      },
+      {
+        "kind": "water",
+        "name": "Йордан",
+        "at": [
+          35.57,
+          32.25
+        ]
+      }
+    ]
   }
 }

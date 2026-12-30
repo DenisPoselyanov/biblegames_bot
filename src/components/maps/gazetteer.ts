@@ -90,7 +90,7 @@ export function buildScene(request: MapRequest, translation: BollsTranslation): 
   const view = VIEWS[request.view];
   const period = PERIODS[request.period];
   if (!view || !period) return null;
-  const realms = period.realms.filter((realm) => realm.sheet === view.sheet);
+  const realms = period.realms.filter((realm) => realm.sheet === view.sheet && (view.realms?.includes(realm.id) ?? true));
   const extras = (request.extras ?? []).filter((id) => !request.places.includes(id));
   const places = [...request.places, ...extras].flatMap((id) => {
     const place = PLACES[id];

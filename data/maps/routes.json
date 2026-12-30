@@ -1082,5 +1082,192 @@
       "Повторення Закону 34:1"
     ],
     "source": "Реконструкція за названими в тексті стоянками; сам шлях між ними невідомий."
+  },
+  "spies-to-jericho": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Розвідники",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "shittim",
+          [
+            35.56,
+            31.85
+          ],
+          "jericho"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 2:1"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "jordan-crossing": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Через Йордан",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "shittim",
+          [
+            35.55,
+            31.84
+          ],
+          "gilgal"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 3:16",
+      "Ісуса Навина 4:19"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "jericho-to-ai": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Угору в гори",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "jericho",
+          [
+            35.34,
+            31.89
+          ],
+          "ai"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 7:2",
+      "Ісуса Навина 8:1"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "gilgal-to-gibeon": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Нічний перехід",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "gilgal",
+          [
+            35.33,
+            31.87
+          ],
+          "gibeon"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 10:7",
+      "Ісуса Навина 10:9"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "pursuit": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Погоня",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "gibeon",
+          "beth-horon",
+          [
+            34.99,
+            31.83
+          ],
+          "azekah",
+          "makkedah"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 10:10",
+      "Ісуса Навина 10:11"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "southern-campaign": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Південний похід",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "makkedah",
+          "lachish",
+          "hebron",
+          "debir"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 10:31",
+      "Ісуса Навина 10:36",
+      "Ісуса Навина 10:38"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "kings-to-merom": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Царі сходяться",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "hazor",
+          "merom"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 11:1",
+      "Ісуса Навина 11:5"
+    ],
+    "source": "Схематичний шлях між названими місцями."
+  },
+  "merom-to-hazor": {
+    "period": "conquest",
+    "role": "told",
+    "label": "Похід на {hazor}",
+    "legs": [
+      {
+        "mode": "land",
+        "certainty": "probable",
+        "through": [
+          "merom",
+          [
+            35.52,
+            32.99
+          ],
+          "hazor"
+        ]
+      }
+    ],
+    "verses": [
+      "Ісуса Навина 11:10"
+    ],
+    "source": "Схематичний шлях між названими місцями."
   }
 }
