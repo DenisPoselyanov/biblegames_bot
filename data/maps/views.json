@@ -1284,5 +1284,100 @@
       "judea-province"
     ],
     "texts": []
+  },
+  "greek-alexander": {
+    "sheet": "world",
+    "box": [
+      19,
+      25,
+      52.5,
+      45
+    ],
+    "aspect": 1.25,
+    "realms": [
+      "persia-empire"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          27,
+          33.6
+        ]
+      }
+    ]
+  },
+  "greek-kings": {
+    "sheet": "near-east",
+    "box": [
+      28,
+      28.8,
+      40.5,
+      38
+    ],
+    "aspect": 1.15,
+    "realms": [
+      "egypt",
+      "syria-greek"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          31.8,
+          33.7
+        ]
+      }
+    ]
+  },
+  "roman-world": {
+    "sheet": "world",
+    "box": [
+      -9.5,
+      26.5,
+      47,
+      46.9
+    ],
+    "aspect": 1.9,
+    "realms": [
+      "roman-empire"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          19,
+          34.8
+        ]
+      }
+    ]
+  },
+  "herod-land": {
+    "sheet": "israel",
+    "box": [
+      34.35,
+      31.15,
+      36.25,
+      33.4
+    ],
+    "aspect": 0.85,
+    "realms": [
+      "judea",
+      "samaria",
+      "galilee"
+    ],
+    "texts": [
+      {
+        "kind": "sea",
+        "name": "Велике море",
+        "at": [
+          34.6,
+          32.9
+        ]
+      }
+    ]
   }
 }

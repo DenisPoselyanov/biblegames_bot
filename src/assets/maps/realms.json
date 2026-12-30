@@ -250,5 +250,19 @@
     "y": 1061,
     "width": 376,
     "height": 389
+  },
+  "syria-greek": {
+    "sheet": "near-east",
+    "x": 833,
+    "y": 392,
+    "width": 503,
+    "height": 569
+  },
+  "roman-empire": {
+    "sheet": "world",
+    "x": -360,
+    "y": -382,
+    "width": 2156,
+    "height": 1437
   }
 }
