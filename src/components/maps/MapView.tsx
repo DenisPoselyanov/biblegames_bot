@@ -385,7 +385,7 @@ export function MapView({
             const spot = layout.texts[i];
             return (
               spot && (
-                <div key={text.name} {...carrier(spot)} aria-hidden>
+                <div key={`${text.name} ${text.at}`} {...carrier(spot)} aria-hidden>
                   <span className={cx(styles.text, styles[text.kind], text.lit && styles.litText)}>{text.name}</span>
                 </div>
               )
