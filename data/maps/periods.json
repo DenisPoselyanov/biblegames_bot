@@ -857,8 +857,8 @@
         "id": "benjamin",
         "name": "Веніамін",
         "labelAt": [
-          35.33,
-          31.88
+          35.24,
+          31.87
         ],
         "sheet": "israel",
         "area": [
@@ -941,7 +941,7 @@
         "id": "issachar",
         "name": "Іссахар",
         "labelAt": [
-          35.45,
+          35.34,
           32.57
         ],
         "sheet": "israel",
@@ -997,8 +997,8 @@
         "id": "naphtali",
         "name": "Нефталим",
         "labelAt": [
-          35.5,
-          33
+          35.56,
+          33.08
         ],
         "sheet": "israel",
         "area": [
@@ -1025,8 +1025,8 @@
         "id": "asher",
         "name": "Асир",
         "labelAt": [
-          35.17,
-          33.02
+          35.02,
+          32.98
         ],
         "sheet": "israel",
         "area": [

@@ -59,14 +59,14 @@ describe('gazetteer (data/maps)', () => {
 describe('map blocks of the gallery', () => {
   it('has at least one', () => expect(mapBlocks.length).toBeGreaterThan(0));
 
-  it('highlights only rivers of the sheet and realms of the period', () => {
+  it('highlights only rivers of the sheet, realms of the period and places of the block', () => {
     const vectors: Record<string, { named: Record<string, string> }> = { exodus, galilee, israel, 'near-east': nearEast, world };
     for (const block of mapBlocks) {
       const { sheet } = VIEWS[block.view];
       const shown = VIEWS[block.view].realms;
       const realms = PERIODS[block.period].realms.filter((r) => r.sheet === sheet && (shown?.includes(r.id) ?? true)).map((r) => r.id);
       for (const id of (block.steps ?? []).flatMap((s) => s.highlight ?? [])) {
-        expect([...realms, ...Object.keys(vectors[sheet].named)], `${block.view}: ${id}`).toContain(id);
+        expect([...realms, ...Object.keys(vectors[sheet].named), ...block.places], `${block.view}: ${id}`).toContain(id);
       }
     }
   });
@@ -564,4 +564,32 @@ describe('labels and dots', () => {
       }
     },
   );
+});
+
+describe('the conquest period', () => {
+  const blocks = mapBlocks.filter((block) => block.period === 'conquest');
+
+  it('calls Joshua by both names, never just «Ісус»', () => {
+    const cards = blocks.flatMap((b) => b.places).map((id) => PLACES[id].about + (PLACES[id].doubt ?? ''));
+    const texts = [...cards, ...blocks.map((b) => JSON.stringify(b)), PERIODS.conquest.note ?? ''];
+    for (const text of texts) expect(text).not.toMatch(/Ісус(?![а-яіїєґ]* Нави)/);
+  });
+
+  // The names of the tribes as they are drawn, lit ones larger, at 320, 360 and 390 px screens.
+  it.each([264, 304, 334])('names every tribe apart at %i px', (width) => {
+    const block = blocks.find((b) => b.view === 'conquest-tribes')!;
+    for (const step of block.steps!) {
+      const scene = buildScene({ ...block, routes: [], highlight: step.highlight }, 'UTT')!;
+      const sheet = SHEETS[scene.sheet];
+      const frame = frameFor(sheet, scene.box, scene.aspect);
+      const screen = (at: readonly [number, number]) => {
+        const [x, y] = project(sheet, at);
+        return { x: ((x - frame.x) / frame.width) * width, y: ((y - frame.y) / frame.height) * (width / scene.aspect) };
+      };
+      const places = scene.places.map((p) => ({ ...screen(p.at), text: p.name, main: p.main }));
+      const texts = scene.texts.map((t) => ({ ...screen(t.at), text: t.name, kind: t.kind, lit: t.lit }));
+      const layout = layoutLabels(width, width / scene.aspect, places, texts);
+      texts.forEach((t, i) => expect(layout.texts[i], `${t.text} at ${width}`).not.toBeNull());
+    }
+  });
 });

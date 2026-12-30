@@ -541,7 +541,7 @@
     ]
   },
   "conquest-north": {
-    "sheet": "israel",
+    "sheet": "galilee",
     "box": [
       35.25,
       32.74,
@@ -559,6 +559,10 @@
           32.82
         ]
       }
+    ],
+    "openAt": [
+      35.55,
+      33.0
     ]
   },
   "conquest-tribes": {
