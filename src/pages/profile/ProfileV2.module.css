@@ -24,8 +24,8 @@
   position: absolute;
   top: var(--space-sm);
   right: var(--space-sm);
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -58,6 +58,8 @@
 
 .heroInfo {
   min-width: 0;
+  /* Clear of the cover even when the rank takes two lines. */
+  padding-top: 40px;
   padding-bottom: 2px;
 }
 
@@ -112,6 +114,7 @@
   align-items: center;
   gap: var(--space-sm);
   width: 100%;
+  min-height: 44px;
   padding: var(--space-sm) var(--space-md);
   background: var(--bg-surface-subtle);
   border: 1px solid var(--border-soft);
@@ -172,7 +175,7 @@
 }
 
 .miniStatLabel {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 

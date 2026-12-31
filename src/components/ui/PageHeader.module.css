@@ -80,6 +80,11 @@
   line-height: 1.15;
 }
 
+/* «Налаштування» beside a back button must not break mid-word. */
+@media (max-width: 359px) {
+  :root[data-design-v2='on'] .title { font-size: var(--fs-xl); }
+}
+
 :root[data-design-v2='on'] .description {
   font-size: var(--fs-base);
   color: var(--text-secondary);

@@ -171,7 +171,7 @@ export function Settings() {
           <ListRow
             leading={<Icon name="refresh" size={20} />}
             title="Інтенсивність анімацій"
-            subtitle="Хаптика й ефекти слідують цій настройці"
+            subtitle="Впливає також на вібрацію та ефекти"
             trailing={
               <SegmentedControl
                 label="Інтенсивність анімацій"

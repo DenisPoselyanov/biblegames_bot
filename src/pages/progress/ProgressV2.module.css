@@ -110,7 +110,7 @@
 .ringCaption {
   margin-top: 2px;
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-muted);
 }
