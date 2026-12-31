@@ -10,6 +10,7 @@ import { awards, loadAppearance, motifs } from '../profile/appearance';
 import { frameStage, JourneyFrame } from '../profile/JourneyFrame';
 import profile from '../profile/JourneyProfile.module.css';
 import { AwardShelf } from './AwardShelf';
+import { duelsEnabled } from './duelsEnabled';
 import { InviteLink } from './InviteLink';
 import RatingPanel from './RatingPanel';
 import { svg } from './svg';
@@ -172,6 +173,7 @@ export default function FriendPanel({ initialId, met, code, close, present = [],
         </> : invitation ? <Button disabled={busy} variant="secondary" onClick={() => send({ type: 'revoke', id })}>Відкликати запрошення</Button>
           : code ? <Button disabled={busy} onClick={() => send({ type: 'invite', id, code })}>Запросити в кімнату {code}</Button>
           : <Button onClick={() => { close(); navigate('/play/kahoot/create?invite=' + id); }}>Створити гру з другом</Button>}
+        {duelsEnabled() && <Button variant="secondary" onClick={() => { close(); navigate('/social/challenges?with=' + id); }}>Викликати на дуель</Button>}
         <Button variant="tertiary" onClick={() => setConfirm('remove')}>Видалити з друзів</Button>
       </>}
       <div className={styles.row}>

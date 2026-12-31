@@ -15,8 +15,12 @@ import type { ServerConfig } from '../config/env';
 import { installSocketAuth, socketIsAuthenticated } from '../auth/socket';
 import { allowSocketEvent } from '../lib/socketRateLimit';
 import { friendAction } from '../../contracts/api/friends';
+import { duelAction } from '../../contracts/api/duels';
+import { THEMES } from '../../src/data/themes';
 import { createCompetition } from '../services/competitionService';
 import { createFriendService, SocialError } from '../services/friendService';
+import { createDuelService } from '../services/duelService';
+import { pickKahootQuestions } from '../services/questionService';
 import { sqlFriends } from '../infrastructure/database/repositories/friends';
 import { identityFor } from '../domains/learning/experience';
 import { createSqlLearningRepositories } from '../infrastructure/database/repositories/learning';
@@ -106,6 +110,14 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
         category: 'offensive', comment: target.settings.alias });
     });
 
+  const duels = database && accounts && createDuelService(database, accounts,
+    (themeId, count) => pickKahootQuestions(themeId ? [themeId] : THEMES.map(theme => theme.id), count),
+    (owner, event) => {
+      const target = io.to('social:' + owner);
+      target.emit('friends_updated');
+      if (event) target.emit('friend_notice', event);
+    }, competition);
+
   io.on('connection', (socket) => {
     const principal = socket.data.principal;
     if (principal && friends) {
@@ -120,6 +132,20 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
           ack({ ok: true, result: await friends.perform(principal.userId, parsed.data, principal.displayName) });
         } catch (e) {
           ack({ ok: false, error: e instanceof SocialError ? e.message : 'Не вдалося оновити дані.' });
+        }
+      });
+    }
+
+    if (principal && duels) {
+      socket.on('duels', async (input: unknown, ack?: (response: unknown) => void) => {
+        if (typeof ack !== 'function') return;
+        const parsed = duelAction.safeParse(input);
+        if (!parsed.success) return ack({ ok: false, error: 'Перевірте дані дуелі.' });
+        if (!(await allowSocketEvent(socket, 'duels', config.rateLimitDisabled))) return ackRateLimited(ack);
+        try {
+          ack({ ok: true, result: await duels.perform(principal.userId, parsed.data) });
+        } catch (e) {
+          ack({ ok: false, error: e instanceof SocialError ? e.message : 'Не вдалося оновити дуель.' });
         }
       });
     }

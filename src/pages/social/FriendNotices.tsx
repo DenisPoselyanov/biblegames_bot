@@ -15,6 +15,8 @@ export default function FriendNotices() {
     const notice = (event: string) => {
       if (event === 'invite') showToast('Запрошення до гри · Відкрийте «Друзі» в профілі', 'info');
       if (event === 'request') showToast('Нова заявка в друзі · Перегляньте у профілі', 'info');
+      if (event === 'duel') showToast('Друг викликав вас на дуель · Відкрийте «Виклики»', 'info');
+      if (event === 'duel_done') showToast('Друг зіграв вашу дуель · Подивіться результат', 'info');
       if (event === 'accept') showToast('Вашу заявку в друзі прийнято', 'success');
     };
     const refresh = () => { void client.invalidateQueries({ queryKey: ['friends', userId] }); };

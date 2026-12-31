@@ -70,6 +70,11 @@
   padding-top: var(--space-xs);
 }
 
+/* The title starts next to the back button, however short it is. */
+:root[data-design-v2='on'] .headerMain {
+  flex: 1;
+}
+
 :root[data-design-v2='on'] .title {
   font-size: var(--fs-3xl);
   line-height: 1.15;

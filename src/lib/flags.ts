@@ -10,6 +10,7 @@ export type FlagName =
   | 'practiceSessionV2'
   | 'journeyProfile'
   | 'friendRatings'
+  | 'friendDuels'
   | 'lessonCatalogue'
   | 'lessonMaps'
   | 'profileSettingsV2'
@@ -37,6 +38,8 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   journeyProfile: import.meta.env?.DEV ?? false,
   // Weekly friend rating and cups. Needs migration 0016 before production.
   friendRatings: import.meta.env?.DEV ?? false,
+  // Asynchronous duels between friends. Needs migration 0018 before production.
+  friendDuels: import.meta.env?.DEV ?? false,
   // Component catalogue and «Мій урок» (/learn/catalogue). Hidden from players.
   lessonCatalogue: import.meta.env?.DEV ?? false,
   // Bible maps in lessons (`map`, `map_task`). Set to `false` to roll back: the blocks work as text.

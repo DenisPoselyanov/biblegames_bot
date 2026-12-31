@@ -16,8 +16,9 @@ interface SocketLimitPolicy {
 }
 
 /** Per-event policies for the Kahoot lifecycle. */
-export const SOCKET_LIMITS: Record<'friends' | 'social_read' | 'create_room' | 'join_room' | 'submit_answer', SocketLimitPolicy> = {
+export const SOCKET_LIMITS: Record<'friends' | 'duels' | 'social_read' | 'create_room' | 'join_room' | 'submit_answer', SocketLimitPolicy> = {
   friends: { name: 'socket.friends', windowMs: 60_000, max: 30 },
+  duels: { name: 'socket.duels', windowMs: 60_000, max: 60 },
   social_read: { name: 'socket.social_read', windowMs: 60_000, max: 100 },
   create_room: { name: 'socket.create_room', windowMs: 60_000, max: 10 },
   join_room: { name: 'socket.join_room', windowMs: 60_000, max: 30 },

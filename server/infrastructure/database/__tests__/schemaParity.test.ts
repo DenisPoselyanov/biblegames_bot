@@ -88,7 +88,7 @@ describe('Drizzle schema ↔ server/db/schema.sql parity', () => {
         'social_edges',
         // 0016 — weekly friend rating journal and cups
         'score_events',
-        'trophy_grants',
+        'trophy_grants', 'duels',
       ].sort(),
     );
   });

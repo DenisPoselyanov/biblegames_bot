@@ -1,0 +1,29 @@
+.stack, .rows, .options { display: grid; gap: var(--space-md); min-width: 0; }
+.stack { gap: var(--space-lg); }
+.rows { gap: 0; padding: var(--space-xs) var(--space-lg); }
+.rows, .card, .review {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl); box-shadow: var(--card-shadow);
+}
+.card { display: grid; gap: var(--space-md); padding: var(--space-lg); color: var(--text-primary); }
+.card h2, .card p, .question { margin: 0; overflow-wrap: anywhere; }
+.card h2 { font: 700 var(--fs-xl) var(--font-serif); }
+.card label { display: grid; gap: var(--space-xs); font-size: var(--fs-sm); }
+.card select {
+  width: 100%; min-width: 0; min-height: 44px; padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-soft); border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle); color: var(--text-primary); font: inherit; font-size: var(--fs-md);
+}
+.card option { background: var(--bg-app); color: var(--text-primary); }
+.note { font-size: var(--fs-sm); color: var(--text-secondary); }
+.question { font: 600 var(--fs-2xl)/1.22 var(--font-serif); color: var(--text-primary); }
+.options { gap: var(--space-sm); }
+.versus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; text-align: center; gap: var(--space-sm); }
+.versus span { min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-sm); color: var(--text-secondary); }
+.versus b, .versus i { display: block; font: 700 var(--fs-3xl) var(--font-serif); color: var(--text-primary); }
+.review { padding: 0 var(--space-lg); color: var(--text-primary); overflow-wrap: anywhere; }
+.review[open] { padding-bottom: var(--space-lg); }
+.review summary { display: flex; align-items: center; gap: var(--space-sm); min-height: 52px; padding-block: var(--space-sm); cursor: pointer; list-style: none; }
+.review summary::-webkit-details-marker { display: none; }
+.review summary svg { flex-shrink: 0; color: var(--accent-spiritual-text); }
+.review p { margin: 0 0 var(--space-sm); }

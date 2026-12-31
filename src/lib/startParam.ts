@@ -8,6 +8,8 @@ export function parseKahootCodeFromStartParam(startParam: string): string | null
 export function startRoute(startParam: string): string | null {
   const friend = /^f_([A-Z2-9]{10})$/i.exec(startParam.trim());
   if (friend) return `/profile?friend=${friend[1].toUpperCase()}`;
+  const duel = /^duel_([a-f0-9-]{36})$/.exec(startParam.trim());
+  if (duel) return `/social/challenges/${duel[1]}`;
   const code = parseKahootCodeFromStartParam(startParam);
   return code ? `/play/kahoot/join?code=${code}` : null;
 }
