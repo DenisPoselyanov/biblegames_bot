@@ -44,6 +44,40 @@ describe('migration framework (§18.1)', () => {
     await Promise.all([one.close(), two.close()]);
   });
 
+  it('leaves no public table open to the Supabase Data API', async () => {
+    // A new table needs `ENABLE ROW LEVEL SECURITY` in its own migration (see 0017).
+    const { rows } = await tdb.raw.execute<{ relname: string }>(
+      sql`select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+          where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity`,
+    );
+    expect(rows.map((r) => r.relname)).toEqual([]);
+  });
+
+  it('0017 takes the public roles away from tables that hold data and keeps the owner working', async () => {
+    const db = await createTestDatabase({ fromMigrations: true });
+    await db.client.exec(`create role anon; create role authenticated; grant usage on schema public to anon;
+      alter default privileges in schema public grant all on tables to anon, authenticated;
+      create table later (id int); insert into later values (1); grant all on all tables in schema public to anon;`);
+    const read = async (role: string, table: string) => {
+      await db.client.exec(`set role ${role}`);
+      try { return (await db.client.query(`select * from ${table}`)).rows.length; } finally { await db.client.exec('reset role'); }
+    };
+    expect(await read('anon', 'later')).toBe(1);
+    await db.client.exec('begin');
+    await db.client.exec(readFileSync(resolve(migrationsFolder, '0017_close_public_access.sql'), 'utf8'));
+    await db.client.exec('commit');
+    await expect(read('anon', 'later')).rejects.toThrow(/permission denied/);
+    await expect(read('anon', 'roles')).rejects.toThrow(/permission denied/);
+    await db.client.exec('create table after_it (id int)');
+    await expect(read('anon', 'after_it')).rejects.toThrow(/permission denied/);
+
+    // The server is the owner but no superuser: it must still read and write.
+    await db.client.exec(`create role app_owner; grant all on schema public to app_owner;
+      alter table later owner to app_owner; set role app_owner; insert into later values (2);`);
+    expect((await db.client.query('select * from later')).rows).toHaveLength(2);
+    await db.close();
+  });
+
   it('records the run in the drizzle journal table', async () => {
     const { rows } = await tdb.raw.execute<{ hash: string }>(
       sql`select hash from drizzle.__drizzle_migrations order by id`,

@@ -171,6 +171,11 @@ running against the migrated schema during the restart.
   `db:migrate` does not take one. For an irreversible change, land a
   forward-fix migration rather than restoring.
 
+- **Supabase Data API is closed (0017).** Row level security is on for every
+  `public` table and the roles `anon` / `authenticated` have no rights. The
+  server owns the tables, so nothing changes for it. A migration that creates a
+  table must also run `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`; a test checks it.
+
 ### 4.3 Rollout / rollback
 
 See Phase 2 §27. In short: deploy schema → shadow-read compare
