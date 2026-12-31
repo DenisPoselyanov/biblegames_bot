@@ -156,7 +156,7 @@ export function buildFallbackHierarchies(): TopicHierarchyMap {
     description: 'Перша частина Біблії, яка описує створення світу та історію ізраїльського народу.',
     icon: '📜',
     children: [
-      { id: 'pentateuch', themeId: 'pentateuch', title: 'Пятикнижжя', description: 'П\'ять книг Тори', icon: '📜', children: [] },
+      { id: 'pentateuch', themeId: 'pentateuch', title: 'П’ятикнижжя', description: 'П\'ять книг Тори', icon: '📜', children: [] },
       { id: 'judges', themeId: 'judges', title: 'Судді', description: 'Гедеон, Самсон, Девора та інші', icon: '⚔️', children: [] },
       { id: 'kings', themeId: 'kings', title: 'Царі', description: 'Давид, Соломон та царства Ізраїля', icon: '👑', children: [] },
       { id: 'prophets', themeId: 'prophets', title: 'Пророки', description: 'Ісая, Єремія, Ілля та інші', icon: '🔥', children: [] },

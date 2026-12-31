@@ -250,6 +250,7 @@
 }
 
 .chip {
+  min-height: 44px;
   padding: 0.5rem 1rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border);
@@ -1009,7 +1010,7 @@
 .mutedSmall {
   font-size: 0.75rem;
   color: var(--text-muted);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .nickRow {

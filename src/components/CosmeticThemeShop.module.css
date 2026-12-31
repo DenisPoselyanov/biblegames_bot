@@ -163,6 +163,13 @@
   height: 100%;
 }
 
+/* Two columns on a 320 px phone leave «Застосувати» too little room. */
+@media (max-width: 359px) {
+  .grid { gap: var(--space-sm); }
+  .cardV2 { padding-inline: var(--space-sm); }
+  .cardV2 button { padding-inline: var(--space-xs); }
+}
+
 .cardV2 h3 {
   margin: 0;
   font-family: var(--font-sans);

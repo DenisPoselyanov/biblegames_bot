@@ -12,7 +12,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'pentateuch',
-    title: 'Пятикнижжя',
+    title: 'П’ятикнижжя',
     description: 'П\'ять книг Тори: від створення до входу в Обітовану землю',
     icon: '📜',
     color: '#6b5344',
@@ -21,7 +21,7 @@ export const THEMES: Theme[] = [
   {
     id: 'patriarchs',
     title: 'Патріархи',
-    description: 'Авраам, Ісак, Яків та Йосиф (Пятикнижжя → Буття)',
+    description: 'Авраам, Ісак, Яків та Йосиф (П’ятикнижжя → Буття)',
     icon: '🏕️',
     color: '#8b7355',
     categoryId: 'old-testament',
@@ -61,7 +61,7 @@ export const THEMES: Theme[] = [
   {
     id: 'commandments',
     title: 'Десять заповідей',
-    description: 'Божий закон на Синаї (Пятикнижжя → Вихід → Завіт на Синаї)',
+    description: 'Божий закон на Синаї (П’ятикнижжя → Вихід → Завіт на Синаї)',
     icon: '📋',
     color: '#4a5568',
     categoryId: 'old-testament',
