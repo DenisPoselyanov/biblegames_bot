@@ -19,6 +19,7 @@ import { StartParamRedirect } from './components/StartParamRedirect';
 import { useTelegramBackButton } from './hooks/useTelegram';
 import { duelsEnabled } from './pages/social/duelsEnabled';
 import { isFeatureEnabled } from './lib/flags';
+import { cartographerEnabled } from './pages/cartographer/enabled';
 import { placesEnabled } from './pages/places/enabled';
 import { LEGACY_REDIRECTS } from './lib/routes/legacyRedirects';
 import { LearningHub } from './pages/learn/LearningHub';
@@ -149,6 +150,10 @@ const LessonCatalogue = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled(
 
 const MapSample = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled('designSystemV2')
   ? lazy(() => import('./pages/catalogue/maps/MapSample').then((m) => ({ default: m.MapSample })))
+  : null;
+
+const Cartographer = cartographerEnabled()
+  ? lazy(() => import('./pages/cartographer/Cartographer').then((m) => ({ default: m.Cartographer })))
   : null;
 
 const Places = placesEnabled()
@@ -445,6 +450,10 @@ export default function App() {
 
             {MapSample && (
               <Route path="learn/maps" element={<ErrorBoundary><LazyPage><MapSample /></LazyPage></ErrorBoundary>} />
+            )}
+
+            {Cartographer && (
+              <Route path="play/cartographer" element={<ErrorBoundary><LazyPage><Cartographer /></LazyPage></ErrorBoundary>} />
             )}
 
             {Places && (

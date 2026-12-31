@@ -74,6 +74,7 @@ export const ROUTE_REGISTRY: RouteMeta[] = [
   // progress (and the lobby that starts one) keeps the tab bar off-screen.
   { id: 'playMillionaire', pattern: '/play/millionaire', tab: 'play', fullscreen: true, analyticsId: 'play_millionaire' },
   { id: 'playSurvival', pattern: '/play/survival', tab: 'play', fullscreen: true, analyticsId: 'play_survival' },
+  { id: 'playCartographer', pattern: '/play/cartographer', tab: 'play', fullscreen: true, analyticsId: 'play_cartographer' },
   { id: 'playKahootHub', pattern: '/play/kahoot', tab: 'play', fullscreen: true, analyticsId: 'play_kahoot_hub' },
   { id: 'playKahootCreate', pattern: '/play/kahoot/create', tab: 'play', fullscreen: false, analyticsId: 'play_kahoot_create' },
   { id: 'playKahootJoin', pattern: '/play/kahoot/join', tab: 'play', fullscreen: false, analyticsId: 'play_kahoot_join' },
