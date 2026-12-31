@@ -7,6 +7,7 @@ import { MotionStagger, MotionStaggerItem } from '../../components/motion';
 import { useMotionEntrance } from '../../hooks/useMotionEntrance';
 import { isFeatureEnabled } from '../../lib/flags';
 import { AppPage, Button, CoverArt, HeroCard, PageHeader, Pill, SectionHeader, cx } from '../../components/ui';
+import { cartographerEnabled } from '../cartographer/enabled';
 import { placesEnabled } from '../places/enabled';
 import { PlacesLink } from '../places/PlacesLink';
 import styles from './PlayHub.module.css';
@@ -220,6 +221,19 @@ export function PlayHub() {
           </section>
 
           {placesEnabled() && <PlacesLink />}
+
+          {cartographerEnabled() && (
+            <Link to="/play/cartographer" className={styles.communityRow}>
+              <span className={styles.communityIcon}>
+                <Icon name="globe" size={18} />
+              </span>
+              <span className={styles.communityMain}>
+                <span className={styles.communityTitle}>Картограф</span>
+                <span className={styles.communityMeta}>Знайди місце, проклади шлях</span>
+              </span>
+              <Icon name="chevron-right" size={18} />
+            </Link>
+          )}
 
           <Link to="/social/challenges" className={styles.communityRow}>
             <span className={styles.communityIcon}>
