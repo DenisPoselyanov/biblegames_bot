@@ -127,6 +127,13 @@
       "when": 1798677600000,
       "tag": "0017_close_public_access",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798680069871,
+      "tag": "0018_friend_duels",
+      "breakpoints": true
     }
   ]
 }
