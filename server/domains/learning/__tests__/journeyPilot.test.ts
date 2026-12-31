@@ -18,7 +18,11 @@ describe('overview journey', () => {
     const indexed = books.flatMap(m => m[2].split(',').map(Number));
     expect([...new Set(indexed)].sort((a, b) => a - b)).toEqual(steps.map(m => Number(m[1])));
     expect(loadJourneyPilot()[0].lesson.blocks.map(b => b.blockType)).toEqual([
-      'image', 'text', 'scripture', 'order_events', 'match_pairs', 'question', 'summary', 'reflection', 'next_step',
+      'image', 'text', 'scripture', 'order_events', 'map', 'match_pairs', 'question', 'summary', 'reflection', 'next_step',
+    ]);
+    const withMap = loadJourneyPilot().filter(r => r.lesson.blocks.some(b => b.blockType.startsWith('map')));
+    expect(withMap.map(r => r.lesson.lessonId)).toEqual([
+      'lesson_journey-jonah-call', 'lesson_journey-jonah-city', 'lesson_journey-luke-lost',
     ]);
     for (const [i, {lesson}] of loadJourneyPilot().entries()) {
       expect(lesson.title).toBe(steps[i][2]);

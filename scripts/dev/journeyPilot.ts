@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { imagePayload, matchPairsPayload, orderEventsPayload, questionPayload, scripturePayload } from '../../contracts/schemas/lessonBlocks';
+import { imagePayload, mapPayload, mapTaskPayload, matchPairsPayload, orderEventsPayload, questionPayload, scripturePayload } from '../../contracts/schemas/lessonBlocks';
 import type { LearningRepositories } from '../../server/domains/learning/repository';
 import { runLessonQualityChecks } from '../../server/domains/learning/qualityChecks';
 import type { LessonRevisionBlock } from '../../server/domains/learning/types';
@@ -11,6 +11,8 @@ const entry = z.object({
   title: text, reference: text, references: scripturePayload.shape.reading.unwrap().shape.references, opening: text, prompt: text, retelling: text,
   image: imagePayload.optional(),
   order: orderEventsPayload.optional(),
+  map: mapPayload.optional(),
+  mapTask: mapTaskPayload.optional(),
   pairs: matchPairsPayload.optional(),
   academy: z.object({ term: text, detail: text }),
   question: questionPayload.extend({ correctIndex: z.number().int().nonnegative(), explanation: text })
@@ -42,6 +44,9 @@ export function loadJourneyPilot() {
         isParaphrase: true, reading: { prompt: row.prompt, academy: row.academy, references: row.references },
       })),
       ...(row.order ? [block('order_events', row.order)] : []),
+      // After the order task: the map tells the same events and would give the answer away.
+      ...(row.map ? [block('map', row.map)] : []),
+      ...(row.mapTask ? [block('map_task', row.mapTask)] : []),
       ...(row.pairs ? [block('match_pairs', row.pairs)] : []),
       block('question', row.question),
       block('summary', { text: row.summary }),
