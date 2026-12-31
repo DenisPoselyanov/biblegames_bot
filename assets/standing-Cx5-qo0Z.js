@@ -1,0 +1,1 @@
+var e=(e,t)=>1+e.filter(e=>e>t).length;function t(e,t=Date.now()){let n=Math.max(0,Math.round((e-t)/6e4));return n>=60?`Лишилося ${Math.floor(n/60)} год`:`Лишилося ${n} хв`}export{t as n,e as t};
