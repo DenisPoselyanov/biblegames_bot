@@ -18,6 +18,10 @@ export function sqlFriends(db: Database): FriendStore {
       const [row] = await db.select().from(people).where(eq(people.id, id));
       return row;
     },
+    async byLink(code) {
+      const [row] = await db.select().from(people).where(sql`${people.settings}->'link'->>'code' = ${code}`);
+      return row;
+    },
     async save(id, settings) {
       await db.update(people).set({ settings, updatedAt: sql`now()` }).where(eq(people.id, id));
     },

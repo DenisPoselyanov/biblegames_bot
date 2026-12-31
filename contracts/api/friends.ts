@@ -13,11 +13,16 @@ export const friendSettings = z.object({
   look: publicLook.nullable(),
 }).strict();
 export type FriendSettings = z.infer<typeof friendSettings>;
+/** Invite link `?startapp=f_<code>`: random code, no Telegram id. `name` is shown to whoever opens it. */
+export const linkCode = z.string().regex(/^[A-Z2-9]{10}$/);
+export const inviteLink = z.object({ code: linkCode, expires: z.number(), name: z.string() });
+export type InviteLink = z.infer<typeof inviteLink>;
 /** Stored card: the competition fields change only through their own actions. */
 export const storedSettings = friendSettings.extend({
   compete: z.boolean().optional(),
   showcase: z.array(awardId).max(SHOWCASE_SIZE).optional(),
   honor: z.string().max(40).nullable().optional(),
+  link: inviteLink.nullable().optional(),
 });
 export type StoredSettings = z.infer<typeof storedSettings>;
 export const award = z.object({ id: awardId, title: z.string(), detail: z.string(), motif: z.string() }).strict();
@@ -30,7 +35,11 @@ export const friendAction = z.discriminatedUnion('type', [
   z.object({ type: z.literal('showcase'), awards: z.array(awardId).max(SHOWCASE_SIZE),
     honor: z.string().max(40).nullable() }).strict(),
   z.object({ type: z.literal('invite'), id, code: z.string().regex(/^[A-Z0-9]{6}$/) }).strict(),
-  ...(['request', 'cancel', 'accept', 'decline', 'remove', 'block', 'unblock', 'dismiss', 'revoke'] as const)
+  z.object({ type: z.literal('link') }).strict(),
+  z.object({ type: z.literal('unlink') }).strict(),
+  z.object({ type: z.literal('meet'), code: linkCode }).strict(),
+  z.object({ type: z.literal('join'), code: linkCode }).strict(),
+  ...(['request', 'cancel', 'accept', 'decline', 'remove', 'block', 'unblock', 'dismiss', 'revoke', 'report'] as const)
     .map(type => z.object({ type: z.literal(type), id }).strict()),
 ]);
 export type FriendAction = z.infer<typeof friendAction>;
@@ -39,6 +48,8 @@ export type Relation = z.infer<typeof relation>;
 export const contact = z.object({
   id, alias: z.string(), relation,
   invitation: z.object({ code: z.string(), expires: z.number(), incoming: z.boolean() }).nullable(),
+  /** Telegram name, only while two players meet through an invite link. */
+  name: z.string().optional(),
 }).strict();
 export type Contact = z.infer<typeof contact>;
 export const playerCard = contact.extend({

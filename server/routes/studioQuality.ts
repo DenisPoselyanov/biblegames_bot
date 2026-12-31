@@ -27,6 +27,7 @@ import type { QualityRepositories } from '../domains/quality/repository';
 import type { ContentReport, ReportEntityType } from '../domains/quality/types';
 import { AppError } from '../lib/errors';
 import { asyncHandler } from '../middleware/asyncHandler';
+import { plainAlias, type FriendStore } from '../services/friendService';
 import type { StudioReviewRepositories } from './studioReview';
 
 export interface StudioQualityRouterDeps {
@@ -34,11 +35,13 @@ export interface StudioQualityRouterDeps {
   quality?: QualityRepositories;
   review?: StudioReviewRepositories;
   jobQueue?: JobQueue;
+  /** Player cards, for complaints about nicknames. */
+  friends?: FriendStore;
   requirePermission: (...permissions: Permission[]) => RequestHandler;
 }
 
 const OUTLIER_LIMIT = 50;
-const ENTITY_TYPES: readonly ReportEntityType[] = ['question', 'lesson'];
+const ENTITY_TYPES: readonly ReportEntityType[] = ['question', 'lesson', 'player'];
 
 const actorOf = (req: { auth?: { userId: string; authSource: string } }): AuditActor => ({
   userId: req.auth?.userId ?? null,
@@ -49,7 +52,7 @@ const iso = (value: string | null): string | null => (value ? new Date(value).to
 
 function parseEntityType(raw: string): ReportEntityType {
   if ((ENTITY_TYPES as readonly string[]).includes(raw)) return raw as ReportEntityType;
-  throw new AppError('invalid_entity_type', 'type must be question or lesson', 400);
+  throw new AppError('invalid_entity_type', 'type must be question, lesson or player', 400);
 }
 
 /** Reviewer view of one report — everything except who sent it. */
@@ -73,6 +76,7 @@ export function createStudioQualityRouter({
   quality,
   review,
   jobQueue,
+  friends,
   requirePermission,
 }: StudioQualityRouterDeps): Router {
   const router = Router();
@@ -100,6 +104,7 @@ export function createStudioQualityRouter({
         : await currentQuestionRevision(entityId);
       return revision?.text ?? null;
     }
+    if (type === 'player') return (await friends?.find(entityId))?.settings.alias ?? null;
     const lesson = await review!.learning.lessons.getById(entityId);
     return lesson?.title ?? null;
   }
@@ -241,6 +246,7 @@ export function createStudioQualityRouter({
       const revisionId =
         typeof req.body?.revisionId === 'string' && req.body.revisionId.trim() ? req.body.revisionId.trim() : null;
       if (revisionId) {
+        if (type === 'player') throw new AppError('revision_mismatch', 'A nickname has no revisions', 400);
         const owner =
           type === 'question'
             ? (await review!.content.revisions.getById(revisionId))?.questionId
@@ -259,6 +265,10 @@ export function createStudioQualityRouter({
         resolvedBy: actor.userId,
       });
       if (closed === 0) throw new AppError('no_open_reports', 'Nothing open to resolve here', 409);
+      if (type === 'player' && status === 'resolved') {
+        const player = await friends?.find(entityId);
+        if (player) await friends!.save(player.id, { ...player.settings, alias: plainAlias(player.id) });
+      }
       await auditLog.append(
         buildAuditRecord({
           actor,

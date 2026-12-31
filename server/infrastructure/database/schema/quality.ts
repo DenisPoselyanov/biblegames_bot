@@ -18,7 +18,7 @@ export const contentReports = pgTable(
   'content_reports',
   {
     id: text('id').primaryKey(),
-    /** 'question' | 'lesson'. */
+    /** 'question' | 'lesson' | 'player'. */
     entityType: text('entity_type').notNull(),
     /** Stable question/lesson id — reports group per entity, across revisions. */
     entityId: text('entity_id').notNull(),

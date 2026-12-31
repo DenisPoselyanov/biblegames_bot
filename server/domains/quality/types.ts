@@ -14,7 +14,8 @@ export const CONTENT_REPORT_CATEGORIES = [
 export type ContentReportCategory = (typeof CONTENT_REPORT_CATEGORIES)[number];
 
 export type ContentReportStatus = 'open' | 'resolved' | 'dismissed';
-export type ReportEntityType = 'question' | 'lesson';
+/** `player` — a complaint about a nickname; `entityId` is the public card id. */
+export type ReportEntityType = 'question' | 'lesson' | 'player';
 
 /** Hard cap on a report comment — enough for "варіант Б теж правильний, бо…", not an essay (§14 privacy limits). */
 export const REPORT_COMMENT_MAX = 500;

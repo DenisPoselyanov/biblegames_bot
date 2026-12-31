@@ -115,7 +115,7 @@ export function Reports() {
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{g.title ?? g.entityId}</span>
                     <span className="mt-0.5 flex items-center gap-2">
-                      <Badge>{g.entityType === 'question' ? 'питання' : 'урок'}</Badge>
+                      <Badge>{g.entityType === 'question' ? 'питання' : g.entityType === 'lesson' ? 'урок' : 'псевдонім'}</Badge>
                       <Mono className="truncate text-[11.5px]">{g.entityId}</Mono>
                       <span className={cn('shrink-0 text-[11.5px] text-faint', NARROW_ONLY)}>
                         {fmt(g.latestAt)}
@@ -203,7 +203,7 @@ function ReportDrawer({ group, onClose }: { group: ReportGroup | null; onClose: 
         <>
           <Button variant="primary" denied={resolveDenied} onClick={() => submit('resolved')}>
             <Check size={13} />
-            Виправлено
+            {group?.entityType === 'player' ? 'Скинути псевдонім' : 'Виправлено'}
           </Button>
           <Button variant="ghost" denied={resolveDenied} onClick={() => submit('dismissed')}>
             <X size={13} />
@@ -268,9 +268,9 @@ function ReportDrawer({ group, onClose }: { group: ReportGroup | null; onClose: 
               <Field label="Що зроблено" hint="Необовʼязково. Гравці цього не бачать — лише статус.">
                 <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} />
               </Field>
-              <Field label="Ревізія з виправленням" hint="Необовʼязково — посилання в журналі на те, що виправило скаргу.">
+              {group.entityType !== 'player' && <Field label="Ревізія з виправленням" hint="Необовʼязково — посилання в журналі на те, що виправило скаргу.">
                 <Input value={revisionId} onChange={(e) => setRevisionId(e.target.value)} placeholder="qrev_…" />
-              </Field>
+              </Field>}
             </div>
           )}
         </>

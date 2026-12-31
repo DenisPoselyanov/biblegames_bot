@@ -16,7 +16,7 @@ export const socialEdges = pgTable('social_edges', {
   from: text('from_id').notNull().references(() => socialAccounts.id, { onDelete: 'cascade' }),
   to: text('to_id').notNull().references(() => socialAccounts.id, { onDelete: 'cascade' }),
   status: text('status').$type<'pending' | 'friends' | 'blocked'>().notNull(),
-  invite: jsonb('invite').$type<{ from: string; code: string; roomId: string; expires: number }>(),
+  invite: jsonb('invite').$type<{ from: string; code: string; roomId: string; expires: number } | { name: string }>(),
   updatedAt: updatedAt(),
 }, t => [
   index('idx_social_from').on(t.from),

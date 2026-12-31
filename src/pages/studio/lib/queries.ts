@@ -8,6 +8,7 @@ import {
   studioRepo,
   type ContentStatus,
   type JobStatus,
+  type ReportEntityType,
   type ReviewRevisionType,
   type AssessmentLabelInput,
   type AssessmentQueueParams,
@@ -186,10 +187,10 @@ export function useReportGroupsQuery(includeClosed: boolean) {
   });
 }
 
-export function useReportDetailQuery(type: ReviewRevisionType | undefined, entityId: string | undefined) {
+export function useReportDetailQuery(type: ReportEntityType | undefined, entityId: string | undefined) {
   return useQuery({
     queryKey: queryKeys.studio.reportDetail(type ?? '', entityId ?? ''),
-    queryFn: () => studioRepo.getReportDetail(type as ReviewRevisionType, entityId as string),
+    queryFn: () => studioRepo.getReportDetail(type as ReportEntityType, entityId as string),
     enabled: Boolean(type && entityId),
   });
 }
@@ -205,7 +206,7 @@ export function useRepairFromReportsMutation() {
 export function useResolveReportsMutation() {
   return useStudioWrite(
     (input: {
-      type: ReviewRevisionType;
+      type: ReportEntityType;
       entityId: string;
       status: 'resolved' | 'dismissed';
       note?: string;

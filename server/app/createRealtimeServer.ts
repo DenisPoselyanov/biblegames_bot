@@ -20,6 +20,7 @@ import { createFriendService, SocialError } from '../services/friendService';
 import { sqlFriends } from '../infrastructure/database/repositories/friends';
 import { identityFor } from '../domains/learning/experience';
 import { createSqlLearningRepositories } from '../infrastructure/database/repositories/learning';
+import { createSqlQualityRepositories } from '../infrastructure/database/repositories/quality';
 import type { AppDeps } from '../app';
 import { RoomManager } from '../roomManager';
 import { saveKahootSession } from '../kahootSessions';
@@ -47,6 +48,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
   const sessions = learning?.lessonSessions;
   const accounts = database && sqlFriends(database);
   const competition = database && createCompetition(database);
+  const quality = database && createSqlQualityRepositories(database);
   async function roomIdentity(ownerId: string) {
     if (!sessions) return { ownerId };
     try {
@@ -99,7 +101,10 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
       const target = io.to('social:' + owner);
       target.emit('friends_updated');
       if (event === 'invite' || event === 'request' || event === 'accept') target.emit('friend_notice', event);
-    }, competition);
+    }, competition, async (owner, target) => {
+      await quality!.reports.create({ entityType: 'player', entityId: target.id, reporterUserId: owner,
+        category: 'offensive', comment: target.settings.alias });
+    });
 
   io.on('connection', (socket) => {
     const principal = socket.data.principal;
@@ -112,7 +117,7 @@ export function createRealtimeServer(httpServer: HttpServer, config: ServerConfi
         const event = ['list', 'view', 'rating'].includes(parsed.data.type) ? 'social_read' : 'friends';
         if (!(await allowSocketEvent(socket, event, config.rateLimitDisabled))) return ackRateLimited(ack);
         try {
-          ack({ ok: true, result: await friends.perform(principal.userId, parsed.data) });
+          ack({ ok: true, result: await friends.perform(principal.userId, parsed.data, principal.displayName) });
         } catch (e) {
           ack({ ok: false, error: e instanceof SocialError ? e.message : 'Не вдалося оновити дані.' });
         }
