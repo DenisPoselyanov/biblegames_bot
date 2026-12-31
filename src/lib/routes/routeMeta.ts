@@ -96,7 +96,7 @@ export const ROUTE_REGISTRY: RouteMeta[] = [
   { id: 'socialCommunities', pattern: '/social/communities', tab: null, fullscreen: false, analyticsId: 'social_communities' },
   { id: 'socialCommunityDetail', pattern: '/social/communities/:communityId', tab: null, fullscreen: false, analyticsId: 'social_community_detail' },
   { id: 'socialChallenges', pattern: '/social/challenges', tab: null, fullscreen: false, analyticsId: 'social_challenges' },
-  { id: 'socialChallengeDetail', pattern: '/social/challenges/:challengeId', tab: null, fullscreen: false, analyticsId: 'social_challenge_detail' },
+  { id: 'socialChallengeDetail', pattern: '/social/challenges/:challengeId', tab: null, fullscreen: true, analyticsId: 'social_challenge_detail' },
 ];
 
 export function matchRouteMeta(pathname: string): RouteMeta | undefined {

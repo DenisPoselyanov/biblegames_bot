@@ -17,6 +17,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppSkeleton } from './components/skeletons';
 import { StartParamRedirect } from './components/StartParamRedirect';
 import { useTelegramBackButton } from './hooks/useTelegram';
+import { duelsEnabled } from './pages/social/duelsEnabled';
 import { isFeatureEnabled } from './lib/flags';
 import { placesEnabled } from './pages/places/enabled';
 import { LEGACY_REDIRECTS } from './lib/routes/legacyRedirects';
@@ -131,6 +132,7 @@ const KahootPlaylistDetails = lazy(() =>
 const Challenges = lazy(() =>
   import('./pages/social/Challenges').then((m) => ({ default: m.Challenges })),
 );
+const Duel = lazy(() => import('./pages/social/Duel').then((m) => ({ default: m.Duel })));
 const Communities = lazy(() =>
   import('./pages/social/Communities').then((m) => ({ default: m.Communities })),
 );
@@ -355,7 +357,7 @@ export default function App() {
                 <Route path="admin" element={<Navigate to="/studio" replace />} />
                 <Route path="stats" element={<ErrorBoundary><LazyPage><GlobalStats /></LazyPage></ErrorBoundary>} />
                 <Route path="social/challenges" element={<ErrorBoundary><LazyPage><Challenges /></LazyPage></ErrorBoundary>} />
-                <Route path="social/challenges/:challengeId" element={<Navigate to="/social/challenges" replace />} />
+                <Route path="social/challenges/:challengeId" element={duelsEnabled() ? <ErrorBoundary><LazyPage><Duel /></LazyPage></ErrorBoundary> : <Navigate to="/social/challenges" replace />} />
                 <Route path="social/communities" element={<ErrorBoundary><LazyPage><Communities /></LazyPage></ErrorBoundary>} />
                 <Route path="social/communities/:communityId" element={<Navigate to="/social/communities" replace />} />
 
@@ -396,7 +398,7 @@ export default function App() {
                   <Route path="shop" element={<ErrorBoundary><LazyPage><Shop /></LazyPage></ErrorBoundary>} />
                   <Route path="stats" element={<ErrorBoundary><LazyPage><GlobalStats /></LazyPage></ErrorBoundary>} />
                   <Route path="social/challenges" element={<ErrorBoundary><LazyPage><Challenges /></LazyPage></ErrorBoundary>} />
-                  <Route path="social/challenges/:challengeId" element={<Navigate to="/social/challenges" replace />} />
+                  <Route path="social/challenges/:challengeId" element={duelsEnabled() ? <ErrorBoundary><LazyPage><Duel /></LazyPage></ErrorBoundary> : <Navigate to="/social/challenges" replace />} />
                   <Route path="social/communities" element={<ErrorBoundary><LazyPage><Communities /></LazyPage></ErrorBoundary>} />
                   <Route path="social/communities/:communityId" element={<Navigate to="/social/communities" replace />} />
 

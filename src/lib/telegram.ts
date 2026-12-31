@@ -72,6 +72,8 @@ export function buildKahootStartLink(code: string): string {
 
 export const buildFriendLink = (code: string) => `https://t.me/${BOT_USERNAME}?startapp=f_${code}`;
 
+export const buildDuelLink = (id: string) => `https://t.me/${BOT_USERNAME}?startapp=duel_${id}`;
+
 /** Opens the share sheet with `text` and a link (the bot by default); the player picks who gets it. */
 export function shareText(text: string, link = `https://t.me/${BOT_USERNAME}`): void {
   const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;

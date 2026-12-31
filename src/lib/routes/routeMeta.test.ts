@@ -39,6 +39,7 @@ describe('routeMeta', () => {
     expect(isFullscreenRoute('/play/survival')).toBe(true);
     expect(isFullscreenRoute('/play/kahoot')).toBe(true);
     expect(isFullscreenRoute('/play/kahoot/playlists')).toBe(false);
+    expect(isFullscreenRoute('/social/challenges/d1')).toBe(true);
     expect(isFullscreenRoute('/learn')).toBe(false);
   });
 
