@@ -569,6 +569,17 @@ input:focus, select:focus, textarea:focus {
   color: var(--text);
 }
 
+:root[data-design-v2='on'] .app-toast {
+  /* The status tints are translucent: lay them over an opaque base, or the title shows through. */
+  --toast-tint: transparent;
+  background: linear-gradient(var(--toast-tint), var(--toast-tint)), var(--bg-app);
+  color: var(--text-primary);
+}
+:root[data-design-v2='on'] .app-toast--success { --toast-tint: var(--success-bg); }
+:root[data-design-v2='on'] .app-toast--error { --toast-tint: var(--danger-bg); }
+:root[data-design-v2='on'] .app-toast--warning { --toast-tint: var(--warning-bg); }
+:root[data-design-v2='on'] .app-toast--info { --toast-tint: var(--info-bg); }
+
 .app-toast__icon {
   flex-shrink: 0;
 }
