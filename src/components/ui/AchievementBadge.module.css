@@ -81,3 +81,8 @@
 .badge--cardLocked .frame {
   background: var(--border-soft);
 }
+
+@media (max-width: 359px) {
+  .badge--card { padding-inline: 2px; }
+  .badge--card .label { font-size: 0.6875rem; letter-spacing: -0.04em; }
+}

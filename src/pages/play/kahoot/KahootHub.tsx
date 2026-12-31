@@ -111,11 +111,11 @@ export function KahootHub() {
         </MotionStagger>
       </article>
 
-        <p className={styles.serverNote}>
+        {import.meta.env.DEV && <p className={styles.serverNote}>
           Потрібен сервер: <code>npm run server</code>
-        </p>
+        </p>}
         <p className={styles.mutedSmall}>
-          Авто/ручний темп · екран залу · поділитися через Telegram · CSV після гри
+          Темп автоматичний або ручний, екран для залу, запрошення через Telegram, таблиця результатів після гри
         </p>
     </section>
     </FullscreenMotion>

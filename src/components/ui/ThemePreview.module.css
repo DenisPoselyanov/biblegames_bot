@@ -36,7 +36,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: 0 var(--space-sm);
 }
 
 .title {
@@ -51,6 +52,7 @@
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--brand-primary);
+  flex-shrink: 0;
 }
 
 .miniSwatch {

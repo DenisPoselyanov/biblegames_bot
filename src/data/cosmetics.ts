@@ -160,7 +160,7 @@ export const COSMETIC_THEMES: CosmeticTheme[] = [
     // docs/PHASE_3_REBRANDING_AND_THEME_SYSTEM.md §4.
     id: 'light',
     title: 'Світло',
-    description: 'Теплий ivory canvas, глибокий navy і стримане золото.',
+    description: 'Тепла слонова кістка, глибокий синій і стримане золото.',
     price: 0,
     isLight: true,
     onPrimary: '#ffffff',
