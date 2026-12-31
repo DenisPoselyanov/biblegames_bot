@@ -15,6 +15,7 @@ import { LegacyRedirect } from './components/shell/LegacyRedirect';
 import { ToastProvider } from './components/Toast';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppSkeleton } from './components/skeletons';
+import { StartParamRedirect } from './components/StartParamRedirect';
 import { useTelegramBackButton } from './hooks/useTelegram';
 import { isFeatureEnabled } from './lib/flags';
 import { placesEnabled } from './pages/places/enabled';
@@ -130,14 +131,8 @@ const KahootPlaylistDetails = lazy(() =>
 const Challenges = lazy(() =>
   import('./pages/social/Challenges').then((m) => ({ default: m.Challenges })),
 );
-const ChallengeDetails = lazy(() =>
-  import('./pages/social/ChallengeDetails').then((m) => ({ default: m.ChallengeDetails })),
-);
 const Communities = lazy(() =>
   import('./pages/social/Communities').then((m) => ({ default: m.Communities })),
-);
-const CommunityDetails = lazy(() =>
-  import('./pages/social/CommunityDetails').then((m) => ({ default: m.CommunityDetails })),
 );
 // Content Studio (Phase 4 WS8) — its own protected surface, not part of the
 // player-facing shell tree; mounted as a top-level splat route below so it
@@ -204,6 +199,7 @@ export default function App() {
           <TelegramBackButtonSync />
           {isFeatureEnabled('journeyProfile') && isFeatureEnabled('designSystemV2') &&
             <Suspense fallback={null}><FriendNotices /></Suspense>}
+          <StartParamRedirect />
           <Routes>
             {learningShellV2Enabled ? (
               <Route element={<AppShellV2 />}>
@@ -359,9 +355,9 @@ export default function App() {
                 <Route path="admin" element={<Navigate to="/studio" replace />} />
                 <Route path="stats" element={<ErrorBoundary><LazyPage><GlobalStats /></LazyPage></ErrorBoundary>} />
                 <Route path="social/challenges" element={<ErrorBoundary><LazyPage><Challenges /></LazyPage></ErrorBoundary>} />
-                <Route path="social/challenges/:challengeId" element={<ErrorBoundary><LazyPage><ChallengeDetails /></LazyPage></ErrorBoundary>} />
+                <Route path="social/challenges/:challengeId" element={<Navigate to="/social/challenges" replace />} />
                 <Route path="social/communities" element={<ErrorBoundary><LazyPage><Communities /></LazyPage></ErrorBoundary>} />
-                <Route path="social/communities/:communityId" element={<ErrorBoundary><LazyPage><CommunityDetails /></LazyPage></ErrorBoundary>} />
+                <Route path="social/communities/:communityId" element={<Navigate to="/social/communities" replace />} />
 
                 {/* Compatibility redirects (§5.2) for every legacy path, data-driven from
                     `lib/routes/legacyRedirects.ts` so the mapping table and the route
@@ -400,9 +396,9 @@ export default function App() {
                   <Route path="shop" element={<ErrorBoundary><LazyPage><Shop /></LazyPage></ErrorBoundary>} />
                   <Route path="stats" element={<ErrorBoundary><LazyPage><GlobalStats /></LazyPage></ErrorBoundary>} />
                   <Route path="social/challenges" element={<ErrorBoundary><LazyPage><Challenges /></LazyPage></ErrorBoundary>} />
-                  <Route path="social/challenges/:challengeId" element={<ErrorBoundary><LazyPage><ChallengeDetails /></LazyPage></ErrorBoundary>} />
+                  <Route path="social/challenges/:challengeId" element={<Navigate to="/social/challenges" replace />} />
                   <Route path="social/communities" element={<ErrorBoundary><LazyPage><Communities /></LazyPage></ErrorBoundary>} />
-                  <Route path="social/communities/:communityId" element={<ErrorBoundary><LazyPage><CommunityDetails /></LazyPage></ErrorBoundary>} />
+                  <Route path="social/communities/:communityId" element={<Navigate to="/social/communities" replace />} />
 
                   <Route path="themes" element={<Navigate to="/play/study" replace />} />
                   <Route path="themes/:themeId" element={<LegacyThemeRedirect />} />

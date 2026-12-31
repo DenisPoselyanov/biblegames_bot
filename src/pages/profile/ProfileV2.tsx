@@ -34,8 +34,6 @@ import { haptic, WebApp } from '../../lib/telegram';
 import { useToast } from '../../components/Toast';
 import { ACHIEVEMENTS } from '../../data/achievements';
 import { COSMETIC_THEMES, getAvatarById, getCosmeticThemeById } from '../../data/cosmetics';
-import { communityManager } from '../../lib/communities';
-import { friendChallengeManager } from '../../lib/friendChallenges';
 import { PlayerRankCard } from '../../components/PlayerRankCard';
 import { computeWisdomProgress, formatRankLabel } from '../../lib/practiceProgression';
 import { isFeatureEnabled } from '../../lib/flags';
@@ -56,13 +54,6 @@ export function ProfileV2() {
   const designSystemV2 = isFeatureEnabled('designSystemV2');
   const journey = designSystemV2 && isFeatureEnabled('journeyProfile');
   const appearanceMode = activeTheme === AURORA_LIGHT_THEME_ID ? 'light' : 'dark';
-
-  const friendCount = communityManager.getFriendCount(userId);
-  const challengeStats = useMemo(() => friendChallengeManager.getUserStats(userId), [userId]);
-  const communitiesCount = useMemo(
-    () => communityManager.getUserCommunities(userId).length,
-    [userId],
-  );
 
   const unlockedAchievements = ACHIEVEMENTS.filter((a) => profile.achievements.includes(a.id));
   const lockedAchievements = showAllAchievements
@@ -94,13 +85,14 @@ export function ProfileV2() {
     }
   };
 
-  const handleInvite = () => {
+  const handleShareApp = () => {
     haptic.impact('light');
-    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/biblegames_bot')}&text=${encodeURIComponent('Приєднуйся до біблійної гри! Мій ID: ' + userId)}`;
+    const link = 'https://t.me/biblegames_bot';
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Приєднуйся до біблійної гри!')}`;
     try {
-      WebApp?.openTelegramLink?.(shareUrl);
+      WebApp.openTelegramLink(shareUrl);
     } catch {
-      navigator.clipboard.writeText(userId).then(() => showToast('ID скопійовано: ' + userId, 'success'));
+      navigator.clipboard.writeText(link).then(() => showToast('Посилання скопійовано', 'success'));
     }
   };
 
@@ -257,7 +249,7 @@ export function ProfileV2() {
         <ListRow
           leading={<Icon name="community" size={20} />}
           title="Спільноти"
-          subtitle={`${communitiesCount} приєднано`}
+          subtitle="Скоро"
           navigates
           onClick={() => navigate('/social/communities')}
         />
@@ -301,18 +293,8 @@ export function ProfileV2() {
 
       <section>
         <SectionHeader title="Соціальне" />
-        <div className={styles.socialQuickStats}>
-          <div>
-            <span>Друзі</span>
-            <strong>{friendCount}</strong>
-          </div>
-          <div>
-            <span>Перемоги</span>
-            <strong>{challengeStats.winRate}%</strong>
-          </div>
-        </div>
-        <button type="button" className={styles.inviteBtn} onClick={handleInvite}>
-          <Icon name="challenge" size={18} /> Запросити друга
+        <button type="button" className={styles.inviteBtn} onClick={handleShareApp}>
+          <Icon name="challenge" size={18} /> Поділитися застосунком
         </button>
       </section>
 

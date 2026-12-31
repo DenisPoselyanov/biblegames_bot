@@ -1,5 +1,6 @@
 import WebAppImport from '@twa-dev/sdk';
 import { resolveWebApp } from './telegramInterop';
+export { parseKahootCodeFromStartParam } from './startParam';
 
 // See telegramInterop.ts: the default import is not WebApp in the production bundle.
 const WebApp: typeof WebAppImport = resolveWebApp<typeof WebAppImport>(
@@ -67,11 +68,6 @@ const BOT_USERNAME = import.meta.env.VITE_BOT_USERNAME || 'biblegames_bot';
 export function buildKahootStartLink(code: string): string {
   const param = `kahoot_${code.toUpperCase()}`;
   return `https://t.me/${BOT_USERNAME}?startapp=${param}`;
-}
-
-export function parseKahootCodeFromStartParam(startParam: string): string | null {
-  const match = /^kahoot_([A-Z0-9]{6})$/i.exec(startParam.trim());
-  return match ? match[1].toUpperCase() : null;
 }
 
 /** Opens the share sheet with `text` and a link to the bot; the player picks who gets it. */
