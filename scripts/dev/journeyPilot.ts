@@ -21,7 +21,12 @@ const entry = z.object({
 }).strict();
 
 const planId = 'journey-second-chance';
-const modules = [
+export const journeyPlan = {
+  id: planId, title: 'Хто заслуговує на другий шанс?', themeId: 'prophets', testament: null,
+  description: 'Від саду до міста · Частина 1. Почни з Йони або відкрий Луки 15.',
+  source: 'authored' as const,
+};
+export const journeyModules = [
   { id: 'journey-jonah', title: 'Йона', description: 'Чому пророк тікає? · 5 уроків' },
   { id: 'journey-luke-15', title: 'Луки 15', description: 'Хто погодиться радіти? · 3 уроки' },
 ];
@@ -33,7 +38,7 @@ export function loadJourneyPilot() {
   return rows.map((row, index) => {
     const jonah = row.id.startsWith('lesson_journey-jonah-');
     if (jonah !== (index < 5)) throw Error('Unexpected pilot order');
-    const moduleId = modules[jonah ? 0 : 1].id;
+    const moduleId = journeyModules[jonah ? 0 : 1].id;
     const block = (blockType: LessonRevisionBlock['blockType'], payload: Record<string, unknown>): LessonRevisionBlock =>
       ({ id: row.id + '-' + blockType, blockType, schemaVersion: 1, payload });
     const blocks = [
@@ -64,15 +69,11 @@ export function loadJourneyPilot() {
   });
 }
 
-// Fixture for an isolated in-memory sandbox only. No production CLI or external DB.
+// Fixture for an isolated in-memory sandbox only: it publishes. The real database gets drafts from scripts/content/seed-journey-lessons.ts.
 export async function seedJourneyPilot(repos: LearningRepositories) {
   const rows = loadJourneyPilot();
-  await repos.plans.upsert({
-    id: planId, title: 'Хто заслуговує на другий шанс?', themeId: 'prophets', testament: null,
-    description: 'Від саду до міста · Частина 1. Почни з Йони або відкрий Луки 15.',
-    status: 'published', source: 'authored',
-  });
-  for (const [position, item] of modules.entries()) {
+  await repos.plans.upsert({ ...journeyPlan, status: 'published' });
+  for (const [position, item] of journeyModules.entries()) {
     await repos.modules.upsert({ ...item, position, planId, status: 'published', source: 'authored' });
   }
   for (const [i, { lesson, position, goal, testament }] of rows.entries()) {
