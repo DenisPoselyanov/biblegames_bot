@@ -14,6 +14,7 @@ export type FlagName =
   | 'lessonCatalogue'
   | 'lessonMaps'
   | 'cartographer'
+  | 'bibleAtlas'
   | 'profileSettingsV2'
   | 'lightThemeDefault'
   | 'designSystemV2';
@@ -47,6 +48,8 @@ const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   lessonMaps: true,
   // «Картограф», the map game (/play/cartographer). A prototype hidden from players.
   cartographer: import.meta.env?.DEV ?? false,
+  // «Атлас», all lesson maps by period (/learn/atlas). Hidden from players.
+  bibleAtlas: import.meta.env?.DEV ?? false,
   profileSettingsV2: true,
   lightThemeDefault: true,
   // Phase 3.5 full rollout (2026-09-22, WS7 close-out): design-v2
