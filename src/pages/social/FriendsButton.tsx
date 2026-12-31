@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { awardsFrom } from '../../../contracts/schemas/competition';
 import { Icon } from '../../components/Icon';
 import { Button, ListRow, Pill } from '../../components/ui';
@@ -13,7 +14,9 @@ export const FriendPanel = lazy(() => import('./FriendPanel'));
 export function FriendsButton({ code, initialId, present, hub }: {
   code?: string; initialId?: string; present?: string[]; hub?: boolean;
 }) {
-  const [open, setOpen] = useState(Boolean(initialId));
+  const [params, setParams] = useSearchParams();
+  const met = hub ? params.get('friend') ?? undefined : undefined;
+  const [open, setOpen] = useState(Boolean(initialId || met));
   const [rating, setRating] = useState(false);
   const [selected, setSelected] = useState(initialId);
   const { data } = useFriends();
@@ -35,14 +38,17 @@ export function FriendsButton({ code, initialId, present, hub }: {
       {shown.length > 0 && <AwardShelf label="Мої кубки" awards={shown} />}
       <ListRow leading={<Icon name="trophy" size={20} />} title="Рейтинг тижня" subtitle={standing}
         navigates onClick={() => show(true)} />
-      <ListRow leading={<Icon name="users" size={20} />} title="Друзі та запрошення"
+      <ListRow leading={<Icon name="users" size={20} />} title="Друзі"
         trailing={count ? <Pill tone="accent">{count}</Pill> : undefined} navigates onClick={() => show(false)} />
     </div> : <Button fullWidth variant="secondary" onClick={() => show(false)}>
-      {(code ? 'Запросити друзів' : 'Друзі та запрошення') + (count ? ' · ' + count : '')}
+      {(code ? 'Запросити друзів' : 'Друзі') + (count ? ' · ' + count : '')}
     </Button>}
     {open && <Suspense fallback={<p>Завантажуємо…</p>}>
-      <FriendPanel initialRating={rating} present={present} initialId={selected} code={code}
-        close={() => { setOpen(false); setSelected(undefined); }} />
+      <FriendPanel initialRating={rating} present={present} initialId={selected} code={code} met={met}
+        close={() => {
+          setOpen(false); setSelected(undefined);
+          if (met) setParams({}, { replace: true });
+        }} />
     </Suspense>}
   </>;
 }

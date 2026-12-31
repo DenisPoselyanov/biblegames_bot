@@ -70,9 +70,10 @@ export function buildKahootStartLink(code: string): string {
   return `https://t.me/${BOT_USERNAME}?startapp=${param}`;
 }
 
-/** Opens the share sheet with `text` and a link to the bot; the player picks who gets it. */
-export function shareText(text: string): void {
-  const link = `https://t.me/${BOT_USERNAME}`;
+export const buildFriendLink = (code: string) => `https://t.me/${BOT_USERNAME}?startapp=f_${code}`;
+
+/** Opens the share sheet with `text` and a link (the bot by default); the player picks who gets it. */
+export function shareText(text: string, link = `https://t.me/${BOT_USERNAME}`): void {
   const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
   if (isInsideTelegram()) WebApp.openTelegramLink?.(url);
   else if (navigator.share) void navigator.share({ text: `${text}\n${link}` }).catch(() => undefined);
