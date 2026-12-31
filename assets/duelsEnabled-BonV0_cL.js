@@ -1,0 +1,1 @@
+import{y as e}from"./index-BypUd4Rv.js";import{o as t}from"./today-OsIrHbpS.js";var n=()=>t()&&e(`designSystemV2`)&&e(`journeyProfile`)&&e(`friendDuels`);export{n as t};
