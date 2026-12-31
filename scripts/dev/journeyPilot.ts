@@ -4,6 +4,7 @@ import { imagePayload, mapPayload, mapTaskPayload, matchPairsPayload, orderEvent
 import type { LearningRepositories } from '../../server/domains/learning/repository';
 import { runLessonQualityChecks } from '../../server/domains/learning/qualityChecks';
 import type { LessonRevisionBlock } from '../../server/domains/learning/types';
+import type { JourneyCycle } from './journeyCycles';
 
 const text = z.string().trim().min(1);
 const entry = z.object({
@@ -70,14 +71,16 @@ export function loadJourneyPilot() {
 }
 
 // Fixture for an isolated in-memory sandbox only: it publishes. The real database gets drafts from scripts/content/seed-journey-lessons.ts.
-export async function seedJourneyPilot(repos: LearningRepositories) {
-  const rows = loadJourneyPilot();
-  await repos.plans.upsert({ ...journeyPlan, status: 'published' });
-  for (const [position, item] of journeyModules.entries()) {
-    await repos.modules.upsert({ ...item, position, planId, status: 'published', source: 'authored' });
+export async function seedJourneyPilot(
+  repos: LearningRepositories,
+  { plan, modules, rows } = { plan: journeyPlan, modules: journeyModules, rows: loadJourneyPilot() } as JourneyCycle,
+) {
+  await repos.plans.upsert({ ...plan, status: 'published' });
+  for (const [position, item] of modules.entries()) {
+    await repos.modules.upsert({ ...item, position, planId: plan.id, status: 'published', source: 'authored' });
   }
   for (const [i, { lesson, position, goal, testament }] of rows.entries()) {
-    await repos.objectives.upsert({ id: lesson.objectiveId, title: goal, planId, position: i,
+    await repos.objectives.upsert({ id: lesson.objectiveId, title: goal, planId: plan.id, position: i,
       status: 'published', source: 'authored', testament });
     const { lessonId, blocks, ...fields } = lesson;
     await repos.lessons.upsert({ ...fields, id: lessonId, position, status: 'draft', source: 'authored' });

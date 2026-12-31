@@ -60,8 +60,9 @@ export function ScripturePanel({
       {state === 'ready' && passage && passage.verses.length > 0 && (
         <ul className={styles.verseList}>
           {passage.verses.map((v) => (
-            <li key={v.verse} className={styles.verseItem}>
-              <span className={styles.verseNum}>{v.verse}</span>
+            <li key={`${v.chapter ?? ''}:${v.verse}`} className={styles.verseItem}>
+              {/* A passage across chapters names the chapter where a new one begins. */}
+              <span className={styles.verseNum}>{v.chapter && v.verse === 1 ? `${v.chapter}:1` : v.verse}</span>
               <span>{v.text}</span>
             </li>
           ))}

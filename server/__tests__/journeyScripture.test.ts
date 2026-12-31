@@ -16,3 +16,11 @@ it('distinguishes a whole chapter from an explicit first verse', async () => {
   expect(single.verses.map(row => row.verse)).toEqual([1]);
   expect(fetchBollsVerses).toHaveBeenCalledWith('UTT', 32, 2, [1]);
 });
+
+it('joins a passage that crosses into the next chapter', async () => {
+  const joined = await getScripturePassage('Марка 15:2–16:1', 'UTT');
+  expect(joined.verses).toEqual([
+    { verse: 2, text: 'B', chapter: 15 },
+    { verse: 1, text: 'A', chapter: 16 },
+  ]);
+});
