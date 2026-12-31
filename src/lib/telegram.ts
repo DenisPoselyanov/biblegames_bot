@@ -70,6 +70,15 @@ export function buildKahootStartLink(code: string): string {
   return `https://t.me/${BOT_USERNAME}?startapp=${param}`;
 }
 
+/** Opens the share sheet with `text` and a link to the bot; the player picks who gets it. */
+export function shareText(text: string): void {
+  const link = `https://t.me/${BOT_USERNAME}`;
+  const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+  if (isInsideTelegram()) WebApp.openTelegramLink?.(url);
+  else if (navigator.share) void navigator.share({ text: `${text}\n${link}` }).catch(() => undefined);
+  else window.open(url, '_blank', 'noopener');
+}
+
 export function shareKahootRoom(code: string, title?: string): void {
   const link = buildKahootStartLink(code);
   const text = title
@@ -103,6 +112,21 @@ export function syncTelegramChromeColors(backgroundColor: string): void {
     }
   } catch (e) {
     console.warn('Telegram chrome color sync failed:', e);
+  }
+}
+
+/**
+ * While something is dragged by finger, Telegram must not read a downward swipe
+ * as «close the app» (Bot API 7.7+). Returns the undo.
+ */
+export function holdVerticalSwipes(): () => void {
+  try {
+    if (!WebApp.isVersionAtLeast?.('7.7') || !WebApp.isVerticalSwipesEnabled) return () => {};
+    WebApp.disableVerticalSwipes();
+    return () => WebApp.enableVerticalSwipes();
+  } catch (e) {
+    console.warn('Vertical swipes toggle failed:', e);
+    return () => {};
   }
 }
 

@@ -18,6 +18,7 @@ import { AppSkeleton } from './components/skeletons';
 import { StartParamRedirect } from './components/StartParamRedirect';
 import { useTelegramBackButton } from './hooks/useTelegram';
 import { isFeatureEnabled } from './lib/flags';
+import { placesEnabled } from './pages/places/enabled';
 import { LEGACY_REDIRECTS } from './lib/routes/legacyRedirects';
 import { LearningHub } from './pages/learn/LearningHub';
 import { PlayHub } from './pages/play/PlayHub';
@@ -139,6 +140,18 @@ const Communities = lazy(() =>
 const StudioGate = lazy(() =>
   import('./pages/studio/StudioGate').then((m) => ({ default: m.StudioGate })),
 );
+
+const LessonCatalogue = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled('designSystemV2')
+  ? lazy(() => import('./pages/catalogue/LessonCatalogue').then((m) => ({ default: m.LessonCatalogue })))
+  : null;
+
+const MapSample = isFeatureEnabled('lessonCatalogue') && isFeatureEnabled('designSystemV2')
+  ? lazy(() => import('./pages/catalogue/maps/MapSample').then((m) => ({ default: m.MapSample })))
+  : null;
+
+const Places = placesEnabled()
+  ? lazy(() => import('./pages/places/Places').then((m) => ({ default: m.Places })))
+  : null;
 
 // Dev-only WS3 visual QA harness (DESIGN_RULES §20.3) — tree-shaken out of production builds.
 const DesignSystemFixture = import.meta.env.DEV
@@ -423,6 +436,18 @@ export default function App() {
             )}
 
             <Route path="studio/*" element={<ErrorBoundary><LazyPage><StudioGate /></LazyPage></ErrorBoundary>} />
+
+            {LessonCatalogue && (
+              <Route path="learn/catalogue" element={<ErrorBoundary><LazyPage><LessonCatalogue /></LazyPage></ErrorBoundary>} />
+            )}
+
+            {MapSample && (
+              <Route path="learn/maps" element={<ErrorBoundary><LazyPage><MapSample /></LazyPage></ErrorBoundary>} />
+            )}
+
+            {Places && (
+              <Route path="places" element={<ErrorBoundary><LazyPage><Places /></LazyPage></ErrorBoundary>} />
+            )}
 
             {DesignSystemFixture && (
               <Route path="dev/design-system" element={<LazyPage><DesignSystemFixture /></LazyPage>} />

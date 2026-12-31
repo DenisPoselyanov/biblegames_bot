@@ -8,6 +8,7 @@
  * dev-only: `@electric-sql/pglite` is a `devDependency`; never import this from
  * runtime code.
  */
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
@@ -28,11 +29,26 @@ export interface TestDatabase {
   close: () => Promise<void>;
 }
 
-/** Fresh migrated database per call. Cheap enough to make one per test file. */
-export async function createTestDatabase(): Promise<TestDatabase> {
-  const client = new PGlite();
+/**
+ * Where the test run keeps an already migrated database (`testGlobalSetup.ts`).
+ * Unset outside vitest, e.g. in the sandboxes.
+ */
+export const SNAPSHOT_ENV = 'TEST_DB_SNAPSHOT';
+
+let snapshot: Promise<Blob> | undefined;
+
+const readSnapshot = (path: string) => (snapshot ??= readFile(path).then((bytes) => new Blob([bytes])));
+
+/**
+ * Fresh, isolated, migrated database per call. Opened from the run's snapshot
+ * where there is one, which is several times faster than migrating;
+ * `fromMigrations` runs the real migrations, for the tests of the migrations.
+ */
+export async function createTestDatabase({ fromMigrations = false } = {}): Promise<TestDatabase> {
+  const path = fromMigrations ? undefined : process.env[SNAPSHOT_ENV];
+  const client = new PGlite(path ? { loadDataDir: await readSnapshot(path) } : {});
   const raw = drizzle(client, { schema });
-  await migrate(raw, { migrationsFolder: MIGRATIONS_FOLDER });
+  if (!path) await migrate(raw, { migrationsFolder: MIGRATIONS_FOLDER });
   return {
     db: raw as unknown as Database,
     raw,

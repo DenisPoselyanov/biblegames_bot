@@ -36,19 +36,123 @@
   border: 1px solid var(--lesson-task-border);
 }
 
+/* One task on the screen sits straight on the canvas (no box around boxes). */
+.taskOpen {
+  padding: 0;
+}
+
+.tasks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: var(--measure-read);
+  margin-inline: auto;
+}
+
+.taskCounter {
+  margin: 0;
+  font-size: var(--fs-read-meta);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tasks ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taskDot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.taskDot:disabled {
+  cursor: default;
+}
+
+.taskDot span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--progress-track);
+  transition: width var(--duration-fast) var(--ease-smooth);
+}
+
+.taskRight span {
+  background: var(--state-success);
+}
+
+.taskMissed span {
+  background: var(--state-danger);
+}
+
+.taskNow span {
+  width: 20px;
+}
+
+.taskNow:not(.taskRight, .taskMissed) span {
+  background: var(--progress-fill);
+}
+
+.taskDot:focus-visible {
+  outline: 2px solid var(--border-focus);
+  border-radius: var(--radius-sm);
+}
+
 /* ── design-v2 reader chrome — Phase 4.5 WS5 «Розділи» ── */
 
-/* F5: close + section stepper stay on screen while the section scrolls. */
+/* The reader is one phone screen, as in Telegram: a fixed header, a fixed
+   action and a middle that scrolls. Nothing floats over the text, so the bars
+   need no background of their own. */
+.page.reader {
+  /* Telegram's height, but never taller than what is visible: outside a Mini
+     App its script reports 100vh, which hides the button behind the browser bar. */
+  height: min(var(--tg-viewport-stable-height, 100dvh), 100dvh);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The window never scrolls here, so the reserved scrollbar column (index.css)
+   would only show as a dark strip on desktop Telegram. */
+:global(:root):has(.reader) {
+  scrollbar-gutter: auto;
+}
+
+.readerScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  /* Room for focus rings, which the scroll box would otherwise clip. */
+  margin-inline: calc(-1 * var(--space-xs));
+  padding: var(--space-xs);
+  scrollbar-width: none;
+}
+
+.readerScroll > * {
+  flex-shrink: 0;
+}
+
+/* F5: close + section stepper. */
 .readerBar {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-dropdown);
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-top: calc(-1 * var(--space-xs));
-  padding: var(--space-xs) 0 var(--space-sm);
-  background: var(--bg-app);
 }
 
 .stepper {
@@ -193,14 +297,15 @@
   color: var(--accent-spiritual-text);
 }
 
-/* The one action stays reachable without scrolling back up. */
+/* The one action stays reachable without scrolling. */
+/* Thumb zone, but clear of the bottom edge, which belongs to the system
+   swipe. --tg-safe-area-inset-bottom is Telegram's own inset in full screen. */
 .readerAction {
-  position: sticky;
-  bottom: 0;
-  padding: var(--space-md) 0 calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
-  /* Fade only over the top padding: the hint (F2) may wrap to two lines and
-     must sit on a solid canvas, not over the section's text (WS7). */
-  background: linear-gradient(180deg, transparent, var(--bg-app) var(--space-md));
+  flex-shrink: 0;
+  padding-bottom: max(
+    var(--space-md),
+    calc(var(--tg-safe-area-inset-bottom, 0px) - env(safe-area-inset-bottom, 0px))
+  );
 }
 
 /* F2: «Далі» looks muted until the section's tasks are answered, but stays
@@ -247,7 +352,9 @@
   color: var(--text-primary);
 }
 
-.doneTitle:focus {
+.doneTitle:focus,
+.lessonTitle:focus {
+  /* The shell moves focus here for screen readers; a heading is not a control. */
   outline: none;
 }
 

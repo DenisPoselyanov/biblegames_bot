@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "biblegames-phone",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--host", "--port", "5200", "--strictPort"],
+      "port": 5200
+    },
+    {
       "name": "biblegames-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

@@ -1,0 +1,185 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-title);
+  line-height: var(--lh-read-title);
+  text-wrap: balance;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chipOn {
+  border-color: var(--border-focus);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.grid,
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid {
+  gap: var(--space-lg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+}
+
+.cardHead h2,
+.cardHead p {
+  margin: 0;
+}
+
+.cardName {
+  font-size: var(--fs-lg);
+}
+
+.cardAbout {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* Long blocks fade out instead of being cut mid-line. */
+.preview {
+  max-height: 220px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 170px, transparent 220px);
+}
+
+.preview > * {
+  margin-block: 0;
+}
+
+.cardActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.list {
+  gap: var(--space-sm);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-lg);
+  background: var(--lesson-task-bg);
+}
+
+.rowName {
+  flex: 1;
+  display: flex;
+  gap: var(--space-sm);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.rowNumber {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.up svg {
+  transform: rotate(180deg);
+}
+
+.row button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  color: var(--text-secondary);
+}
+
+.empty p {
+  margin: 0;
+}
+
+/* The main action stays within thumb reach, above the swipe area. */
+.action {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding-block: var(--space-md) max(var(--space-xl), env(safe-area-inset-bottom));
+  background: var(--bg-app);
+}
+
+/* Both labels stay on one line down to 320px. */
+.cardActions button {
+  padding-inline: var(--space-sm);
+  white-space: nowrap;
+}
+
+.formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: var(--space-xs);
+}
+
+.formats button {
+  padding-inline: var(--space-xs);
+}
+
+.formatAbout {
+  margin: var(--space-sm) 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  text-align: center;
+}

@@ -6,7 +6,7 @@
 
 ---
 
-> **28.12.2026:** порядок і конкретні механіки друзів, дуелі та груп уточнені в [SOCIAL_INTERACTIONS](../SOCIAL_INTERACTIONS.md) (ADR-024).
+> **28.12.2026:** порядок і конкретні механіки друзів, дуелі та груп уточнені в [SOCIAL_INTERACTIONS](../SOCIAL_INTERACTIONS.md) (ADR-025).
 
 ## 1. Product outcome
 

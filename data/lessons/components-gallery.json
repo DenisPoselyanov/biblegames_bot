@@ -1,0 +1,374 @@
+{
+  "_about": "Every lesson block type in one lesson: seeded by `npm run lesson:sandbox` and used as the samples of the hidden catalogue (src/pages/catalogue). Never published as lesson content. Block payloads are copied from the other lesson files.",
+  "plan": {
+    "id": "plan_components-gallery",
+    "themeId": "prophets",
+    "title": "Вітрина компонентів",
+    "description": "Усі блоки уроку в одному місці. Лише для перегляду на локальному сервері.",
+    "testament": "old_testament"
+  },
+  "modules": [
+    {
+      "id": "module_components-gallery",
+      "title": "Компоненти",
+      "description": "Усі блоки уроку."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "objective_components-gallery",
+      "title": "Переглянути компоненти уроку",
+      "topicPath": "Пророки › Йона › Милосердя"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson_components-gallery",
+      "moduleId": "module_components-gallery",
+      "objectiveId": "objective_components-gallery",
+      "title": "Усі компоненти уроку",
+      "description": "Усі блоки уроку так, як їх бачить гравець.",
+      "blocks": [
+        {
+          "blockType": "heading",
+          "payload": {
+            "text": "Доручення, від якого тікають"
+          }
+        },
+        {
+          "blockType": "text",
+          "payload": {
+            "text": "Буря минула, Йона таки дійшов до Ніневії, і місто покаялося. Найкращий результат, якого може чекати проповідник. А пророк розсердився."
+          }
+        },
+        {
+          "blockType": "image",
+          "payload": {
+            "src": "/lessons/jonah-storm.anim.svg",
+            "alt": "Корабель у бурю під вечірнім небом",
+            "width": 800,
+            "height": 450
+          }
+        },
+        {
+          "blockType": "glossary",
+          "payload": {
+            "term": "Ніневія",
+            "definition": "Велике місто на річці Тигр, столиця Ассирійської імперії; сьогодні — руїни біля Мосула в Іраку."
+          }
+        },
+        {
+          "blockType": "character_card",
+          "payload": {
+            "name": "Йона",
+            "role": "Пророк з Ізраїлю, син Аміттая",
+            "facts": [
+              "Пророкував за часів царя Єровоама II",
+              "Утік від Божого доручення до Таршішу",
+              "Три дні та три ночі був у середині великої риби",
+              "Ісус згадує «ознаку Йони пророка» (Матвія 12:39–41)"
+            ],
+            "quote": "Я єврей, і боюся я Господа, Небесного Бога, що вчинив море та суходіл.",
+            "reference": "Йона 1:9"
+          }
+        },
+        {
+          "blockType": "scripture",
+          "payload": {
+            "reference": "Йона 4:1–2",
+            "translation": "Огієнко",
+            "text": "І було це для Йони на досаду, досаду велику, і він запалився. І молився він до Господа та й казав: О Господи, чи ж не це моє слово, поки я ще був на своїй землі? Тому я перед тим утік до Таршішу, бо я знав, що Ти Бог милостивий та милосердий, довготерпеливий та многомилостивий, і Ти жалкуєш за зло."
+          }
+        },
+        {
+          "blockType": "scripture",
+          "payload": {
+            "reference": "Йона 1:1–6",
+            "translation": "Редакційний переказ",
+            "text": "Йона отримує доручення піти до Ніневії, але сідає на корабель до Таршішу. Під час бурі капітан знаходить Йону внизу, де той спить.",
+            "isParaphrase": true,
+            "reading": {
+              "prompt": "Хто будить Йону? Порівняй слова у віршах 2 і 6. Зверни увагу, що в обох випадках Йону просять зробити після того, як він встане.",
+              "academy": {
+                "term": "Два голоси",
+                "detail": "Спочатку до Йони звертається Господь, потім капітан. Прочитай обидва звернення вголос. Перший посилає пророка говорити до міста. Другий просить його звернутися до Бога. Який ефект створює цей повтор?"
+              }
+            }
+          }
+        },
+        {
+          "blockType": "explanation",
+          "payload": {
+            "text": "Лише тепер ми дізнаємося, чому Йона тікав. Він не боявся, що його не послухають. Він боявся, що послухають, і Бог помилує."
+          }
+        },
+        {
+          "blockType": "question",
+          "payload": {
+            "prompt": "Чому Йона тікав до Таршішу?",
+            "options": [
+              "Боявся, що ніневітяни його вб’ють",
+              "Знав, що Бог милостивий і може їх помилувати",
+              "Не знав дороги до Ніневії",
+              "Вважав себе надто слабким для проповіді"
+            ],
+            "correctIndex": 1,
+            "explanation": "Йона сам це каже в 4:2. Він добре знає, який Бог, і саме це йому не до душі."
+          }
+        },
+        {
+          "blockType": "question",
+          "payload": {
+            "prompt": "Яка частина цієї історії зачепила тебе найбільше?",
+            "options": [
+              "Буря на морі",
+              "Молитва в череві риби",
+              "Покаяння Ніневії",
+              "Розмова під кущем"
+            ]
+          }
+        },
+        {
+          "blockType": "true_false",
+          "payload": {
+            "prompt": "Правда чи міф?",
+            "statements": [
+              {
+                "text": "У книзі Йони написано, що Йону проковтнув кит.",
+                "isTrue": false,
+                "explanation": "У Йони 1:17 сказано «велика риба». Слово «кит» з’являється в деяких перекладах Матвія 12:40."
+              },
+              {
+                "text": "Йона проповідував: «Ще сорок день, і Ніневія буде зруйнована!»",
+                "isTrue": true,
+                "explanation": "Йона 3:4."
+              },
+              {
+                "text": "Ніневітяни не повірили Йоні й насміялися з нього.",
+                "isTrue": false,
+                "explanation": "«І ніневітяни ввірували в Бога, і оголосили піст» (Йона 3:5) — від найбільшого до найменшого."
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "order_events",
+          "payload": {
+            "prompt": "Що сталося після проповіді?",
+            "items": [
+              "Ніневітяни повірили Богові й оголосили піст",
+              "Бог пожалував місто",
+              "Йона сів за містом чекати",
+              "Виріс кущ, і Йона зрадів тіні",
+              "Кущ усох, і Йона зомлів на сонці"
+            ],
+            "explanation": "Йона 3:5 – 4:8. Кущ з’являється вже після того, як місто помилуване: це урок для самого пророка."
+          }
+        },
+        {
+          "blockType": "fill_blank",
+          "payload": {
+            "reference": "Йона 4:11",
+            "translation": "Огієнко",
+            "text": "А Я не ___ б над Ніневією, цим великим містом, що в ньому більше дванадцяти десятисячок люда, які не вміють розрізняти правиці своєї від своєї лівиці, та численна худоба?",
+            "answer": "змилувався",
+            "distractors": [
+              "запалився",
+              "посміявся",
+              "відвернувся"
+            ],
+            "explanation": "Книга закінчується Божим запитанням. Відповіді Йони ми так і не чуємо."
+          }
+        },
+        {
+          "blockType": "match_pairs",
+          "payload": {
+            "prompt": "Зістав місце чи річ з тим, що з ними сталося",
+            "pairs": [
+              {
+                "left": "Яфа",
+                "right": "Там Йона знайшов корабель"
+              },
+              {
+                "left": "Таршіш",
+                "right": "Куди Йона хотів утекти"
+              },
+              {
+                "left": "Велика риба",
+                "right": "Три дні та три ночі"
+              },
+              {
+                "left": "Ніневія",
+                "right": "Місто, що покаялося"
+              },
+              {
+                "left": "Рициновий кущ",
+                "right": "Виріс за одну ніч і всох"
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "reveal",
+          "payload": {
+            "kicker": "Чи знав ти?",
+            "front": "Скільки людей жило в Ніневії — за словами Самого Бога?",
+            "back": "«Більше дванадцяти десятисячок люда» — понад 120 тисяч людей, «які не вміють розрізняти правиці своєї від своєї лівиці» (Йона 4:11)."
+          }
+        },
+        {
+          "blockType": "scenario",
+          "payload": {
+            "situation": "Людина, яка тебе образила, щиро покаялася, і всі навколо радіють. А тобі гірко.",
+            "choices": [
+              {
+                "text": "Чесно скажу про це Богові",
+                "response": "Йона теж молився без прикрас. Бог не відвернувся, а почав із ним розмову.",
+                "reference": "Йона 4:2–4"
+              },
+              {
+                "text": "Відійду вбік і почекаю, чим це скінчиться",
+                "response": "Так зробив Йона: сів за містом. Бог прийшов і туди та лагідно запитав, чи слушний його гнів.",
+                "reference": "Йона 4:5, 9"
+              },
+              {
+                "text": "Порадію разом з іншими, хоч це й важко",
+                "response": "Саме до цього веде останнє запитання книги: дивитися на людину так, як дивиться Бог.",
+                "reference": "Йона 4:11"
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "memory_verse",
+          "payload": {
+            "reference": "Йона 4:2",
+            "translation": "Огієнко",
+            "text": "Ти Бог милостивий та милосердий, довготерпеливий та многомилостивий"
+          }
+        },
+        {
+          "blockType": "memory_pairs",
+          "payload": {
+            "prompt": "Знайди пари: хто або що і яку роль мав у Йони",
+            "pairs": [
+              { "left": "Яфа", "right": "Звідси Йона відплив" },
+              { "left": "Таршіш", "right": "Куди Йона тікав" },
+              { "left": "Ніневія", "right": "Куди його послав Бог" },
+              { "left": "Кущ", "right": "Дав тінь на один день" }
+            ]
+          }
+        },
+        {
+          "blockType": "verse_builder",
+          "payload": {
+            "reference": "Йона 4:2",
+            "translation": "Огієнко",
+            "parts": ["Ти Бог милостивий", "та милосердий,", "довготерпеливий", "та многомилостивий"]
+          }
+        },
+        {
+          "blockType": "spot_error",
+          "payload": {
+            "prompt": "У переказі одна помилка. Торкнися її",
+            "segments": [
+              "Бог послав Йону проповідувати в Ніневію.",
+              "Йона сів на корабель, що плив до Єгипту.",
+              "У морі здійнялася велика буря.",
+              "Моряки кинули Йону за борт, і море стихло."
+            ],
+            "wrongIndex": 1,
+            "correction": "Корабель плив до Таршішу.",
+            "explanation": "Так сказано в Йони 1:3: пророк пішов у Яфу і знайшов корабель до Таршішу."
+          }
+        },
+        {"blockType": "dialogue", "payload": {"title": "Розмова під час бурі", "translation": "Огієнко", "hero": "Йона", "lines": [{"speaker": "Керівник корабля", "reference": "Йона 1:6", "text": "Чого ти спиш? Уставай, заклич до свого Бога, може згадає цей Бог про нас, і ми не згинемо."}, {"speaker": "Моряки", "reference": "Йона 1:8", "text": "Яке твоє зайняття, і звідки ти йдеш? Який твій край, і з якого ти народу?"}, {"speaker": "Йона", "reference": "Йона 1:9", "text": "Я єврей, і боюся я Господа, Небесного Бога, що вчинив море та суходіл."}, {"speaker": "Моряки", "reference": "Йона 1:11", "text": "Що ми зробимо тобі, щоб утихомирилось море, щоб не заливало нас?"}, {"speaker": "Йона", "reference": "Йона 1:12", "text": "Візьміть мене, і киньте мене до моря, і втихомириться море перед вами; бо я знаю, що через мене оця велика буря на вас."}]}},
+        {"blockType": "map", "payload": {"view": "jonah-flight", "period": "assyria", "places": ["joppa", "nineveh", "tarshish"], "steps": [{"text": "Господь посилає Йону в Ніневію, на схід.", "routes": ["jonah-call"], "focus": "nineveh"}, {"text": "А Йона сходить у порт і пливе в протилежний бік, на захід.", "routes": ["jonah-flight"]}], "caption": "Куди саме він плив, точно не відомо."}},
+        {"blockType": "map", "payload": {"view": "assyria-exile", "period": "assyria", "places": ["samaria", "gozan", "media", "nineveh", "babylon", "hamath"], "steps": [{"text": "Ассирійці взяли столицю Ізраїлю й переселили людей далеко на схід (2 Царів 17:6).", "routes": ["israel-exile"]}, {"text": "А на їхнє місце цар привів переселенців з інших земель (2 Царів 17:24).", "routes": ["samaria-settlers"]}], "caption": "Доріг Біблія не описує, тому вони пунктирні."}},
+        {"blockType": "map", "payload": {"view": "assyria-judah", "period": "assyria", "places": ["lachish", "libnah", "jerusalem", "samaria"], "steps": [{"text": "Ассирійський цар Санхерів захоплює укріплені міста Юди (2 Царів 18:13–14).", "routes": [], "focus": "lachish"}, {"text": "Звідти він посилає воєначальників до Єзекії (2 Царів 18:17).", "routes": ["assyria-envoys"]}], "caption": "Це близько 701 року до Р. Х."}},
+        {"blockType": "map", "payload": {"view": "jesus-galilee", "period": "jesus", "places": ["nazareth", "cana", "nain", "capernaum", "bethsaida", "caesarea-philippi"], "steps": [{"text": "Ісус залишає Назарет і поселяється в Капернаумі біля озера (Матвія 4:13).", "routes": ["jesus-to-capernaum"]}, {"text": "Біля воріт міста Наїн Він воскрешає сина вдови (Луки 7:11–15).", "routes": ["jesus-to-nain"]}, {"text": "Далеко на півночі Петро називає Його Христом (Марка 8:27–29).", "routes": ["jesus-to-caesarea"]}], "caption": "Доріг Біблія не описує, тому вони пунктирні."}},
+        {"blockType": "map", "payload": {"view": "jesus-lake", "period": "jesus", "places": ["capernaum", "chorazin", "bethsaida", "magdala", "tiberias", "gergesa"], "steps": [{"text": "Біля озера Ісус кличе рибалок іти за Ним (Матвія 4:18–20).", "routes": [], "focus": "capernaum"}, {"text": "Тут Він переправляється на другий берег, і дорогою здіймається буря (Марка 4:35–5:1).", "routes": ["jesus-lake-crossing"], "focus": "gergesa"}], "caption": "Озеро невелике: близько 21 км завдовжки й 13 км завширшки."}},
+        {"blockType": "map", "payload": {"view": "jesus-journeys", "period": "jesus", "places": ["nazareth", "capernaum", "bethany-jordan", "jerusalem", "bethlehem", "jericho"], "steps": [{"text": "Йосип і Марія йдуть на перепис, і в місті Давида народжується Ісус (Луки 2:4–7).", "routes": ["jesus-to-bethlehem"]}, {"text": "Дорослим Він приходить із Галілеї на Йордан і хреститься від Івана (Марка 1:9).", "routes": ["jesus-to-jordan"], "focus": "bethany-jordan"}, {"text": "Наприкінці Він іде за Йорданом і через Єрихон піднімається до Єрусалима (Марка 10:1, 46; 11:1).", "routes": ["jesus-last-journey"]}], "caption": "Де саме хрестив Іван, точно не відомо."}},
+        {"blockType": "map", "payload": {"view": "primeval-east", "period": "primeval", "places": ["babylon", "erech", "nineveh"], "steps": [{"text": "Серед чотирьох річок саду названо Тигр і Євфрат (Буття 2:10–14). Де був сам сад, не відомо.", "routes": [], "highlight": ["tigris", "euphrates"]}, {"text": "Після потопу ковчег спинився на горах Арарату (Буття 8:4). Це цілий гірський край, а не одна вершина.", "routes": [], "highlight": ["ararat"]}, {"text": "Згодом люди оселяються на рівнині й будують місто з вежею, яке назвали Вавилоном (Буття 11:2–9).", "routes": [], "focus": "babylon"}], "caption": "Точного місця саду, пристані ковчега й вежі текст не дає."}},
+        {"blockType":"map","payload":{"view":"patriarchs-east","period":"patriarchs","places":["ur","haran","shechem"],"steps":[{"text":"Родина Тераха виходить з Ура в землю Ханаан і дорогою оселяється в місті {haran} (Буття 11:31).","routes":["abraham-from-ur"]},{"text":"Господь кличе Аврама йти далі, і він приходить у Ханаан, до місця {shechem} (Буття 12:1–6).","routes":["abraham-to-canaan"],"highlight":["canaan"]},{"text":"У краї настає голод, і Аврам іде в Єгипет (Буття 12:10).","routes":["abraham-to-egypt"],"highlight":["egypt"]}],"caption":"Шляхи відновлені за давніми дорогами: текст їх не описує."}},
+        {"blockType":"map","payload":{"view":"patriarchs-jacob","period":"patriarchs","places":["beersheba","bethel","penuel","shechem","hebron"],"steps":[{"text":"Яків тікає від Ісава (Буття 27:41–45). Дорогою він бачить уві сні сходи до неба й називає те місце {bethel} (Буття 28:10–19).","routes":["jacob-to-haran"],"focus":"bethel"},{"text":"Через двадцять років він іде з Харана через край {gilead}. Біля броду через {jabbok} бореться всю ніч і називає те місце {penuel} (Буття 31:21, 38; 32:22–30).","routes":["jacob-return"],"focus":"penuel","highlight":["jabbok"]},{"text":"Далі Яків іде через {shechem} і {bethel} до батька в місто {hebron} (Буття 33:18; 35:6, 27).","routes":["jacob-to-hebron"],"focus":"hebron"}],"caption":"Харан лежить далеко на північ, за межею цієї карти."}},
+        {"blockType":"map","payload":{"view":"patriarchs-joseph","period":"patriarchs","places":["hebron","shechem","dothan"],"steps":[{"text":"Батько посилає Йосипа з долини Хеврона до братів у {shechem}. Той знаходить їх далі, у місцевості {dothan} (Буття 37:12–17).","routes":["joseph-search"]},{"text":"Брати продають його купцям, які йдуть із краю {gilead} в Єгипет (Буття 37:25–28).","routes":["joseph-caravan"],"focus":"dothan","highlight":["gilead"]}],"caption":"Шлях каравану показано приблизно, уздовж давньої приморської дороги."}},
+        {"blockType":"map","payload":{"view":"exodus-egypt","period":"exodus","places":["rameses"],"steps":[{"text":"Ізраїль у рабстві будує фараонові міста-комори; одне з них — {rameses} (Вихід 1:11).","routes":[],"focus":"rameses","highlight":["egypt-exodus"]},{"text":"Мойсей тікає від фараона й оселяється в краї {midian}. Згодом біля гори Хорив його кличе Бог (Вихід 2:15; 3:1–10).","routes":["moses-to-midian"],"highlight":["midian"]}],"caption":"Місто {rameses} показано за найпоширенішим припущенням."}},
+        {"blockType":"map","payload":{"view":"exodus-sea","period":"exodus","places":["rameses","succoth-egypt","etham","pi-hahiroth","marah"],"steps":[{"text":"Після Пасхи народ виходить із міста {rameses}. Зупинки по дорозі: {succoth-egypt}, а далі {etham}, на краю пустелі (Вихід 12:37; 13:20).","routes":["exodus-to-sea"]},{"text":"Біля моря народ наздоганяє військо фараона, та Бог відкриває дорогу по суші (Вихід 14:9, 21–22). Де саме це було, напевно не відомо.","routes":["exodus-across"]}],"caption":"Показано один із кількох можливих шляхів."}},
+        {"blockType":"map","payload":{"view":"exodus-sinai","period":"exodus","places":["marah","elim","rephidim","sinai"],"steps":[{"text":"Три дні народ іде пустелею без води. У місці {marah} вода гірка, і Бог робить її придатною для пиття (Вихід 15:22–25).","routes":["exodus-across"],"focus":"marah"},{"text":"Наступна стоянка — {elim}: дванадцять джерел і сімдесят пальм (Вихід 15:27).","routes":["exodus-to-elim"],"focus":"elim"},{"text":"У пустелі Сін Бог дає манну, а в місцевості {rephidim} вода тече зі скелі (Вихід 16:1–15; 17:1–6).","routes":["exodus-to-rephidim"]},{"text":"Третього місяця народ стає табором навпроти гори {sinai} (Вихід 19:1–2).","routes":["exodus-to-sinai"],"focus":"sinai"}],"caption":"Гора {sinai} і стоянки дорогою відомі лише за припущеннями."}},
+        {"blockType":"map","payload":{"view":"exodus-wilderness","period":"exodus","places":["sinai","kadesh","hor","nebo","jericho"],"steps":[{"text":"Народ доходить до місця {kadesh}. Звідси Мойсей посилає розвідників оглянути землю, а через невіру народ лишається в пустелі на сорок років (Числа 13:26; 14:33–34; 32:8).","routes":["wilderness-to-kadesh"]},{"text":"Згодом народ іде до гори {hor}. Там умирає Аарон (Числа 20:22–28).","routes":["wilderness-to-hor"],"focus":"hor"},{"text":"Едом не пропустив їх, тож від гори {hor} вони обходять його землю і стають у моавських степах напроти міста {jericho} (Числа 20:21; 21:4; 22:1).","routes":["wilderness-round-edom"],"highlight":["edom","moab"]},{"text":"З гори {nebo} Мойсей бачить обіцяну землю і там, у краї Моав, умирає (Повторення Закону 34:1–5).","routes":["moses-to-nebo"],"focus":"nebo"}],"caption":"Між названими зупинками минають роки."}},
+        {"blockType":"map","payload":{"view":"conquest-jordan","period":"conquest","places":["shittim","adam","gilgal","jericho","ai"],"steps":[{"text":"З місця {shittim} Ісус Навин посилає двох розвідників у Єрихон (Ісуса Навина 2:1).","routes":["spies-to-jericho"]},{"text":"Священики з ковчегом ступають у Йордан, вода вгорі стає стіною, і народ переходить річку по сухому (Ісуса Навина 3:14–17).","routes":["jordan-crossing"]},{"text":"Перший табір на обіцяній землі — {gilgal}. Тут ставлять дванадцять каменів із Йордану (Ісуса Навина 4:19–20).","routes":[], "highlight": ["gilgal"]},{"text":"Народ кричить, сурми сурмлять, і мури Єрихону падають (Ісуса Навина 6:20).","routes":[], "highlight": ["jericho"]},{"text":"Місто {ai} спершу відбиває наступ, а з другої спроби Ізраїль його бере (Ісуса Навина 7:2–5; 8:1–28).","routes":["jericho-to-ai"], "highlight": ["ai"]}],"caption":"Де саме були табір {gilgal} і місто {ai}, достеменно невідомо."}},
+        {"blockType":"map","payload":{"view":"conquest-south","period":"conquest","places":["gilgal","gibeon","azekah","makkedah","lachish","hebron","debir"],"steps":[{"text":"Жителі міста {gibeon} хитрістю укладають з Ізраїлем мир (Ісуса Навина 9:3–15).","routes":[], "highlight": ["gibeon"]},{"text":"П'ять царів нападають на союзників Ізраїля, і Ісус Навин цілу ніч іде на допомогу (Ісуса Навина 10:5–9).","routes":["gilgal-to-gibeon"]},{"text":"Вороги тікають. Бог кидає на них каміння з неба, а Ісус Навин просить сонце зупинитися (Ісуса Навина 10:10–12).","routes":["pursuit"]},{"text":"Далі Ізраїль бере міста півдня: від місця {makkedah} аж до міста {debir} (Ісуса Навина 10:28–39).","routes":["southern-campaign"]}],"caption":"Шлях між названими містами проведено схематично."}},
+        {"blockType":"map","payload":{"view":"conquest-north","period":"conquest","places":["hazor","merom"],"steps":[{"text":"Цар міста {hazor} збирає північних царів біля вод {merom} (Ісуса Навина 11:1–5).","routes":["kings-to-merom"],"focus":"merom"},{"text":"Ісус Навин нападає на них зненацька й перемагає (Ісуса Навина 11:7–8).","routes":[],"focus":"merom"},{"text":"Потім він бере місто {hazor}, головне серед тих царств, і спалює його (Ісуса Навина 11:10–11).","routes":["merom-to-hazor"],"focus":"hazor"}]}},
+        {"blockType":"map","payload":{"view":"conquest-tribes","period":"conquest","places":["shiloh"],"steps":[{"text":"Два з половиною коліна отримали землю на схід від Йордану ще за Мойсея: Рувим, Ґад і половина Манасії (Ісуса Навина 13:8).","routes":[],"highlight":["reuben","gad","manasseh-east"]},{"text":"На заході першими наділи отримують Юда та нащадки Йосипа: Єфрем і друга половина Манасії (Ісуса Навина 15:1; 16:1; 17:1).","routes":[],"highlight":["judah","ephraim","manasseh-west"]},{"text":"У місті {shiloh} ставлять намет зборів і кидають жереб. Веніамін отримує землю між Юдою та синами Йосипа, а Симеон — серед наділу Юди (Ісуса Навина 18:1, 11; 19:1).","routes":[],"highlight":["benjamin","simeon"]},{"text":"Далі наділи отримують північні коліна: Завулон, Іссахар, Асир і Нефталим (Ісуса Навина 19:10, 17, 24, 32).","routes":[],"highlight":["zebulun","issachar","asher","naphtali"]},{"text":"Останнім жереб випадає Дану (Ісуса Навина 19:40).","routes":[],"highlight":["dan"]}], "caption": "Межі земель колін приблизні."}},
+        {"blockType":"map","payload":{"view":"conquest-refuge","period":"conquest","places":["kedesh-galilee","shechem","hebron","golan","ramoth-gilead","bezer"],"steps":[{"text":"Той, хто ненавмисно вбив людину, міг утекти до міста-сховища. На захід від Йордану їх три: {kedesh-galilee}, {shechem} і Хеврон (Ісуса Навина 20:7).","routes":[], "highlight": ["kedesh-galilee", "shechem", "hebron"]},{"text":"Ще три — на схід від Йордану: {bezer}, {ramoth-gilead} і {golan} (Ісуса Навина 20:8).","routes":[], "highlight": ["bezer", "ramoth-gilead", "golan"]}]}},
+        {"blockType":"map","payload":{"view":"judges-deborah","period":"judges","places":["kedesh-naphtali","tabor","harosheth","megiddo"],"steps":[{"text":"Девора передає Баракові Боже веління. Він скликає десять тисяч воїнів і піднімається на гору {tabor} (Суддів 4:6, 10, 12).","routes":["barak-to-tabor"]},{"text":"Сісера виводить дев'ятсот залізних колісниць до потоку {kishon} (Суддів 4:13).","routes":["sisera-to-kishon"],"highlight":["kishon"]},{"text":"Барак спускається з гори, і Господь наводить страх на військо Сісери. Пісня Девори каже, що ворогів змів потік {kishon} (Суддів 4:14–15; 5:21).","routes":["barak-down"],"highlight":["kishon"]},{"text":"Сісера тікає пішки до намету Яїли поблизу міста {kedesh-naphtali} (Суддів 4:11, 17).","routes":["sisera-flight"],"highlight":["kedesh-naphtali"]}],"caption":"Місце битви й шляхи показано приблизно."}},
+        {"blockType":"map","payload":{"view":"judges-gideon","period":"judges","places":["ophrah","harod","abel-meholah","succoth-jordan","penuel-town","jogbehah"],"steps":[{"text":"Гедеон потай молотить пшеницю. У місті {ophrah} ангел Господній кличе його рятувати Ізраїль (Суддів 6:11–14).","routes":[],"highlight":["ophrah"]},{"text":"Біля джерела {harod} Бог лишає з Гедеоном тільки триста чоловік (Суддів 7:1–7).","routes":["gideon-to-harod"],"highlight":["harod"]},{"text":"Уночі триста воїнів сурмлять і розбивають глечики. Ворожий табір тікає до Йордану (Суддів 7:19–22).","routes":["camp-flight"]},{"text":"Гедеон переходить Йордан. Міста {succoth-jordan} і {penuel-town} відмовляють його втомленим людям у хлібі (Суддів 8:4–8).","routes":["gideon-over-jordan"],"highlight":["succoth-jordan","penuel-town"]},{"text":"Дорогою кочовиків він наздоганяє ворогів і бере в полон двох царів (Суддів 8:11–12).","routes":["gideon-nomads"]}],"caption":"Погоня тривала далі на схід: місце останньої битви певно не відоме."}},
+        {"blockType":"map","payload":{"view":"judges-jephthah","period":"judges","places":["tob","mizpah-gilead","aroer-ammon","minnith"],"steps":[{"text":"Брати виганяють Їфтаха, і він оселяється в краї {tob} (Суддів 11:2–3).","routes":[],"highlight":["tob"]},{"text":"Коли Аммон іде війною, старійшини просять Їфтаха повернутися й стати вождем (Суддів 11:5–11).","routes":["jephthah-home"],"highlight":["gilead-judges","mizpah-gilead"]},{"text":"Їфтах дає обітницю, іде на Аммон і перемагає: від міста {aroer-ammon} аж до околиць міста {minnith} (Суддів 11:29–33).","routes":["jephthah-campaign"],"highlight":["ammon"]},{"text":"Удома, у місті {mizpah-gilead}, першою його зустрічає єдина дочка. Тепер обітниця стосується її (Суддів 11:30–31, 34–35).","routes":[],"focus":"mizpah-gilead"}],"caption":"Більшість цих міст відомі лише за припущеннями."}},
+        {"blockType":"map","payload":{"view":"judges-samson","period":"judges","places":["zorah","timnah","ashkelon","gaza","hebron"],"steps":[{"text":"Самсон народжується в родині з міста {zorah}, з коліна Дана (Суддів 13:2, 24).","routes":[],"highlight":["zorah"]},{"text":"У місті {timnah} він бере дружину-філістимлянку. Коли його загадку видають, він іде в місто {ashkelon} і вбиває там тридцять чоловіків (Суддів 14:1–19).","routes":["samson-to-timnah","samson-to-ashkelon"]},{"text":"Серед ночі Самсон виносить браму міста {gaza} на гору навпроти Хеврона (Суддів 16:1–3).","routes":["gaza-gates"]},{"text":"Даліла видає його ворогам. Осліпленого Самсона ведуть у місто {gaza} (Суддів 16:18–21).","routes":["samson-captive"],"highlight":["gaza"]},{"text":"Там він валить стовпи дому й гине разом із ворогами. Рідні ховають його неподалік міста {zorah} (Суддів 16:29–31).","routes":[],"highlight":["gaza","zorah"]}]}},
+        {"blockType":"map","payload":{"view":"judges-ruth","period":"judges","places":["bethlehem"],"steps":[{"text":"У краю голод. Елімелех, Ноомі та двоє їхніх синів ідуть із міста {bethlehem} жити в Моав (Рут 1:1–2).","routes":["ruth-road"],"highlight":["moab-judges"]},{"text":"Там умирає Елімелех, а згодом і обидва сини. Ноомі лишається з невістками (Рут 1:3–5).","routes":[],"highlight":["moab-judges"]},{"text":"Ноомі вирушає додому. Рут не лишає її й іде з нею в чужий для себе край (Рут 1:6–7, 16–18).","routes":["ruth-road"]},{"text":"Вони приходять у місто {bethlehem} на початку жнив ячменю (Рут 1:19, 22).","routes":[],"focus":"bethlehem"}],"caption":"Якою дорогою вони йшли, у книзі не сказано."}},
+        {"blockType":"map","payload":{"view":"kingdom-saul","period":"united-kingdom","places":["gibeah","jabesh-gilead","gilgal","gilboa","beth-shan"],"steps":[{"text":"Самуїл помазує Саула на царя, і Саул повертається додому, у місто {gibeah} (1 Самуїла 10:1, 24–26).","routes":[],"highlight":["gibeah"]},{"text":"Аммонський цар бере в облогу місто {jabesh-gilead}. Саул збирає військо й рятує його (1 Самуїла 11:1–11).","routes":["saul-to-jabesh"],"highlight":["jabesh-gilead"]},{"text":"Народ іде в {gilgal} і радісно утверджує Саула царем (1 Самуїла 11:14–15).","routes":["saul-to-gilgal"],"highlight":["gilgal"]},{"text":"Минають роки. У битві з філістимлянами на горі {gilboa} гинуть Саул і три його сини (1 Самуїла 31:1–6).","routes":[],"highlight":["gilboa"]},{"text":"Тіло царя вивішують на мурі міста {beth-shan}. Воїни з міста {jabesh-gilead} ідуть цілу ніч, щоб забрати його й поховати (1 Самуїла 31:10–13).","routes":["men-of-jabesh"],"highlight":["beth-shan"]}]}},
+        {"blockType":"map","payload":{"view":"kingdom-elah","period":"united-kingdom","places":["socoh","azekah","bethlehem","gath","ekron"],"steps":[{"text":"Філістимляни стають табором між містами {socoh} і {azekah}. Навпроти, через долину, — військо Саула (1 Самуїла 17:1–3).","routes":[],"highlight":["socoh","azekah"]},{"text":"Давид, син Єссея з міста {bethlehem}, виходить проти велетня Голіафа й перемагає його каменем із пращі (1 Самуїла 17).","routes":["david-to-camp"],"highlight":["bethlehem"]},{"text":"Філістимляни тікають. Їх женуть аж до міст {gath} і {ekron} (1 Самуїла 17).","routes":["pursuit-to-gath","pursuit-to-ekron"]}],"caption":"Де саме в долині був двобій, невідомо."}},
+        {"blockType":"map","payload":{"view":"kingdom-flight","period":"united-kingdom","places":["gibeah","nob","gath","adullam","en-gedi","ziklag"],"steps":[{"text":"Саул хоче вбити Давида. У місті {nob} священник дає втікачеві хліб і меч Голіафа (1 Самуїла 21:2–10).","routes":["david-to-nob"],"highlight":["nob"]},{"text":"Давид тікає в {gath}, а звідти — до печери біля міста {adullam}. Туди сходиться його рідня (1 Самуїла 21:11; 22:1).","routes":["david-to-adullam"],"highlight":["adullam"]},{"text":"У печері в пустелі {en-gedi} Давид може вбити Саула, але лише відрізає край його плаща (1 Самуїла 24).","routes":["david-to-en-gedi"],"highlight":["en-gedi"]},{"text":"Згодом Давид знову йде до філістимлян, і цар міста {gath} віддає йому {ziklag} (1 Самуїла 27:2–6).","routes":["david-to-ziklag"],"highlight":["ziklag"]}],"caption":"Між цими зупинками Давид переходив ще багато разів."}},
+        {"blockType":"map","payload":{"view":"kingdom-david","period":"united-kingdom","places":["hebron","jerusalem","kiriath-jearim"],"steps":[{"text":"У Хевроні Давида помазують на царя: спершу над Юдою, а через сім із половиною років — над усім Ізраїлем (2 Самуїла 2:4; 5:3–5).","routes":[],"highlight":["hebron"]},{"text":"Давид здобуває {jerusalem} і робить його своїм містом (2 Самуїла 5:6–9).","routes":["david-to-jerusalem"],"highlight":["jerusalem"]},{"text":"Ковчег Божий довго стояв у місті {kiriath-jearim}. Давид із радістю переносить його до себе (1 Самуїла 7:1–2; 2 Самуїла 6:2–12).","routes":["ark-to-jerusalem"]},{"text":"Тут Бог обіцяє Давидові, що його престол стоятиме навіки (2 Самуїла 7:12–16).","routes":[],"focus":"jerusalem"}]}},
+        {"blockType":"map","payload":{"view":"kingdom-solomon","period":"united-kingdom","places":["jerusalem","gibeon","tyre","joppa","gezer","megiddo","hazor"],"steps":[{"text":"У місті {gibeon} Соломон просить у Бога не багатства, а мудрого серця (1 Царів 3:4–15).","routes":["solomon-to-gibeon"],"highlight":["gibeon"]},{"text":"Цар міста {tyre} дає кедри для храму. Їх сплавляють морем у місто {joppa}, а звідти везуть у {jerusalem} (1 Царів 5; 2 Хронік 2).","routes":["cedar-rafts"],"highlight":["tyre"]},{"text":"Сім років Соломон будує храм Господній у місті {jerusalem} (1 Царів 6).","routes":[],"highlight":["jerusalem"]},{"text":"Він укріплює й інші міста: {hazor}, {megiddo} і {gezer} (1 Царів 9:15).","routes":[],"highlight":["hazor","megiddo","gezer"]}]}},
+        {"blockType":"map","payload":{"view":"kingdom-sheba","period":"united-kingdom","places":["jerusalem","ezion-geber","sheba","ophir"],"steps":[{"text":"Про мудрість Соломона чують далеко. Цариця з краю {sheba} їде до нього з пахощами й золотом (1 Царів 10:1–2, 10).","routes":["queen-of-sheba"],"highlight":["sheba"]},{"text":"У порту {ezion-geber} Соломон будує кораблі. Вони привозять золото з краю {ophir} (1 Царів 9).","routes":[],"highlight":["ezion-geber","ophir"]}],"caption":"Дорогу цариці показано приблизно, а де був край {ophir}, невідомо."}},
+        {"blockType":"map","payload":{"view":"divided-split","period":"divided-kingdom","places":["jerusalem","shechem-kingdom","penuel-town","bethel-kingdom","dan","samaria"],"steps":[{"text":"Соломон помер. Народ сходиться в {shechem-kingdom} і просить його сина полегшити тягар, але той відповідає суворо (1 Царів 12:1–16).","routes":["heir-to-shechem"],"highlight":["shechem-kingdom"]},{"text":"Північні коліна ставлять царем Єровоама. З домом Давида лишається Юда. Тепер царств два (1 Царів 12:19–20).","routes":[],"highlight":["israel-kingdom","judah-kingdom"]},{"text":"Єровоам укріплює {shechem-kingdom} і {penuel-town} (1 Царів 12:25).","routes":[],"highlight":["shechem-kingdom","penuel-town"]},{"text":"Щоб народ не ходив до Храму, він ставить двох золотих тельців: у місті {bethel-kingdom} і в місті {dan} (1 Царів 12:26–30).","routes":[],"highlight":["bethel-kingdom","dan"]},{"text":"Згодом столицею північного царства стає {samaria} (1 Царів 16:23–29).","routes":[],"highlight":["samaria"]}]}},
+        {"blockType":"map","payload":{"view":"divided-elijah","period":"divided-kingdom","places":["cherith","zarephath","carmel","jezreel"],"steps":[{"text":"Ілля каже цареві Ахаву, що дощу не буде, і ховається біля потоку {cherith}. Їжу йому приносять круки (1 Царів 17:1–6).","routes":[],"highlight":["cherith"]},{"text":"Потік висихає. У місті {zarephath} Іллю приймає вдова, і борошно з олією в неї не закінчуються (1 Царів 17:7–16).","routes":["elijah-to-zarephath"],"highlight":["zarephath"]},{"text":"На горі {carmel} пророки Ваала кличуть марно. Ілля молиться, і Господь посилає вогонь (1 Царів 18:20–39).","routes":["elijah-to-carmel"],"highlight":["carmel"]},{"text":"Нарешті йде дощ. Ілля біжить перед колісницею царя аж до міста {jezreel} (1 Царів 18:41–46).","routes":["elijah-to-jezreel"],"highlight":["jezreel"]}]}},
+        {"blockType":"map","payload":{"view":"divided-horeb","period":"divided-kingdom","places":["jezreel","beersheba-kingdom","horeb","abel-meholah"],"steps":[{"text":"Цариця Єзавель погрожує Іллі. Він тікає на південь, у місто {beersheba-kingdom}, а далі сам іде в пустелю (1 Царів 19:1–4).","routes":[],"highlight":["beersheba-kingdom"]},{"text":"Ангел дає йому хліб і воду. Сорок днів і ночей Ілля йде до гори {horeb} (1 Царів 19:5–8).","routes":["elijah-to-horeb"],"highlight":["horeb"]},{"text":"Господь говорить до нього не у вітрі, не в землетрусі й не у вогні, а в тихому голосі (1 Царів 19:9–13).","routes":[],"focus":"horeb"},{"text":"Бог посилає Іллю назад. Він знаходить Єлисея з міста {abel-meholah} за плугом і кидає на нього свій плащ (1 Царів 19:15–21).","routes":["elijah-from-horeb"],"highlight":["abel-meholah"]}],"caption":"Де ця гора і якою дорогою Ілля повертався, достеменно невідомо."}},
+        {"blockType":"map","payload":{"view":"divided-chariot","period":"divided-kingdom","places":["gilgal-elijah","bethel-kingdom","jericho","jordan-elijah"],"steps":[{"text":"Ілля йде в останню дорогу: {gilgal-elijah}, {bethel-kingdom}, {jericho}. Єлисей не хоче його лишати (2 Царів 2:1–6).","routes":["last-road"],"highlight":["gilgal-elijah"]},{"text":"Біля Йордану Ілля вдаряє плащем по воді. Вона розступається, і обидва переходять (2 Царів 2:7–8).","routes":[],"highlight":["jordan-elijah"]},{"text":"За річкою з’являється вогненна колісниця, і Ілля у вихорі підноситься на небо (2 Царів 2:9–12).","routes":[],"focus":"jordan-elijah"},{"text":"Єлисей піднімає плащ Іллі. Вода розступається й перед ним, і він повертається в {jericho} (2 Царів 2:13–18).","routes":["elisha-back"],"highlight":["jericho"]}]}},
+        {"blockType":"map","payload":{"view":"divided-elisha","period":"divided-kingdom","places":["shunem","carmel","damascus","samaria","jordan-naaman","dothan-kingdom"],"steps":[{"text":"У місті {shunem} помирає хлопчик. Мати їде до Єлисея на гору {carmel}, і Бог повертає дитині життя (2 Царів 4:18–37).","routes":["mother-to-carmel"],"highlight":["shunem","carmel"]},{"text":"Воєначальник Нааман хворий на проказу. З листом від свого царя він їде з міста {damascus} по допомогу (2 Царів 5:1–9).","routes":["naaman-to-samaria"],"highlight":["damascus"]},{"text":"Єлисей велить йому сім разів зануритися в Йордані. Нааман сердиться, але слухається й одужує (2 Царів 5:10–14).","routes":["naaman-to-jordan"],"highlight":["jordan-naaman"]},{"text":"Вороже військо оточує {dothan-kingdom}. Слуга Єлисея бачить навколо вогненних коней і колісниці (2 Царів 6:13–17).","routes":[],"highlight":["dothan-kingdom"]},{"text":"Засліплених воїнів Єлисей приводить у місто {samaria}. Їх годують і відпускають додому (2 Царів 6:18–23).","routes":["army-to-samaria"],"highlight":["samaria"]}],"caption":"Де саме Нааман зійшов до річки, невідомо."}},
+        {"blockType":"map","payload":{"view":"divided-amos","period":"divided-kingdom","places":["tekoa","bethel-kingdom","jerusalem"],"steps":[{"text":"Амос — пастух із міста {tekoa} в Юді (Амос 1:1).","routes":[],"highlight":["tekoa"]},{"text":"Бог посилає його на північ. У місті {bethel-kingdom}, біля царського святилища, Амос говорить про суд і справедливість (Амос 5:21–24; 7:10–15).","routes":["amos-to-bethel"],"highlight":["bethel-kingdom"]},{"text":"Священник велить Амосові втікати назад у Юду. Той відповідає: послав мене Господь (Амос 7:12–15).","routes":[],"highlight":["judah-kingdom"]}]}},
+        {"blockType":"map","payload":{"view":"babylon-rise","period":"babylon","places":["nineveh","megiddo","riblah","carchemish","babylon","jerusalem"],"steps":[{"text":"Велика {nineveh} спустошена, Ассирія слабне (Наум 3:7). За її землі змагаються Єгипет і Вавилон.","routes":[],"highlight":["nineveh"]},{"text":"Фараон веде військо до Євфрату. Цар Юди Йосія стає йому на дорозі біля міста {megiddo} і гине (2 Царів 23:29–30).","routes":["necho-north"],"highlight":["megiddo"]},{"text":"У місті {riblah} фараон ув’язнює сина Йосії, відсилає його в Єгипет і ставить Юді іншого царя (2 Царів 23:31–34).","routes":[],"highlight":["riblah"]},{"text":"Біля міста {carchemish} Навуходоносор розбиває фараона. Тепер ці землі тримає Вавилон (Єремія 46:2; 2 Царів 24:7).","routes":["babylon-to-carchemish"],"highlight":["carchemish","babylonia"]}]}},
+        {"blockType":"map","payload":{"view":"babylon-exile","period":"babylon","places":["jerusalem","riblah","babylon","chebar"],"steps":[{"text":"Навуходоносор підходить до Єрусалима. Серед перших у Вавилон потрапляють Даниїл і його друзі (Даниїл 1:1–6).","routes":["exile-to-babylon"],"highlight":["babylon"]},{"text":"Згодом він забирає царя, воїнів і майстрів — десять тисяч людей (2 Царів 24:10–16).","routes":[],"highlight":["jerusalem"]},{"text":"Полонені живуть біля річки {chebar}. Там Бог показує видіння Єзекіїлю (Єзекіїль 1:1–3).","routes":[],"highlight":["babylon","chebar"]},{"text":"Єремія пише їм листа: будуйте доми, садіть сади. Через сімдесят років Бог поверне вас додому (Єремія 29:4–10).","routes":[],"highlight":["babylonia"]},{"text":"Коли Єрусалим падає, у полон ведуть і решту жителів (2 Царів 25:8–11).","routes":["exile-to-babylon"],"highlight":["jerusalem"]}],"caption":"Дорогу полонених показано приблизно: навпростець через пустелю не ходили."}},
+        {"blockType":"map","payload":{"view":"babylon-siege","period":"babylon","places":["jerusalem","lachish","azekah","jericho"],"steps":[{"text":"Вавилонське військо оточує Єрусалим. З укріплених міст Юди ще тримаються лише {lachish} і {azekah} (2 Царів 25:1–2; Єремія 34:6–7).","routes":[],"highlight":["lachish","azekah"]},{"text":"У місті голод, мур пробито. Цар Седекія тікає вночі, та його наздоганяють на рівнині біля міста {jericho} (2 Царів 25:3–7).","routes":["king-flees"],"highlight":["jericho"]},{"text":"Храм Господній спалено, мури зруйновано, людей ведуть у полон (2 Царів 25:8–11).","routes":[],"highlight":["jerusalem"]},{"text":"У краї лишають тільки бідних, щоб обробляли землю (2 Царів 25:12). Про спустіле місто плаче книга Плач Єремії (1:1).","routes":[],"highlight":["judah-kingdom"]}]}},
+        {"blockType":"map","payload":{"view":"babylon-remnant","period":"babylon","places":["mizpah-benjamin","tahpanhes"],"steps":[{"text":"Над тими, хто лишився, ставлять намісника. Він живе в місті {mizpah-benjamin}, і Єремія приходить до нього (2 Царів 25:22–24; Єремія 40:6).","routes":[],"highlight":["mizpah-benjamin"]},{"text":"Змовники вбивають намісника. Люди бояться помсти Вавилону (2 Царів 25:25–26).","routes":[],"focus":"mizpah-benjamin"},{"text":"Бог через Єремію каже не йти в Єгипет, але люди не слухають. Вони йдуть у місто {tahpanhes} і забирають пророка з собою (Єремія 42:19; 43:4–7).","routes":["to-tahpanhes"],"highlight":["tahpanhes"]}]}},
+        {"blockType":"map","payload":{"view":"persia-return","period":"persia","places":["babylon","jerusalem"],"steps":[{"text":"За одну ніч Вавилон втрачає царя Валтасара (Даниїл 5:30). Тепер тут править Персія.","routes":[],"highlight":["babylon"]},{"text":"Перський цар дозволяє юдеям повернутися й відбудувати храм Господній (Ездра 1:1–4).","routes":[],"highlight":["jerusalem"]},{"text":"Люди вирушають додому й несуть посуд, який колись забрали з Храму (Ездра 1:5–11).","routes":["return-home"]},{"text":"У Єрусалимі закладають основу нового храму. Одні співають, інші плачуть, бо пам’ятають перший (Ездра 3:8–13).","routes":[],"focus":"jerusalem"}],"caption":"Дорогу показано приблизно: навпростець через пустелю не ходили."}},
+        {"blockType":"map","payload":{"view":"persia-temple","period":"persia","places":["sidon","tyre","joppa","jerusalem","samaria"],"steps":[{"text":"Для храму знову везуть кедри: майстри з міст {sidon} і {tyre} сплавляють їх морем у місто {joppa} (Ездра 3:7).","routes":["second-cedars"],"highlight":["sidon","tyre","joppa"]},{"text":"Сусіди лякають будівників і підкуповують царських радників. Робота спиняється на роки (Ездра 4:4–5, 24).","routes":[],"highlight":["judea-province"]},{"text":"Бог посилає пророків, і вони піднімають людей: час будувати (Ездра 5:1–2; Огій 1:1–14).","routes":[],"highlight":["jerusalem"]}]}},
+        {"blockType":"map","payload":{"view":"persia-scroll","period":"persia","places":["jerusalem","babylon","ecbatana"],"steps":[{"text":"Намісник питає, хто дозволив будувати, і пише цареві: нехай пошукають указ (Ездра 5:3–17).","routes":["letter-to-king"],"highlight":["jerusalem"]},{"text":"Указ шукають у Вавилоні, а знаходять у місті {ecbatana}. Дозвіл справжній! (Ездра 6:1–5)","routes":["search-for-scroll"],"highlight":["ecbatana"]},{"text":"Цар велить не заважати й допомогти. Храм закінчено (Ездра 6:6–15).","routes":[],"highlight":["jerusalem"]}],"caption":"Дорогу листа показано приблизно."}},
+        {"blockType":"map","payload":{"view":"persia-esther","period":"persia","places":["susa","babylon","jerusalem"],"steps":[{"text":"Цар Персії править ста двадцятьма сімома краями — від Індії до Етіопії. Його престол у місті {susa} (Естер 1:1–2).","routes":[],"highlight":["persia-empire","susa"]},{"text":"Юдейка Естер стає царицею (Естер 2:5–17).","routes":[],"focus":"susa"},{"text":"Аман домагається наказу знищити всіх юдеїв. Естер три дні постить і йде до царя, ризикуючи життям (Естер 3:8–13; 4:13–16).","routes":[],"highlight":["susa"]},{"text":"Гінці на швидких конях везуть новий наказ у всі краї: юдеї можуть захищатися (Естер 8:9–14).","routes":[],"highlight":["persia-empire"]}]}},
+        {"blockType":"map","payload":{"view":"persia-ezra","period":"persia","places":["babylon","ahava","jerusalem"],"steps":[{"text":"Ездра добре знає Закон Божий і хоче навчати свій народ. Цар відпускає його в Єрусалим (Ездра 7:6–10).","routes":[],"highlight":["babylon"]},{"text":"Біля річки {ahava} люди постять і просять у Бога безпечної дороги. Царської охорони Ездра не просив (Ездра 8:15–23).","routes":["ezra-to-ahava"],"highlight":["ahava"]},{"text":"Дорога триває чотири місяці, і Бог береже їх від ворогів (Ездра 7:9; 8:31–32).","routes":["ezra-to-jerusalem"],"highlight":["jerusalem"]}],"caption":"Дорогу показано приблизно: навпростець через пустелю не ходили."}},
+        {"blockType":"map","payload":{"view":"persia-nehemiah","period":"persia","places":["susa-nehemiah","babylon","jerusalem"],"steps":[{"text":"У місті {susa-nehemiah} Неемія чує, що мури Єрусалима зруйновані. Він плаче, постить і молиться (Неемія 1:1–4).","routes":[],"highlight":["susa-nehemiah"]},{"text":"Цар помічає його смуток. Неемія просить відпустити його й дати листи до намісників (Неемія 2:1–8).","routes":[],"focus":"susa-nehemiah"},{"text":"З листами й вершниками Неемія долає довгу дорогу до Єрусалима (Неемія 2:9–11).","routes":["nehemiah-to-jerusalem"],"highlight":["jerusalem"]}],"caption":"Дорогу показано приблизно: навпростець через пустелю не ходили."}},
+        {"blockType":"map","payload":{"view":"persia-walls","period":"persia","places":["jerusalem","samaria","ono"],"steps":[{"text":"Уночі Неемія оглядає зруйновані мури й каже людям: збудуймо їх (Неемія 2:11–18).","routes":[],"highlight":["jerusalem"]},{"text":"Сусіди сміються й погрожують. Будівники працюють зі зброєю напоготові (Неемія 4).","routes":[],"highlight":["samaria"]},{"text":"Вороги кличуть Неемію на рівнину {ono}, щоб заподіяти йому зло. Він не йде: робота важлива (Неемія 6:1–4).","routes":[],"highlight":["ono"]},{"text":"За п’ятдесят два дні мур готовий (Неемія 6:15). Ездра читає народові Закон, і всі слухають (Неемія 8:1–8).","routes":[],"highlight":["jerusalem"]}]}},
+        {"blockType":"map","payload":{"view":"greek-alexander","period":"intertestamental","places":["macedonia","tyre","alexandria","jerusalem","babylon","susa"],"steps":[{"text":"У місті {susa} Даниїл бачить видіння: козел із одним рогом перемагає барана. Баран — це царі Мідії та Персії, козел — цар Греції (Даниїл 8:1–8, 20–21).","routes":[],"highlight":["susa","persia-empire"]},{"text":"З історії: Александр Великий іде з краю {macedonia} на південь, бере місто {tyre} і засновує Олександрію (332–331 до Р. Х.).","routes":["alexander-to-egypt"],"highlight":["macedonia","tyre","alexandria"]},{"text":"З історії: далі він здобуває {babylon} і {susa}. Перське царство впало (331–330 до Р. Х.).","routes":["alexander-to-susa"],"highlight":["babylon","susa"]},{"text":"Великий ріг зламався, і виросли чотири (Даниїл 8:8, 22). З історії: Александр помер молодим, і його полководці поділили царство.","routes":[],"highlight":["babylon"]}]}},
+        {"blockType":"map","payload":{"view":"greek-kings","period":"intertestamental","places":["alexandria","antioch","jerusalem"],"steps":[{"text":"Даниїл говорить про царя півдня й царя півночі (Даниїл 11:5–6). З історії: грецькі царі правили Єгиптом із міста {alexandria}, а Сирією — з міста {antioch}.","routes":[],"highlight":["alexandria","antioch","egypt","syria-greek"]},{"text":"З історії: Юдея лежала між ними й переходила з рук у руки. Грецьку мову розуміли скрізь, і в Єгипті Писання переклали грецькою.","routes":[],"highlight":["jerusalem","alexandria"]},{"text":"Даниїл попереджав, що святиню зневажать (Даниїл 11:31). З історії: цар із півночі осквернив Храм (167 до Р. Х.).","routes":[],"highlight":["antioch","jerusalem"]},{"text":"З історії: юдеї повстали, повернули Храм і очистили його (164 до Р. Х.). На згадку про це святкували й за днів Ісуса (Івана 10:22).","routes":[],"highlight":["jerusalem"]}]}},
+        {"blockType":"map","payload":{"view":"roman-world","period":"intertestamental","places":["rome","jerusalem"],"steps":[{"text":"З історії: римський полководець Помпей входить в Єрусалим (63 до Р. Х.). Відтоді Юдея залежить від Риму.","routes":[],"highlight":["rome","jerusalem"]},{"text":"Рим ставить над Юдеєю царя Ірода (Луки 1:5). З історії: він заново відбудовує Храм; про це будівництво згадують і в Івана 2:20.","routes":[],"highlight":["jerusalem"]},{"text":"Август наказує переписати всю землю, і Йосип із Марією йдуть у місто Давида (Луки 2:1–5).","routes":[],"highlight":["roman-empire"]},{"text":"Саме в цей час Бог посилає у світ Ісуса (Галатів 4:4). Дороги імперії й спільна мова згодом допоможуть нести Добру Новину.","routes":[],"focus":"jerusalem"}]}},
+        {"blockType":"map","payload":{"view":"herod-land","period":"intertestamental","places":["jerusalem","bethlehem","caesarea","caesarea-philippi"],"steps":[{"text":"Цар Ірод править усім цим краєм. За його днів у місті {bethlehem} народжується Ісус (Матвія 2:1–3).","routes":[],"highlight":["bethlehem","judea","samaria","galilee"]},{"text":"Ірод помер, і Юдею отримав його син Архелай (Матвія 2:22). З історії: край поділили між трьома синами.","routes":[],"highlight":["judea","samaria"]},{"text":"На півночі правлять двоє інших синів Ірода: один — у краї, де виріс Ісус, другий — далі на північний схід (Луки 3:1).","routes":[],"highlight":["galilee","caesarea-philippi"]},{"text":"Над Юдеєю Рим згодом ставить своїх намісників. Один із них — Понтій Пилат (Луки 3:1). З історії: жили вони в місті {caesarea}.","routes":[],"highlight":["caesarea","judea"]}]}},
+        {"blockType":"map","payload":{"view":"paul-damascus","period":"paul","places":["jerusalem","damascus","caesarea","tarsus","antioch"],"steps":[{"text":"Савл іде з Єрусалима в Дамаск, щоб зв’язати учнів Ісуса. Перед містом його осяює світло, і він чує голос Ісуса (Дії 9:1–6).","routes":["saul-to-damascus"],"highlight":["damascus"]},{"text":"У синагогах Дамаска він уже говорить, що Ісус — Син Божий. Його хочуть убити, і вночі учні спускають його з муру в коші (Дії 9:20–25).","routes":["saul-back"],"highlight":["damascus","jerusalem"]},{"text":"У Єрусалимі йому знову загрожують. Брати відводять його в Кесарію й відсилають у рідний Тарс (Дії 9:26–30).","routes":["saul-to-tarsus"],"highlight":["caesarea","tarsus"]},{"text":"Варнава знаходить Савла й приводить в Антіохію. Вони навчають там цілий рік, і саме там учнів уперше називають християнами (Дії 11:25–26).","routes":["saul-to-antioch"],"highlight":["antioch"]}]}},
+        {"blockType":"map","payload":{"view":"paul-first","period":"paul","places":["antioch","paphos","perga","antioch-pisidia","iconium","lystra","derbe"],"steps":[{"text":"Церква в Антіохії посилає Варнаву й Савла. Вони пливуть на Кіпр і проходять увесь острів (Дії 13:2–6).","routes":["paul-1-out"],"highlight":["antioch","paphos"]},{"text":"З міста {perga} вони йдуть через гори. У місті {antioch-pisidia} Павло говорить у синагозі, і Слово шириться по всій країні (Дії 13:14, 49).","routes":["paul-1-inland"],"highlight":["perga","antioch-pisidia"]},{"text":"В Іконії багато хто вірить, але апостолам загрожують. У Лістрі Павла б’ють камінням, та він устає й іде далі, у місто {derbe} (Дії 14:1–20).","routes":[],"highlight":["iconium","lystra","derbe"]},{"text":"Вони повертаються тими самими містами й підбадьорюють учнів, а тоді пливуть додому. Церкві розповідають, що Бог відчинив двері віри й іншим народам (Дії 14:21–27).","routes":["paul-1-back"],"highlight":["antioch"]}]}},
+        {"blockType":"map","payload":{"view":"paul-second","period":"paul","places":["antioch","troas","philippi","thessalonica","athens","corinth","ephesus"],"steps":[{"text":"Павло вирушає суходолом, у Лістрі до нього приєднується Тимофій. Дух Святий веде їх аж до моря, у Троаду (Дії 15:40 – 16:8).","routes":["paul-2-asia"],"highlight":["antioch","troas"]},{"text":"Уночі Павло бачить чоловіка, який просить допомоги. Вони перепливають море. У місті {philippi} вірує Лідія (Дії 16:9–15).","routes":["paul-2-crossing"],"highlight":["troas","philippi"]},{"text":"У Солуні одні вірять, інші здіймають бунт, і Павло йде далі. У місті {athens} він розповідає про Бога, Якого там не знали (Дії 17:1–23).","routes":["paul-2-south"],"highlight":["thessalonica","athens"]},{"text":"У місті {corinth} Павло живе півтора року й виробляє намети разом з Акилою та Прискиллою (Дії 18:1–11).","routes":[],"highlight":["corinth"]},{"text":"Дорогою додому він зупиняється в Ефесі, пливе в Кесарію й повертається в Антіохію (Дії 18:18–22).","routes":["paul-2-back"],"highlight":["ephesus","antioch"]}]}},
+        {"blockType":"map","payload":{"view":"paul-third","period":"paul","places":["antioch","ephesus","troas","philippi","miletus","caesarea","jerusalem"],"steps":[{"text":"Павло знову йде суходолом, зміцнює учнів і приходить в Ефес (Дії 18:23; 19:1).","routes":["paul-3-asia"],"highlight":["antioch","ephesus"]},{"text":"В Ефесі він навчає понад два роки, і Слово чують усі, хто живе в Азії (Дії 19:8–10).","routes":[],"highlight":["ephesus"]},{"text":"Далі він обходить грецькі церкви й три місяці живе на півдні. Через змову вертається суходолом і пливе в Троаду (Дії 20:1–6).","routes":["paul-3-greece","paul-3-back"],"highlight":["philippi","troas"]},{"text":"У Мілеті Павло прощається з пресвітерами з Ефесу. Вони плачуть, бо більше його не побачать (Дії 20:13–38).","routes":["paul-3-coast"],"highlight":["miletus","ephesus"]},{"text":"Він пливе до Кесарії і йде в Єрусалим, хоч не знає, що там на нього чекає. Там його заарештовують (Дії 20:22; 21:1–33).","routes":["paul-3-home"],"highlight":["caesarea","jerusalem"]}]}},
+        {"blockType":"map","payload":{"view":"paul-rome","period":"paul","places":["caesarea","myra","fair-havens","malta","puteoli","rome"],"steps":[{"text":"Павло — в’язень, його везуть на суд до кесаря. У місті {myra} сотник знаходить корабель до Італії (Дії 27:1–6).","routes":["paul-rome-start"],"highlight":["caesarea","myra"]},{"text":"Бухта {fair-havens} незручна для зимівлі. Павло радить не плисти, але його не слухають (Дії 27:8–12).","routes":[],"highlight":["fair-havens"]},{"text":"Починається буря, корабель носить два тижні. Ангел каже Павлові: ніхто не загине (Дії 27:14–27).","routes":["paul-rome-storm"]},{"text":"Корабель сідає на мілину, та всі рятуються на берег. Це острів {malta} (Дії 27:41 – 28:1).","routes":[],"highlight":["malta"]},{"text":"Після зими Павло допливає до Італії. Назустріч виходять брати, і він дякує Богові (Дії 28:11–15).","routes":["paul-rome-end"],"highlight":["puteoli","rome"]},{"text":"У Римі він два роки живе під вартою, приймає всіх і сміливо розповідає про Ісуса (Дії 28:16, 30–31).","routes":[],"highlight":["rome"]}]}},
+        {"blockType":"map","payload":{"view":"church-pentecost","period":"early-church","places":["jerusalem","rome","cyrene","egypt-acts","cappadocia","mesopotamia","elam"],"steps":[{"text":"Ісус каже учням чекати в Єрусалимі. Вони приймуть силу Духа й будуть Його свідками аж до краю землі (Дії 1:4–8).","routes":[],"highlight":["jerusalem"]},{"text":"У день П’ятдесятниці всі сповнюються Святим Духом і говорять іншими мовами. Люди з усіх народів чують кожен свою (Дії 2:1–6).","routes":[],"highlight":["jerusalem"]},{"text":"Одні прийшли зі сходу й півночі: з Еламу, Месопотамії, країв Малої Азії (Дії 2:9–10).","routes":[],"highlight":["elam","mesopotamia","cappadocia"]},{"text":"Інші — із заходу й півдня: з Єгипту, Лівії, Рима, з острова Крит і з Аравії (Дії 2:10–11).","routes":[],"highlight":["egypt-acts","cyrene","rome"]},{"text":"Петро кличе покаятися й охриститися. Того дня до учнів приєднується близько трьох тисяч людей (Дії 2:38–42).","routes":[],"highlight":["jerusalem"]}]}},
+        {"blockType":"map","payload":{"view":"church-philip","period":"early-church","places":["jerusalem","samaria","gaza","azotus","caesarea"],"steps":[{"text":"Церкву в Єрусалимі переслідують. Учні розходяться по Юдеї та Самарії й усюди несуть Слово (Дії 8:1–4).","routes":[],"highlight":["jerusalem","judea","samaria"]},{"text":"Пилип розповідає про Христа самарянам, і в місті настає велика радість (Дії 8:5–8).","routes":["philip-north"],"highlight":["samaria"]},{"text":"Ангел посилає його на безлюдну дорогу до міста {gaza}. Там вельможа з Ефіопії читає Ісаю. Пилип розповідає йому про Ісуса й охрищує його (Дії 8:26–39).","routes":["philip-gaza"],"highlight":["gaza"]},{"text":"Далі Пилип опиняється в Азоті й проповідує в усіх містах аж до Кесарії (Дії 8:40).","routes":["philip-coast"],"highlight":["azotus","caesarea"]}]}},
+        {"blockType":"map","payload":{"view":"church-peter","period":"early-church","places":["jerusalem","lydda","joppa-acts","caesarea"],"steps":[{"text":"Петро відвідує учнів. У Лідді паралізований Еней устає: його зцілив Ісус (Дії 9:32–35).","routes":["peter-coast"],"highlight":["lydda"]},{"text":"У місті {joppa-acts} померла Тавіта, яка робила багато добра. Петро молиться, і вона оживає (Дії 9:36–42).","routes":[],"highlight":["joppa-acts"]},{"text":"Римський сотник Корнилій бачить ангела. Наступного дня Петро теж має видіння: що Бог очистив, не вважай нечистим (Дії 10:1–16).","routes":[],"highlight":["caesarea","joppa-acts"]},{"text":"Петро приходить до Корнилія й розуміє: Бог приймає людей з кожного народу. Святий Дух сходить на всіх, хто слухає (Дії 10:24–48).","routes":["peter-caesarea"],"highlight":["caesarea"]},{"text":"У Єрусалимі Петрові спершу докоряють, а потім славлять Бога: Він дав життя й іншим народам (Дії 11:1–18).","routes":["peter-back"],"highlight":["jerusalem"]}]}},
+        {"blockType":"map","payload":{"view":"church-seven","period":"early-church","places":["patmos","ephesus","smyrna","pergamum","thyatira"],"steps":[{"text":"Іван на острові Патмос. Він чує голос: запиши, що бачиш, і пошли сімом церквам (Об’явлення 1:9–11).","routes":["letters-sea","letters-north"],"highlight":["patmos"]},{"text":"Ефес: церква багато трудиться й терпить, але залишила свою першу любов (Об’явлення 2:1–7).","routes":[],"highlight":["ephesus"]},{"text":"{smyrna}: церква вбога й терпить утиски, та для Бога вона багата. Ісус каже їй не боятися (Об’явлення 2:8–11).","routes":[],"highlight":["smyrna"]},{"text":"{pergamum}: віра тут не згасла, навіть коли вбили Антипу. Але дехто навчає неправди (Об’явлення 2:12–17).","routes":[],"highlight":["pergamum"]},{"text":"{thyatira}: любові й служіння стало більше, ніж спершу. Але церква терпить неправдиве навчання (Об’явлення 2:18–29).","routes":[],"highlight":["thyatira"]}]}},
+        {"blockType":"map","payload":{"view":"church-seven","period":"early-church","places":["ephesus","smyrna","pergamum","thyatira","sardis","philadelphia","laodicea"],"steps":[{"text":"Сарди: церкву вважають живою, а вона мертва. Ісус кличе її прокинутися (Об’явлення 3:1–6).","routes":["letters-south"],"highlight":["sardis"]},{"text":"{philadelphia}: сила в неї мала, але вона зберегла слово. Ісус відчинив перед нею двері (Об’явлення 3:7–13).","routes":[],"highlight":["philadelphia"]},{"text":"{laodicea}: церква ні холодна, ні гаряча й думає, що все має. Ісус стоїть під дверима й стукає (Об’явлення 3:14–22).","routes":[],"highlight":["laodicea"]},{"text":"Кожен лист кінчається закликом: хто має вухо, хай чує, що Дух говорить церквам (Об’явлення 2:7; 3:22).","routes":["letters-north","letters-south"]}]}},
+        {"blockType": "map_task", "payload": {"kind": "find", "view": "jesus-israel", "period": "jesus", "target": "capernaum", "decoys": ["nazareth", "sychar", "jerusalem"], "explanation": "{capernaum} стоїть на березі Галілейського моря. Туди Ісус переселився з міста {nazareth} (Матвія 4:13)."}},
+        {"blockType": "map_task", "payload": {"kind": "route", "view": "jesus-israel", "period": "jesus", "prompt": "Ісус повертається з Юдеї в Галілею (Івана 4). Торкайся міст по порядку.", "stops": ["jerusalem", "sychar", "cana"], "explanation": "Дорога вела через Самарію: біля міста {sychar} відбулася розмова коло криниці (Івана 4:5–7), а далі Ісус прийшов у місто {cana} (Івана 4:46)."}},
+        {"blockType": "map_task", "payload": {"kind": "event", "view": "jonah-flight", "period": "assyria", "place": "joppa", "prompt": "Що Йона зробив у позначеному місті?", "options": ["Сів на корабель", "Проповідував людям", "Сів під кущем"], "correctIndex": 0, "explanation": "У місті {joppa} він знайшов корабель і поплив у протилежний від Ніневії бік (Йони 1:3)."}},
+        {"blockType": "timeline", "payload": {"prompt": "Уся книга в шести кроках", "events": [{"when": "1:1–2", "title": "Доручення", "detail": "Бог посилає Йону проповідувати в Ніневії."}, {"when": "1:3", "title": "Втеча", "detail": "Йона сідає на корабель до Таршішу."}, {"when": "1:17", "title": "Велика риба", "detail": "Йона три дні та три ночі в середині риби."}, {"when": "3:4", "title": "Проповідь", "detail": "«Ще сорок день, і Ніневія буде зруйнована!»"}, {"when": "3:10", "title": "Милість", "detail": "Місто звертає зі злої дороги, і Бог жалує його."}, {"when": "4:6–11", "title": "Кущ", "detail": "На прикладі куща Бог пояснює пророкові Свою милість."}]}},
+        {"blockType": "comparison", "payload": {"prompt": "Бог звертається до Йони двічі. Що повторюється?", "passages": [{"reference": "Йона 1:2", "translation": "Огієнко", "text": "Устань, іди до Ніневії, великого міста, і проповідуй проти нього, бо їхнє зло прийшло перед лице Моє."}, {"reference": "Йона 3:2", "translation": "Огієнко", "text": "Устань, іди до Ніневії, великого міста, і проповідуй на нього те слово, що Я говорив був тобі!"}], "shared": ["Устань, іди до Ніневії, великого міста", "проповідуй"], "insight": "Доручення повторюється майже дослівно: після втечі Йона отримує його знову."}},
+        {"blockType": "branch", "payload": {"situation": "Тебе просять підтримати людину, яку ти вважаєш ворогом.", "choices": [{"text": "Піду, хоч і не хочу", "outcome": "Зробити добре без бажання вже крок. Йона з другого разу пішов, але серце ще сперечалося.", "reference": "Йона 3:3; 4:1", "next": {"question": "Людині справді стало краще. А тобі гірко. Що далі?", "choices": [{"text": "Скажу про це Богові", "outcome": "Йона теж сказав прямо. Бог не відкинув його, а почав розмову.", "reference": "Йона 4:2–4"}, {"text": "Відійду й чекатиму, чим скінчиться", "outcome": "Йона сів за містом. Бог прийшов і туди та навчав його на прикладі куща.", "reference": "Йона 4:5–11"}]}}, {"text": "Знайду причину відмовитися", "outcome": "Йона теж пішов в інший бік. Це не стало кінцем: слово Господнє було до нього вдруге.", "reference": "Йона 3:1", "next": {"question": "Тебе просять удруге. Що тепер?", "choices": [{"text": "Цього разу піду", "outcome": "Йона встав і пішов, і ціле місто почуло його.", "reference": "Йона 3:3–5"}, {"text": "Попрошу дати мені час", "outcome": "Чесно назвати, що тобі важко, краще, ніж тікати мовчки."}]}}]}},
+        {
+          "blockType": "summary",
+          "payload": {
+            "text": "Бог милує тих, кого Йона вже списав, і терпляче вчить самого Йону."
+          }
+        },
+        {
+          "blockType": "reflection",
+          "payload": {
+            "prompt": "Кому тобі найважче побажати Божої милості?"
+          }
+        },
+        {
+          "blockType": "next_step",
+          "payload": {
+            "text": "Далі прочитай Луки 15:25–32: там ще один чоловік не хоче заходити на свято."
+          }
+        }
+      ]
+    }
+  ]
+}

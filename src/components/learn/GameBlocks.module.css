@@ -1,0 +1,116 @@
+.deck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  height: 100%;
+  min-height: 84px;
+  padding: var(--space-sm);
+  border: 1px solid var(--option-border);
+  border-radius: var(--radius-lg);
+  background: var(--accent-bg-strong);
+  color: var(--text-link);
+  font-family: var(--font-sans);
+  font-size: var(--fs-read-meta);
+  line-height: var(--lh-normal);
+  cursor: pointer;
+}
+
+.cardUp {
+  border-color: var(--option-selected-border);
+  background: var(--option-bg);
+  color: var(--option-text);
+  animation: turn var(--duration-fast) var(--ease-smooth);
+}
+
+.cardFound {
+  border-color: var(--option-correct-border);
+  background: var(--option-correct-bg);
+  color: var(--option-correct-text);
+  cursor: default;
+}
+
+.card:focus-visible,
+.placed:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@keyframes turn {
+  from {
+    transform: scaleX(0.2);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardUp {
+    animation: none;
+  }
+}
+
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.placeholder {
+  color: var(--text-secondary);
+}
+
+.placed {
+  min-height: 44px;
+  margin: 0 4px 4px 0;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--option-selected-bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.segments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.segment {
+  width: 100%;
+}
+
+.struck {
+  text-decoration: line-through;
+}
+
+.correction {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.note {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-read-meta);
+  color: var(--text-secondary);
+}

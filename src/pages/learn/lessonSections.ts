@@ -56,6 +56,9 @@ export function isGradedBlock(block: LessonBlock): boolean {
     case 'order_events':
     case 'fill_blank':
     case 'match_pairs':
+    case 'verse_builder':
+    case 'spot_error':
+    case 'map_task':
       return true;
     default:
       return false;
@@ -101,6 +104,28 @@ export function splitLessonSections(blocks: LessonBlock[]): LessonSection[] {
     else sections.push({ kind: 'story', title: SECTION_TITLES.story, blocks: carry });
   }
   return sections;
+}
+
+/**
+ * The practice section shown one task at a time: each step holds one
+ * interactive block. What precedes the first task opens with it; a note that
+ * follows a task stays with that task (the reader shows it after the answer).
+ */
+export function splitTaskSteps(blocks: LessonBlock[]): LessonBlock[][] {
+  const steps: LessonBlock[][] = [];
+  let lead: LessonBlock[] = [];
+  for (const block of blocks) {
+    if (isInteractiveBlock(block)) {
+      steps.push([...lead, block]);
+      lead = [];
+    } else if (steps.length > 0) {
+      steps[steps.length - 1].push(block);
+    } else {
+      lead.push(block);
+    }
+  }
+  if (lead.length > 0) steps.push(lead);
+  return steps;
 }
 
 /** Section to open on resume: the one holding the block after the server's checkpoint. */

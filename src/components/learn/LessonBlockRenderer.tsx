@@ -18,6 +18,7 @@ import {
   CharacterCardBlock,
   FillBlankBlock,
   Kicker,
+  LessonVerdict,
   MatchPairsBlock,
   MemoryVerseBlock,
   OrderEventsBlock,
@@ -25,7 +26,12 @@ import {
   ScenarioBlock,
   TrueFalseBlock,
 } from './InteractiveBlocks';
+import { MapBlock } from '../maps/MapBlock';
+import { MapTaskBlock } from '../maps/MapTaskBlock';
+import { MemoryPairsBlock, SpotErrorBlock, VerseBuilderBlock } from './GameBlocks';
+import { BranchBlock, ComparisonBlock, DialogueBlock, PlacesMapBlock, TimelineBlock } from './StoryBlocks';
 import { useBlockState } from './lessonAnswersContext';
+import { useOptionalMotionCapabilities } from '../motion/MotionProvider';
 import { resolveAssetSrc } from './interactiveBlockUtils';
 import { LESSON_BLOCK_PAYLOAD_SCHEMAS, type questionPayload } from './lessonBlockPayloads';
 import styles from './LessonBlockRenderer.module.css';
@@ -70,6 +76,8 @@ function QuestionBlock({
           } else if (index === selected) {
             visualState = 'selected';
           }
+          // After the answer only the choice and the right option stay.
+          if (rich && graded && selected !== null && visualState === 'idle') return null;
           return (
             <AnswerOption
               key={option}
@@ -83,13 +91,17 @@ function QuestionBlock({
           );
         })}
       </div>
-      {selected !== null && graded && (
-        <AnswerFeedback
-          correct={selected === payload.correctIndex}
-          explanation={payload.explanation}
-          className={rich ? styles.lessonFeedback : undefined}
-        />
-      )}
+      {selected !== null && graded &&
+        (rich ? (
+          <LessonVerdict
+            tone={selected === payload.correctIndex ? 'correct' : 'wrong'}
+            title={selected === payload.correctIndex ? 'Вірно' : 'Не зовсім'}
+          >
+            {payload.explanation && <p className={styles.verdictExplanation}>{payload.explanation}</p>}
+          </LessonVerdict>
+        ) : (
+          <AnswerFeedback correct={selected === payload.correctIndex} explanation={payload.explanation} />
+        ))}
       {rich && selected !== null && graded && selected !== payload.correctIndex && (
         <Button variant="tertiary" onClick={() => setSelected(null)}>Спробувати ще раз</Button>
       )}
@@ -110,6 +122,9 @@ function BlockByType({
   payload: unknown;
   richBlocks?: boolean;
 }) {
+  // An <img> cannot see the app's motion setting, so «name.anim.svg» has a
+  // still twin «name.svg» next to it.
+  const calm = useOptionalMotionCapabilities()?.effectiveIntensity === 'minimal';
   switch (blockType) {
     case 'heading':
       return <h2 className={styles.heading}>{(payload as z.infer<typeof LESSON_BLOCK_PAYLOAD_SCHEMAS.heading>).text}</h2>;
@@ -173,7 +188,7 @@ function BlockByType({
       return (
         <figure className={styles.image}>
           <img
-            src={resolveAssetSrc(src)}
+            src={resolveAssetSrc(calm ? src.replace(/\.anim\.svg$/, '.svg') : src)}
             alt={alt}
             width={width}
             height={height}
@@ -233,6 +248,26 @@ function BlockByType({
       return <CharacterCardBlock blockId={blockId} payload={payload as PayloadOf<'character_card'>} rich={richBlocks} />;
     case 'memory_verse':
       return <MemoryVerseBlock blockId={blockId} payload={payload as PayloadOf<'memory_verse'>} rich={richBlocks} />;
+    case 'memory_pairs':
+      return <MemoryPairsBlock blockId={blockId} payload={payload as PayloadOf<'memory_pairs'>} />;
+    case 'verse_builder':
+      return <VerseBuilderBlock blockId={blockId} payload={payload as PayloadOf<'verse_builder'>} />;
+    case 'spot_error':
+      return <SpotErrorBlock blockId={blockId} payload={payload as PayloadOf<'spot_error'>} />;
+    case 'dialogue':
+      return <DialogueBlock payload={payload as PayloadOf<'dialogue'>} />;
+    case 'places_map':
+      return <PlacesMapBlock payload={payload as PayloadOf<'places_map'>} />;
+    case 'map':
+      return <MapBlock payload={payload as PayloadOf<'map'>} />;
+    case 'map_task':
+      return <MapTaskBlock blockId={blockId} payload={payload as PayloadOf<'map_task'>} />;
+    case 'timeline':
+      return <TimelineBlock payload={payload as PayloadOf<'timeline'>} />;
+    case 'comparison':
+      return <ComparisonBlock payload={payload as PayloadOf<'comparison'>} />;
+    case 'branch':
+      return <BranchBlock blockId={blockId} payload={payload as PayloadOf<'branch'>} />;
   }
 }
 

@@ -3,7 +3,7 @@
   "build": {
     "builder": "RAILPACK",
     "buildCommand": "npm ci --prefix server --include=dev",
-    "watchPatterns": ["server/**", "contracts/**", "package.json", "package-lock.json", "railway.json"]
+    "watchPatterns": ["server/**", "contracts/**", "data/maps/**", "package.json", "package-lock.json", "railway.json"]
   },
   "deploy": {
     "startCommand": "npm run server",

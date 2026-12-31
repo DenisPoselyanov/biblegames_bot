@@ -1,6 +1,6 @@
 # Взаємодія з друзями та в Telegram
 
-28.12.2026 · Статус: **рішення ухвалені Денисом (опитування по блоках), реалізовано лише S0**. Цифри й тексти з позначкою «пропозиція» ще не затверджені. Відхилення від Phase 5 записані в [ADR-024](DECISIONS.md). Базується на [Phase 5](phases/PHASE_5_SOCIAL_GROUPS_CHALLENGES_AND_MULTIPLAYER.md), [PRODUCT_VISION](PRODUCT_VISION.md), [рейтингах друзів](FRIEND_RATINGS.md), ADR-022 і ADR-023.
+28.12.2026 · Статус: **рішення ухвалені Денисом (опитування по блоках), реалізовано лише S0**. Цифри й тексти з позначкою «пропозиція» ще не затверджені. Відхилення від Phase 5 записані в [ADR-025](DECISIONS.md). Базується на [Phase 5](phases/PHASE_5_SOCIAL_GROUPS_CHALLENGES_AND_MULTIPLAYER.md), [PRODUCT_VISION](PRODUCT_VISION.md), [рейтингах друзів](FRIEND_RATINGS.md), ADR-022 і ADR-023.
 
 ## 1. Головна ідея
 

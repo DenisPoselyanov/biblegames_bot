@@ -39,6 +39,11 @@ const MotionCapabilitiesContext = createContext<MotionCapabilities | null>(null)
 
 /** Read the app's motion contract (§6.1) — intensity, device tier and the
  * derived particles/haptic/sound flags. Must be used within `MotionProvider`. */
+/** For leaf components that also render without the provider (previews, tests). */
+export function useOptionalMotionCapabilities(): MotionCapabilities | null {
+  return useContext(MotionCapabilitiesContext) ?? null;
+}
+
 export function useMotionCapabilities(): MotionCapabilities {
   const ctx = useContext(MotionCapabilitiesContext);
   if (!ctx) {

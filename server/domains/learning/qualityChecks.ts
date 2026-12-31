@@ -9,7 +9,12 @@
  * (`contracts/schemas/lessonBlocks.ts`, formerly duplicated only on the
  * client at `src/components/learn/lessonBlockPayloads.ts`).
  */
+import periods from '../../../data/maps/periods.json';
+import places from '../../../data/maps/places.json';
+import routes from '../../../data/maps/routes.json';
+import views from '../../../data/maps/views.json';
 import { INTERACTIVE_LESSON_BLOCK_TYPES, LESSON_BLOCK_PAYLOAD_SCHEMAS } from '../../../contracts/index';
+import { mapPayload, mapTaskPayload } from '../../../contracts/schemas/lessonBlocks';
 import type { NewValidationFinding } from '../shared/validationFindings';
 import type { LessonRevisionBlock } from './types';
 
@@ -99,6 +104,52 @@ function malformedPayloadCheck(body: LessonBody): NewValidationFinding[] {
   return findings;
 }
 
+/** The gazetteer ids a map block names; nothing for other blocks or a malformed payload. */
+function mapRefs({ blockType, payload }: LessonRevisionBlock) {
+  if (blockType === 'map') {
+    const parsed = mapPayload.safeParse(payload);
+    if (!parsed.success) return null;
+    const { view, period, places: named, routes: shown = [], steps = [] } = parsed.data;
+    return { view, period, places: named, routes: [...shown, ...steps.flatMap((s) => s.routes)] };
+  }
+  if (blockType === 'map_task') {
+    const parsed = mapTaskPayload.safeParse(payload);
+    if (!parsed.success) return null;
+    const task = parsed.data;
+    const named =
+      task.kind === 'find' ? [task.target, ...task.decoys] : task.kind === 'route' ? task.stops : [task.place];
+    return { view: task.view, period: task.period, places: named, routes: [] as string[] };
+  }
+  return null;
+}
+
+/** A map block may only name what the gazetteer (data/maps/) has. */
+function unknownMapRefCheck(body: LessonBody): NewValidationFinding[] {
+  const findings: NewValidationFinding[] = [];
+  for (const block of body.blocks) {
+    const refs = mapRefs(block); // the malformed-payload finding covers a null
+    if (!refs) continue;
+    // Names written as `{id}` in the block's texts come from the gazetteer too.
+    const written = [...JSON.stringify(block.payload).matchAll(/\{([a-z0-9-]+)\}/g)].map((m) => m[1]!);
+    const unknown = [
+      ...(Object.hasOwn(views, refs.view) ? [] : [refs.view]),
+      ...(Object.hasOwn(periods, refs.period) ? [] : [refs.period]),
+      ...[...refs.places, ...written].filter((id) => !Object.hasOwn(places, id)),
+      ...refs.routes.filter((id) => !Object.hasOwn(routes, id)),
+    ];
+    if (unknown.length === 0) continue;
+    findings.push({
+      revisionType: 'lesson',
+      revisionId: body.lessonId,
+      kind: 'unknown_map_ref',
+      severity: 'blocking',
+      label: 'Невідоме посилання на карті',
+      detail: `Блок «${block.id}»: у довіднику карт немає ${[...new Set(unknown)].join(', ')}.`,
+    });
+  }
+  return findings;
+}
+
 const REQUIRED_BLOCK_TYPES: LessonRevisionBlock['blockType'][] = ['summary'];
 
 function missingRequiredBlocksCheck(body: LessonBody): NewValidationFinding[] {
@@ -165,6 +216,7 @@ export function runLessonQualityChecks(
     ...duplicateBlockIdCheck(body),
     ...unknownBlockTypeCheck(body),
     ...malformedPayloadCheck(body),
+    ...unknownMapRefCheck(body),
     ...missingRequiredBlocksCheck(body),
     ...missingInteractiveBlockCheck(body),
     ...orphanObjectiveCheck(body, context.knownObjectiveIds),

@@ -1,0 +1,451 @@
+.map {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--map-sea);
+  isolation: isolate;
+}
+
+/* The frame's soft edge. */
+.map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 28px var(--map-vignette);
+  pointer-events: none;
+}
+
+.camera,
+.canvas,
+.overlay,
+.carry {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.canvas {
+  overflow: visible;
+}
+
+.camera {
+  transform-origin: 0 0;
+}
+
+.moving {
+  transition: transform var(--duration-emphasis) var(--ease-in-out);
+}
+
+/* As large as the map, so that a percent of translate is a percent of the map. */
+.carry {
+  pointer-events: none;
+  transition: transform var(--duration-emphasis) var(--ease-in-out);
+}
+
+/* Promoted only while something moves. */
+.held .camera,
+.held .carry,
+.growing {
+  will-change: transform;
+}
+
+.free .carry {
+  transition: none;
+}
+
+.seaLeg.route {
+  stroke-width: 2px;
+}
+
+/* The growing line: a wide stroke in a mask, measured as one unit long. */
+.canvas path.reveal {
+  vector-effect: none;
+  fill: none;
+  stroke: white;
+  stroke-dasharray: 1 1;
+  animation: reveal var(--duration-ceremony) var(--ease-in-out) both;
+}
+
+@keyframes reveal {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.calm .carry {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving,
+  .carry {
+    transition: none;
+  }
+
+  .canvas path.reveal {
+    animation: none;
+  }
+}
+
+.sea {
+  fill: var(--map-sea);
+}
+
+.shallowsWide,
+.shallows {
+  fill: none;
+  stroke: var(--map-shallows);
+}
+
+.shallowsWide {
+  stroke-width: 14px;
+  opacity: 0.35;
+}
+
+.shallows {
+  stroke-width: 6px;
+  opacity: 0.7;
+}
+
+.landFill {
+  fill: var(--map-land);
+  stroke: var(--map-coast);
+  stroke-width: 1px;
+}
+
+.lakes {
+  fill: var(--map-shallows);
+  stroke: var(--map-river);
+  stroke-width: 0.75px;
+}
+
+.rivers {
+  fill: none;
+  stroke: var(--map-river);
+  stroke-width: 1.25px;
+}
+
+.approximate {
+  fill: none;
+  stroke: var(--map-river);
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 4;
+}
+
+.blob {
+  opacity: var(--map-realm-opacity);
+}
+
+.blob0 {
+  fill: var(--map-realm-1);
+}
+
+.blob1 {
+  fill: var(--map-realm-2);
+}
+
+.blob2 {
+  fill: var(--map-realm-3);
+}
+
+/* What the step speaks of: a wider river with a glow, a denser land. */
+.litRiver,
+.litGlow {
+  fill: none;
+  stroke: var(--map-river);
+}
+
+.litRiver {
+  stroke-width: 4px;
+}
+
+.litGlow {
+  stroke-width: 14px;
+  opacity: 0.4;
+}
+
+.blob.lit {
+  opacity: var(--map-realm-lit);
+}
+
+.text.realm.litText {
+  font-size: 0.75rem;
+  font-weight: 800;
+  opacity: 1;
+}
+
+.routeHalo,
+.route {
+  fill: none;
+}
+
+.routeHalo {
+  stroke: var(--map-halo);
+  stroke-width: 6px;
+  opacity: 0.75;
+}
+
+.route {
+  stroke: var(--map-route);
+  stroke-width: 2.5px;
+}
+
+.routeAlt {
+  stroke: var(--map-route-alt);
+}
+
+.probable {
+  stroke-dasharray: 7 5;
+}
+
+/* The gap inside a double line; its dashes are the line's own. */
+.routeCore {
+  fill: none;
+  stroke: var(--map-halo);
+  stroke-width: 1.75px;
+}
+
+.doubleRoute .route {
+  stroke-width: 5px;
+}
+
+.doubleRoute .routeHalo {
+  stroke-width: 8px;
+}
+
+.pastRoute {
+  opacity: 0.4;
+}
+
+.pastRoute .route {
+  stroke-width: 2px;
+}
+
+.pastRoute.doubleRoute .route {
+  stroke-width: 4px;
+}
+
+.pastRoute .routeCore {
+  stroke-width: 1.5px;
+}
+
+.overlay {
+  pointer-events: none;
+  color: var(--map-label);
+  font-family: var(--font-sans);
+  text-shadow:
+    0 0 3px var(--map-halo),
+    0 0 3px var(--map-halo),
+    0 0 2px var(--map-halo);
+}
+
+.place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  border-radius: var(--radius-full);
+  background: var(--map-label);
+  box-shadow: 0 0 0 1.5px var(--map-halo);
+}
+
+.label {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.left {
+  right: var(--gap, 7px);
+  translate: 0 -50%;
+}
+
+.right {
+  left: var(--gap, 7px);
+  translate: 0 -50%;
+}
+
+.top {
+  bottom: var(--gap, 7px);
+  translate: -50% 0;
+}
+
+.corner {
+  bottom: var(--gap, 7px);
+  left: -6px;
+}
+
+.bottom {
+  top: var(--gap, 7px);
+  translate: -50% 0;
+}
+
+.main .dot {
+  width: 10px;
+  height: 10px;
+  background: var(--map-route);
+  box-shadow:
+    0 0 0 2px var(--map-halo),
+    0 0 12px 3px var(--map-route);
+}
+
+.main .label {
+  font-size: 0.875rem;
+}
+
+.cornerLeft {
+  bottom: var(--gap, 7px);
+  right: -6px;
+}
+
+.under {
+  top: var(--gap, 7px);
+  left: -6px;
+}
+
+.underLeft {
+  top: var(--gap, 7px);
+  right: -6px;
+}
+
+.disputed .dot {
+  background: transparent;
+  border: 1.5px dashed var(--map-label);
+  width: 11px;
+  height: 11px;
+}
+
+.text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  font-family: var(--font-serif);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.text.realm {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.text.sea {
+  font-style: italic;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.text.water {
+  font-style: italic;
+  font-size: 0.6875rem;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+  width: 5.5em;
+}
+
+/* A sea name on a narrow strip of water breaks into two lines. */
+.portrait .text.sea {
+  white-space: normal;
+  width: 4.5em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.failed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--map-label);
+}
+
+/* A place that opens its card: a 44 px target around the dot; the name is part of it. */
+.place.button {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.button:focus-visible {
+  outline: none;
+}
+
+.button:focus-visible .dot {
+  outline: 2px solid var(--map-label);
+  outline-offset: 4px;
+}
+
+/* Over the whole screen: no card corners or edge, and no sea beyond the sheet. */
+.map.free {
+  height: 100%;
+  border-radius: 0;
+  background: var(--bg-app);
+}
+
+.free::after {
+  content: none;
+}
+
+/* A task's answer. The words under the map say it too: never colour alone. */
+.place.correct .dot,
+.place.wrong .dot {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  box-shadow: 0 0 0 2px var(--map-halo);
+}
+
+.place.correct .dot {
+  background: var(--state-success-text);
+}
+
+.place.wrong .dot {
+  background: var(--state-danger-text);
+}
+
+/* Unnamed points are the thing to tap: larger than a named dot. */
+.button.quiet:not(.main) .dot {
+  width: 12px;
+  height: 12px;
+}

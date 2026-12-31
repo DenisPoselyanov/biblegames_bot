@@ -239,8 +239,10 @@
 }
 
 :root[data-design-v2='on'] .question .prompt {
-  font-size: var(--fs-read-body);
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-h2);
   line-height: var(--lh-read-heading);
+  text-wrap: balance;
 }
 
 /* Lesson answer option (§8.8): feeds the lesson's --option-* tokens into
@@ -256,9 +258,11 @@
   line-height: var(--lh-read-heading);
 }
 
-.lessonFeedback > p {
-  font-size: var(--fs-read-control);
+.verdictExplanation {
+  margin: 0;
+  font-size: var(--fs-read-body);
   line-height: var(--lh-read-body);
+  color: var(--text-primary);
 }
 
 .unknown {

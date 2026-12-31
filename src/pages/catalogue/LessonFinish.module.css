@@ -1,0 +1,257 @@
+.scroll {
+  align-items: stretch;
+  text-align: center;
+}
+
+.emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 180px;
+}
+
+.emblem > * {
+  grid-area: 1 / 1;
+}
+
+.medal {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-spiritual) 70%, white), var(--accent-spiritual));
+  box-shadow:
+    0 18px 36px -16px var(--accent-spiritual),
+    inset 0 -5px 0 color-mix(in srgb, var(--accent-spiritual) 70%, black);
+  color: var(--bg-app);
+}
+
+/* One burst from behind the medal, gone within a second and a half. */
+.sparks {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.sparks i {
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--accent-spiritual);
+  opacity: 0;
+  animation: fly 1100ms var(--ease-out) 380ms;
+}
+
+.sparks i:nth-child(3n) {
+  border-radius: 2px;
+  background: var(--brand-primary);
+}
+
+.sparks i:nth-child(3n + 1) {
+  background: var(--state-success-text);
+}
+
+@keyframes fly {
+  0% { opacity: 1; transform: rotate(var(--angle)) translateY(-48px) scale(0.6); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateY(calc(var(--reach) * -1)) rotate(180deg) scale(1); }
+}
+
+.halo {
+  width: 140px;
+  height: 140px;
+  border: 1px solid color-mix(in srgb, var(--accent-spiritual) 45%, transparent);
+  border-radius: 50%;
+}
+
+.halo + .halo {
+  width: 176px;
+  height: 176px;
+  border-color: color-mix(in srgb, var(--accent-spiritual) 18%, transparent);
+}
+
+.head h1,
+.head p {
+  margin: 0;
+}
+
+.head h1 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-title);
+  line-height: var(--lh-read-title);
+  text-wrap: balance;
+}
+
+.head p {
+  margin-top: var(--space-xs);
+  color: var(--text-secondary);
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.stats div {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  padding: var(--space-md);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+}
+
+.stats dt {
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--fs-read-title);
+  font-weight: 700;
+  line-height: var(--lh-read-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one thing to remember, set like a line worth keeping. */
+.takeaway {
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--accent-spiritual);
+  border-radius: var(--radius-xl);
+  background: var(--accent-spiritual-bg);
+}
+
+.takeaway h2 {
+  margin: 0 0 var(--space-md);
+  color: var(--accent-spiritual-text);
+  font-size: var(--fs-read-control);
+}
+
+.takeaway p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-heading, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.takeaway p + p {
+  margin-top: var(--space-md);
+}
+
+.verse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--lesson-task-border);
+  border-radius: var(--radius-xl);
+  background: var(--lesson-task-bg);
+}
+
+.verse blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-read-body);
+  font-style: italic;
+  line-height: var(--lh-read-body);
+  text-wrap: pretty;
+}
+
+.verse figcaption {
+  color: var(--text-secondary);
+  font-size: var(--fs-read-meta);
+}
+
+.next {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.next svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* The medal lands, its rings spread, then the words come up in turn. */
+.party .medal {
+  animation: drop 700ms var(--ease-out) backwards;
+}
+
+.party .halo {
+  animation: spread 800ms var(--ease-out) 250ms backwards;
+}
+
+.party .halo + .halo {
+  animation-delay: 400ms;
+}
+
+.party .head,
+.party .stats,
+.party .takeaway,
+.party .next {
+  animation: rise 500ms var(--ease-out) 300ms backwards;
+}
+
+.party .stats {
+  animation-delay: 450ms;
+}
+
+.party .takeaway {
+  animation-delay: 600ms;
+}
+
+.party .next {
+  animation-delay: 700ms;
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-28px) scale(0.5); }
+  60% { opacity: 1; transform: translateY(0) scale(1.1); }
+  to { transform: none; }
+}
+
+@keyframes spread {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparks {
+    display: none;
+  }
+
+  .party .medal,
+  .party .halo,
+  .party .head,
+  .party .stats,
+  .party .takeaway,
+  .party .next {
+    animation: none;
+  }
+}

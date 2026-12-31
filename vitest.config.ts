@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
@@ -11,6 +12,11 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // Many files start a Postgres of their own: past eight at once they starve
+    // each other into timeouts, most of all beside the build in `npm run check`.
+    maxWorkers: Math.max(1, Math.min(8, availableParallelism() - 1)),
+    minWorkers: 1,
+    globalSetup: 'server/infrastructure/database/testGlobalSetup.ts',
     include: [
       'src/**/*.{test,spec}.ts',
       'server/**/*.{test,spec}.ts',

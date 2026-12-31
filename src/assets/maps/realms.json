@@ -1,0 +1,268 @@
+{
+  "assyria": {
+    "sheet": "world",
+    "x": 1401,
+    "y": 329,
+    "width": 261,
+    "height": 209
+  },
+  "assyria-east": {
+    "sheet": "near-east",
+    "x": 1093,
+    "y": 333,
+    "width": 702,
+    "height": 563
+  },
+  "judah-kingdom": {
+    "sheet": "israel",
+    "x": 246,
+    "y": 1054,
+    "width": 566,
+    "height": 621
+  },
+  "galilee": {
+    "sheet": "israel",
+    "x": 413,
+    "y": 397,
+    "width": 451,
+    "height": 537
+  },
+  "samaria": {
+    "sheet": "israel",
+    "x": 311,
+    "y": 640,
+    "width": 514,
+    "height": 531
+  },
+  "judea": {
+    "sheet": "israel",
+    "x": 198,
+    "y": 894,
+    "width": 668,
+    "height": 798
+  },
+  "galilee-close": {
+    "sheet": "galilee",
+    "x": -226,
+    "y": 177,
+    "width": 1322,
+    "height": 1575
+  },
+  "ararat": {
+    "sheet": "near-east",
+    "x": 1291,
+    "y": 107,
+    "width": 471,
+    "height": 432
+  },
+  "babylonia": {
+    "sheet": "near-east",
+    "x": 1440,
+    "y": 771,
+    "width": 468,
+    "height": 421
+  },
+  "canaan": {
+    "sheet": "near-east",
+    "x": 758,
+    "y": 807,
+    "width": 232,
+    "height": 345
+  },
+  "egypt": {
+    "sheet": "near-east",
+    "x": 410,
+    "y": 997,
+    "width": 314,
+    "height": 349
+  },
+  "gilead": {
+    "sheet": "israel",
+    "x": 640,
+    "y": 659,
+    "width": 437,
+    "height": 567
+  },
+  "egypt-exodus": {
+    "sheet": "exodus",
+    "x": -23,
+    "y": 200,
+    "width": 845,
+    "height": 1127
+  },
+  "midian": {
+    "sheet": "exodus",
+    "x": 1077,
+    "y": 776,
+    "width": 461,
+    "height": 532
+  },
+  "edom": {
+    "sheet": "exodus",
+    "x": 1169,
+    "y": 415,
+    "width": 281,
+    "height": 394
+  },
+  "moab": {
+    "sheet": "exodus",
+    "x": 1274,
+    "y": 255,
+    "width": 198,
+    "height": 246
+  },
+  "judah": {
+    "sheet": "israel",
+    "x": 297,
+    "y": 1172,
+    "width": 459,
+    "height": 426
+  },
+  "benjamin": {
+    "sheet": "israel",
+    "x": 455,
+    "y": 1072,
+    "width": 314,
+    "height": 210
+  },
+  "ephraim": {
+    "sheet": "israel",
+    "x": 295,
+    "y": 923,
+    "width": 498,
+    "height": 279
+  },
+  "manasseh-west": {
+    "sheet": "israel",
+    "x": 351,
+    "y": 746,
+    "width": 422,
+    "height": 320
+  },
+  "issachar": {
+    "sheet": "israel",
+    "x": 553,
+    "y": 691,
+    "width": 212,
+    "height": 202
+  },
+  "zebulun": {
+    "sheet": "israel",
+    "x": 471,
+    "y": 605,
+    "width": 200,
+    "height": 181
+  },
+  "naphtali": {
+    "sheet": "israel",
+    "x": 566,
+    "y": 372,
+    "width": 265,
+    "height": 375
+  },
+  "asher": {
+    "sheet": "israel",
+    "x": 415,
+    "y": 376,
+    "width": 253,
+    "height": 327
+  },
+  "dan": {
+    "sheet": "israel",
+    "x": 292,
+    "y": 1041,
+    "width": 238,
+    "height": 226
+  },
+  "reuben": {
+    "sheet": "israel",
+    "x": 684,
+    "y": 1113,
+    "width": 364,
+    "height": 383
+  },
+  "simeon": {
+    "sheet": "israel",
+    "x": 126,
+    "y": 1402,
+    "width": 448,
+    "height": 315
+  },
+  "gad": {
+    "sheet": "israel",
+    "x": 640,
+    "y": 721,
+    "width": 430,
+    "height": 537
+  },
+  "manasseh-east": {
+    "sheet": "israel",
+    "x": 712,
+    "y": 386,
+    "width": 546,
+    "height": 509
+  },
+  "philistia": {
+    "sheet": "israel",
+    "x": 170,
+    "y": 1097,
+    "width": 340,
+    "height": 427
+  },
+  "gilead-judges": {
+    "sheet": "israel",
+    "x": 653,
+    "y": 687,
+    "width": 411,
+    "height": 498
+  },
+  "ammon": {
+    "sheet": "israel",
+    "x": 794,
+    "y": 974,
+    "width": 364,
+    "height": 345
+  },
+  "moab-judges": {
+    "sheet": "israel",
+    "x": 648,
+    "y": 1179,
+    "width": 420,
+    "height": 525
+  },
+  "israel-kingdom": {
+    "sheet": "israel",
+    "x": 221,
+    "y": 225,
+    "width": 931,
+    "height": 1133
+  },
+  "persia-empire": {
+    "sheet": "world",
+    "x": 859,
+    "y": 4,
+    "width": 1401,
+    "height": 954
+  },
+  "judea-province": {
+    "sheet": "israel",
+    "x": 375,
+    "y": 1061,
+    "width": 376,
+    "height": 389
+  },
+  "syria-greek": {
+    "sheet": "near-east",
+    "x": 833,
+    "y": 392,
+    "width": 503,
+    "height": 569
+  },
+  "roman-empire": {
+    "sheet": "world",
+    "x": -360,
+    "y": -382,
+    "width": 2156,
+    "height": 1437
+  }
+}

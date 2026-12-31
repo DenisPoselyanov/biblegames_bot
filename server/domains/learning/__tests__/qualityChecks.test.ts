@@ -146,3 +146,46 @@ describe('runLessonQualityChecks — objective mapping', () => {
     expect(findings.map((f) => f.kind).sort()).toEqual(['empty_lesson', 'orphan_objective']);
   });
 });
+
+describe('runLessonQualityChecks — map references', () => {
+  const lesson = (payload: Record<string, unknown>) =>
+    lessonBody({
+      blocks: [
+        block({ id: 'b1', blockType: 'map', payload }),
+        block({ id: 'b2', blockType: 'reveal', payload: { front: 'A', back: 'B' } }),
+        block({ id: 'b3', blockType: 'summary', payload: { text: 'C' } }),
+      ],
+    });
+  const known = { view: 'jonah-flight', period: 'assyria', places: ['joppa'], routes: ['jonah-flight'] };
+
+  it('accepts ids from the gazetteer', () => {
+    expect(runLessonQualityChecks(lesson(known))).toEqual([]);
+  });
+
+  it('blocks an id the gazetteer does not have', () => {
+    const findings = runLessonQualityChecks(lesson({ ...known, places: ['atlantis'] }));
+    expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref', severity: 'blocking' })]);
+    expect(findings[0].detail).toContain('atlantis');
+  });
+
+  it('checks a place written as {id} in the text of a step', () => {
+    const findings = runLessonQualityChecks(lesson({ ...known, steps: [{ text: 'Іде до міста {atlantis}.', routes: [] }] }));
+    expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref' })]);
+  });
+
+  it('checks the places of a map task too', () => {
+    const task = lessonBody({
+      blocks: [
+        block({
+          id: 'b1',
+          blockType: 'map_task',
+          payload: { kind: 'find', view: 'jesus-israel', period: 'jesus', target: 'cana', decoys: ['atlantis'], explanation: 'x' },
+        }),
+        block({ id: 'b2', blockType: 'summary', payload: { text: 'C' } }),
+      ],
+    });
+    const findings = runLessonQualityChecks(task);
+    expect(findings).toEqual([expect.objectContaining({ kind: 'unknown_map_ref' })]);
+    expect(findings[0].detail).toContain('atlantis');
+  });
+});

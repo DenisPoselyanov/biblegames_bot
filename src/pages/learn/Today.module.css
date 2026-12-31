@@ -279,3 +279,7 @@
   color: var(--text-muted);
   flex-shrink: 0;
 }
+
+.places {
+  margin-bottom: var(--space-sm);
+}

@@ -1,0 +1,20 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+.description,
+.note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.note {
+  font-size: 0.875rem;
+}

@@ -1,0 +1,65 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Room for two lines, so the map does not jump between steps. */
+.step {
+  margin: 0;
+  min-height: 3em;
+  line-height: 1.5;
+}
+
+/* On a short screen the whole map still fits between the steps and the bottom bar. */
+.frame {
+  width: min(100%, var(--map-aspect) * max(20rem, 100dvh - 20rem));
+  margin-inline: auto;
+}
+
+.loading {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  background: var(--map-land);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.count {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.note,
+.text p,
+.about p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.text ul {
+  margin: 0;
+  padding-left: var(--space-lg);
+}
+
+.about {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.about summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.about p + p {
+  margin-top: var(--space-xs);
+}
