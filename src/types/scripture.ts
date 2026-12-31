@@ -3,6 +3,8 @@ import type { BollsTranslation } from '../lib/bollsConstants';
 export interface ScriptureVerse {
   verse: number;
   text: string;
+  /** Only in a passage that crosses into the next chapter. */
+  chapter?: number;
 }
 
 export interface ScripturePassage {

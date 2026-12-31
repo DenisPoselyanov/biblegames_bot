@@ -520,7 +520,8 @@ export function parseBibleReference(input: string): ParsedBibleReference | null 
   const match =
     // Fully-dotted USFM-style reference with no whitespace: "JHN.3.16", "JHN.3.16-18".
     raw.match(/^([^\s.]+)\.(\d{1,3})\.(\d{1,3})(?:-(\d{1,3}))?$/) ??
-    raw.match(/^(.+?)\s+(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?/i) ??
+    // «15:40–16:8» ends in another chapter: 16 is not a verse of this one.
+    raw.match(/^(.+?)\s+(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3})(?![\d:]))?/i) ??
     raw.match(/^(.+?)\.\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?/i) ??
     raw.match(/^(.+?)\.\s*(\d{1,3})\s*$/i) ??
     raw.match(/^(.+?)\s+(\d{1,3})\s*(?:\(|$)/i);

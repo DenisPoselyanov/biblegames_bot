@@ -68,15 +68,28 @@ export async function getScripturePassage(
     };
   }
 
-  let rows;
+  // «Марка 15:40–16:8»: the end of one chapter and the start of the next.
+  const across = /:(\d{1,3})\s*[-–—]\s*(\d{1,3}):(\d{1,3})$/.exec(reference.trim());
+  const nextChapter = across && Number(across[2]) === parsed.chapter + 1 ? parsed.chapter + 1 : null;
+
+  let rows: { verse: number; text: string; chapter?: number }[];
   try {
     // The reference parser defaults a bare chapter to verse 1. A chapter
     // request must follow the selected edition's actual versification.
     const wholeChapter = /^[^:]+\s+\d{1,3}$/.test(reference.trim());
-    rows = wholeChapter
+    if (nextChapter) {
+      const [first, second] = await Promise.all([
+        fetchBollsChapter(translation, parsed.bookId, parsed.chapter),
+        fetchBollsChapter(translation, parsed.bookId, nextChapter),
+      ]);
+      rows = [
+        ...first.filter((r) => r.verse >= Number(across![1])).map((r) => ({ ...r, chapter: parsed.chapter })),
+        ...second.filter((r) => r.verse <= Number(across![3])).map((r) => ({ ...r, chapter: nextChapter })),
+      ];
+    } else rows = wholeChapter
       ? await fetchBollsChapter(translation, parsed.bookId, parsed.chapter)
       : await fetchBollsVerses(translation, parsed.bookId, parsed.chapter, parsed.verses);
-    if (!wholeChapter && rows.length === 0) {
+    if (!nextChapter && !wholeChapter && rows.length === 0) {
       const chapterRows = await fetchBollsChapter(translation, parsed.bookId, parsed.chapter);
       const wanted = new Set(parsed.verses);
       rows = chapterRows.filter((r) => wanted.has(r.verse));
@@ -100,7 +113,7 @@ export async function getScripturePassage(
     translationLabel: BOLLS_TRANSLATION_LABELS[translation],
     bookId: parsed.bookId,
     chapter: parsed.chapter,
-    verses: rows.map((r) => ({ verse: r.verse, text: r.text })),
+    verses: rows.map((r) => ({ verse: r.verse, text: r.text, ...(r.chapter ? { chapter: r.chapter } : {}) })),
     readerUrl: bollsReaderUrl(translation, parsed.bookId, parsed.chapter, parsed.verses[0]),
   };
 
