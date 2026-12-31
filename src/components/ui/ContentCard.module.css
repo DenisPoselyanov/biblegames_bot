@@ -27,3 +27,8 @@
   padding: 0;
   overflow: hidden;
 }
+
+/* Rows run edge to edge in a flush card, their text does not. */
+:root[data-design-v2='on'] .card--flush {
+  --row-inset: var(--space-lg);
+}

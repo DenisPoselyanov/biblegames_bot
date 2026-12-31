@@ -4,7 +4,7 @@
   gap: var(--space-md);
   width: 100%;
   min-height: 56px;
-  padding: var(--space-md) 0;
+  padding: var(--space-md) var(--row-inset, 0);
   background: none;
   border: none;
   border-bottom: 1px solid var(--border-soft);
