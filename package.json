@@ -65,6 +65,7 @@
     "content:import-legacy": "tsx scripts/content/import-legacy-questions.ts",
     "ai": "tsx scripts/ai/cli.ts",
     "content:seed-showcase": "tsx scripts/content/seed-showcase-lessons.ts",
+    "content:seed-journey": "tsx scripts/content/seed-journey-lessons.ts",
     "studio:sandbox": "tsx scripts/dev/studio-sandbox.ts",
     "lesson:sandbox": "tsx scripts/dev/lesson-sandbox.ts",
     "maps:build": "tsx scripts/maps/build.mjs",
