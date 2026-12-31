@@ -1,48 +1,44 @@
 {
-  "_AuthSessionContext-panKFbry.js": {
-    "file": "assets/AuthSessionContext-panKFbry.js",
+  "_AuthSessionContext-D8Md6H78.js": {
+    "file": "assets/AuthSessionContext-D8Md6H78.js",
     "name": "AuthSessionContext",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
   "_Duel-CBhSehzq.css": {
     "file": "assets/Duel-CBhSehzq.css",
     "src": "_Duel-CBhSehzq.css"
   },
-  "_Duel.module-DUdRmDyk.js": {
-    "file": "assets/Duel.module-DUdRmDyk.js",
+  "_Duel.module-C1cy-ZRA.js": {
+    "file": "assets/Duel.module-C1cy-ZRA.js",
     "name": "Duel.module",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_kahootSocket-skv-1-KH.js",
-      "_useMutation-DT7EQzqz.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_themes-C40e6s_E.js",
-      "_duelsEnabled-Db24UvP6.js"
+      "_today-CW-2ooLY.js",
+      "_kahootSocket-B0R6uwS9.js",
+      "_useMutation-BsUaKww1.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_themes-BB0SDGSB.js",
+      "_duelsEnabled-BGOZ_Spx.js"
     ],
     "css": [
       "assets/Duel-CBhSehzq.css"
     ]
   },
-  "_FriendsButton-BQ2j0iub.css": {
-    "file": "assets/FriendsButton-BQ2j0iub.css",
-    "src": "_FriendsButton-BQ2j0iub.css"
-  },
-  "_FriendsButton-DvTeV6C_.js": {
-    "file": "assets/FriendsButton-DvTeV6C_.js",
+  "_FriendsButton-B7-YCbhr.js": {
+    "file": "assets/FriendsButton-B7-YCbhr.js",
     "name": "FriendsButton",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useFriends-DHvWy45K.js",
-      "_catalog-BhDSLeFP.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_cx-B062mpGW.js",
-      "_standing-Cx5-qo0Z.js"
+      "_today-CW-2ooLY.js",
+      "_useFriends-DErycrNA.js",
+      "_catalog-MKbdVEaM.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_cx-DD8zWSau.js",
+      "_standing-D6e1-Pim.js"
     ],
     "dynamicImports": [
       "src/pages/social/FriendPanel.tsx"
@@ -51,37 +47,41 @@
       "assets/FriendsButton-BQ2j0iub.css"
     ]
   },
-  "_Icon-C3sOgpLz.js": {
-    "file": "assets/Icon-C3sOgpLz.js",
+  "_FriendsButton-BQ2j0iub.css": {
+    "file": "assets/FriendsButton-BQ2j0iub.css",
+    "src": "_FriendsButton-BQ2j0iub.css"
+  },
+  "_Icon-BOKd8I5g.js": {
+    "file": "assets/Icon-BOKd8I5g.js",
     "name": "Icon",
     "imports": [
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
   "_IconButton-6Hb276Ke.css": {
     "file": "assets/IconButton-6Hb276Ke.css",
     "src": "_IconButton-6Hb276Ke.css"
   },
-  "_IconButton-hq0pMW79.js": {
-    "file": "assets/IconButton-hq0pMW79.js",
+  "_IconButton-CBF5MLYC.js": {
+    "file": "assets/IconButton-CBF5MLYC.js",
     "name": "IconButton",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_Icon-C3sOgpLz.js",
-      "_cx-B062mpGW.js"
+      "_today-CW-2ooLY.js",
+      "_Icon-BOKd8I5g.js",
+      "_cx-DD8zWSau.js"
     ],
     "css": [
       "assets/IconButton-6Hb276Ke.css"
     ]
   },
-  "_JourneyFrame-CPrPNU8i.js": {
-    "file": "assets/JourneyFrame-CPrPNU8i.js",
+  "_JourneyFrame-7kBm3PeR.js": {
+    "file": "assets/JourneyFrame-7kBm3PeR.js",
     "name": "JourneyFrame",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_FriendsButton-DvTeV6C_.js",
-      "_achievements-CLY6M-oB.js"
+      "_today-CW-2ooLY.js",
+      "_FriendsButton-B7-YCbhr.js",
+      "_achievements-DaFDAjDk.js"
     ],
     "css": [
       "assets/JourneyFrame-D4AB2iaW.css"
@@ -95,8 +95,8 @@
     "file": "assets/Kahoot-RPDiH_yr.css",
     "src": "_Kahoot-RPDiH_yr.css"
   },
-  "_Kahoot.module-C4dxz-eN.js": {
-    "file": "assets/Kahoot.module-C4dxz-eN.js",
+  "_Kahoot.module-CJpdEYcO.js": {
+    "file": "assets/Kahoot.module-CJpdEYcO.js",
     "name": "Kahoot.module",
     "css": [
       "assets/Kahoot-RPDiH_yr.css"
@@ -106,13 +106,13 @@
     "file": "assets/LearningDetail-C-mbX39H.css",
     "src": "_LearningDetail-C-mbX39H.css"
   },
-  "_LearningDetail-CVQt8t7j.js": {
-    "file": "assets/LearningDetail-CVQt8t7j.js",
+  "_LearningDetail-Fa362D1X.js": {
+    "file": "assets/LearningDetail-Fa362D1X.js",
     "name": "LearningDetail",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_IconButton-hq0pMW79.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_IconButton-CBF5MLYC.js"
     ],
     "css": [
       "assets/LearningDetail-C-mbX39H.css"
@@ -122,50 +122,50 @@
     "file": "assets/LearningHub-C1jof8wX.css",
     "src": "_LearningHub-C1jof8wX.css"
   },
-  "_LearningHub.module-D2fzatBW.js": {
-    "file": "assets/LearningHub.module-D2fzatBW.js",
+  "_LearningHub.module-DgypwPd8.js": {
+    "file": "assets/LearningHub.module-DgypwPd8.js",
     "name": "LearningHub.module",
     "css": [
       "assets/LearningHub-C1jof8wX.css"
     ]
   },
-  "_LessonSectionsReader-DernZL7A.js": {
-    "file": "assets/LessonSectionsReader-DernZL7A.js",
+  "_LessonSectionsReader-B1R6CPU8.js": {
+    "file": "assets/LessonSectionsReader-B1R6CPU8.js",
     "name": "LessonSectionsReader",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_catalog-BhDSLeFP.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_LessonSession.module-B3V5kNJE.js",
-      "_cx-B062mpGW.js",
-      "_useEventOnce-C6XMz73e.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_catalog-MKbdVEaM.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_LessonSession.module-BxVuGLHM.js",
+      "_cx-DD8zWSau.js",
+      "_useEventOnce-vl_m8E9j.js",
+      "_useLearning-BV2nj3gE.js"
     ]
   },
   "_LessonSession-AfhwzzH0.css": {
     "file": "assets/LessonSession-AfhwzzH0.css",
     "src": "_LessonSession-AfhwzzH0.css"
   },
-  "_LessonSession.module-B3V5kNJE.js": {
-    "file": "assets/LessonSession.module-B3V5kNJE.js",
+  "_LessonSession.module-BxVuGLHM.js": {
+    "file": "assets/LessonSession.module-BxVuGLHM.js",
     "name": "LessonSession.module",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_gazetteer-CIQSnoPi.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_react-dom-DquhslYa.js",
-      "_Icon-C3sOgpLz.js",
-      "_ScripturePanel-8JKw49HA.js",
-      "_cx-B062mpGW.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_usePreferences-D6-H2Kyv.js",
-      "_plural-B6UgpYuS.js"
+      "_today-CW-2ooLY.js",
+      "_gazetteer-2WdcVlXV.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_react-dom-DeV8nH0w.js",
+      "_Icon-BOKd8I5g.js",
+      "_ScripturePanel-By_-Qx5s.js",
+      "_cx-DD8zWSau.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_usePreferences-Bj-4mxbk.js",
+      "_plural-BH9-3lcs.js"
     ],
     "dynamicImports": [
       "src/components/maps/MapView.tsx",
@@ -179,29 +179,29 @@
     "file": "assets/Places-B1czfiF-.css",
     "src": "_Places-B1czfiF-.css"
   },
-  "_Places.module-SunhSQ2b.js": {
-    "file": "assets/Places.module-SunhSQ2b.js",
+  "_Places.module-BRKdVUTS.js": {
+    "file": "assets/Places.module-BRKdVUTS.js",
     "name": "Places.module",
     "css": [
       "assets/Places-B1czfiF-.css"
     ]
   },
-  "_PlayerName-7pb1f-ed.js": {
-    "file": "assets/PlayerName-7pb1f-ed.js",
+  "_PlayerName-CfCFY3lt.js": {
+    "file": "assets/PlayerName-CfCFY3lt.js",
     "name": "PlayerName",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_FriendsButton-DvTeV6C_.js",
-      "_Kahoot.module-C4dxz-eN.js"
+      "_today-CW-2ooLY.js",
+      "_FriendsButton-B7-YCbhr.js",
+      "_Kahoot.module-CJpdEYcO.js"
     ]
   },
-  "_PlayerRankCard-BqTKSShf.js": {
-    "file": "assets/PlayerRankCard-BqTKSShf.js",
+  "_PlayerRankCard-CoKyaJ0S.js": {
+    "file": "assets/PlayerRankCard-CoKyaJ0S.js",
     "name": "PlayerRankCard",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js"
     ],
     "css": [
       "assets/PlayerRankCard-DCTWiW78.css"
@@ -211,14 +211,14 @@
     "file": "assets/PlayerRankCard-DCTWiW78.css",
     "src": "_PlayerRankCard-DCTWiW78.css"
   },
-  "_ScripturePanel-8JKw49HA.js": {
-    "file": "assets/ScripturePanel-8JKw49HA.js",
+  "_ScripturePanel-By_-Qx5s.js": {
+    "file": "assets/ScripturePanel-By_-Qx5s.js",
     "name": "ScripturePanel",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useScripture-DyupHe7S.js",
-      "_scriptureRepo-BGd4py2f.js"
+      "_today-CW-2ooLY.js",
+      "_useScripture-DFwTjK57.js",
+      "_scriptureRepo-YNvJj07j.js"
     ],
     "css": [
       "assets/ScripturePanel-DZuc94wB.css"
@@ -228,26 +228,26 @@
     "file": "assets/ScripturePanel-DZuc94wB.css",
     "src": "_ScripturePanel-DZuc94wB.css"
   },
-  "_SocialTabs-BfrPbnSI.js": {
-    "file": "assets/SocialTabs-BfrPbnSI.js",
+  "_SocialTabs-DF7A5kVZ.js": {
+    "file": "assets/SocialTabs-DF7A5kVZ.js",
     "name": "SocialTabs",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js"
     ]
   },
-  "_StoriesFormat-BfDtWkqB.js": {
-    "file": "assets/StoriesFormat-BfDtWkqB.js",
+  "_StoriesFormat-DIW_0gTp.js": {
+    "file": "assets/StoriesFormat-DIW_0gTp.js",
     "name": "StoriesFormat",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_Icon-C3sOgpLz.js",
-      "_LessonSession.module-B3V5kNJE.js",
-      "_cx-B062mpGW.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_Icon-BOKd8I5g.js",
+      "_LessonSession.module-BxVuGLHM.js",
+      "_cx-DD8zWSau.js"
     ],
     "css": [
       "assets/StoriesFormat-HtuCljCI.css"
@@ -257,145 +257,152 @@
     "file": "assets/StoriesFormat-HtuCljCI.css",
     "src": "_StoriesFormat-HtuCljCI.css"
   },
-  "_StreakBadge-BTocPisG.css": {
-    "file": "assets/StreakBadge-BTocPisG.css",
-    "src": "_StreakBadge-BTocPisG.css"
-  },
-  "_StreakBadge-BeNHElAD.js": {
-    "file": "assets/StreakBadge-BeNHElAD.js",
+  "_StreakBadge-B-8MBgLg.js": {
+    "file": "assets/StreakBadge-B-8MBgLg.js",
     "name": "StreakBadge",
     "imports": [
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ],
     "css": [
       "assets/StreakBadge-BTocPisG.css"
     ]
   },
-  "_ThemePicker-C4Hy_708.js": {
-    "file": "assets/ThemePicker-C4Hy_708.js",
-    "name": "ThemePicker",
-    "imports": [
-      "_today-Bu66qlSo.js",
-      "_themes-C40e6s_E.js"
-    ],
-    "css": [
-      "assets/ThemePicker-Cc6eZtj_.css"
-    ]
+  "_StreakBadge-BTocPisG.css": {
+    "file": "assets/StreakBadge-BTocPisG.css",
+    "src": "_StreakBadge-BTocPisG.css"
   },
   "_ThemePicker-Cc6eZtj_.css": {
     "file": "assets/ThemePicker-Cc6eZtj_.css",
     "src": "_ThemePicker-Cc6eZtj_.css"
   },
-  "_Toast-Dw3Ao9Ms.js": {
-    "file": "assets/Toast-Dw3Ao9Ms.js",
+  "_ThemePicker-xk_p1AI7.js": {
+    "file": "assets/ThemePicker-xk_p1AI7.js",
+    "name": "ThemePicker",
+    "imports": [
+      "_today-CW-2ooLY.js",
+      "_themes-BB0SDGSB.js"
+    ],
+    "css": [
+      "assets/ThemePicker-Cc6eZtj_.css"
+    ]
+  },
+  "_Toast-DFGgfJLH.js": {
+    "file": "assets/Toast-DFGgfJLH.js",
     "name": "Toast",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_popup-B8GUACwN.js"
+      "_today-CW-2ooLY.js",
+      "_popup-CPl4Fl2w.js"
     ]
   },
-  "_TopicHierarchyContext-iRzxmYLg.js": {
-    "file": "assets/TopicHierarchyContext-iRzxmYLg.js",
+  "_TopicHierarchyContext-BU93lxRr.js": {
+    "file": "assets/TopicHierarchyContext-BU93lxRr.js",
     "name": "TopicHierarchyContext",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_topicDbLoader-CSLBFmJ5.js"
+      "_today-CW-2ooLY.js",
+      "_topicDbLoader-C4I88PbU.js"
     ]
   },
-  "_achievements-CLY6M-oB.js": {
-    "file": "assets/achievements-CLY6M-oB.js",
+  "_achievements-DaFDAjDk.js": {
+    "file": "assets/achievements-DaFDAjDk.js",
     "name": "achievements"
   },
-  "_apiClient-BIBwwvzZ.js": {
-    "file": "assets/apiClient-BIBwwvzZ.js",
+  "_apiClient-a7uwojQo.js": {
+    "file": "assets/apiClient-a7uwojQo.js",
     "name": "apiClient",
     "imports": [
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
+    ]
+  },
+  "_badge-B61Ekbrg.js": {
+    "file": "assets/badge-B61Ekbrg.js",
+    "name": "badge",
+    "imports": [
+      "index.html",
+      "_today-CW-2ooLY.js",
+      "_get-default-props-BVeMIsWh.js",
+      "_unit-9kKJruoG.js"
+    ],
+    "css": [
+      "assets/badge-BB5eNwzv.css"
     ]
   },
   "_badge-BB5eNwzv.css": {
     "file": "assets/badge-BB5eNwzv.css",
     "src": "_badge-BB5eNwzv.css"
   },
-  "_badge-Cp9mXJiJ.js": {
-    "file": "assets/badge-Cp9mXJiJ.js",
-    "name": "badge",
-    "imports": [
-      "index.html",
-      "_today-Bu66qlSo.js",
-      "_get-default-props-D-CB3ia1.js",
-      "_unit-Ci99J77-.js"
-    ],
-    "css": [
-      "assets/badge-BB5eNwzv.css"
-    ]
-  },
-  "_bollsConstants-Dje6Uu4v.js": {
-    "file": "assets/bollsConstants-Dje6Uu4v.js",
+  "_bollsConstants-CehAJQEI.js": {
+    "file": "assets/bollsConstants-CehAJQEI.js",
     "name": "bollsConstants"
   },
-  "_catalog-BhDSLeFP.js": {
-    "file": "assets/catalog-BhDSLeFP.js",
+  "_catalog-MKbdVEaM.js": {
+    "file": "assets/catalog-MKbdVEaM.js",
     "name": "catalog",
     "imports": [
       "index.html"
     ]
   },
-  "_chunk-4N6VE7H7-Bu-qRA76.js": {
-    "file": "assets/chunk-4N6VE7H7-Bu-qRA76.js",
+  "_chunk-4N6VE7H7-CC6Z1qdi.js": {
+    "file": "assets/chunk-4N6VE7H7-CC6Z1qdi.js",
     "name": "chunk-4N6VE7H7",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_communities-D6iG5u0n.js": {
-    "file": "assets/communities-D6iG5u0n.js",
+  "_communities-Cu0GeaEo.js": {
+    "file": "assets/communities-Cu0GeaEo.js",
     "name": "communities",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_AuthSessionContext-panKFbry.js"
+      "_today-CW-2ooLY.js",
+      "_AuthSessionContext-D8Md6H78.js"
     ]
   },
-  "_cosmeticTheme-GuWDYZAy.js": {
-    "file": "assets/cosmeticTheme-GuWDYZAy.js",
+  "_content-D0hpTXU4.js": {
+    "file": "assets/content-D0hpTXU4.js",
+    "name": "content",
+    "imports": [
+      "_StoriesFormat-DIW_0gTp.js"
+    ]
+  },
+  "_cosmeticTheme-BkMOPIp-.js": {
+    "file": "assets/cosmeticTheme-BkMOPIp-.js",
     "name": "cosmeticTheme",
     "imports": [
       "index.html",
-      "_cosmetics-DHb5HSBF.js"
+      "_cosmetics-DNKs5TYS.js"
     ]
   },
-  "_cosmetics-DHb5HSBF.js": {
-    "file": "assets/cosmetics-DHb5HSBF.js",
+  "_cosmetics-DNKs5TYS.js": {
+    "file": "assets/cosmetics-DNKs5TYS.js",
     "name": "cosmetics",
     "imports": [
       "index.html"
     ]
   },
-  "_cx-B062mpGW.js": {
-    "file": "assets/cx-B062mpGW.js",
+  "_cx-DD8zWSau.js": {
+    "file": "assets/cx-DD8zWSau.js",
     "name": "cx"
   },
-  "_duelsEnabled-Db24UvP6.js": {
-    "file": "assets/duelsEnabled-Db24UvP6.js",
+  "_duelsEnabled-BGOZ_Spx.js": {
+    "file": "assets/duelsEnabled-BGOZ_Spx.js",
     "name": "duelsEnabled",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_gameModes-8xB11tBq.js": {
-    "file": "assets/gameModes-8xB11tBq.js",
+  "_gameModes-Dx4Jllp3.js": {
+    "file": "assets/gameModes-Dx4Jllp3.js",
     "name": "gameModes"
   },
-  "_gazetteer-CIQSnoPi.js": {
-    "file": "assets/gazetteer-CIQSnoPi.js",
+  "_gazetteer-2WdcVlXV.js": {
+    "file": "assets/gazetteer-2WdcVlXV.js",
     "name": "gazetteer",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_cx-B062mpGW.js"
+      "_today-CW-2ooLY.js",
+      "_cx-DD8zWSau.js"
     ],
     "css": [
       "assets/gazetteer-mU20k1ly.css"
@@ -405,186 +412,190 @@
     "file": "assets/gazetteer-mU20k1ly.css",
     "src": "_gazetteer-mU20k1ly.css"
   },
-  "_get-default-props-D-CB3ia1.js": {
-    "file": "assets/get-default-props-D-CB3ia1.js",
+  "_get-default-props-BVeMIsWh.js": {
+    "file": "assets/get-default-props-BVeMIsWh.js",
     "name": "get-default-props"
   },
-  "_kahootSocket-skv-1-KH.js": {
-    "file": "assets/kahootSocket-skv-1-KH.js",
+  "_kahootSocket-B0R6uwS9.js": {
+    "file": "assets/kahootSocket-B0R6uwS9.js",
     "name": "kahootSocket",
     "imports": [
       "index.html"
     ]
   },
-  "_learning-D5m7GHST.js": {
-    "file": "assets/learning-D5m7GHST.js",
+  "_learning-SifQ4ZFH.js": {
+    "file": "assets/learning-SifQ4ZFH.js",
     "name": "learning",
     "imports": [
-      "_practiceProgression-BYy7SaR2.js"
+      "_practiceProgression-XsJ93IiJ.js"
     ]
   },
-  "_learningObjectives-B1mFTWfl.js": {
-    "file": "assets/learningObjectives-B1mFTWfl.js",
+  "_learningObjectives-XmIfk-RS.js": {
+    "file": "assets/learningObjectives-XmIfk-RS.js",
     "name": "learningObjectives"
   },
-  "_motion-BglIGvOK.js": {
-    "file": "assets/motion-BglIGvOK.js",
+  "_motion-izLlyTY7.js": {
+    "file": "assets/motion-izLlyTY7.js",
     "name": "motion",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_react-dom-DquhslYa.js",
-      "_useOverlayDismiss-BGyL5N9C.js",
-      "_apiClient-BIBwwvzZ.js",
-      "_progressionRepo-DyfgVdVV.js"
+      "_today-CW-2ooLY.js",
+      "_react-dom-DeV8nH0w.js",
+      "_useOverlayDismiss-CxfnvDa3.js",
+      "_apiClient-a7uwojQo.js",
+      "_progressionRepo-DCFszteu.js"
     ]
   },
-  "_optionShuffle-DMgtZZrc.js": {
-    "file": "assets/optionShuffle-DMgtZZrc.js",
+  "_optionShuffle-CIpCVrDE.js": {
+    "file": "assets/optionShuffle-CIpCVrDE.js",
     "name": "optionShuffle"
   },
-  "_playerProfileStore-DbTrVxvS.js": {
-    "file": "assets/playerProfileStore-DbTrVxvS.js",
+  "_playerProfileStore-Bk6kqhja.js": {
+    "file": "assets/playerProfileStore-Bk6kqhja.js",
     "name": "playerProfileStore",
     "imports": [
-      "_practiceProgression-BYy7SaR2.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_bollsConstants-Dje6Uu4v.js"
+      "_practiceProgression-XsJ93IiJ.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_bollsConstants-CehAJQEI.js"
     ]
   },
-  "_playlists-NRqi7k58.js": {
-    "file": "assets/playlists-NRqi7k58.js",
+  "_playlists-DESWrRv-.js": {
+    "file": "assets/playlists-DESWrRv-.js",
     "name": "playlists",
     "imports": [
-      "_questions-tYNxiKcC.js"
+      "_questions-DNcmccHz.js"
     ]
   },
-  "_plural-B6UgpYuS.js": {
-    "file": "assets/plural-B6UgpYuS.js",
+  "_plural-BH9-3lcs.js": {
+    "file": "assets/plural-BH9-3lcs.js",
     "name": "plural"
-  },
-  "_popup-B8GUACwN.js": {
-    "file": "assets/popup-B8GUACwN.js",
-    "name": "popup",
-    "imports": [
-      "index.html",
-      "_today-Bu66qlSo.js",
-      "_react-dom-DquhslYa.js",
-      "_get-default-props-D-CB3ia1.js"
-    ],
-    "css": [
-      "assets/popup-B8TSs4uR.css"
-    ]
   },
   "_popup-B8TSs4uR.css": {
     "file": "assets/popup-B8TSs4uR.css",
     "src": "_popup-B8TSs4uR.css"
   },
-  "_practiceProgression-BYy7SaR2.js": {
-    "file": "assets/practiceProgression-BYy7SaR2.js",
+  "_popup-CPl4Fl2w.js": {
+    "file": "assets/popup-CPl4Fl2w.js",
+    "name": "popup",
+    "imports": [
+      "index.html",
+      "_today-CW-2ooLY.js",
+      "_react-dom-DeV8nH0w.js",
+      "_get-default-props-BVeMIsWh.js"
+    ],
+    "css": [
+      "assets/popup-B8TSs4uR.css"
+    ]
+  },
+  "_practiceProgression-XsJ93IiJ.js": {
+    "file": "assets/practiceProgression-XsJ93IiJ.js",
     "name": "practiceProgression",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_topicDbLoader.shared-DTEhX2bT.js"
+      "_today-CW-2ooLY.js",
+      "_topicDbLoader.shared-CKQVWP1B.js"
     ]
   },
   "_practiceScoringHelp-BBmMZh7v.css": {
     "file": "assets/practiceScoringHelp-BBmMZh7v.css",
     "src": "_practiceScoringHelp-BBmMZh7v.css"
   },
-  "_practiceScoringHelp-h5AUUpVO.js": {
-    "file": "assets/practiceScoringHelp-h5AUUpVO.js",
+  "_practiceScoringHelp-CPf_FoBG.js": {
+    "file": "assets/practiceScoringHelp-CPf_FoBG.js",
     "name": "practiceScoringHelp",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_react-dom-DquhslYa.js",
-      "_Icon-C3sOgpLz.js",
-      "_useOverlayDismiss-BGyL5N9C.js"
+      "_today-CW-2ooLY.js",
+      "_react-dom-DeV8nH0w.js",
+      "_Icon-BOKd8I5g.js",
+      "_useOverlayDismiss-CxfnvDa3.js"
     ],
     "css": [
       "assets/practiceScoringHelp-BBmMZh7v.css"
     ]
   },
-  "_progressionOutcome-DXDxUTqJ.js": {
-    "file": "assets/progressionOutcome-DXDxUTqJ.js",
+  "_progressionOutcome-Bw_4lONR.js": {
+    "file": "assets/progressionOutcome-Bw_4lONR.js",
     "name": "progressionOutcome",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_apiClient-BIBwwvzZ.js"
+      "_today-CW-2ooLY.js",
+      "_apiClient-a7uwojQo.js"
     ]
   },
-  "_progressionRepo-DyfgVdVV.js": {
-    "file": "assets/progressionRepo-DyfgVdVV.js",
+  "_progressionRepo-DCFszteu.js": {
+    "file": "assets/progressionRepo-DCFszteu.js",
     "name": "progressionRepo",
     "imports": [
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_questions-tYNxiKcC.js": {
-    "file": "assets/questions-tYNxiKcC.js",
+  "_questions-DNcmccHz.js": {
+    "file": "assets/questions-DNcmccHz.js",
     "name": "questions",
     "imports": [
       "index.html",
-      "_practiceProgression-BYy7SaR2.js"
+      "_practiceProgression-XsJ93IiJ.js"
     ],
     "dynamicImports": [
       "src/data/questionDbLoader.ts"
     ]
   },
-  "_questionsRepo-BHhU5Pu7.js": {
-    "file": "assets/questionsRepo-BHhU5Pu7.js",
+  "_questionsRepo-CZQGolfH.js": {
+    "file": "assets/questionsRepo-CZQGolfH.js",
     "name": "questionsRepo",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_questions-tYNxiKcC.js",
-      "_apiClient-BIBwwvzZ.js"
+      "_today-CW-2ooLY.js",
+      "_questions-DNcmccHz.js",
+      "_apiClient-a7uwojQo.js"
     ],
     "dynamicImports": [
-      "_topicDbLoader-CSLBFmJ5.js"
+      "_topicDbLoader-C4I88PbU.js"
     ]
   },
-  "_react-dom-DquhslYa.js": {
-    "file": "assets/react-dom-DquhslYa.js",
+  "_react-dom-DeV8nH0w.js": {
+    "file": "assets/react-dom-DeV8nH0w.js",
     "name": "react-dom",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_recommendationEngine-DT9Pa0HV.js": {
-    "file": "assets/recommendationEngine-DT9Pa0HV.js",
+  "_recommendationEngine-DBTx5Ha7.js": {
+    "file": "assets/recommendationEngine-DBTx5Ha7.js",
     "name": "recommendationEngine",
     "imports": [
-      "_practiceProgression-BYy7SaR2.js"
+      "_practiceProgression-XsJ93IiJ.js"
     ]
   },
-  "_reviewScheduler-CiUXyubn.js": {
-    "file": "assets/reviewScheduler-CiUXyubn.js",
+  "_reviewScheduler-BV8ld322.js": {
+    "file": "assets/reviewScheduler-BV8ld322.js",
     "name": "reviewScheduler",
     "imports": [
-      "_practiceProgression-BYy7SaR2.js",
-      "_learningObjectives-B1mFTWfl.js"
+      "_practiceProgression-XsJ93IiJ.js",
+      "_learningObjectives-XmIfk-RS.js"
     ]
   },
-  "_scriptureRepo-BGd4py2f.js": {
-    "file": "assets/scriptureRepo-BGd4py2f.js",
+  "_scriptureRepo-YNvJj07j.js": {
+    "file": "assets/scriptureRepo-YNvJj07j.js",
     "name": "scriptureRepo",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_apiClient-BIBwwvzZ.js"
+      "_today-CW-2ooLY.js",
+      "_apiClient-a7uwojQo.js"
     ]
   },
-  "_skeletons-BJwBUtLM.js": {
-    "file": "assets/skeletons-BJwBUtLM.js",
+  "_sheets-BxMXYo50.js": {
+    "file": "assets/sheets-BxMXYo50.js",
+    "name": "sheets"
+  },
+  "_skeletons-C5gs28UZ.js": {
+    "file": "assets/skeletons-C5gs28UZ.js",
     "name": "skeletons",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_get-default-props-D-CB3ia1.js",
-      "_unit-Ci99J77-.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_get-default-props-BVeMIsWh.js",
+      "_unit-9kKJruoG.js"
     ],
     "css": [
       "assets/skeletons-DMi1Ma7S.css"
@@ -594,35 +605,35 @@
     "file": "assets/skeletons-DMi1Ma7S.css",
     "src": "_skeletons-DMi1Ma7S.css"
   },
-  "_standing-Cx5-qo0Z.js": {
-    "file": "assets/standing-Cx5-qo0Z.js",
+  "_standing-D6e1-Pim.js": {
+    "file": "assets/standing-D6e1-Pim.js",
     "name": "standing"
   },
-  "_studyRepo-RfX1nXin.js": {
-    "file": "assets/studyRepo-RfX1nXin.js",
+  "_studyRepo-BgLDaVt4.js": {
+    "file": "assets/studyRepo-BgLDaVt4.js",
     "name": "studyRepo",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_apiClient-BIBwwvzZ.js"
+      "_today-CW-2ooLY.js",
+      "_apiClient-a7uwojQo.js"
     ]
   },
-  "_themes-C40e6s_E.js": {
-    "file": "assets/themes-C40e6s_E.js",
+  "_themes-BB0SDGSB.js": {
+    "file": "assets/themes-BB0SDGSB.js",
     "name": "themes"
   },
-  "_today-Bu66qlSo.js": {
-    "file": "assets/today-Bu66qlSo.js",
+  "_today-CW-2ooLY.js": {
+    "file": "assets/today-CW-2ooLY.js",
     "name": "today",
     "imports": [
       "index.html"
     ]
   },
-  "_topicDbLoader-CSLBFmJ5.js": {
-    "file": "assets/topicDbLoader-CSLBFmJ5.js",
+  "_topicDbLoader-C4I88PbU.js": {
+    "file": "assets/topicDbLoader-C4I88PbU.js",
     "name": "topicDbLoader",
     "imports": [
       "index.html",
-      "_topicDbLoader.shared-DTEhX2bT.js"
+      "_topicDbLoader.shared-CKQVWP1B.js"
     ],
     "dynamicImports": [
       "data/topics-db/topics-db.json",
@@ -645,201 +656,201 @@
       "data/topics-db/wisdom-poetry.json"
     ]
   },
-  "_topicDbLoader.shared-DTEhX2bT.js": {
-    "file": "assets/topicDbLoader.shared-DTEhX2bT.js",
+  "_topicDbLoader.shared-CKQVWP1B.js": {
+    "file": "assets/topicDbLoader.shared-CKQVWP1B.js",
     "name": "topicDbLoader.shared"
   },
-  "_ui-BpwupP-5.css": {
-    "file": "assets/ui-BpwupP-5.css",
-    "src": "_ui-BpwupP-5.css"
-  },
-  "_ui-C5OifOiZ.js": {
-    "file": "assets/ui-C5OifOiZ.js",
+  "_ui-28Ne-LvQ.js": {
+    "file": "assets/ui-28Ne-LvQ.js",
     "name": "ui",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_get-default-props-D-CB3ia1.js",
-      "_unit-Ci99J77-.js",
-      "_Icon-C3sOgpLz.js",
-      "_IconButton-hq0pMW79.js",
-      "_cx-B062mpGW.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_get-default-props-BVeMIsWh.js",
+      "_unit-9kKJruoG.js",
+      "_Icon-BOKd8I5g.js",
+      "_IconButton-CBF5MLYC.js",
+      "_cx-DD8zWSau.js"
     ],
     "css": [
       "assets/ui-BpwupP-5.css"
     ]
   },
-  "_unit-Ci99J77-.js": {
-    "file": "assets/unit-Ci99J77-.js",
+  "_ui-BpwupP-5.css": {
+    "file": "assets/ui-BpwupP-5.css",
+    "src": "_ui-BpwupP-5.css"
+  },
+  "_unit-9kKJruoG.js": {
+    "file": "assets/unit-9kKJruoG.js",
     "name": "unit",
     "imports": [
-      "_get-default-props-D-CB3ia1.js"
+      "_get-default-props-BVeMIsWh.js"
     ]
   },
-  "_useEventOnce-C6XMz73e.js": {
-    "file": "assets/useEventOnce-C6XMz73e.js",
+  "_useEventOnce-vl_m8E9j.js": {
+    "file": "assets/useEventOnce-vl_m8E9j.js",
     "name": "useEventOnce",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_useFriends-DHvWy45K.js": {
-    "file": "assets/useFriends-DHvWy45K.js",
+  "_useFriends-DErycrNA.js": {
+    "file": "assets/useFriends-DErycrNA.js",
     "name": "useFriends",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_kahootSocket-skv-1-KH.js",
-      "_AuthSessionContext-panKFbry.js"
+      "_today-CW-2ooLY.js",
+      "_kahootSocket-B0R6uwS9.js",
+      "_AuthSessionContext-D8Md6H78.js"
     ]
   },
-  "_useGlobalStats-kFfBO_PQ.js": {
-    "file": "assets/useGlobalStats-kFfBO_PQ.js",
+  "_useGlobalStats-3A5xzI2L.js": {
+    "file": "assets/useGlobalStats-3A5xzI2L.js",
     "name": "useGlobalStats",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useMutation-DT7EQzqz.js",
-      "_usePersistProfile-Dw26tDIq.js",
-      "_apiClient-BIBwwvzZ.js"
+      "_today-CW-2ooLY.js",
+      "_useMutation-BsUaKww1.js",
+      "_usePersistProfile-CuGmOtC4.js",
+      "_apiClient-a7uwojQo.js"
     ]
   },
-  "_useKahootRoom-B-DKMtWh.js": {
-    "file": "assets/useKahootRoom-B-DKMtWh.js",
+  "_useKahootRoom-C5LECWxD.js": {
+    "file": "assets/useKahootRoom-C5LECWxD.js",
     "name": "useKahootRoom",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_kahootSocket-skv-1-KH.js"
+      "_today-CW-2ooLY.js",
+      "_kahootSocket-B0R6uwS9.js"
     ]
   },
-  "_useLearning-hkS8Vx_h.js": {
-    "file": "assets/useLearning-hkS8Vx_h.js",
+  "_useLearning-BV2nj3gE.js": {
+    "file": "assets/useLearning-BV2nj3gE.js",
     "name": "useLearning",
     "imports": [
-      "_today-Bu66qlSo.js",
-      "_useMutation-DT7EQzqz.js",
-      "_AuthSessionContext-panKFbry.js"
+      "_today-CW-2ooLY.js",
+      "_useMutation-BsUaKww1.js",
+      "_AuthSessionContext-D8Md6H78.js"
     ]
   },
-  "_useMotionEntrance-Yjh7Rxuv.js": {
-    "file": "assets/useMotionEntrance-Yjh7Rxuv.js",
+  "_useMotionEntrance-Quo7vnNz.js": {
+    "file": "assets/useMotionEntrance-Quo7vnNz.js",
     "name": "useMotionEntrance",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_useMutation-DT7EQzqz.js": {
-    "file": "assets/useMutation-DT7EQzqz.js",
+  "_useMutation-BsUaKww1.js": {
+    "file": "assets/useMutation-BsUaKww1.js",
     "name": "useMutation",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_useOverlayDismiss-BGyL5N9C.js": {
-    "file": "assets/useOverlayDismiss-BGyL5N9C.js",
+  "_useOverlayDismiss-CxfnvDa3.js": {
+    "file": "assets/useOverlayDismiss-CxfnvDa3.js",
     "name": "useOverlayDismiss",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js"
+      "_today-CW-2ooLY.js"
     ]
   },
-  "_usePersistProfile-Dw26tDIq.js": {
-    "file": "assets/usePersistProfile-Dw26tDIq.js",
+  "_usePersistProfile-CuGmOtC4.js": {
+    "file": "assets/usePersistProfile-CuGmOtC4.js",
     "name": "usePersistProfile",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_useMutation-DT7EQzqz.js",
-      "_themes-C40e6s_E.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_playerProfileStore-DbTrVxvS.js",
-      "_apiClient-BIBwwvzZ.js",
-      "_progressionRepo-DyfgVdVV.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_useMutation-BsUaKww1.js",
+      "_themes-BB0SDGSB.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_playerProfileStore-Bk6kqhja.js",
+      "_apiClient-a7uwojQo.js",
+      "_progressionRepo-DCFszteu.js"
     ]
   },
   "_usePersistedRun-BRrg24zh.css": {
     "file": "assets/usePersistedRun-BRrg24zh.css",
     "src": "_usePersistedRun-BRrg24zh.css"
   },
-  "_usePersistedRun-CyRe5a6D.js": {
-    "file": "assets/usePersistedRun-CyRe5a6D.js",
+  "_usePersistedRun-Be8ylZ3v.js": {
+    "file": "assets/usePersistedRun-Be8ylZ3v.js",
     "name": "usePersistedRun",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_popup-B8GUACwN.js",
-      "_motion-BglIGvOK.js",
-      "_react-dom-DquhslYa.js",
-      "_badge-Cp9mXJiJ.js",
-      "_skeletons-BJwBUtLM.js",
-      "_get-default-props-D-CB3ia1.js",
-      "_unit-Ci99J77-.js",
-      "_ScripturePanel-8JKw49HA.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_achievements-CLY6M-oB.js",
-      "_studyRepo-RfX1nXin.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_learning-D5m7GHST.js",
-      "_learningObjectives-B1mFTWfl.js",
-      "_progressionOutcome-DXDxUTqJ.js",
-      "_reviewScheduler-CiUXyubn.js",
-      "_useGlobalStats-kFfBO_PQ.js",
-      "_progressionRepo-DyfgVdVV.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_popup-CPl4Fl2w.js",
+      "_motion-izLlyTY7.js",
+      "_react-dom-DeV8nH0w.js",
+      "_badge-B61Ekbrg.js",
+      "_skeletons-C5gs28UZ.js",
+      "_get-default-props-BVeMIsWh.js",
+      "_unit-9kKJruoG.js",
+      "_ScripturePanel-By_-Qx5s.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_achievements-DaFDAjDk.js",
+      "_studyRepo-BgLDaVt4.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_learning-SifQ4ZFH.js",
+      "_learningObjectives-XmIfk-RS.js",
+      "_progressionOutcome-Bw_4lONR.js",
+      "_reviewScheduler-BV8ld322.js",
+      "_useGlobalStats-3A5xzI2L.js",
+      "_progressionRepo-DCFszteu.js"
     ],
     "css": [
       "assets/usePersistedRun-BRrg24zh.css"
     ]
   },
-  "_usePreferences-D6-H2Kyv.js": {
-    "file": "assets/usePreferences-D6-H2Kyv.js",
+  "_usePreferences-Bj-4mxbk.js": {
+    "file": "assets/usePreferences-Bj-4mxbk.js",
     "name": "usePreferences",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_usePersistProfile-Dw26tDIq.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_playerProfileStore-DbTrVxvS.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_usePersistProfile-CuGmOtC4.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_playerProfileStore-Bk6kqhja.js"
     ]
   },
-  "_useProfileWriter-DrL0QsXk.js": {
-    "file": "assets/useProfileWriter-DrL0QsXk.js",
+  "_useProfileWriter-_QJwuQxa.js": {
+    "file": "assets/useProfileWriter-_QJwuQxa.js",
     "name": "useProfileWriter",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_usePersistProfile-Dw26tDIq.js",
-      "_playerProfileStore-DbTrVxvS.js"
+      "_today-CW-2ooLY.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_usePersistProfile-CuGmOtC4.js",
+      "_playerProfileStore-Bk6kqhja.js"
     ]
   },
-  "_useScripture-DyupHe7S.js": {
-    "file": "assets/useScripture-DyupHe7S.js",
+  "_useScripture-DFwTjK57.js": {
+    "file": "assets/useScripture-DFwTjK57.js",
     "name": "useScripture",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_scriptureRepo-BGd4py2f.js"
+      "_today-CW-2ooLY.js",
+      "_scriptureRepo-YNvJj07j.js"
     ]
   },
-  "_useTelegram-D13Iv38D.js": {
-    "file": "assets/useTelegram-D13Iv38D.js",
+  "_useTelegram-BjsBCOkl.js": {
+    "file": "assets/useTelegram-BjsBCOkl.js",
     "name": "useTelegram",
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_AuthSessionContext-panKFbry.js"
+      "_today-CW-2ooLY.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_AuthSessionContext-D8Md6H78.js"
     ]
   },
   "data/question-db/acts.json": {
@@ -1065,12 +1076,12 @@
     "isDynamicEntry": true
   },
   "index.html": {
-    "file": "assets/index-D7lBcF5m.js",
+    "file": "assets/index-DebjgqUS.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "dynamicImports": [
-      "_today-Bu66qlSo.js",
+      "_today-CW-2ooLY.js",
       "src/main.tsx"
     ]
   },
@@ -1159,32 +1170,34 @@
     "isDynamicEntry": true
   },
   "src/components/maps/MapFullscreen.tsx": {
-    "file": "assets/MapFullscreen-Dk6rdFIl.js",
+    "file": "assets/MapFullscreen-qpm3Fdkw.js",
     "name": "MapFullscreen",
     "src": "src/components/maps/MapFullscreen.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_gazetteer-CIQSnoPi.js",
-      "_react-dom-DquhslYa.js",
+      "_today-CW-2ooLY.js",
+      "_gazetteer-2WdcVlXV.js",
+      "_react-dom-DeV8nH0w.js",
       "src/components/maps/MapView.tsx",
-      "_IconButton-hq0pMW79.js",
-      "_useOverlayDismiss-BGyL5N9C.js"
+      "_IconButton-CBF5MLYC.js",
+      "_useOverlayDismiss-CxfnvDa3.js",
+      "_sheets-BxMXYo50.js"
     ],
     "css": [
       "assets/MapFullscreen-C_ZlYtSZ.css"
     ]
   },
   "src/components/maps/MapView.tsx": {
-    "file": "assets/MapView-Dbr-rn0P.js",
+    "file": "assets/MapView-CwlM9q8f.js",
     "name": "MapView",
     "src": "src/components/maps/MapView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_cx-B062mpGW.js"
+      "_today-CW-2ooLY.js",
+      "_cx-DD8zWSau.js",
+      "_sheets-BxMXYo50.js"
     ],
     "dynamicImports": [
       "src/assets/maps/vector-aegean.json",
@@ -1213,7 +1226,7 @@
     ]
   },
   "src/data/questionDbLoader.ts": {
-    "file": "assets/questionDbLoader-CX_2CgPI.js",
+    "file": "assets/questionDbLoader-DJ9fXJvD.js",
     "name": "questionDbLoader",
     "src": "src/data/questionDbLoader.ts",
     "isDynamicEntry": true,
@@ -1243,48 +1256,48 @@
     ]
   },
   "src/main.tsx": {
-    "file": "assets/main-Bu7YGF1n.js",
+    "file": "assets/main-wJGBY3c1.js",
     "name": "main",
     "src": "src/main.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_react-dom-DquhslYa.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_badge-Cp9mXJiJ.js",
-      "_skeletons-BJwBUtLM.js",
-      "_get-default-props-D-CB3ia1.js",
-      "_unit-Ci99J77-.js",
-      "_Icon-C3sOgpLz.js",
-      "_PlayerRankCard-BqTKSShf.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_IconButton-hq0pMW79.js",
-      "_cx-B062mpGW.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_TopicHierarchyContext-iRzxmYLg.js",
-      "_achievements-CLY6M-oB.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_studyRepo-RfX1nXin.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useEventOnce-C6XMz73e.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_usePersistProfile-Dw26tDIq.js",
-      "_usePreferences-D6-H2Kyv.js",
-      "_useTelegram-D13Iv38D.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_cosmeticTheme-GuWDYZAy.js",
-      "_playerProfileStore-DbTrVxvS.js",
-      "_LearningHub.module-D2fzatBW.js",
-      "_Places.module-SunhSQ2b.js",
-      "_duelsEnabled-Db24UvP6.js",
-      "_useGlobalStats-kFfBO_PQ.js",
-      "_useLearning-hkS8Vx_h.js",
-      "_scriptureRepo-BGd4py2f.js",
-      "_gameModes-8xB11tBq.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_react-dom-DeV8nH0w.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_badge-B61Ekbrg.js",
+      "_skeletons-C5gs28UZ.js",
+      "_get-default-props-BVeMIsWh.js",
+      "_unit-9kKJruoG.js",
+      "_Icon-BOKd8I5g.js",
+      "_PlayerRankCard-CoKyaJ0S.js",
+      "_Toast-DFGgfJLH.js",
+      "_IconButton-CBF5MLYC.js",
+      "_cx-DD8zWSau.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_TopicHierarchyContext-BU93lxRr.js",
+      "_achievements-DaFDAjDk.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_studyRepo-BgLDaVt4.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useEventOnce-vl_m8E9j.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_usePersistProfile-CuGmOtC4.js",
+      "_usePreferences-Bj-4mxbk.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_cosmeticTheme-BkMOPIp-.js",
+      "_playerProfileStore-Bk6kqhja.js",
+      "_LearningHub.module-DgypwPd8.js",
+      "_Places.module-BRKdVUTS.js",
+      "_duelsEnabled-BGOZ_Spx.js",
+      "_useGlobalStats-3A5xzI2L.js",
+      "_useLearning-BV2nj3gE.js",
+      "_scriptureRepo-YNvJj07j.js",
+      "_gameModes-Dx4Jllp3.js"
     ],
     "dynamicImports": [
       "src/pages/profile/JourneyProfile.tsx",
@@ -1324,6 +1337,7 @@
       "src/pages/studio/StudioGate.tsx",
       "src/pages/catalogue/LessonCatalogue.tsx",
       "src/pages/catalogue/maps/MapSample.tsx",
+      "src/pages/cartographer/Cartographer.tsx",
       "src/pages/places/Places.tsx"
     ],
     "css": [
@@ -1331,798 +1345,818 @@
     ]
   },
   "src/pages/GlobalStats.tsx": {
-    "file": "assets/GlobalStats-QrrGpMAj.js",
+    "file": "assets/GlobalStats-p1HohQv-.js",
     "name": "GlobalStats",
     "src": "src/pages/GlobalStats.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_achievements-CLY6M-oB.js",
-      "_themes-C40e6s_E.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_useGlobalStats-kFfBO_PQ.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_achievements-DaFDAjDk.js",
+      "_themes-BB0SDGSB.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_useGlobalStats-3A5xzI2L.js"
     ],
     "css": [
       "assets/GlobalStats-lEp9uxNs.css"
     ]
   },
   "src/pages/Home.tsx": {
-    "file": "assets/Home-Cw2G5P5P.js",
+    "file": "assets/Home-0LIGAX9V.js",
     "name": "Home",
     "src": "src/pages/Home.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_StreakBadge-BeNHElAD.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_studyRepo-RfX1nXin.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_useTelegram-D13Iv38D.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_learning-D5m7GHST.js",
-      "_recommendationEngine-DT9Pa0HV.js",
-      "_reviewScheduler-CiUXyubn.js",
-      "_scriptureRepo-BGd4py2f.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_StreakBadge-B-8MBgLg.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_studyRepo-BgLDaVt4.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_learning-SifQ4ZFH.js",
+      "_recommendationEngine-DBTx5Ha7.js",
+      "_reviewScheduler-BV8ld322.js",
+      "_scriptureRepo-YNvJj07j.js"
     ],
     "css": [
       "assets/Home-C4BvIlzR.css"
     ]
   },
   "src/pages/Lesson.tsx": {
-    "file": "assets/Lesson-DYhR7gaf.js",
+    "file": "assets/Lesson-CZQOnrCy.js",
     "name": "Lesson",
     "src": "src/pages/Lesson.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_topicDbLoader.shared-DTEhX2bT.js",
-      "_learningObjectives-B1mFTWfl.js",
-      "_questionsRepo-BHhU5Pu7.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_topicDbLoader.shared-CKQVWP1B.js",
+      "_learningObjectives-XmIfk-RS.js",
+      "_questionsRepo-CZQGolfH.js"
     ],
     "css": [
       "assets/Lesson-B2FV0PNv.css"
     ]
   },
   "src/pages/Profile.tsx": {
-    "file": "assets/Profile-AtS1nBNY.js",
+    "file": "assets/Profile-CyUALc-f.js",
     "name": "Profile",
     "src": "src/pages/Profile.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_Icon-C3sOgpLz.js",
-      "_PlayerRankCard-BqTKSShf.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_achievements-CLY6M-oB.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_themes-C40e6s_E.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_topicDbLoader.shared-DTEhX2bT.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_usePreferences-D6-H2Kyv.js",
-      "_communities-D6iG5u0n.js",
-      "_useTelegram-D13Iv38D.js",
-      "_bollsConstants-Dje6Uu4v.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_Icon-BOKd8I5g.js",
+      "_PlayerRankCard-CoKyaJ0S.js",
+      "_Toast-DFGgfJLH.js",
+      "_achievements-DaFDAjDk.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_themes-BB0SDGSB.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_topicDbLoader.shared-CKQVWP1B.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_usePreferences-Bj-4mxbk.js",
+      "_communities-Cu0GeaEo.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_bollsConstants-CehAJQEI.js"
     ],
     "css": [
       "assets/Profile-BxCnbv12.css"
     ]
   },
   "src/pages/ProgressDashboard.tsx": {
-    "file": "assets/ProgressDashboard-0Tadfd0l.js",
+    "file": "assets/ProgressDashboard-DQI7Lv9Y.js",
     "name": "ProgressDashboard",
     "src": "src/pages/ProgressDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_StreakBadge-BeNHElAD.js",
-      "_studyRepo-RfX1nXin.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_learning-D5m7GHST.js",
-      "_reviewScheduler-CiUXyubn.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_StreakBadge-B-8MBgLg.js",
+      "_studyRepo-BgLDaVt4.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_learning-SifQ4ZFH.js",
+      "_reviewScheduler-BV8ld322.js"
     ],
     "css": [
       "assets/ProgressDashboard-BxImyoMK.css"
     ]
   },
   "src/pages/Quiz.tsx": {
-    "file": "assets/Quiz-CT0AN6VV.js",
+    "file": "assets/Quiz-AMu76cSe.js",
     "name": "Quiz",
     "src": "src/pages/Quiz.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_questions-tYNxiKcC.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_usePersistedRun-CyRe5a6D.js",
-      "_skeletons-BJwBUtLM.js",
-      "_practiceScoringHelp-h5AUUpVO.js",
-      "_Toast-Dw3Ao9Ms.js",
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_questions-DNcmccHz.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_usePersistedRun-Be8ylZ3v.js",
+      "_skeletons-C5gs28UZ.js",
+      "_practiceScoringHelp-CPf_FoBG.js",
+      "_Toast-DFGgfJLH.js",
       "src/data/questionDbLoader.ts",
-      "_studyRepo-RfX1nXin.js",
-      "_themes-C40e6s_E.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_optionShuffle-DMgtZZrc.js",
-      "_questionsRepo-BHhU5Pu7.js"
+      "_studyRepo-BgLDaVt4.js",
+      "_themes-BB0SDGSB.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_optionShuffle-CIpCVrDE.js",
+      "_questionsRepo-CZQGolfH.js"
     ],
     "css": [
       "assets/Quiz-BYuigqRx.css"
     ]
   },
   "src/pages/ReviewQueue.tsx": {
-    "file": "assets/ReviewQueue-DvafPHsJ.js",
+    "file": "assets/ReviewQueue-DLclGcOg.js",
     "name": "ReviewQueue",
     "src": "src/pages/ReviewQueue.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_reviewScheduler-CiUXyubn.js"
+      "_today-CW-2ooLY.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_reviewScheduler-BV8ld322.js"
     ],
     "css": [
       "assets/ReviewQueue-Bug0YW3d.css"
     ]
   },
   "src/pages/Shop.tsx": {
-    "file": "assets/Shop-D6CM672c.js",
+    "file": "assets/Shop-C4sHmGBj.js",
     "name": "Shop",
     "src": "src/pages/Shop.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_usePreferences-D6-H2Kyv.js",
-      "_progressionOutcome-DXDxUTqJ.js",
-      "_progressionRepo-DyfgVdVV.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_Toast-DFGgfJLH.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_usePreferences-Bj-4mxbk.js",
+      "_progressionOutcome-Bw_4lONR.js",
+      "_progressionRepo-DCFszteu.js"
     ],
     "css": [
       "assets/Shop-Bm52SOdA.css"
     ]
   },
   "src/pages/StudyHub.tsx": {
-    "file": "assets/StudyHub-BM2afVfw.js",
+    "file": "assets/StudyHub-CFxglrQx.js",
     "name": "StudyHub",
     "src": "src/pages/StudyHub.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_recommendationEngine-DT9Pa0HV.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_recommendationEngine-DBTx5Ha7.js"
     ],
     "css": [
       "assets/StudyHub-Cw4afm5_.css"
     ]
   },
   "src/pages/ThemeDetail.tsx": {
-    "file": "assets/ThemeDetail-Bzuk0IZ0.js",
+    "file": "assets/ThemeDetail-VRqS1JhG.js",
     "name": "ThemeDetail",
     "src": "src/pages/ThemeDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_questions-tYNxiKcC.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_Icon-C3sOgpLz.js",
-      "_practiceScoringHelp-h5AUUpVO.js",
-      "_themes-C40e6s_E.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_topicDbLoader.shared-DTEhX2bT.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useMotionEntrance-Yjh7Rxuv.js",
-      "_useTelegram-D13Iv38D.js",
-      "_learningObjectives-B1mFTWfl.js",
-      "_questionsRepo-BHhU5Pu7.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_questions-DNcmccHz.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_Icon-BOKd8I5g.js",
+      "_practiceScoringHelp-CPf_FoBG.js",
+      "_themes-BB0SDGSB.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_topicDbLoader.shared-CKQVWP1B.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useMotionEntrance-Quo7vnNz.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_learningObjectives-XmIfk-RS.js",
+      "_questionsRepo-CZQGolfH.js"
     ],
     "css": [
       "assets/ThemeDetail-44tJNiqF.css"
     ]
   },
   "src/pages/Themes.tsx": {
-    "file": "assets/Themes-S_LHJq6t.js",
+    "file": "assets/Themes-CKRC6Dms.js",
     "name": "Themes",
     "src": "src/pages/Themes.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_Icon-C3sOgpLz.js",
-      "_TopicHierarchyContext-iRzxmYLg.js",
-      "_topicDbLoader-CSLBFmJ5.js",
-      "_topicDbLoader.shared-DTEhX2bT.js",
-      "_useMotionEntrance-Yjh7Rxuv.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_Icon-BOKd8I5g.js",
+      "_TopicHierarchyContext-BU93lxRr.js",
+      "_topicDbLoader-C4I88PbU.js",
+      "_topicDbLoader.shared-CKQVWP1B.js",
+      "_useMotionEntrance-Quo7vnNz.js"
     ],
     "css": [
       "assets/Themes-BEtAyGe7.css"
     ]
   },
+  "src/pages/cartographer/Cartographer.tsx": {
+    "file": "assets/Cartographer-DSxpK9-I.js",
+    "name": "Cartographer",
+    "src": "src/pages/cartographer/Cartographer.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_today-CW-2ooLY.js",
+      "_StoriesFormat-DIW_0gTp.js",
+      "_gazetteer-2WdcVlXV.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_sheets-BxMXYo50.js",
+      "_content-D0hpTXU4.js"
+    ],
+    "css": [
+      "assets/Cartographer-CWu2lAhS.css"
+    ]
+  },
   "src/pages/catalogue/LessonCatalogue.tsx": {
-    "file": "assets/LessonCatalogue-CsCgnwDC.js",
+    "file": "assets/LessonCatalogue-QutKbP7n.js",
     "name": "LessonCatalogue",
     "src": "src/pages/catalogue/LessonCatalogue.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_StoriesFormat-BfDtWkqB.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_LessonSession.module-B3V5kNJE.js",
-      "_LessonSectionsReader-DernZL7A.js",
-      "_IconButton-hq0pMW79.js",
-      "_cx-B062mpGW.js"
+      "_today-CW-2ooLY.js",
+      "_StoriesFormat-DIW_0gTp.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_LessonSession.module-BxVuGLHM.js",
+      "_LessonSectionsReader-B1R6CPU8.js",
+      "_IconButton-CBF5MLYC.js",
+      "_cx-DD8zWSau.js"
     ],
     "css": [
       "assets/LessonCatalogue-Cv9MRI9p.css"
     ]
   },
   "src/pages/catalogue/maps/MapSample.tsx": {
-    "file": "assets/MapSample-eIWmCF7l.js",
+    "file": "assets/MapSample-DS4WGGDf.js",
     "name": "MapSample",
     "src": "src/pages/catalogue/maps/MapSample.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_gazetteer-CIQSnoPi.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
+      "_today-CW-2ooLY.js",
+      "_gazetteer-2WdcVlXV.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
       "src/components/maps/MapView.tsx",
-      "_cosmetics-DHb5HSBF.js",
-      "_cosmeticTheme-GuWDYZAy.js",
-      "_playerProfileStore-DbTrVxvS.js"
+      "_cosmetics-DNKs5TYS.js",
+      "_cosmeticTheme-BkMOPIp-.js",
+      "_playerProfileStore-Bk6kqhja.js"
     ],
     "css": [
       "assets/MapSample-CISmrKSE.css"
     ]
   },
   "src/pages/learn/LessonSession.tsx": {
-    "file": "assets/LessonSession-D693-av8.js",
+    "file": "assets/LessonSession-Bw5rs2B2.js",
     "name": "LessonSession",
     "src": "src/pages/learn/LessonSession.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_LessonSession.module-B3V5kNJE.js",
-      "_LessonSectionsReader-DernZL7A.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_useEventOnce-C6XMz73e.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_LessonSession.module-BxVuGLHM.js",
+      "_LessonSectionsReader-B1R6CPU8.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_useEventOnce-vl_m8E9j.js",
+      "_useLearning-BV2nj3gE.js"
     ]
   },
   "src/pages/learn/ModuleDetail.tsx": {
-    "file": "assets/ModuleDetail-CH77Qdp8.js",
+    "file": "assets/ModuleDetail-CX4o4b2Y.js",
     "name": "ModuleDetail",
     "src": "src/pages/learn/ModuleDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_LearningDetail-CVQt8t7j.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_LearningDetail-Fa362D1X.js",
+      "_useLearning-BV2nj3gE.js"
     ]
   },
   "src/pages/learn/PlanDetail.tsx": {
-    "file": "assets/PlanDetail-D98zWdVL.js",
+    "file": "assets/PlanDetail-DiM52Xb9.js",
     "name": "PlanDetail",
     "src": "src/pages/learn/PlanDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_LearningDetail-CVQt8t7j.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_LearningDetail-Fa362D1X.js",
+      "_useLearning-BV2nj3gE.js"
     ]
   },
   "src/pages/places/Places.tsx": {
-    "file": "assets/Places-C8INtgz5.js",
+    "file": "assets/Places-C1pWJVEK.js",
     "name": "Places",
     "src": "src/pages/places/Places.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_StoriesFormat-BfDtWkqB.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_LessonSession.module-B3V5kNJE.js",
-      "_Places.module-SunhSQ2b.js"
+      "_today-CW-2ooLY.js",
+      "_StoriesFormat-DIW_0gTp.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_LessonSession.module-BxVuGLHM.js",
+      "_Places.module-BRKdVUTS.js",
+      "_content-D0hpTXU4.js"
     ]
   },
   "src/pages/play/Millionaire.tsx": {
-    "file": "assets/Millionaire-EDz96Ez_.js",
+    "file": "assets/Millionaire-BbaiaddJ.js",
     "name": "Millionaire",
     "src": "src/pages/play/Millionaire.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_questions-tYNxiKcC.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_usePersistedRun-CyRe5a6D.js",
-      "_skeletons-BJwBUtLM.js",
-      "_Icon-C3sOgpLz.js",
-      "_optionShuffle-DMgtZZrc.js",
-      "_questionsRepo-BHhU5Pu7.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_questions-DNcmccHz.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_usePersistedRun-Be8ylZ3v.js",
+      "_skeletons-C5gs28UZ.js",
+      "_Icon-BOKd8I5g.js",
+      "_optionShuffle-CIpCVrDE.js",
+      "_questionsRepo-CZQGolfH.js"
     ],
     "css": [
       "assets/Millionaire-CG9Wt9E0.css"
     ]
   },
   "src/pages/play/Survival.tsx": {
-    "file": "assets/Survival-B8CliNH2.js",
+    "file": "assets/Survival-38ULUCia.js",
     "name": "Survival",
     "src": "src/pages/play/Survival.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_questions-tYNxiKcC.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_usePersistedRun-CyRe5a6D.js",
-      "_skeletons-BJwBUtLM.js",
-      "_Icon-C3sOgpLz.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_optionShuffle-DMgtZZrc.js",
-      "_questionsRepo-BHhU5Pu7.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_questions-DNcmccHz.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_usePersistedRun-Be8ylZ3v.js",
+      "_skeletons-C5gs28UZ.js",
+      "_Icon-BOKd8I5g.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_optionShuffle-CIpCVrDE.js",
+      "_questionsRepo-CZQGolfH.js"
     ],
     "css": [
       "assets/Survival-BkrPvy0o.css"
     ]
   },
   "src/pages/play/kahoot/KahootCreate.tsx": {
-    "file": "assets/KahootCreate-B9af2jTq.js",
+    "file": "assets/KahootCreate-DcMCeM0X.js",
     "name": "KahootCreate",
     "src": "src/pages/play/kahoot/KahootCreate.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useFriends-DHvWy45K.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_questions-tYNxiKcC.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_ThemePicker-C4Hy_708.js",
-      "_useKahootRoom-B-DKMtWh.js",
-      "_useTelegram-D13Iv38D.js",
-      "_playlists-NRqi7k58.js",
-      "_Kahoot.module-C4dxz-eN.js",
-      "_gameModes-8xB11tBq.js"
+      "_today-CW-2ooLY.js",
+      "_useFriends-DErycrNA.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_questions-DNcmccHz.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_ThemePicker-xk_p1AI7.js",
+      "_useKahootRoom-C5LECWxD.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_playlists-DESWrRv-.js",
+      "_Kahoot.module-CJpdEYcO.js",
+      "_gameModes-Dx4Jllp3.js"
     ]
   },
   "src/pages/play/kahoot/KahootDisplay.tsx": {
-    "file": "assets/KahootDisplay-gj-8MUzk.js",
+    "file": "assets/KahootDisplay-SZ-CbdyA.js",
     "name": "KahootDisplay",
     "src": "src/pages/play/kahoot/KahootDisplay.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_ScripturePanel-8JKw49HA.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_useKahootRoom-B-DKMtWh.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_Kahoot.module-C4dxz-eN.js",
-      "_PlayerName-7pb1f-ed.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_ScripturePanel-By_-Qx5s.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_useKahootRoom-C5LECWxD.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_Kahoot.module-CJpdEYcO.js",
+      "_PlayerName-CfCFY3lt.js"
     ]
   },
   "src/pages/play/kahoot/KahootHub.tsx": {
-    "file": "assets/KahootHub-CUSonL-2.js",
+    "file": "assets/KahootHub-CnXZIsFJ.js",
     "name": "KahootHub",
     "src": "src/pages/play/kahoot/KahootHub.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_Kahoot.module-C4dxz-eN.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_Kahoot.module-CJpdEYcO.js"
     ]
   },
   "src/pages/play/kahoot/KahootJoin.tsx": {
-    "file": "assets/KahootJoin-DQ8JPvXQ.js",
+    "file": "assets/KahootJoin-MkT5mVeo.js",
     "name": "KahootJoin",
     "src": "src/pages/play/kahoot/KahootJoin.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_useKahootRoom-B-DKMtWh.js",
-      "_Kahoot.module-C4dxz-eN.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_useKahootRoom-C5LECWxD.js",
+      "_Kahoot.module-CJpdEYcO.js"
     ]
   },
   "src/pages/play/kahoot/KahootPlaylistDetails.tsx": {
-    "file": "assets/KahootPlaylistDetails-sEHMvXPg.js",
+    "file": "assets/KahootPlaylistDetails-D5tX59Bu.js",
     "name": "KahootPlaylistDetails",
     "src": "src/pages/play/kahoot/KahootPlaylistDetails.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_themes-C40e6s_E.js",
-      "_useTelegram-D13Iv38D.js",
-      "_playlists-NRqi7k58.js",
-      "_Kahoot.module-C4dxz-eN.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_themes-BB0SDGSB.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_playlists-DESWrRv-.js",
+      "_Kahoot.module-CJpdEYcO.js"
     ]
   },
   "src/pages/play/kahoot/KahootPlaylistEditor.tsx": {
-    "file": "assets/KahootPlaylistEditor-CmLEg2_y.js",
+    "file": "assets/KahootPlaylistEditor-C2FzonsX.js",
     "name": "KahootPlaylistEditor",
     "src": "src/pages/play/kahoot/KahootPlaylistEditor.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_questions-tYNxiKcC.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_ThemePicker-C4Hy_708.js",
-      "_useTelegram-D13Iv38D.js",
-      "_playlists-NRqi7k58.js",
-      "_Kahoot.module-C4dxz-eN.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_questions-DNcmccHz.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_ThemePicker-xk_p1AI7.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_playlists-DESWrRv-.js",
+      "_Kahoot.module-CJpdEYcO.js"
     ]
   },
   "src/pages/play/kahoot/KahootPlaylists.tsx": {
-    "file": "assets/KahootPlaylists-SIMI9QHK.js",
+    "file": "assets/KahootPlaylists-dmzBVs3V.js",
     "name": "KahootPlaylists",
     "src": "src/pages/play/kahoot/KahootPlaylists.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_themes-C40e6s_E.js",
-      "_useTelegram-D13Iv38D.js",
-      "_playlists-NRqi7k58.js",
-      "_Kahoot.module-C4dxz-eN.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_themes-BB0SDGSB.js",
+      "_useTelegram-BjsBCOkl.js",
+      "_playlists-DESWrRv-.js",
+      "_Kahoot.module-CJpdEYcO.js"
     ]
   },
   "src/pages/play/kahoot/KahootRoom.tsx": {
-    "file": "assets/KahootRoom-C-fXFD2b.js",
+    "file": "assets/KahootRoom-D5-jlIGQ.js",
     "name": "KahootRoom",
     "src": "src/pages/play/kahoot/KahootRoom.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_FriendsButton-DvTeV6C_.js",
-      "_motion-BglIGvOK.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_ThemePicker-C4Hy_708.js",
-      "_themes-C40e6s_E.js",
-      "_useKahootRoom-B-DKMtWh.js",
-      "_Kahoot.module-C4dxz-eN.js",
-      "_PlayerName-7pb1f-ed.js",
-      "_apiClient-BIBwwvzZ.js",
-      "_gameModes-8xB11tBq.js"
+      "_today-CW-2ooLY.js",
+      "_FriendsButton-B7-YCbhr.js",
+      "_motion-izLlyTY7.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_ThemePicker-xk_p1AI7.js",
+      "_themes-BB0SDGSB.js",
+      "_useKahootRoom-C5LECWxD.js",
+      "_Kahoot.module-CJpdEYcO.js",
+      "_PlayerName-CfCFY3lt.js",
+      "_apiClient-a7uwojQo.js",
+      "_gameModes-Dx4Jllp3.js"
     ]
   },
   "src/pages/practice/PracticeIntent.tsx": {
-    "file": "assets/PracticeIntent-DpOxw56X.js",
+    "file": "assets/PracticeIntent-DzJMp-Mk.js",
     "name": "PracticeIntent",
     "src": "src/pages/practice/PracticeIntent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_LearningDetail-CVQt8t7j.js",
-      "_LearningHub.module-D2fzatBW.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_LearningDetail-Fa362D1X.js",
+      "_LearningHub.module-DgypwPd8.js",
+      "_useLearning-BV2nj3gE.js"
     ]
   },
   "src/pages/practice/PracticeSession.tsx": {
-    "file": "assets/PracticeSession-CUZQoCKg.js",
+    "file": "assets/PracticeSession-ClwJ8BIS.js",
     "name": "PracticeSession",
     "src": "src/pages/practice/PracticeSession.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_useEventOnce-C6XMz73e.js",
-      "_optionShuffle-DMgtZZrc.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_useEventOnce-vl_m8E9j.js",
+      "_optionShuffle-CIpCVrDE.js",
+      "_useLearning-BV2nj3gE.js"
     ],
     "css": [
       "assets/PracticeSession-CUR0htIu.css"
     ]
   },
   "src/pages/practice/ReviewHub.tsx": {
-    "file": "assets/ReviewHub-BVSk_KX7.js",
+    "file": "assets/ReviewHub-Ds3s5b-R.js",
     "name": "ReviewHub",
     "src": "src/pages/practice/ReviewHub.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_skeletons-BJwBUtLM.js",
-      "_Icon-C3sOgpLz.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_skeletons-C5gs28UZ.js",
+      "_Icon-BOKd8I5g.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_useLearning-BV2nj3gE.js"
     ],
     "css": [
       "assets/ReviewHub-Cm8whWVB.css"
     ]
   },
   "src/pages/profile/JourneyProfile.tsx": {
-    "file": "assets/JourneyProfile-B6pCUBR2.js",
+    "file": "assets/JourneyProfile-CFnfwvsl.js",
     "name": "JourneyProfile",
     "src": "src/pages/profile/JourneyProfile.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_practiceProgression-BYy7SaR2.js",
-      "_FriendsButton-DvTeV6C_.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_achievements-CLY6M-oB.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_JourneyFrame-CPrPNU8i.js",
-      "_useLearning-hkS8Vx_h.js"
+      "_today-CW-2ooLY.js",
+      "_practiceProgression-XsJ93IiJ.js",
+      "_FriendsButton-B7-YCbhr.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Toast-DFGgfJLH.js",
+      "_achievements-DaFDAjDk.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_JourneyFrame-7kBm3PeR.js",
+      "_useLearning-BV2nj3gE.js"
     ]
   },
   "src/pages/profile/Settings.tsx": {
-    "file": "assets/Settings-Hh-bwqpv.js",
+    "file": "assets/Settings-B_kmC9gg.js",
     "name": "Settings",
     "src": "src/pages/profile/Settings.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_motion-BglIGvOK.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_usePreferences-D6-H2Kyv.js",
-      "_communities-D6iG5u0n.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_apiClient-BIBwwvzZ.js",
-      "_progressionRepo-DyfgVdVV.js"
+      "_today-CW-2ooLY.js",
+      "_motion-izLlyTY7.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_usePreferences-Bj-4mxbk.js",
+      "_communities-Cu0GeaEo.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_apiClient-a7uwojQo.js",
+      "_progressionRepo-DCFszteu.js"
     ],
     "css": [
       "assets/Settings-BP4Kg-R0.css"
     ]
   },
   "src/pages/profile/ThemePicker.tsx": {
-    "file": "assets/ThemePicker-BHzGeUS_.js",
+    "file": "assets/ThemePicker-C_HrUhco.js",
     "name": "ThemePicker",
     "src": "src/pages/profile/ThemePicker.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_cosmetics-DHb5HSBF.js",
-      "_useProfileWriter-DrL0QsXk.js",
-      "_usePreferences-D6-H2Kyv.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Toast-DFGgfJLH.js",
+      "_cosmetics-DNKs5TYS.js",
+      "_useProfileWriter-_QJwuQxa.js",
+      "_usePreferences-Bj-4mxbk.js"
     ],
     "css": [
       "assets/ThemePicker-ByuBAYDx.css"
     ]
   },
   "src/pages/social/Challenges.tsx": {
-    "file": "assets/Challenges-CShN4_ro.js",
+    "file": "assets/Challenges-D09BMKOk.js",
     "name": "Challenges",
     "src": "src/pages/social/Challenges.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_SocialTabs-BfrPbnSI.js",
-      "_duelsEnabled-Db24UvP6.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_SocialTabs-DF7A5kVZ.js",
+      "_duelsEnabled-BGOZ_Spx.js"
     ],
     "dynamicImports": [
       "src/pages/social/DuelHub.tsx"
     ]
   },
   "src/pages/social/Communities.tsx": {
-    "file": "assets/Communities-DItzJDq0.js",
+    "file": "assets/Communities-Da8NHID6.js",
     "name": "Communities",
     "src": "src/pages/social/Communities.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_SocialTabs-BfrPbnSI.js"
+      "_today-CW-2ooLY.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_SocialTabs-DF7A5kVZ.js"
     ]
   },
   "src/pages/social/Duel.tsx": {
-    "file": "assets/Duel-BpIGP3Sy.js",
+    "file": "assets/Duel-DEiVXBa3.js",
     "name": "Duel",
     "src": "src/pages/social/Duel.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_Duel.module-DUdRmDyk.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_ScripturePanel-8JKw49HA.js",
-      "_usePreferences-D6-H2Kyv.js",
-      "_optionShuffle-DMgtZZrc.js",
-      "_standing-Cx5-qo0Z.js"
+      "_today-CW-2ooLY.js",
+      "_Duel.module-C1cy-ZRA.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_ScripturePanel-By_-Qx5s.js",
+      "_usePreferences-Bj-4mxbk.js",
+      "_optionShuffle-CIpCVrDE.js",
+      "_standing-D6e1-Pim.js"
     ]
   },
   "src/pages/social/DuelHub.tsx": {
-    "file": "assets/DuelHub-3fxU7A65.js",
+    "file": "assets/DuelHub-Dshda9Kx.js",
     "name": "DuelHub",
     "src": "src/pages/social/DuelHub.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_Duel.module-DUdRmDyk.js",
-      "_useFriends-DHvWy45K.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Icon-C3sOgpLz.js",
-      "_themes-C40e6s_E.js",
-      "_standing-Cx5-qo0Z.js"
+      "_today-CW-2ooLY.js",
+      "_Duel.module-C1cy-ZRA.js",
+      "_useFriends-DErycrNA.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Icon-BOKd8I5g.js",
+      "_themes-BB0SDGSB.js",
+      "_standing-D6e1-Pim.js"
     ]
   },
   "src/pages/social/FriendNotices.tsx": {
-    "file": "assets/FriendNotices-LExblnAi.js",
+    "file": "assets/FriendNotices-DkiOJUKd.js",
     "name": "FriendNotices",
     "src": "src/pages/social/FriendNotices.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useFriends-DHvWy45K.js",
-      "_kahootSocket-skv-1-KH.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_AuthSessionContext-panKFbry.js"
+      "_today-CW-2ooLY.js",
+      "_useFriends-DErycrNA.js",
+      "_kahootSocket-B0R6uwS9.js",
+      "_Toast-DFGgfJLH.js",
+      "_AuthSessionContext-D8Md6H78.js"
     ]
   },
   "src/pages/social/FriendPanel.tsx": {
-    "file": "assets/FriendPanel-DL2ecygx.js",
+    "file": "assets/FriendPanel-_kkRsY_F.js",
     "name": "FriendPanel",
     "src": "src/pages/social/FriendPanel.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useFriends-DHvWy45K.js",
-      "_FriendsButton-DvTeV6C_.js",
-      "_useMutation-DT7EQzqz.js",
-      "_ui-C5OifOiZ.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_Toast-Dw3Ao9Ms.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_JourneyFrame-CPrPNU8i.js",
-      "_duelsEnabled-Db24UvP6.js",
-      "_standing-Cx5-qo0Z.js"
+      "_today-CW-2ooLY.js",
+      "_useFriends-DErycrNA.js",
+      "_FriendsButton-B7-YCbhr.js",
+      "_useMutation-BsUaKww1.js",
+      "_ui-28Ne-LvQ.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_Toast-DFGgfJLH.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_JourneyFrame-7kBm3PeR.js",
+      "_duelsEnabled-BGOZ_Spx.js",
+      "_standing-D6e1-Pim.js"
     ],
     "css": [
       "assets/FriendPanel-BkoB7jrw.css"
     ]
   },
   "src/pages/studio/StudioGate.tsx": {
-    "file": "assets/StudioGate-DI0JBV2J.js",
+    "file": "assets/StudioGate-DRaiJpN6.js",
     "name": "StudioGate",
     "src": "src/pages/studio/StudioGate.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_today-Bu66qlSo.js",
-      "_useMutation-DT7EQzqz.js",
-      "_react-dom-DquhslYa.js",
-      "_chunk-4N6VE7H7-Bu-qRA76.js",
-      "_AuthSessionContext-panKFbry.js",
-      "_themes-C40e6s_E.js",
-      "_useScripture-DyupHe7S.js",
-      "_bollsConstants-Dje6Uu4v.js",
-      "_plural-B6UgpYuS.js",
-      "_scriptureRepo-BGd4py2f.js"
+      "_today-CW-2ooLY.js",
+      "_useMutation-BsUaKww1.js",
+      "_react-dom-DeV8nH0w.js",
+      "_chunk-4N6VE7H7-CC6Z1qdi.js",
+      "_AuthSessionContext-D8Md6H78.js",
+      "_themes-BB0SDGSB.js",
+      "_useScripture-DFwTjK57.js",
+      "_bollsConstants-CehAJQEI.js",
+      "_plural-BH9-3lcs.js",
+      "_scriptureRepo-YNvJj07j.js"
     ],
     "css": [
       "assets/StudioGate-DoQNKa8c.css"
