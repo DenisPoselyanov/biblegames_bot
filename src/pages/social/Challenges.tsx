@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { EmptyState } from '../../components/EmptyState';
 import { isFeatureEnabled } from '../../lib/flags';
 import { AppPage, PageHeader, Pill } from '../../components/ui';
-import { FriendsButton } from './FriendsButton';
 import { SocialTabs } from './SocialTabs';
 
 /**
@@ -26,7 +25,6 @@ export function Challenges() {
         title="Виклики друзів скоро"
         description="Тут можна буде викликати друга на дуель із 10 питань, навіть коли ви граєте в різний час."
       />
-      <FriendsButton />
     </AppPage>
   );
 }

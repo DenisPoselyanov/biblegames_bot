@@ -11,7 +11,7 @@ export const ratingsEnabled = () => socialEnabled() && isFeatureEnabled('friendR
 
 export async function sendFriendAction(action: FriendAction) {
   const socket = getKahootSocket();
-  if (!socket.connected && !['view', 'list', 'rating'].includes(action.type)) throw new Error('Немає з’єднання з грою.');
+  if (!socket.connected && !['view', 'list', 'rating', 'meet'].includes(action.type)) throw new Error('Немає з’єднання з грою.');
   const reply = await socket.timeout(7000).emitWithAck('friends', action)
     .catch(() => { throw new Error('Сервер недоступний. Спробуйте ще раз.'); });
   const result = friendReply.parse(reply);

@@ -21,4 +21,6 @@
 .medals { display: flex; justify-content: center; gap: var(--space-sm); font-size: var(--fs-sm); }
 .medals img { display: block; width: 56px; margin: auto; }
 .code { font-size: var(--fs-sm); overflow-wrap: anywhere; user-select: all; }
+/* Readers need dark on light in both themes. */
+.qr { width: min(100%, 240px); margin-inline: auto; border-radius: var(--radius-md); background: #fff; fill: #000; }
 .error { color: var(--text-primary); padding: var(--space-sm); border-left: 2px solid var(--accent-spiritual-text); }

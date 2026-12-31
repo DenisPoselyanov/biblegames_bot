@@ -56,6 +56,7 @@ import { createContentReportsRouter } from './routes/contentReports';
 import { createStudioQualityRouter } from './routes/studioQuality';
 import { createStudioAssessmentsRouter } from './routes/studioAssessments';
 import type { GoldenSample } from './domains/quality/goldenSample';
+import { sqlFriends } from './infrastructure/database/repositories/friends';
 import { createSqlScriptureEvidenceRepository } from './infrastructure/database/repositories/scriptureEvidence';
 import type { JobQueue } from './domains/jobs/queue';
 import { createClientErrorsRouter } from './routes/clientErrors';
@@ -375,6 +376,7 @@ export function createApp(deps: AppDeps): Express {
       quality,
       review: studioReview,
       jobQueue: deps.jobQueue,
+      friends: deps.database && sqlFriends(deps.database),
       requirePermission,
     }),
   );

@@ -36,7 +36,7 @@ export type ContentReportCreateRequest = z.infer<typeof contentReportCreateReque
 /** The player's own view of a report — no reviewer notes, no other players. */
 export const myContentReport = z.object({
   id: z.string(),
-  entityType: z.enum(['question', 'lesson']),
+  entityType: z.enum(['question', 'lesson', 'player']),
   entityId: z.string(),
   category: contentReportCategorySchema,
   status: contentReportStatusSchema,

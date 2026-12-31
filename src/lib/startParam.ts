@@ -6,6 +6,8 @@ export function parseKahootCodeFromStartParam(startParam: string): string | null
 
 /** Screen a launch link should open, or null to stay where the app started. */
 export function startRoute(startParam: string): string | null {
+  const friend = /^f_([A-Z2-9]{10})$/i.exec(startParam.trim());
+  if (friend) return `/profile?friend=${friend[1].toUpperCase()}`;
   const code = parseKahootCodeFromStartParam(startParam);
   return code ? `/play/kahoot/join?code=${code}` : null;
 }

@@ -87,6 +87,8 @@ export interface StudioDashboard {
 
 export type { ContentStatus };
 export type ReviewRevisionType = 'question' | 'lesson';
+/** `player` — a complaint about a nickname. */
+export type ReportEntityType = ReviewRevisionType | 'player';
 export type ReviewDecision = 'approved' | 'changes_requested';
 export type StatusCounts = Record<ContentStatus, number>;
 
@@ -292,7 +294,7 @@ export interface QualityResponse {
 }
 
 export interface ReportGroup {
-  entityType: ReviewRevisionType;
+  entityType: ReportEntityType;
   entityId: string;
   openCount: number;
   totalCount: number;
@@ -317,7 +319,7 @@ export interface ReviewerReport {
 }
 
 export interface ReportDetail {
-  entityType: ReviewRevisionType;
+  entityType: ReportEntityType;
   entityId: string;
   title: string | null;
   reports: ReviewerReport[];
@@ -582,12 +584,12 @@ export const studioRepo = {
     return call(`/studio/quality/reports${includeClosed ? '?closed=1' : ''}`);
   },
 
-  getReportDetail(type: ReviewRevisionType, entityId: string): Promise<ReportDetail> {
+  getReportDetail(type: ReportEntityType, entityId: string): Promise<ReportDetail> {
     return call(`/studio/quality/reports/${type}/${encodeURIComponent(entityId)}`);
   },
 
   resolveReports(
-    type: ReviewRevisionType,
+    type: ReportEntityType,
     entityId: string,
     input: { status: 'resolved' | 'dismissed'; note?: string; revisionId?: string },
   ): Promise<{ ok: true; closed: number }> {

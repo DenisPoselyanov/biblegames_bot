@@ -10,6 +10,7 @@ import { awards, loadAppearance, motifs } from '../profile/appearance';
 import { frameStage, JourneyFrame } from '../profile/JourneyFrame';
 import profile from '../profile/JourneyProfile.module.css';
 import { AwardShelf } from './AwardShelf';
+import { InviteLink } from './InviteLink';
 import RatingPanel from './RatingPanel';
 import { svg } from './svg';
 import { ratingsEnabled, sendFriendAction, useFriends, useRating } from './useFriends';
@@ -28,6 +29,7 @@ function Hero({ card }: { card: PlayerCard }) {
       <img className={styles.avatar} src={svg(images.avatar)} alt="" />
     </>}
     <h3>{card.alias}</h3>
+    {card.name && <p>У Telegram: {card.name}</p>}
     <p className={styles.accent}>{card.journey.title} · Рівень {card.journey.level}</p>
     {card.honor && <p className={styles.accent}>Титул: {card.honor}</p>}
     {card.medals.length > 0 && <div className={styles.medals}>
@@ -75,20 +77,23 @@ function Settings({ inbox, submit, busy }: {
 }
 
 const alerts: Partial<Record<FriendAction['type'], string>> = {
-  request: 'Заявку надіслано', accept: 'Тепер ви друзі', decline: 'Заявку відхилено', cancel: 'Заявку скасовано',
+  request: 'Заявку надіслано', join: 'Заявку надіслано', report: 'Дякуємо. Ми переглянемо псевдонім',
+  link: 'Посилання готове', unlink: 'Посилання більше не діє', accept: 'Тепер ви друзі', decline: 'Заявку відхилено', cancel: 'Заявку скасовано',
   invite: 'Запрошення надіслано', revoke: 'Запрошення відкликано', dismiss: 'Запрошення відхилено',
   block: 'Гравця заблоковано', unblock: 'Гравця розблоковано', remove: 'Гравця видалено з друзів',
   settings: 'Картку збережено',
 };
 
-export default function FriendPanel({ initialId, code, close, present = [], initialRating = false }: {
-  initialId?: string; code?: string; close: () => void; present?: string[]; initialRating?: boolean;
+export default function FriendPanel({ initialId, met, code, close, present = [], initialRating = false }: {
+  initialId?: string; /** Code of an opened invite link. */ met?: string; code?: string; close: () => void; present?: string[]; initialRating?: boolean;
 }) {
   const [ratingOpen, openRating] = useState(initialRating);
   const [selected, select] = useState(initialId);
+  const [meeting, meet] = useState(met);
+  const [inviting, invite] = useState(false);
   const [settings, edit] = useState(false);
   const [input, setInput] = useState('');
-  const [confirm, setConfirm] = useState<'remove' | 'block'>();
+  const [confirm, setConfirm] = useState<'remove' | 'block' | 'report'>();
   const { showToast } = useToast();
   const { userId } = useAuthSession();
   const navigate = useNavigate();
@@ -96,13 +101,13 @@ export default function FriendPanel({ initialId, code, close, present = [], init
   const inbox = useFriends();
   const rating = useRating(ratingOpen);
   const details = useQuery({
-    queryKey: ['friends', userId, 'profile', selected],
-    enabled: Boolean(selected),
+    queryKey: ['friends', userId, 'profile', selected ?? meeting],
+    enabled: Boolean(selected || meeting),
     gcTime: 0,
     refetchInterval: 30_000,
     retry: false,
     queryFn: async () => {
-      const result = await sendFriendAction({ type: 'view', id: selected! });
+      const result = await sendFriendAction(selected ? { type: 'view', id: selected } : { type: 'meet', code: meeting! });
       if (!('journey' in result)) throw new Error('Профіль недоступний');
       return result;
     },
@@ -117,7 +122,7 @@ export default function FriendPanel({ initialId, code, close, present = [], init
       showToast(alerts[action.type] ?? 'Готово', 'success');
       setConfirm(undefined);
       if (action.type === 'settings') { edit(false); select(inbox.data?.id); }
-      if (['remove','block','decline','unblock'].includes(action.type)) select(undefined);
+      if (['remove','block','decline','unblock'].includes(action.type)) { select(undefined); meet(undefined); }
     },
   });
   const busy = mutation.isPending;
@@ -125,7 +130,7 @@ export default function FriendPanel({ initialId, code, close, present = [], init
   const back = () => {
     // From a card opened in the table, step back to the table first.
     if (!selected) openRating(false);
-    select(undefined); edit(false); setConfirm(undefined); mutation.reset();
+    select(undefined); meet(undefined); invite(false); edit(false); setConfirm(undefined); mutation.reset();
   };
   const card = details.data;
   const list = inbox.data?.contacts ?? [];
@@ -145,12 +150,16 @@ export default function FriendPanel({ initialId, code, close, present = [], init
           'Інші бачать тільки псевдонім, звання й рівень.'}
     </p><Button onClick={() => { select(undefined); edit(true); }}>Редагувати картку</Button></>;
     if (confirm) return <>
-      <p>{confirm === 'remove' ? 'Видалити гравця з друзів?' : 'Заблокувати гравця? Він не зможе переглядати картку й надсилати заявки.'}</p>
+      <p>{confirm === 'remove' ? 'Видалити гравця з друзів?' : confirm === 'report' ? 'Поскаржитися на псевдонім «' + c.alias + '»? Гравець про це не дізнається.' : 'Заблокувати гравця? Він не зможе переглядати картку й надсилати заявки.'}</p>
       <Button disabled={busy} variant="danger" onClick={() => send({ type: confirm, id })}>Підтвердити</Button>
       <Button variant="tertiary" onClick={() => setConfirm(undefined)}>Скасувати</Button>
     </>;
     return <>
-      {relation === 'none' && <Button disabled={busy} onClick={() => send({ type: 'request', id })}>Додати в друзі</Button>}
+      {relation === 'none' && (meeting && !selected ? <>
+        <p className={styles.hint}>Гравець побачить ваш псевдонім та ім’я з Telegram і зможе підтвердити заявку.</p>
+        <Button disabled={busy} onClick={() => send({ type: 'join', code: meeting })}>Надіслати заявку</Button>
+      </> : <Button disabled={busy} onClick={() => send({ type: 'request', id })}>Додати в друзі</Button>)}
+      {relation === 'blocked' && <Button disabled={busy} onClick={() => send({ type: 'unblock', id })}>Розблокувати</Button>}
       {relation === 'incoming' && <div className={styles.row}>
         <Button disabled={busy} onClick={() => send({ type: 'accept', id })}>Прийняти</Button>
         <Button disabled={busy} variant="secondary" onClick={() => send({ type: 'decline', id })}>Відхилити</Button>
@@ -165,15 +174,19 @@ export default function FriendPanel({ initialId, code, close, present = [], init
           : <Button onClick={() => { close(); navigate('/play/kahoot/create?invite=' + id); }}>Створити гру з другом</Button>}
         <Button variant="tertiary" onClick={() => setConfirm('remove')}>Видалити з друзів</Button>
       </>}
-      <Button variant="tertiary" onClick={() => setConfirm('block')}>Заблокувати</Button>
+      <div className={styles.row}>
+        <Button variant="tertiary" onClick={() => setConfirm('report')}>Поскаржитися</Button>
+        <Button variant="tertiary" onClick={() => setConfirm('block')}>Заблокувати</Button>
+      </div>
     </>;
   }
 
-  const title = settings ? 'Моя картка' : selected ? 'Профіль гравця' : ratingOpen ? 'Рейтинг тижня' : 'Друзі';
+  const title = settings ? 'Моя картка' : inviting ? 'Запросити друга' : meeting && !selected ? 'Запрошення' : selected ? 'Профіль гравця' : ratingOpen ? 'Рейтинг тижня' : 'Друзі';
   return <BottomSheet open onClose={close} title={title}>
     <div className={styles.stack}>
       {settings && inbox.data ? <Settings inbox={inbox.data} submit={send} busy={busy} />
-        : selected ? details.isError ? <p role="alert">Профіль недоступний</p> : card ? <>
+        : inviting && inbox.data ? <InviteLink link={inbox.data.settings.link} submit={send} busy={busy} />
+        : selected || meeting ? details.isError ? <p role="alert">{details.error.message}</p> : card ? <>
           <Hero card={card} />{actions(card)}
         </> : <p>Завантажуємо профіль…</p>
         : ratingOpen ? rating.isError ? <Button onClick={() => void rating.refetch()}>Повторити завантаження</Button>
@@ -181,6 +194,7 @@ export default function FriendPanel({ initialId, code, close, present = [], init
         : <p>Рахуємо бали…</p>
         : inbox.isError ? <Button onClick={() => void inbox.refetch()}>Повторити завантаження</Button>
         : !inbox.data ? <p>Завантажуємо друзів…</p> : <>
+          <Button onClick={() => invite(true)}>Запросити друга</Button>
           <Button variant="secondary" onClick={() => select(inbox.data?.id)}>Моя картка · {inbox.data.settings.alias}</Button>
           {ratingsEnabled() && <Button variant="secondary" onClick={() => openRating(true)}>Рейтинг тижня</Button>}
           {groups.map(([label, contacts]) => contacts.length > 0 && <div className={styles.stack} key={label}>
@@ -188,15 +202,15 @@ export default function FriendPanel({ initialId, code, close, present = [], init
             {contacts.map(c => c.relation === 'blocked'
               ? <Button key={c.id} variant="secondary" disabled={busy} onClick={() => send({ type: 'unblock', id: c.id })}>Розблокувати · {c.alias}</Button>
               : <button key={c.id} className={styles.contact} onClick={() => select(c.id)}>
-                <span>{c.alias}</span><small>{c.invitation?.incoming ? 'До гри' : c.relation === 'incoming' ? 'Заявка' : '›'}</small>
+                <span>{c.alias}{c.name && ` · ${c.name}`}</span><small>{c.invitation?.incoming ? 'До гри' : c.relation === 'incoming' ? 'Заявка' : '›'}</small>
               </button>)}
           </div>)}
-          {!list.length && <p className={styles.hint}>Торкніться імені гравця у спільній грі або введіть його код. Власний код знайдете в налаштуваннях картки.</p>}
+          {!list.length && <p className={styles.hint}>Надішліть другові посилання. Також можна торкнутися імені гравця у спільній грі або ввести його код.</p>}
           <label>Код гравця<input className={styles.field} value={input} onChange={e => setInput(e.target.value.trim())} /></label>
           <Button disabled={!/^[a-f0-9-]{36}$/i.test(input)} onClick={() => select(input.toLowerCase())}>Знайти гравця</Button>
         </>}
       {mutation.isError && <p className={styles.error} role="alert">{mutation.error.message}</p>}
-      {(selected || settings || ratingOpen) && <Button variant="secondary" onClick={back}>
+      {(selected || meeting || inviting || settings || ratingOpen) && <Button variant="secondary" onClick={back}>
         {selected && ratingOpen ? 'До рейтингу' : 'До списку друзів'}
       </Button>}
       <Button variant="tertiary" onClick={close}>Закрити</Button>
