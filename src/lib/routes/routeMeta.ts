@@ -36,6 +36,7 @@ export const ROUTE_REGISTRY: RouteMeta[] = [
   { id: 'home', pattern: '/', tab: 'home', fullscreen: false, analyticsId: 'home' },
 
   { id: 'learn', pattern: '/learn', tab: 'learn', fullscreen: false, analyticsId: 'learn_hub' },
+  { id: 'learnAtlas', pattern: '/learn/atlas', tab: 'learn', fullscreen: true, analyticsId: 'learn_atlas' },
   {
     id: 'learnPlan',
     pattern: '/learn/plans/:planId',

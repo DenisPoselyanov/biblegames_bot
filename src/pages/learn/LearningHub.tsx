@@ -22,6 +22,7 @@ import {
   SegmentedControl,
 } from '../../components/ui';
 import { EmptyState } from '../../components/EmptyState';
+import { atlasEnabled } from '../atlas/enabled';
 import { ListPageSkeleton } from '../../components/skeletons';
 import styles from './LearningHub.module.css';
 
@@ -104,6 +105,12 @@ export function LearningHub() {
           onOpenPlan={(id) => navigate(`/learn/plans/${id}`)}
           designSystemV2={designSystemV2}
         />
+      )}
+
+      {atlasEnabled() && !searching && (
+        <ContentCard flush>
+          <ListRow title="Атлас" subtitle="Біблійні події на карті" navigates onClick={() => navigate('/learn/atlas')} />
+        </ContentCard>
       )}
     </AppPage>
   );
